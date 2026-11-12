@@ -1,0 +1,20 @@
+# titre: Retraite complémentaire au-dessus du plafond (AGIRC, Agirc-Arrco tranche 2)
+# unite: % du salaire, salarié + employeur
+# statut: estimé
+# source: agirc-arrco-point; auteur
+# consulte: 2026-11-12
+# note: Valeurs officielles depuis 2019 (21,59 % + CEG 2,70 % + CET 0,35 %) ; avant, ordres de grandeur
+date,taux_ouvrant_des_points,taux_sans_points
+1950,8,0
+1970,12,0
+1980,14,0
+1990,16,0
+1996,18.5,0
+1996-12-31,18.5,0
+1997,18.5,0.35
+2000-12-31,19.5,0.35
+2001,20.25,2.55
+2015-12-31,20.25,2.55
+2016,20.55,2.55
+2018-12-31,20.55,2.55
+2019,21.59,3.05

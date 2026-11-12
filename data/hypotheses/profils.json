@@ -1,0 +1,135 @@
+{
+  "titre": "Profils types, régimes et situations dans le temps",
+  "statut": "hypothèse",
+  "source": "auteur",
+  "regimes": {
+    "prive": {"kind": "prive", "name": "Salarié·e du privé", "caisses": "CNAV + Agirc-Arrco", "rev": 55, "taux": 50},
+    "fpe": {"kind": "fp", "name": "Fonction publique d'État", "caisses": "SRE + RAFP", "rev": 50, "taux": 75},
+    "cnracl": {"kind": "fp", "name": "Fonction publique hospitalière", "caisses": "CNRACL + RAFP", "rev": 50, "taux": 75},
+    "sncf": {"kind": "fp", "name": "Régime spécial SNCF", "caisses": "CPRPF", "rev": 50, "taux": 75},
+    "cnbf": {"kind": "cnbf", "name": "Avocat·e libéral·e", "caisses": "CNBF", "rev": 57, "taux": 100},
+    "msa": {"kind": "msa", "name": "Exploitant·e agricole", "caisses": "MSA", "rev": 54, "taux": 50}
+  },
+  "profils": [
+    {
+      "id": "smic",
+      "name": "Smicard·e",
+      "regime": "prive",
+      "net": 1478,
+      "smic": true,
+      "slope": 0,
+      "start": 20,
+      "gaps": 0,
+      "death": 83,
+      "desc": "Payé·e au SMIC à temps plein toute sa carrière (SMIG puis SMIC réels avant 2026)."
+    },
+    {
+      "id": "median",
+      "name": "Salaire médian",
+      "regime": "prive",
+      "net": 2000,
+      "slope": 0.12,
+      "start": 21,
+      "gaps": 0,
+      "death": 85,
+      "desc": "Salarié·e du privé à 2 000 € net par mois, en niveau de salaire 2026."
+    },
+    {
+      "id": "inge",
+      "name": "Ingénieur·e",
+      "regime": "prive",
+      "net": 3000,
+      "slope": 0.22,
+      "start": 23,
+      "gaps": 0,
+      "death": 87,
+      "desc": "Cadre du privé à 3 000 € net en moyenne, carrière progressive."
+    },
+    {
+      "id": "cadresup",
+      "name": "Cadre dirigeant·e",
+      "regime": "prive",
+      "net": 7000,
+      "slope": 0.28,
+      "start": 24,
+      "gaps": 0,
+      "death": 88,
+      "desc": "Haut salaire : plus de la moitié dépasse le plafond de la Sécurité sociale."
+    },
+    {
+      "id": "hachee",
+      "name": "Carrière hachée",
+      "regime": "prive",
+      "net": 1650,
+      "slope": 0.08,
+      "start": 20,
+      "gaps": 7,
+      "death": 84,
+      "desc": "Salarié·e du privé avec 7 ans de chômage indemnisé en milieu de carrière."
+    },
+    {
+      "id": "prof",
+      "name": "Professeur·e",
+      "regime": "fpe",
+      "net": 2700,
+      "primes": 12,
+      "slope": 0.25,
+      "start": 24,
+      "gaps": 0,
+      "death": 87,
+      "desc": "Enseignant·e certifié·e : pension sur le dernier traitement, primes exclues."
+    },
+    {
+      "id": "infirm",
+      "name": "Infirmier·e",
+      "regime": "cnracl",
+      "net": 2400,
+      "primes": 22,
+      "slope": 0.2,
+      "start": 22,
+      "gaps": 0,
+      "death": 86,
+      "desc": "Fonction publique hospitalière (CNRACL), catégorie sédentaire."
+    },
+    {
+      "id": "cheminot",
+      "name": "Cheminot·e",
+      "regime": "sncf",
+      "net": 2600,
+      "primes": 15,
+      "slope": 0.22,
+      "start": 20,
+      "gaps": 0,
+      "death": 85,
+      "desc": "Agent·e SNCF au statut : régime spécial fermé aux embauches depuis 2020."
+    },
+    {
+      "id": "avocat",
+      "name": "Avocat·e",
+      "regime": "cnbf",
+      "net": 5000,
+      "slope": 0.3,
+      "start": 26,
+      "gaps": 0,
+      "death": 88,
+      "desc": "Libéral·e à la CNBF : base forfaitaire, complémentaire par points."
+    },
+    {
+      "id": "agri",
+      "name": "Agriculteur·rice",
+      "regime": "msa",
+      "net": 1150,
+      "slope": 0.05,
+      "start": 20,
+      "gaps": 0,
+      "death": 85,
+      "desc": "Chef·fe d'exploitation aux revenus modestes, couvert·e par le minimum de 85 % du SMIC."
+    }
+  ],
+  "situations": [
+    {"id": "retired15", "name": "Retraité·e depuis 15 ans"},
+    {"id": "pre15", "name": "À 15 ans de la retraite"},
+    {"id": "career10", "name": "10 ans de cotisation"},
+    {"id": "custom", "name": "Année de naissance libre"}
+  ]
+}

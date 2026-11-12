@@ -161,8 +161,15 @@
     </section>
 
     <section class="view" id="view-meth" role="tabpanel" aria-labelledby="tab-meth" hidden>
-      <div class="grid2">
-        <div class="card prose">
+      <div class="card prose">
+          <h3>Données et sources</h3>
+          <p id="meth-count"></p>
+          <div class="chips" role="group" aria-label="Filtrer par statut" id="meth-filter"></div>
+          <div class="tblwrap" style="max-height:420px"><table id="meth-data"></table></div>
+          <h4>Paramètres de l'année 2026</h4>
+          <div class="tblwrap" style="max-height:360px"><table id="meth-params"></table></div>
+        </div>
+      <div class="card prose">
           <h3>Comment le simulateur calcule</h3>
           <h4>Une carrière, année par année</h4>
           <p>Le salaire de chaque année garde sa place dans la distribution des salaires : un salaire médian de 2026 correspond, en 1975, au salaire médian de 1975. Avant 2026 il suit la croissance réelle historique des salaires (Insee), ensuite le scénario. Le profil Smicard·e touche le SMIG puis le SMIC réels de chaque année.</p>
@@ -177,36 +184,11 @@
           <h4>Simplifications</h4>
           <p>Pas de majorations pour enfants, de carrière longue, de catégorie active, d'allègements de charges, ni de conditions de ressources sur la réversion ; barème d'impôt 2026 pour toutes les époques. Taux complémentaires d'avant 1993, rendements des points d'avant 2019, taux immobiliers d'avant 2000, régimes spéciaux et agricoles : approximations.</p>
         </div>
-        <div class="card prose">
-          <h3>Paramètres 2026 et sources</h3>
-          <div class="tblwrap"><table><tbody>
-            <tr><td>Plafond de la Sécurité sociale</td><td>48 060 €/an</td></tr>
-            <tr><td>SMIC brut mensuel (juin 2026)</td><td>1 867,02 €</td></tr>
-            <tr><td>Point Agirc-Arrco : service / achat</td><td>1,4386 € / 20,1877 €</td></tr>
-            <tr><td>Vieillesse plafonnée / déplafonnée</td><td>15,45 % / 2,51 %</td></tr>
-            <tr><td>Agirc-Arrco T1 / T2 (+ CEG)</td><td>7,87 % / 21,59 % (+2,15 / 2,70)</td></tr>
-            <tr><td>Retenue pension civile</td><td>11,10 %</td></tr>
-            <tr><td>Employeur État / CNRACL / SNCF</td><td>82,28 % / 37,65 % / 37,51 %</td></tr>
-            <tr><td>RAFP, rendement du point</td><td>3,89 %</td></tr>
-            <tr><td>CNBF : forfait de base / point</td><td>19 154 €/an / 1,0262 €</td></tr>
-            <tr><td>Minimum agricole</td><td>1 214,40 €/mois</td></tr>
-            <tr><td>Âge légal / trimestres (nés en 1969 et après)</td><td>64 ans / 172</td></tr>
-          </tbody></table></div>
-          <ul class="srclist">
-            <li><a href="https://www.cor-retraites.fr/sites/default/files/2026-06/RA_2026_def.pdf" target="_blank" rel="noopener">COR, rapport annuel 2026</a> · <a href="https://www.cor-retraites.fr/sites/default/files/2019-06/doc-1071.pdf" target="_blank" rel="noopener">COR, paramètres de la CNAV 1945–2009</a></li>
-            <li><a href="https://www.insee.fr/fr/statistiques/1375188" target="_blank" rel="noopener">Insee, SMIC</a> · <a href="https://www.brut-vers-net.fr/evolution-smic" target="_blank" rel="noopener">historique du SMIG et du SMIC</a> · <a href="https://www.info.gouv.fr/actualite/le-smic-revalorise-le-1er-juin-2026" target="_blank" rel="noopener">SMIC au 1er juin 2026</a></li>
-            <li><a href="https://reglementation.agirc-arrco.fr/home/baremes/listes-area/baremes-1/valeur-de-service-du-point-agirc-arrco.html" target="_blank" rel="noopener">Agirc-Arrco, valeur du point</a> · <a href="https://www.rafp.fr/retraite" target="_blank" rel="noopener">RAFP</a> · <a href="https://www.cnbf.fr/wp-content/uploads/2026/01/Bareme-CNBF-2026.01.01.pdf" target="_blank" rel="noopener">CNBF, barème 2026</a></li>
-            <li><a href="https://www.cnracl.retraites.fr/employeur/actualites/augmentation-des-taux-de-cotisations-au-1er-janvier-2026-contribution-et-surcotisation" target="_blank" rel="noopener">CNRACL, taux 2026</a> · <a href="https://www.budget.gouv.fr/documentation/file-download/31546" target="_blank" rel="noopener">Jaune budgétaire, pensions de la fonction publique</a> · <a href="https://www.cor-retraites.fr/sites/default/files/2024-07/Fiche_CPRPF%20(SNCF).pdf" target="_blank" rel="noopener">COR, fiche SNCF</a></li>
-            <li><a href="https://www.msa.fr/lfp/en/retraite/revalorisation-retraites-agricoles-loi-3-juillet" target="_blank" rel="noopener">MSA, retraites agricoles</a> · <a href="https://www.ofce.fr/blog2024/fr/2026/20260129_MD/" target="_blank" rel="noopener">OFCE, suspension de la réforme (LFSS 2026)</a></li>
-            <li><a href="https://selectra.info/finance/guides/livrets-epargne/livret-a/taux" target="_blank" rel="noopener">Taux du Livret A</a> · <a href="https://fr.wikipedia.org/wiki/Friggit" target="_blank" rel="noopener">Indice Friggit</a> · taux immobiliers : séries de presse, ordres de grandeur</li>
-          </ul>
-        </div>
-      </div>
     </section>
   </main>
 </div>
 
-<script src="src/data.js"></script>
+<script src="dist/donnees.js"></script>
 <script src="src/engine.js"></script>
 <script src="src/charts.js"></script>
 <script src="src/app.js"></script>

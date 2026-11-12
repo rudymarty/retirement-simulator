@@ -1,0 +1,19 @@
+# titre: Contribution employeur de l’État pour les pensions civiles
+# unite: % du traitement indiciaire
+# statut: officiel
+# source: jaune-pensions-2026; jaune-pensions-2027
+# consulte: 2026-11-12
+# note: Taux explicite depuis 2006 ; avant, valeur supposée égale à celle de 2006
+annee,taux,statut
+1950,49.9,estimé
+2006,49.9,officiel
+2007,50.74,officiel
+2008,55.71,officiel
+2009,60.14,officiel
+2010,62.14,officiel
+2011,65.39,officiel
+2012,68.59,officiel
+2013,74.28,officiel
+2024,74.28,officiel
+2025,78.28,officiel
+2026,82.28,officiel

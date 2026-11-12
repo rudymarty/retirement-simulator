@@ -1,10 +1,13 @@
 /* Moteur de calcul du simulateur de retraite.
    Fonctions pures : indices économiques, règles par génération, cotisations et droits année par année,
    impôts, simulation d'une vie (répartition, capitalisation, Monte-Carlo, rendement interne).
-   Lit les constantes de data.js ; ne touche jamais au DOM. Utilisable dans le navigateur et sous Node. */
+   Lit les données du dossier data/ : sous Node via tools/load-data.cjs, dans le navigateur via
+   dist/donnees.js (généré par npm run build). Ne touche jamais au DOM. */
 (function (root) {
 'use strict';
-const D = (typeof module !== 'undefined' && module.exports) ? require('./data.js') : root.RETRAITE_DATA;
+const NODE = typeof module !== 'undefined' && module.exports;
+const D = NODE ? require('../tools/load-data.cjs')() : root.RETRAITE_DATA;
+if (!D) { root.RETRAITE_ENGINE = null; return; } // données non assemblées : l'interface affiche un message
 const {Y0, YMIN, YMAX, P} = D;
 
 /* ---------- outils ---------- */

@@ -1,0 +1,14 @@
+# titre: Niveau de vie des retraités rapporté à celui de l’ensemble de la population
+# unite: %
+# statut: estimé
+# source: cor-ra-2026
+# consulte: 2026-11-12
+# note: 2023 : 100,2 % (COR, officiel) ; avant, ordres de grandeur
+annee,pourcentage
+1970,70
+1979,80
+1990,95
+1996,100
+2010,103
+2023,100.2
+2026,99.5

@@ -1,0 +1,173 @@
+{
+  "titre": "Règles de calcul de la retraite selon l’année de naissance",
+  "consulte": "2026-11-12",
+  "tables": {
+    "age_legal": {
+      "titre": "Âge légal de départ (régime général)",
+      "unite": "âge",
+      "statut": "officiel",
+      "source": "cor-cnav; ofce-suspension",
+      "note": "Réformes de 2010 et 2023 ; calendrier décalé d’un trimestre par la suspension de la LFSS 2026 (art. 105)",
+      "valeurs": [
+        [1900, "60 ans"],
+        [1951, "60 ans 4 mois"],
+        [1952, "60 ans 9 mois"],
+        [1953, "61 ans 2 mois"],
+        [1954, "61 ans 7 mois"],
+        [1955, "62 ans"],
+        [1961, "62 ans 3 mois"],
+        [1962, "62 ans 6 mois"],
+        [1963, "62 ans 9 mois"],
+        [1965, "63 ans"],
+        [1966, "63 ans 3 mois"],
+        [1967, "63 ans 6 mois"],
+        [1968, "63 ans 9 mois"],
+        [1969, "64 ans"]
+      ]
+    },
+    "trimestres_requis": {
+      "titre": "Durée d’assurance pour le taux plein",
+      "unite": "trimestres",
+      "statut": "officiel",
+      "source": "cor-cnav; ofce-suspension",
+      "note": "Réformes de 1993, 2003, 2014, 2023 ; 170 trimestres pour 1964 après la suspension",
+      "valeurs": [
+        [1900, 150],
+        [1934, 151],
+        [1935, 152],
+        [1936, 153],
+        [1937, 154],
+        [1938, 155],
+        [1939, 156],
+        [1940, 157],
+        [1941, 158],
+        [1942, 159],
+        [1943, 160],
+        [1949, 161],
+        [1950, 162],
+        [1951, 163],
+        [1952, 164],
+        [1953, 165],
+        [1955, 166],
+        [1958, 167],
+        [1961, 168],
+        [1962, 169],
+        [1963, 170],
+        [1965, 171],
+        [1966, 172]
+      ]
+    },
+    "meilleures_annees": {
+      "titre": "Nombre de meilleures années retenues pour le salaire annuel moyen",
+      "unite": "années",
+      "statut": "officiel",
+      "source": "cor-cnav",
+      "note": "Réforme de 1993 : 10 ans pour les générations avant 1934, 25 ans à partir de 1948",
+      "valeurs": [
+        [1900, 10],
+        [1934, 11],
+        [1935, 12],
+        [1936, 13],
+        [1937, 14],
+        [1938, 15],
+        [1939, 16],
+        [1940, 17],
+        [1941, 18],
+        [1942, 19],
+        [1943, 20],
+        [1944, 21],
+        [1945, 22],
+        [1946, 23],
+        [1947, 24],
+        [1948, 25]
+      ]
+    },
+    "age_annulation_decote": {
+      "titre": "Âge d’annulation de la décote",
+      "unite": "âge",
+      "statut": "officiel",
+      "source": "cor-cnav",
+      "valeurs": [
+        [1900, "65 ans"],
+        [1951, "65 ans 4 mois"],
+        [1952, "65 ans 9 mois"],
+        [1953, "66 ans 2 mois"],
+        [1954, "66 ans 7 mois"],
+        [1955, "67 ans"]
+      ]
+    },
+    "decote_par_trimestre": {
+      "titre": "Décote par trimestre manquant",
+      "unite": "% de la pension",
+      "statut": "officiel",
+      "source": "cor-cnav",
+      "note": "Réforme de 2003 : de 2,5 % à 1,25 % entre les générations 1944 et 1953",
+      "valeurs": [
+        [1900, 2.5],
+        [1944, 2.375],
+        [1945, 2.25],
+        [1946, 2.125],
+        [1947, 2],
+        [1948, 1.875],
+        [1949, 1.75],
+        [1950, 1.625],
+        [1951, 1.5],
+        [1952, 1.375],
+        [1953, 1.25]
+      ]
+    },
+    "fp_trimestres_avant_1949": {
+      "titre": "Fonction publique : durée requise des générations nées avant 1949",
+      "unite": "trimestres",
+      "statut": "officiel",
+      "source": "cor-cnav",
+      "note": "37,5 ans jusqu’en 2003, puis +2 trimestres par an",
+      "valeurs": [
+        [1900, 150],
+        [1944, 152],
+        [1945, 154],
+        [1946, 156],
+        [1947, 158],
+        [1948, 160]
+      ]
+    },
+    "fp_decote_par_annee": {
+      "titre": "Fonction publique : décote selon l’année d’ouverture des droits",
+      "unite": "% par trimestre",
+      "statut": "estimé",
+      "source": "jaune-pensions-2026",
+      "note": "Montée en charge de 2006 à 2015, valeurs interpolées",
+      "valeurs": [
+        [2005, 0],
+        [2006, 0.125],
+        [2015, 1.25]
+      ]
+    },
+    "sncf_age_legal": {
+      "titre": "SNCF au statut : âge d’ouverture des droits (sédentaires)",
+      "unite": "âge",
+      "statut": "estimé",
+      "source": "cor-fiche-sncf",
+      "note": "55 ans, puis 57 ans (réforme de 2008), puis 59 ans (réforme de 2023) ; valeurs interpolées",
+      "valeurs": [
+        [1900, "55 ans"],
+        [1960, "55 ans"],
+        [1967, "57 ans"],
+        [1972, "57 ans"],
+        [1980, "59 ans"]
+      ]
+    },
+    "sncf_decote_par_annee": {
+      "titre": "SNCF au statut : décote selon l’année d’ouverture des droits",
+      "unite": "% par trimestre",
+      "statut": "estimé",
+      "source": "cor-fiche-sncf",
+      "note": "Montée en charge approchée",
+      "valeurs": [
+        [2009, 0],
+        [2010, 0],
+        [2024, 1.25]
+      ]
+    }
+  }
+}

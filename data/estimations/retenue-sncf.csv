@@ -1,0 +1,10 @@
+# titre: Cotisation salariale du régime spécial SNCF
+# unite: % du traitement
+# statut: estimé
+# source: cprpf-arrete-2026; cor-fiche-sncf
+# consulte: 2026-11-12
+# note: 10,68 % en 2025 et 10,95 % en 2026 (officiel), environ +0,27 point par an ; avant, valeurs approchées
+annee,taux
+1950,7.85
+2010,7.85
+2026,10.95

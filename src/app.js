@@ -4,6 +4,12 @@
 (function () {
 'use strict';
 const D = window.RETRAITE_DATA, X = window.RETRAITE_ENGINE, C = window.RETRAITE_CHARTS;
+if (!D || !X) {
+  const box = document.querySelector('.layout'); box.replaceChildren();
+  const card = document.createElement('div'); card.className = 'card'; box.appendChild(card);
+  card.innerHTML = '<h3>Les données ne sont pas encore assemblées</h3><p class="sub">Lancez <code>npm run build</code> dans le dossier du projet, puis rechargez la page. Les données sont dans <code>data/</code> ; un navigateur ne peut pas lire ces fichiers directement depuis le disque.</p>';
+  return;
+}
 const Y0 = D.Y0, SC = D.SCENARIOS;
 
 /* ---------- formatage ---------- */
@@ -606,8 +612,53 @@ function viewTable() {
     [dash, dash, dash, eur(r.gross), eur(X.netPension(r.gross, r.compl, S).net), eur(r.capG), eurK(r.K), eur(r.gross * ECON.P(r.y))].forEach(v => el('td', {text:v}, tr)); });
 }
 
-// 9. Méthode : texte statique dans index.html
-function viewMeth() {}
+// 9. Méthode : texte fixe dans index.html, inventaire des données construit depuis data/
+const STATUS_PILL = {'officiel':'good', 'estimé':'warn', 'hypothèse':'neutral'};
+let methFilter = 'tous';
+function sourceLinks(cell, ids) {
+  String(ids || '').split(';').map(s => s.trim()).filter(Boolean).forEach((id, i) => {
+    if (i) cell.append(' · ');
+    const s = D.SOURCES[id]; if (!s) { cell.append(id); return; }
+    if (s.url) el('a', {href:s.url, target:'_blank', rel:'noopener', text:s.organisme, title:s.titre}, cell); else el('span', {text:s.organisme, title:s.titre}, cell);
+  });
+}
+const nfx = new Intl.NumberFormat('fr-FR', {maximumFractionDigits:4});
+function paramValue(o) {
+  const u = o.unite || '', one = v => v === null || v === Infinity ? 'sans plafond'
+    : /^part/.test(u) ? nfx.format(+(v * 100).toFixed(4)) + NB + '%' : u === '%' || u.startsWith('% ') ? nfx.format(v) + NB + '%' : u.startsWith('€') ? (Number.isInteger(v) ? nf0.format(v) : nf2.format(v)) + NB + '€' : nfx.format(v);
+  if (Array.isArray(o.valeur)) return o.valeur.map(v => Array.isArray(v) ? `${one(v[0])} → ${v.slice(1).map(z => pct(z * 100, 1)).join(' / ')}` : one(v)).join(' ; ');
+  return one(o.valeur) + (u && !u.startsWith('€') && !u.startsWith('%') && !/^part/.test(u) ? ' ' + u : u.startsWith('€/') ? u.slice(1) : '');
+}
+function viewMeth() {
+  const ds = D.META.datasets, n = {officiel:0, 'estimé':0, 'hypothèse':0};
+  ds.forEach(d => { n[d.statut] = (n[d.statut] || 0) + 1; });
+  html($('meth-count'), `${ds.length} jeux de données dans le dossier <code>data/</code> : <b>${n.officiel}</b> officiels, <b>${n['estimé']}</b> estimés, <b>${n['hypothèse']}</b> hypothèses du simulateur. Sources consultées le ${D.META.consulte.split('-').reverse().join('/')}.`);
+  const fl = $('meth-filter');
+  if (!fl.childElementCount) [['tous', 'Tous'], ['officiel', 'Officiels'], ['estimé', 'Estimés'], ['hypothèse', 'Hypothèses']].forEach(([v, t]) => {
+    const b = el('button', {type:'button', class:'chip', text:t, 'data-v':v}, fl); b.addEventListener('click', () => { methFilter = v; viewMeth(); });
+  });
+  [...fl.children].forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === methFilter)));
+  const keep = d => methFilter === 'tous' || d.statut === methFilter;
+  const tbl = $('meth-data'); tbl.replaceChildren();
+  const trh = el('tr', {}, el('thead', {}, tbl)); ['Donnée', 'Période', 'Statut', 'Sources'].forEach(h => el('th', {text:h}, trh));
+  const tb = el('tbody', {}, tbl);
+  for (const d of ds.filter(keep)) {
+    const tr = el('tr', {}, tb), c0 = el('td', {style:'white-space:normal;min-width:240px'}, tr);
+    el('div', {text:d.titre}, c0); el('small', {class:'hint', text:(d.note ? d.note + ' · ' : '') + d.fichier}, c0);
+    el('td', {text:d.periode ? `${d.periode[0]}–${d.periode[1]}` : '—'}, tr);
+    el('span', {class:'pill ' + STATUS_PILL[d.statut], text:d.statut}, el('td', {}, tr));
+    sourceLinks(el('td', {style:'white-space:normal'}, tr), d.source);
+  }
+  const pt = $('meth-params'); pt.replaceChildren();
+  const ph = el('tr', {}, el('thead', {}, pt)); ['Paramètre', 'Valeur', 'Statut', 'Source'].forEach(h => el('th', {text:h}, ph));
+  const pb = el('tbody', {}, pt);
+  for (const o of Object.values(D.META.parametres).filter(keep)) {
+    const tr = el('tr', {}, pb); el('td', {text:o.titre, style:'white-space:normal;min-width:220px'}, tr);
+    el('td', {text:paramValue(o), style:'white-space:normal'}, tr);
+    el('span', {class:'pill ' + STATUS_PILL[o.statut], text:o.statut}, el('td', {}, tr));
+    sourceLinks(el('td', {style:'white-space:normal'}, tr), o.source);
+  }
+}
 
 /* ---------- démarrage ---------- */
 function bindStatic() {

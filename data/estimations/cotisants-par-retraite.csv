@@ -1,0 +1,16 @@
+# titre: Cotisants par retraité, tous régimes
+# unite: ratio
+# statut: estimé
+# source: cor-ra-2026
+# consulte: 2026-11-12
+# note: Ordres de grandeur ; le COR publie aussi 2,5 personnes de 20-64 ans par personne de 65 ans ou plus en 2025
+annee,ratio
+1950,4.2
+1960,4
+1970,3
+1980,2.5
+1990,2.1
+2000,2
+2010,1.8
+2020,1.7
+2026,1.7

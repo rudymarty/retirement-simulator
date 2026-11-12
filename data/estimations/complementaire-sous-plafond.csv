@@ -1,0 +1,23 @@
+# titre: Retraite complémentaire des non-cadres sous le plafond (UNIRS, ARRCO, Agirc-Arrco)
+# unite: % du salaire, salarié + employeur
+# statut: estimé
+# source: agirc-arrco-point; auteur
+# consulte: 2026-11-12
+# note: Valeurs officielles depuis 2019 (7,87 % + CEG 2,15 %) ; AGFF de 2001 à 2018 ; avant 1993, ordres de grandeur. Entre deux dates, le taux évolue linéairement
+date,taux_ouvrant_des_points,taux_sans_points
+1950,1,0
+1957,2,0
+1962,4,0
+1973,4,0
+1979,4.8,0
+1985,5,0
+1990,5.4,0
+1993,6,0
+1996,6.9,0
+1999,7.5,0
+2000-12-31,7.5,0
+2001,7.5,2
+2015-12-31,7.5,2
+2016,7.75,2
+2018-12-31,7.75,2
+2019,7.87,2.15

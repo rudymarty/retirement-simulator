@@ -1,0 +1,14 @@
+# titre: Taux d’appel de la retraite complémentaire
+# unite: coefficient
+# statut: estimé
+# source: agirc-arrco-point; auteur
+# consulte: 2026-11-12
+# note: 127 % depuis 2016 (officiel) ; avant 1996, ordres de grandeur
+annee,taux_appel
+1950,1
+1978,1
+1979,1.1
+1993,1.2
+1996,1.25
+2015,1.25
+2016,1.27

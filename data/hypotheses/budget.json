@@ -1,0 +1,14 @@
+{
+  "titre": "Budget mensuel d’un·e retraité·e seul·e en 2026",
+  "unite": "€/mois",
+  "statut": "hypothèse",
+  "source": "auteur",
+  "postes": [
+    {"id": "logement", "name": "Logement", "owner": 180, "tenantExtra": 60},
+    {"id": "alim", "name": "Alimentation", "v": 420},
+    {"id": "energie", "name": "Énergie et eau", "v": 170},
+    {"id": "sante", "name": "Santé (mutuelle, reste à charge)", "v": 150},
+    {"id": "transport", "name": "Transport", "v": 140},
+    {"id": "assur", "name": "Assurances, téléphone, banque", "v": 110}
+  ]
+}

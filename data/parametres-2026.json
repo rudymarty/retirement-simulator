@@ -1,0 +1,271 @@
+{
+  "titre": "Paramètres de l’année de référence",
+  "consulte": "2026-11-12",
+  "annee_reference": 2026,
+  "annee_min": 1950,
+  "annee_max": 2150,
+  "parametres": {
+    "PASS": {
+      "titre": "Plafond annuel de la Sécurité sociale",
+      "valeur": 48060,
+      "unite": "€/an",
+      "statut": "officiel",
+      "source": "pass-2026"
+    },
+    "SMIC_BRUT_M": {
+      "titre": "SMIC mensuel brut au 1er juin 2026",
+      "valeur": 1867.02,
+      "unite": "€/mois",
+      "statut": "officiel",
+      "source": "smic-2026-06"
+    },
+    "SMIC_NET_M": {
+      "titre": "SMIC mensuel net au 1er juin 2026",
+      "valeur": 1477.93,
+      "unite": "€/mois",
+      "statut": "officiel",
+      "source": "smic-2026-06",
+      "note": "Estimation publiée, le net exact dépend des cotisations"
+    },
+    "NETMOY_M": {
+      "titre": "Salaire net moyen du privé",
+      "valeur": 2802,
+      "unite": "€/mois 2026",
+      "statut": "estimé",
+      "source": "salaires-france",
+      "note": "2 733 € en 2024 (Insee), porté en euros 2026"
+    },
+    "AA_REND": {
+      "titre": "Rendement du point Agirc-Arrco (1,4386 € / 20,1877 €)",
+      "valeur": 7.126,
+      "unite": "%",
+      "statut": "officiel",
+      "source": "agirc-arrco-point"
+    },
+    "CNBF_BASE": {
+      "titre": "CNBF : retraite de base forfaitaire, carrière complète",
+      "valeur": 19154,
+      "unite": "€/an",
+      "statut": "officiel",
+      "source": "cnbf-bareme-2026"
+    },
+    "CNBF_REND": {
+      "titre": "CNBF : rendement du point complémentaire (1,0262 € / 12,5229 €)",
+      "valeur": 8.19,
+      "unite": "%",
+      "statut": "officiel",
+      "source": "cnbf-bareme-2026"
+    },
+    "RCO_REND": {
+      "titre": "MSA : rendement de la retraite complémentaire obligatoire",
+      "valeur": 6,
+      "unite": "%",
+      "statut": "estimé",
+      "source": "auteur"
+    },
+    "RAFP_REND": {
+      "titre": "RAFP : rendement du point (0,05671 € / 1,4596 €)",
+      "valeur": 3.885,
+      "unite": "%",
+      "statut": "officiel",
+      "source": "rafp"
+    },
+    "MSA_MIN_M": {
+      "titre": "Minimum de pension agricole, carrière complète (85 % du SMIC net agricole)",
+      "valeur": 1214.4,
+      "unite": "€/mois",
+      "statut": "officiel",
+      "source": "msa-chassaigne"
+    },
+    "MICO_M": {"titre": "Minimum contributif majoré", "valeur": 905, "unite": "€/mois", "statut": "estimé", "source": "auteur"},
+    "MICO_CAP_M": {
+      "titre": "Plafond de pensions pour bénéficier du minimum contributif",
+      "valeur": 1410,
+      "unite": "€/mois",
+      "statut": "estimé",
+      "source": "auteur"
+    },
+    "CSG_CRDS_SAL": {
+      "titre": "CSG et CRDS sur le salaire (9,7 % de 98,25 % du brut)",
+      "valeur": 0.0953,
+      "unite": "part du brut",
+      "statut": "officiel",
+      "source": "urssaf"
+    },
+    "OTHER_EMPLOYER_LOW": {
+      "titre": "Autres cotisations patronales, salaire jusqu’à 2,25 SMIC (hors allègements)",
+      "valeur": 0.194,
+      "unite": "part du brut",
+      "statut": "estimé",
+      "source": "auteur"
+    },
+    "OTHER_EMPLOYER_HIGH": {
+      "titre": "Autres cotisations patronales, au-delà",
+      "valeur": 0.27,
+      "unite": "part du brut",
+      "statut": "estimé",
+      "source": "auteur"
+    },
+    "OTHER_EMPLOYER_FP": {
+      "titre": "Autres cotisations des employeurs publics",
+      "valeur": 0.15,
+      "unite": "part du brut",
+      "statut": "estimé",
+      "source": "auteur"
+    },
+    "OTHER_CNBF": {
+      "titre": "Autres prélèvements sociaux d’un avocat libéral",
+      "valeur": 0.2,
+      "unite": "part du revenu",
+      "statut": "estimé",
+      "source": "auteur"
+    },
+    "OTHER_MSA": {
+      "titre": "Autres prélèvements sociaux d’un exploitant agricole",
+      "valeur": 0.17,
+      "unite": "part du revenu",
+      "statut": "estimé",
+      "source": "auteur"
+    },
+    "CNBF_FORFAIT": {
+      "titre": "CNBF : cotisation forfaitaire de base, de la 1re à la 6e année",
+      "valeur": [363, 730, 1145, 1558, 1558, 1988],
+      "unite": "€/an",
+      "statut": "officiel",
+      "source": "cnbf-bareme-2026"
+    },
+    "CNBF_PROP": {
+      "titre": "CNBF : cotisation proportionnelle de base",
+      "valeur": 0.032,
+      "unite": "part du revenu",
+      "statut": "officiel",
+      "source": "cnbf-bareme-2026"
+    },
+    "CNBF_PROP_CAP": {
+      "titre": "CNBF : plafond de la cotisation proportionnelle",
+      "valeur": 297549,
+      "unite": "€/an",
+      "statut": "officiel",
+      "source": "cnbf-bareme-2026"
+    },
+    "CNBF_TRANCHE": {
+      "titre": "CNBF complémentaire : largeur d’une tranche",
+      "valeur": 42507,
+      "unite": "€/an",
+      "statut": "officiel",
+      "source": "cnbf-bareme-2026"
+    },
+    "CNBF_RATES": {
+      "titre": "CNBF complémentaire : taux par tranche (classe C1)",
+      "valeur": [0.07, 0.104, 0.122, 0.14, 0.158],
+      "unite": "part du revenu",
+      "statut": "officiel",
+      "source": "cnbf-bareme-2026"
+    },
+    "MSA_AVI": {
+      "titre": "MSA : assurance vieillesse individuelle",
+      "valeur": 0.0332,
+      "unite": "part du revenu plafonné",
+      "statut": "estimé",
+      "source": "auteur"
+    },
+    "MSA_AVA_PLAF": {
+      "titre": "MSA : assurance vieillesse agricole plafonnée",
+      "valeur": 0.1155,
+      "unite": "part du revenu plafonné",
+      "statut": "estimé",
+      "source": "auteur"
+    },
+    "MSA_AVA_DEPLAF": {
+      "titre": "MSA : assurance vieillesse agricole déplafonnée",
+      "valeur": 0.0224,
+      "unite": "part du revenu",
+      "statut": "estimé",
+      "source": "auteur"
+    },
+    "MSA_RCO": {
+      "titre": "MSA : retraite complémentaire obligatoire",
+      "valeur": 0.04,
+      "unite": "part du revenu",
+      "statut": "estimé",
+      "source": "auteur"
+    },
+    "MSA_RCO_MIN": {
+      "titre": "MSA : assiette minimale de la RCO (1 820 SMIC horaires)",
+      "valeur": 22404,
+      "unite": "€/an",
+      "statut": "estimé",
+      "source": "auteur"
+    },
+    "SNCF_EMPLOYER": {
+      "titre": "SNCF : cotisation employeur T1 + T2",
+      "valeur": 37.51,
+      "unite": "% du traitement",
+      "statut": "officiel",
+      "source": "cprpf-arrete-2026; cor-fiche-sncf"
+    },
+    "IR_BRACKETS": {
+      "titre": "Impôt sur le revenu : tranches pour une part [plafond, taux]",
+      "valeur": [
+        [11600, 0],
+        [29579, 0.11],
+        [84577, 0.3],
+        [181917, 0.41],
+        [null, 0.45]
+      ],
+      "unite": "€/an",
+      "statut": "officiel",
+      "source": "loi-finances-2026",
+      "note": "Dernière tranche sans plafond (null)"
+    },
+    "IR_DECOTE_SINGLE": {
+      "titre": "Décote de l’impôt, personne seule",
+      "valeur": 897,
+      "unite": "€",
+      "statut": "officiel",
+      "source": "loi-finances-2026"
+    },
+    "IR_DECOTE_COUPLE": {
+      "titre": "Décote de l’impôt, couple",
+      "valeur": 1483,
+      "unite": "€",
+      "statut": "officiel",
+      "source": "loi-finances-2026"
+    },
+    "CSG_PENSION": {
+      "titre": "CSG, CRDS et Casa sur les pensions [plafond de revenu fiscal, taux total, part déductible]",
+      "valeur": [
+        [12817, 0, 0],
+        [16755, 0.043, 0.038],
+        [26004, 0.074, 0.042],
+        [null, 0.091, 0.059]
+      ],
+      "unite": "€/an et parts",
+      "statut": "estimé",
+      "source": "auteur",
+      "note": "Seuils pour une part, approchés ; dernière ligne sans plafond (null)"
+    },
+    "COMPL_EMPLOYEE_SHARE_T1": {
+      "titre": "Part salariale de la complémentaire sous le plafond",
+      "valeur": 0.4,
+      "unite": "part",
+      "statut": "officiel",
+      "source": "agirc-arrco-point",
+      "note": "3,15 % + 0,86 % sur 10,02 %"
+    },
+    "COMPL_EMPLOYEE_SHARE_T2": {
+      "titre": "Part salariale de la complémentaire au-dessus du plafond",
+      "valeur": 0.38,
+      "unite": "part",
+      "statut": "estimé",
+      "source": "agirc-arrco-point"
+    },
+    "YEARS_OF_INCOME_AT_1": {
+      "titre": "Années de revenu d’un ménage pour un logement quand l’indice Friggit vaut 1",
+      "valeur": 2.5,
+      "unite": "années",
+      "statut": "estimé",
+      "source": "friggit-igedd"
+    }
+  }
+}

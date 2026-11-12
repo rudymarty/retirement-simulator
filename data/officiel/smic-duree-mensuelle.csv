@@ -1,0 +1,12 @@
+# titre: Durée mensuelle de référence du SMIC à temps plein
+# unite: heures par mois
+# statut: officiel
+# source: smic-historique
+# consulte: 2026-11-12
+# note: 40 h jusqu’en 1981, 39 h de 1982 à 2002, 35 h ensuite ; 2003 et 2004 : convergence des garanties mensuelles, valeurs approchées
+a_partir_de,heures
+1950,173.33
+1982,169
+2003,165
+2004,160
+2005,151.67

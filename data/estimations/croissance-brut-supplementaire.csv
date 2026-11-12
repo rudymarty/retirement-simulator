@@ -1,0 +1,10 @@
+# titre: Écart de croissance entre salaire brut et salaire net
+# unite: point de % par an
+# statut: estimé
+# source: auteur
+# consulte: 2026-11-12
+# note: La part salariale des cotisations est passée d’environ 6 % du brut en 1951 à 21 % en 2000
+a_partir_de,ecart
+1950,0.23
+1980,0.54
+2000,0

@@ -1,0 +1,19 @@
+# titre: Contribution employeur à la CNRACL (fonctions publiques territoriale et hospitalière)
+# unite: % du traitement indiciaire
+# statut: officiel
+# source: cnracl-2026
+# consulte: 2026-11-12
+# note: Hausse de 3 points par an de 2025 à 2028 (décret n° 2025-86) ; avant 2013, valeurs approchées
+annee,taux,statut
+1950,25,estimé
+2003,27.3,estimé
+2012,27.4,estimé
+2013,28.85,officiel
+2014,30.4,officiel
+2017,30.65,officiel
+2023,30.65,officiel
+2024,31.65,officiel
+2025,34.65,officiel
+2026,37.65,officiel
+2027,40.65,officiel
+2028,43.65,officiel

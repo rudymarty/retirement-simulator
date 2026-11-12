@@ -1,0 +1,19 @@
+# titre: Espérance de vie à 60 ans, moyenne femmes et hommes
+# unite: années
+# statut: estimé
+# source: insee-esperance-vie
+# consulte: 2026-11-12
+# note: Valeurs arrondies ; 2070 : projection
+annee,annees
+1950,17.4
+1960,18.4
+1970,19
+1980,20.3
+1990,21.9
+2000,23
+2010,24.4
+2019,25.2
+2020,24.6
+2023,25.3
+2026,25.5
+2070,29
