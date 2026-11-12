@@ -1,345 +1,88 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
 <title>Répartition ou capitalisation ?</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Simulateur de retraite pour la France : répartition et capitalisation comparées, de 1950 à aujourd'hui puis en projection, pour dix profils types.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<style>
-/* Layout: one-screen simulator. Left = the form you fill (entrées, by category, on a tinted panel);
-   right = the instrument that answers (résultats: KPI readouts, then tabbed charts on white sheets).
-   Under 1040px everything stacks into one scrolling column. */
-:root{
-  /* palette: celadon form paper, blue-black ink, blue = répartition, amber = capitalisation */
-  --paper:#EDF1EE;
-  --panel:#E2E9E4;
-  --sheet:#FBFCFA;
-  --ink:#14222B;
-  --ink-2:#4A5961;
-  --ink-3:#6F7F86;
-  --rule:#C9D4CD;
-  --grid:#E1E8E3;
-  --rep:#2F63D1;
-  --cap:#C27C00;
-  --teal:#168F7C;
-  --fill-net:#C3D5C9;
-  --fill-tax:#D7DED9;
-  --proj:#F1F4F1;
-  --good:#1D7A2A;
-  --warn:#9A5A00;
-  --bad:#B8322A;
-  --warn-bg:#FBEFD6;
-  --bad-bg:#F8E1DE;
-  --good-bg:#DDF0DF;
-  --shadow:0 6px 24px rgba(20,34,43,.14);
-  --rep-tint:color-mix(in oklab, var(--rep) 46%, var(--sheet));
-  --cap-tint:color-mix(in oklab, var(--cap) 30%, var(--sheet));
-  /* type: Archivo in three widths (expanded display, normal body, condensed labels) + Plex Mono for figures in forms and axes */
-  --f-display:"Archivo","Helvetica Neue",Arial,system-ui,sans-serif;
-  --f-body:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --f-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
-  --r-sm:4px; --r-md:8px;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    color-scheme:dark;
-    --paper:#0E1416; --panel:#131C1F; --sheet:#172024; --ink:#E3EAE6; --ink-2:#A6B3AD; --ink-3:#7F8E94;
-    --rule:#2B373D; --grid:#222D32; --rep:#5B8CF0; --cap:#BF8420; --teal:#22A08A;
-    --fill-net:#2D4239; --fill-tax:#273136; --proj:#1A2428;
-    --good:#5CC46A; --warn:#E3A33A; --bad:#EE7B70; --warn-bg:#3A2E16; --bad-bg:#3B1F1D; --good-bg:#1B3321;
-    --shadow:0 6px 24px rgba(0,0,0,.5);
-  }
-}
-:root[data-theme="dark"]{
-  color-scheme:dark;
-  --paper:#0E1416; --panel:#131C1F; --sheet:#172024; --ink:#E3EAE6; --ink-2:#A6B3AD; --ink-3:#7F8E94;
-  --rule:#2B373D; --grid:#222D32; --rep:#5B8CF0; --cap:#BF8420; --teal:#22A08A;
-  --fill-net:#2D4239; --fill-tax:#273136; --proj:#1A2428;
-  --good:#5CC46A; --warn:#E3A33A; --bad:#EE7B70; --warn-bg:#3A2E16; --bad-bg:#3B1F1D; --good-bg:#1B3321;
-  --shadow:0 6px 24px rgba(0,0,0,.5);
-}
-*,*::before,*::after{box-sizing:border-box}
-html,body{height:100%}
-body{
-  margin:0; background:var(--paper); color:var(--ink);
-  font-family:var(--f-body); font-size:14px; line-height:1.45;
-  display:flex; flex-direction:column;
-  padding-left:max(16px, env(safe-area-inset-left, 0px));
-  padding-right:max(16px, env(safe-area-inset-right, 0px));
-}
-button,input,select{font:inherit;color:inherit}
-a{color:var(--rep)}
-:focus-visible{outline:2px solid var(--rep);outline-offset:2px}
-.num{font-variant-numeric:tabular-nums}
-
-/* ---------- top bar ---------- */
-.topbar{flex:none;display:flex;align-items:flex-end;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;padding-block:12px 10px;border-bottom:1px solid var(--rule)}
-.brand h1{margin:0;font-family:var(--f-display);font-stretch:125%;font-weight:800;font-size:23px;line-height:1.1;letter-spacing:-.01em;text-wrap:balance}
-.brand p{margin:3px 0 0;color:var(--ink-2);font-size:12.5px}
-.identity{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--ink-2)}
-.identity span{display:inline-flex;align-items:center;gap:6px}
-.sw{display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--c,var(--ink));flex:none}
-.sw.line{height:2px;width:14px;border-radius:1px}
-
-/* ---------- app grid ---------- */
-.app{flex:1;min-height:0;display:grid;grid-template-columns:minmax(300px,348px) minmax(0,1fr);gap:14px;padding-block:12px}
-.inputs{min-height:0;overflow:auto;background:var(--panel);border:1px solid var(--rule);border-radius:var(--r-md);overscroll-behavior:contain}
-.outputs{min-height:0;overflow:auto;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain;padding-right:2px}
-.pane-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-.inputs .pane-head{position:sticky;top:0;z-index:3;background:var(--panel);padding:12px 14px 10px;border-bottom:1px solid var(--rule)}
-.eyebrow{display:block;font-family:var(--f-display);font-stretch:75%;font-weight:700;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
-.pane-head h2{margin:1px 0 0;font-family:var(--f-display);font-stretch:112%;font-weight:750;font-size:17px;line-height:1.2;text-wrap:balance}
-.pane-head p{margin:2px 0 0;color:var(--ink-2);font-size:12.5px}
-.btn{border:1px solid var(--rule);background:var(--sheet);border-radius:var(--r-sm);padding:5px 10px;font-size:12.5px;cursor:pointer;white-space:nowrap}
-.btn:hover{border-color:var(--ink-3)}
-.btn.small{padding:3px 8px;font-size:12px}
-
-/* ---------- input groups ---------- */
-.group{border-bottom:1px solid var(--rule)}
-.group>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 14px;user-select:none}
-.group>summary::-webkit-details-marker{display:none}
-.group>summary h3{margin:0;font-family:var(--f-display);font-stretch:87.5%;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
-.group>summary .chev{width:10px;height:10px;border-right:2px solid var(--ink-3);border-bottom:2px solid var(--ink-3);transform:rotate(45deg);transition:transform .15s;margin-right:3px;flex:none}
-.group[open]>summary .chev{transform:rotate(225deg)}
-.tag{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--ink-2);font-family:var(--f-body);font-weight:500;letter-spacing:0;text-transform:none}
-.sumleft{display:flex;flex-direction:column;gap:2px}
-.gbody{padding:0 14px 14px;display:flex;flex-direction:column;gap:12px}
-.field{display:flex;flex-direction:column;gap:4px}
-.field[hidden]{display:none}
-.ftop{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.ftop label{font-size:13px;font-weight:500;line-height:1.25}
-.ftop output,.ftop .val{font-family:var(--f-mono);font-size:12.5px;font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums}
-.mod{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--warn);margin-left:5px;vertical-align:middle}
-.hint{margin:0;font-size:11.5px;line-height:1.35;color:var(--ink-3)}
-.numbox{width:92px;text-align:right;border:1px solid var(--rule);background:var(--sheet);border-radius:var(--r-sm);padding:2px 6px;font-family:var(--f-mono);font-size:12.5px}
-input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:20px;background:transparent;margin:0;cursor:pointer;--p:50%}
-input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(to right,var(--ink) var(--p),var(--rule) var(--p))}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--sheet);border:2px solid var(--ink);margin-top:-6px}
-input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:var(--rule)}
-input[type=range]::-moz-range-progress{height:4px;border-radius:2px;background:var(--ink)}
-input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:var(--sheet);border:2px solid var(--ink)}
-input[type=range]:disabled{opacity:.45;cursor:not-allowed}
-.check{display:flex;gap:8px;align-items:flex-start;font-size:13px;cursor:pointer}
-.check input{margin:2px 0 0;accent-color:var(--ink);width:15px;height:15px;flex:none}
-.seg{display:flex;border:1px solid var(--rule);border-radius:var(--r-sm);overflow:hidden;background:var(--sheet)}
-.seg button{flex:1;border:0;background:transparent;padding:5px 8px;font-size:12.5px;cursor:pointer;line-height:1.2}
-.seg button+button{border-left:1px solid var(--rule)}
-.seg button[aria-pressed="true"]{background:var(--ink);color:var(--sheet);font-weight:600}
-.profiles{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.pbtn{display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left;border:1px solid var(--rule);background:var(--sheet);border-radius:var(--r-sm);padding:6px 8px;cursor:pointer;min-height:44px}
-.pbtn b{font-size:12.5px;font-weight:650;line-height:1.2}
-.pbtn small{font-size:11px;color:var(--ink-3);line-height:1.2}
-.pbtn[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
-.pdesc{margin:0;font-size:12px;color:var(--ink-2)}
-.sits{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.sbtn{display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left;border:1px solid var(--rule);background:var(--sheet);border-radius:var(--r-sm);padding:6px 8px;cursor:pointer}
-.sbtn b{font-size:12.5px;font-weight:650;line-height:1.2}
-.sbtn small{font-size:11px;color:var(--ink-3);font-family:var(--f-mono)}
-.sbtn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink)}
-.sbtn[aria-pressed="true"] b,.sbtn[aria-pressed="true"] small{color:var(--sheet)}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{border:1px solid var(--rule);background:var(--sheet);border-radius:999px;padding:3px 10px;font-size:12px;cursor:pointer}
-.chip[aria-pressed="true"]{background:var(--ink);color:var(--sheet);border-color:var(--ink)}
-.subhead{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--ink-2);background:var(--sheet);border:1px solid var(--rule);border-radius:var(--r-sm);padding:6px 8px}
-
-/* ---------- outputs ---------- */
-.out-head{background:var(--sheet);border:1px solid var(--rule);border-radius:var(--r-md);padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px 16px;flex-wrap:wrap}
-.out-head .ctx{display:flex;flex-direction:column;gap:1px;min-width:0}
-.unit-ctl{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink-2)}
-.unit-ctl .seg{min-width:220px}
-.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.kpi{background:var(--sheet);border:1px solid var(--rule);border-radius:var(--r-md);padding:7px 11px 8px;display:flex;flex-direction:column;gap:2px;min-width:0}
-.kpi-l{display:flex;align-items:center;gap:6px;font-family:var(--f-display);font-stretch:80%;font-weight:700;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2);line-height:1.2}
-.kpi-v{font-family:var(--f-display);font-stretch:108%;font-weight:720;font-size:23px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.kpi-v .u{font-size:13px;font-weight:500;color:var(--ink-2);margin-left:3px;font-stretch:100%}
-.kpi-s{font-size:11.5px;color:var(--ink-2);line-height:1.35}
-.kpi-s b{font-weight:600;color:var(--ink)}
-.pill{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;border-radius:999px;padding:1px 7px;white-space:nowrap}
-.pill.good{background:var(--good-bg);color:var(--good)}
-.pill.warn{background:var(--warn-bg);color:var(--warn)}
-.pill.bad{background:var(--bad-bg);color:var(--bad)}
-.pill.info{background:var(--grid);color:var(--ink-2)}
-.notes{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
-.notes li{display:flex;align-items:flex-start;gap:6px;font-size:12px;line-height:1.35;background:var(--sheet);border:1px solid var(--rule);border-radius:var(--r-sm);padding:5px 9px;max-width:100%}
-.notes li svg{flex:none;margin-top:1px}
-.notes li.warn{border-color:color-mix(in oklab,var(--warn) 45%,var(--rule))}
-.notes li.bad{border-color:color-mix(in oklab,var(--bad) 45%,var(--rule))}
-.tabs{display:flex;gap:2px;overflow-x:auto;border-bottom:1px solid var(--rule);flex:none;scrollbar-width:thin}
-.tabs button{border:0;background:transparent;padding:8px 12px 7px;font-size:13px;font-weight:550;color:var(--ink-2);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
-.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink)}
-.tabs button:hover{color:var(--ink)}
-.view{display:flex;flex-direction:column;gap:10px;min-height:0}
-.view[hidden]{display:none}
-#view-cycle{flex:1;min-height:540px}
-.card{background:var(--sheet);border:1px solid var(--rule);border-radius:var(--r-md);padding:12px 14px;display:flex;flex-direction:column;gap:8px;min-width:0}
-.card h3{margin:0;font-family:var(--f-display);font-stretch:108%;font-weight:720;font-size:15.5px;line-height:1.25;text-wrap:balance}
-.card .take{margin:0;font-size:13px;color:var(--ink-2);max-width:78ch}
-.card .take b{color:var(--ink);font-weight:600}
-.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--ink-2)}
-.legend span{display:inline-flex;align-items:center;gap:6px}
-.plot{position:relative;flex:1;min-height:200px}
-.plot svg{position:absolute;inset:0;display:block;overflow:visible}
-.plot.fixed{flex:none}
-.cycle-flows{flex:3;min-height:300px}
-.cycle-stock{flex:2;min-height:230px}
-.tip{position:absolute;z-index:6;pointer-events:none;background:var(--sheet);border:1px solid var(--rule);border-radius:6px;box-shadow:var(--shadow);padding:8px 10px;font-size:12px;min-width:190px;max-width:290px}
-.tip[hidden]{display:none}
-.tip-h{font-weight:650;margin-bottom:4px;font-size:12px}
-.tip-r{display:grid;grid-template-columns:14px auto 1fr;gap:2px 7px;align-items:center;line-height:1.5}
-.tip-r .k{height:2px;width:12px;border-radius:1px;background:var(--c)}
-.tip-r .k.box{height:8px;width:10px;border-radius:2px}
-.tip-r .v{font-weight:650;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
-.tip-r .n{color:var(--ink-2)}
-.tip-sep{border-top:1px solid var(--rule);margin:4px 0}
-svg text{font-family:var(--f-mono);font-size:10.5px}
-.ax text{fill:var(--ink-3)}
-.ax .yr{fill:var(--ink-3);font-size:9.5px}
-.lbl{fill:var(--ink-2);font-family:var(--f-body);font-size:11px;font-weight:600}
-.lbl-s{fill:var(--ink-3);font-family:var(--f-body);font-size:10.5px}
-.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.bars{display:grid;grid-template-columns:minmax(150px,240px) minmax(0,1fr) 64px;gap:6px 10px;align-items:center;font-size:12.5px}
-.bars .bl{color:var(--ink);line-height:1.25}
-.bars .bl small{display:block;color:var(--ink-3);font-size:11px}
-.bars .bt{position:relative;height:18px}
-.bars .bt .z{position:absolute;top:-3px;bottom:-3px;width:1px;background:var(--ink-3)}
-.bars .bt .b{position:absolute;top:2px;height:14px;background:var(--c)}
-.bars .bv{font-variant-numeric:tabular-nums;font-weight:650;text-align:right}
-.bars .sep{grid-column:1/-1;font-family:var(--f-display);font-stretch:80%;font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);padding-top:6px;border-top:1px solid var(--grid)}
-.bars button.use{border:1px solid var(--rule);background:transparent;border-radius:var(--r-sm);font-size:11px;padding:0 6px;margin-left:6px;cursor:pointer;color:var(--ink-2)}
-.prose{font-size:13px;color:var(--ink-2);max-width:72ch}
-.prose p{margin:0 0 8px}
-.prose b{color:var(--ink);font-weight:600}
-.prose h4{margin:10px 0 4px;font-size:13.5px;color:var(--ink);font-family:var(--f-display);font-stretch:100%}
-.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
-.fact{border:1px solid var(--grid);border-radius:var(--r-sm);padding:8px 10px;display:flex;flex-direction:column;gap:2px}
-.fact .fv{font-family:var(--f-display);font-stretch:108%;font-weight:720;font-size:19px}
-.fact .fl{font-size:11.5px;color:var(--ink-2);line-height:1.35}
-.gencards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.gcard{border:1px solid var(--rule);border-radius:var(--r-md);padding:10px 12px;background:var(--sheet);cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:4px}
-.gcard[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
-.gcard b{font-size:13px}
-.gcard dl{margin:0;display:grid;grid-template-columns:auto auto;gap:1px 10px;font-size:12px}
-.gcard dt{color:var(--ink-2)}
-.gcard dd{margin:0;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
-.tblwrap{overflow:auto;max-width:100%;border:1px solid var(--grid);border-radius:var(--r-sm)}
-table{border-collapse:collapse;width:100%;font-size:12px;font-variant-numeric:tabular-nums}
-th,td{padding:5px 8px;text-align:right;border-bottom:1px solid var(--grid);white-space:nowrap}
-th:first-child,td:first-child{text-align:left}
-thead th{position:sticky;top:0;background:var(--sheet);font-weight:650;color:var(--ink-2);font-size:11.5px;z-index:1}
-tbody tr:hover{background:var(--proj)}
-tr.sel td{font-weight:650}
-tr.clickable{cursor:pointer}
-td.phase{color:var(--ink-3)}
-.minibar{display:inline-block;height:8px;border-radius:2px;background:var(--c);vertical-align:middle}
-.budget{display:flex;height:28px;gap:2px;border-radius:4px;overflow:hidden}
-.budget div{background:var(--c);color:#fff;font-size:11px;font-weight:600;display:flex;align-items:center;padding-left:6px;white-space:nowrap;overflow:hidden;min-width:0}
-.budget div.dark{color:#0b0b0b}
-.demo-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px;align-items:start}
-.minis{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
-.mini{min-height:0}
-.mini .plot{height:170px;flex:none}
-.mini h3{font-size:13.5px}
-.mini .take{font-size:12px}
-.srclist{font-size:12px;color:var(--ink-2);padding-left:18px;margin:0}
-.srclist li{margin-bottom:3px}
-footer.foot{flex:none;font-size:11.5px;color:var(--ink-3);padding-block:0 10px}
-
-@media (max-width:1240px){ .kpis{grid-template-columns:repeat(4,minmax(0,1fr))} .kpi-v{font-size:20px} }
-@media (max-width:1040px){
-  html,body{height:auto}
-  .app{display:flex;flex-direction:column}
-  .inputs,.outputs{overflow:visible}
-  .inputs .pane-head{position:static}
-  #view-cycle{min-height:0}
-  .cycle-flows{flex:none;height:360px}
-  .cycle-stock{flex:none;height:280px}
-}
-@media (max-width:760px){
-  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .grid2,.grid3,.gencards,.demo-grid{grid-template-columns:1fr}
-  .bars{grid-template-columns:minmax(110px,1fr) minmax(0,1.4fr) 56px}
-  .brand h1{font-size:20px}
-  .unit-ctl .seg{min-width:0}
-}
-@media (prefers-reduced-motion: reduce){ *{transition:none!important} }
-</style>
-
-<header class="topbar">
-  <div class="brand">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<header class="appbar">
+  <div>
     <h1>Répartition ou capitalisation ?</h1>
-    <p>Simulateur de retraite pour la France, de 1950 à 2100, en euros constants 2026. Outil pédagogique au modèle simplifié, pas un relevé de droits (voir info-retraite.fr).</p>
+    <p>Simulateur de retraite pour la France, de 1950 à 2100, en euros constants 2026. Modèle pédagogique simplifié : vos droits réels sont sur info-retraite.fr.</p>
   </div>
-  <div class="identity" aria-label="Code couleur">
-    <span><i class="sw" style="--c:var(--rep)"></i>Répartition : les actifs paient les pensions</span>
-    <span><i class="sw" style="--c:var(--cap)"></i>Capitalisation : les cotisations sont placées</span>
+  <div class="syslegend" aria-label="Code couleur">
+    <span><i class="dot" style="--c:var(--rep)"></i>Répartition</span>
+    <span><i class="dot" style="--c:var(--cap)"></i>Capitalisation</span>
   </div>
 </header>
 
-<div class="app">
-  <aside class="inputs" aria-label="Entrées du simulateur">
-    <div class="pane-head">
-      <div><span class="eyebrow">Entrées</span><h2>Vos hypothèses</h2></div>
-      <button class="btn small" id="btn-reset" type="button">Valeurs du profil</button>
+<div class="layout">
+  <aside class="side" aria-label="Entrées">
+    <div class="side-head">
+      <div><p class="kicker">Entrées</p><h2>Vos hypothèses</h2></div>
+      <button class="btn-ghost" id="btn-reset" type="button">Valeurs du profil</button>
     </div>
     <div id="groups"></div>
   </aside>
 
-  <main class="outputs" aria-label="Résultats">
-    <div class="out-head">
-      <div class="ctx">
-        <span class="eyebrow">Résultats calculés</span>
-        <h2 id="ctx-title" style="margin:0;font-family:var(--f-display);font-stretch:112%;font-weight:750;font-size:17px;line-height:1.2"></h2>
-        <span id="ctx-line" style="font-size:12.5px;color:var(--ink-2)"></span>
-      </div>
-      <div class="unit-ctl"><span>Unité des graphiques</span>
-        <div class="seg" id="seg-unit" role="group" aria-label="Unité des graphiques">
-          <button type="button" id="unit-real" aria-pressed="true">€ constants 2026</button>
-          <button type="button" id="unit-nom" aria-pressed="false">€ courants</button>
-        </div>
-      </div>
-    </div>
-    <section class="kpis" id="kpis" aria-label="Indicateurs clés"></section>
-    <ul class="notes" id="notes" aria-label="Points d'attention"></ul>
+  <main class="main" aria-label="Résultats">
+    <section class="summary" aria-label="Indicateurs">
+      <div class="summary-head"><div><p class="kicker">Résultats</p><h2 id="ctx-title"></h2><p class="muted" id="ctx-line"></p></div></div>
+      <div class="kpis" id="kpis"></div>
+      <div class="strip" id="strip"></div>
+      <ul class="notes" id="notes" aria-label="Points d'attention"></ul>
+    </section>
+
     <nav class="tabs" role="tablist" aria-label="Vues">
       <button role="tab" id="tab-cycle" aria-controls="view-cycle" aria-selected="true">Cycle de vie</button>
-      <button role="tab" id="tab-rend" aria-controls="view-rend" aria-selected="false">Rendement</button>
-      <button role="tab" id="tab-gen" aria-controls="view-gen" aria-selected="false">Générations</button>
-      <button role="tab" id="tab-ctx" aria-controls="view-ctx" aria-selected="false">Contexte économique</button>
-      <button role="tab" id="tab-cost" aria-controls="view-cost" aria-selected="false">Coût de la vie</button>
-      <button role="tab" id="tab-demo" aria-controls="view-demo" aria-selected="false">Démographie</button>
-      <button role="tab" id="tab-prof" aria-controls="view-prof" aria-selected="false">Profils</button>
-      <button role="tab" id="tab-table" aria-controls="view-table" aria-selected="false">Tableau</button>
-      <button role="tab" id="tab-meth" aria-controls="view-meth" aria-selected="false">Méthode</button>
+      <button role="tab" id="tab-rend" aria-controls="view-rend" aria-selected="false" tabindex="-1">Rendement</button>
+      <button role="tab" id="tab-gen" aria-controls="view-gen" aria-selected="false" tabindex="-1">Générations</button>
+      <button role="tab" id="tab-ctx" aria-controls="view-ctx" aria-selected="false" tabindex="-1">Contexte économique</button>
+      <button role="tab" id="tab-cost" aria-controls="view-cost" aria-selected="false" tabindex="-1">Coût de la vie</button>
+      <button role="tab" id="tab-demo" aria-controls="view-demo" aria-selected="false" tabindex="-1">Démographie</button>
+      <button role="tab" id="tab-prof" aria-controls="view-prof" aria-selected="false" tabindex="-1">Profils</button>
+      <button role="tab" id="tab-table" aria-controls="view-table" aria-selected="false" tabindex="-1">Tableau</button>
+      <button role="tab" id="tab-meth" aria-controls="view-meth" aria-selected="false" tabindex="-1">Méthode</button>
     </nav>
 
     <section class="view" id="view-cycle" role="tabpanel" aria-labelledby="tab-cycle">
-      <div class="card cycle-flows">
-        <h3 id="flows-title">Revenus et prélèvements, mois par mois, sur toute la vie</h3>
-        <p class="take" id="flows-take"></p>
+      <div class="card flows">
+        <div class="card-head">
+          <div><h3>Revenus et prélèvements par mois, année après année</h3><p class="sub" id="flows-sub"></p></div>
+          <div class="seg" role="group" aria-label="Unité des montants">
+            <button type="button" id="unit-real" aria-pressed="true">€ constants 2026</button>
+            <button type="button" id="unit-nom" aria-pressed="false">€ courants</button>
+          </div>
+        </div>
         <div class="legend" id="flows-legend"></div>
-        <div class="plot" id="plot-flows" tabindex="0" aria-label="Graphique des flux mensuels. Flèches gauche et droite pour parcourir les années."></div>
+        <div class="plot" id="plot-flows" tabindex="0" aria-label="Une colonne par année de vie. Flèches gauche et droite pour parcourir les années."></div>
       </div>
-      <div class="card cycle-stock">
-        <h3 id="stock-title">Le stock : ce que vous avez versé, ce que vous recevez, et le capital qu'auraient formé vos cotisations</h3>
-        <p class="take" id="stock-take"></p>
+      <div class="card stock">
+        <div><h3>Ce que vous avez versé, ce que vous recevez, ce que vous auriez placé</h3><p class="sub" id="stock-sub"></p></div>
         <div class="legend" id="stock-legend"></div>
-        <div class="plot" id="plot-stock" tabindex="0" aria-label="Graphique des cumuls et du capital."></div>
+        <div class="plot" id="plot-stock" tabindex="0" aria-label="Cumuls et capital. Flèches gauche et droite pour parcourir les années."></div>
       </div>
     </section>
 
     <section class="view" id="view-rend" role="tabpanel" aria-labelledby="tab-rend" hidden>
       <div class="card">
-        <h3>Ce que rapportent vos cotisations, comparé à un placement</h3>
-        <p class="take" id="rend-take"></p>
+        <div><h3>Ce que rapportent vos cotisations, comparé à un placement</h3><p class="sub" id="rend-sub"></p></div>
         <div class="bars" id="rend-bars"></div>
       </div>
       <div class="grid2">
         <div class="card prose" id="rend-aaron"></div>
         <div class="card prose">
           <h3>Les risques des deux systèmes</h3>
-          <p><b>Capitalisation.</b> Le rendement n'est pas garanti : une baisse des marchés juste avant le départ réduit la rente pour toujours (voir la fourchette P10–P90). Les frais pèsent lourd sur 40 ans : 1 % de frais par an retire environ un tiers du capital final. L'inflation forte, comme en 1974–1984, a détruit l'épargne investie en obligations et en livrets.</p>
-          <p><b>Répartition.</b> Le montant dépend des règles futures, votées par le Parlement ou les partenaires sociaux : âge, durée, revalorisation. Le gel des pensions de base en 2018, la sous-indexation de 2019–2020 et le gel du point Agirc-Arrco en novembre 2025 en sont des exemples. Elle dépend aussi du nombre de cotisants par retraité.</p>
-          <p><b>La transition.</b> Passer de la répartition à la capitalisation oblige une génération à payer deux fois : les pensions des retraités actuels et sa propre épargne. C'est pour cela qu'aucun grand pays n'a basculé d'un coup.</p>
+          <p><b>Capitalisation.</b> Le rendement n'est pas garanti : une baisse des marchés juste avant le départ réduit la rente pour toujours. Sur 40 ans, 1 % de frais par an retire environ un tiers du capital. L'inflation de 1974 à 1984 a détruit l'épargne placée en livrets et en obligations.</p>
+          <p><b>Répartition.</b> Le montant dépend des règles futures : âge, durée, revalorisation. Gel des pensions de base en 2018, sous-indexation en 2019 et 2020, gel du point Agirc-Arrco en novembre 2025. Il dépend aussi du nombre de cotisants par retraité.</p>
+          <p><b>Transition.</b> Passer de la répartition à la capitalisation oblige une génération à payer deux fois : les pensions des retraités actuels et sa propre épargne.</p>
         </div>
       </div>
     </section>
@@ -347,52 +90,49 @@ footer.foot{flex:none;font-size:11.5px;color:var(--ink-3);padding-block:0 10px}
     <section class="view" id="view-gen" role="tabpanel" aria-labelledby="tab-gen" hidden>
       <div class="gencards" id="gen-cards"></div>
       <div class="grid2">
-        <div class="card"><h3>Rendement réel de la répartition selon l'année de naissance</h3><p class="take" id="gen-take1"></p><div class="legend" id="gen-legend1"></div><div class="plot fixed" id="plot-gen1" style="height:260px" tabindex="0"></div></div>
-        <div class="card"><h3>Taux de remplacement net selon l'année de naissance</h3><p class="take" id="gen-take2"></p><div class="legend" id="gen-legend2"></div><div class="plot fixed" id="plot-gen2" style="height:260px" tabindex="0"></div></div>
+        <div class="card"><div><h3>Rendement réel selon l'année de naissance</h3><p class="sub" id="gen-sub1"></p></div><div class="legend" id="gen-legend1"></div><div class="plot h260" id="plot-gen1" tabindex="0"></div></div>
+        <div class="card"><div><h3>Taux de remplacement selon l'année de naissance</h3><p class="sub" id="gen-sub2"></p></div><div class="plot h260" id="plot-gen2" tabindex="0"></div></div>
       </div>
       <div class="card">
-        <h3 id="par-title">Au même âge, vous et vos aînés</h3>
-        <p class="take">Les conditions économiques au moment où chaque génération avait 30 ans, puis sa retraite. Même profil de salaire, mêmes hypothèses de projection.</p>
+        <div><h3 id="par-title">Au même âge, vous et vos aînés</h3><p class="sub">Les conditions économiques à 30 ans, puis la retraite de chaque génération. Même profil de salaire, mêmes hypothèses de projection.</p></div>
         <div class="tblwrap"><table id="par-table"></table></div>
       </div>
     </section>
 
     <section class="view" id="view-ctx" role="tabpanel" aria-labelledby="tab-ctx" hidden>
-      <p class="take" style="margin:0;font-size:13px;color:var(--ink-2)" id="ctx-take"></p>
+      <p class="sub muted" style="margin:0" id="ctx-sub"></p>
       <div class="minis" id="minis"></div>
     </section>
 
     <section class="view" id="view-cost" role="tabpanel" aria-labelledby="tab-cost" hidden>
       <div class="grid2">
-        <div class="card"><h3>Pouvoir d'achat de la pension pendant la retraite</h3><p class="take" id="cost-take"></p><div class="legend" id="cost-legend"></div><div class="plot fixed" id="plot-cost" style="height:280px" tabindex="0"></div></div>
+        <div class="card"><div><h3>Pouvoir d'achat de la pension pendant la retraite</h3><p class="sub" id="cost-sub"></p></div><div class="legend" id="cost-legend"></div><div class="plot h280" id="plot-cost" tabindex="0"></div></div>
         <div class="card"><h3>Ce que les prix ont fait à votre argent</h3><div class="facts" id="cost-facts"></div></div>
       </div>
       <div class="card">
-        <h3>Le budget d'un·e retraité·e seul·e, face à la pension</h3>
-        <p class="take" id="budget-take"></p>
-        <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center">
-          <div class="seg" id="seg-owner" role="group" aria-label="Logement" style="min-width:240px">
+        <div><h3>Le budget d'un·e retraité·e seul·e, face à la pension</h3><p class="sub" id="budget-sub"></p></div>
+        <div class="ctl-row">
+          <div class="seg" role="group" aria-label="Logement" style="min-width:240px">
             <button type="button" id="own-yes" aria-pressed="true">Propriétaire</button>
             <button type="button" id="own-no" aria-pressed="false">Locataire</button>
           </div>
-          <label style="display:flex;align-items:center;gap:8px;font-size:12.5px" for="in-rent">Loyer mensuel <input type="range" id="in-rent" min="300" max="1500" step="10" value="700" style="width:160px"> <output id="out-rent" class="num" style="font-family:var(--f-mono);font-size:12.5px">700 €</output></label>
+          <label for="in-rent">Loyer mensuel <input type="range" id="in-rent" min="300" max="1500" step="10" value="700" style="width:170px"> <output id="out-rent" class="num">700 €</output></label>
         </div>
         <div id="budget-bar"></div>
         <div class="legend" id="budget-legend"></div>
-        <p class="hint">Dépenses d'une personne seule en 2026, ordres de grandeur arrondis. Montant de pension : première année de retraite, net d'impôt, en euros constants 2026.</p>
+        <p class="hint">Dépenses d'une personne seule en 2026, ordres de grandeur. Pension : première année, nette d'impôt, en euros constants.</p>
       </div>
     </section>
 
     <section class="view" id="view-demo" role="tabpanel" aria-labelledby="tab-demo" hidden>
       <div class="card">
-        <h3>Le moteur de la répartition : combien d'actifs paient chaque pension</h3>
-        <p class="take" id="demo-take"></p>
+        <div><h3>Combien d'actifs paient chaque pension</h3><p class="sub" id="demo-sub"></p></div>
         <div class="demo-grid">
-          <div style="display:flex;flex-direction:column;gap:12px">
-            <div class="field"><div class="ftop"><label for="in-demo-ratio">Cotisants par retraité</label><output id="out-demo-ratio"></output></div><input type="range" id="in-demo-ratio" min="1" max="4.2" step="0.05" value="1.7"></div>
-            <div class="chips" id="demo-years"></div>
-            <div class="field"><div class="ftop"><label for="in-demo-rate">Taux de cotisation retraite (salarié + employeur)</label><output id="out-demo-rate"></output></div><input type="range" id="in-demo-rate" min="8" max="45" step="0.5" value="28"></div>
-            <div class="field"><div class="ftop"><label for="in-demo-target">Pension visée, en % du salaire brut moyen</label><output id="out-demo-target"></output></div><input type="range" id="in-demo-target" min="20" max="70" step="1" value="48"></div>
+          <div class="gbody" style="padding:0">
+            <div class="field"><div class="frow"><label for="in-demo-ratio">Cotisants par retraité</label><output class="val" id="out-demo-ratio"></output></div><input type="range" id="in-demo-ratio" min="1" max="4.2" step="0.05" value="1.7"></div>
+            <div class="chips" id="demo-years" role="group" aria-label="Repères historiques"></div>
+            <div class="field"><div class="frow"><label for="in-demo-rate">Taux de cotisation retraite</label><output class="val" id="out-demo-rate"></output></div><input type="range" id="in-demo-rate" min="8" max="45" step="0.5" value="28"></div>
+            <div class="field"><div class="frow"><label for="in-demo-target">Pension visée, en % du salaire moyen</label><output class="val" id="out-demo-target"></output></div><input type="range" id="in-demo-target" min="20" max="70" step="1" value="48"></div>
             <div class="facts" id="demo-facts"></div>
           </div>
           <div id="demo-viz"></div>
@@ -400,1293 +140,75 @@ footer.foot{flex:none;font-size:11.5px;color:var(--ink-3);padding-block:0 10px}
       </div>
       <div class="card prose">
         <h3>Ce que cela veut dire</h3>
-        <p>En répartition, la pension moyenne finançable est égale au <b>taux de cotisation multiplié par le nombre de cotisants par retraité</b>, en part du salaire moyen. Quand ce nombre baisse, il faut soit cotiser plus, soit baisser les pensions relativement aux salaires, soit partir plus tard (ce qui augmente le nombre de cotisants et réduit celui des retraités).</p>
-        <p>Le COR (rapport annuel 2026) compte 2,5 personnes d'âge actif par personne de 65 ans ou plus en 2025, et 1,62 en 2070. Les dépenses de retraite représentent 14,1 % du PIB en 2025, soit 422 Md€. Le système n'est pas financé que par les cotisations : impôts affectés (CSG, TVA), subventions d'équilibre des régimes spéciaux et transferts entre caisses comptent aussi.</p>
+        <p>En répartition, la pension moyenne finançable est égale au <b>taux de cotisation multiplié par le nombre de cotisants par retraité</b>, en part du salaire moyen. Quand ce nombre baisse, il faut cotiser plus, baisser les pensions par rapport aux salaires, ou partir plus tard.</p>
+        <p>Le COR (rapport 2026) compte 2,5 personnes d'âge actif par personne de 65 ans ou plus en 2025, et 1,62 en 2070. Les retraites coûtent 14,1 % du PIB en 2025, soit 422 Md€, financés aussi par des impôts affectés (CSG, TVA), des subventions d'équilibre et des transferts entre caisses.</p>
       </div>
     </section>
 
     <section class="view" id="view-prof" role="tabpanel" aria-labelledby="tab-prof" hidden>
       <div class="card">
-        <h3 id="prof-title">Tous les profils, dans la même situation et avec les mêmes hypothèses</h3>
-        <p class="take" id="prof-take"></p>
+        <div><h3 id="prof-title">Tous les profils</h3><p class="sub" id="prof-sub"></p></div>
         <div class="tblwrap"><table id="prof-table"></table></div>
-        <p class="hint">Cliquez une ligne pour charger ce profil. Les cotisations comptées suivent vos réglages (part employeur, taux réel des employeurs publics).</p>
+        <p class="hint">Même situation dans le temps et mêmes hypothèses pour tous. Cliquez une ligne pour charger le profil.</p>
       </div>
     </section>
 
     <section class="view" id="view-table" role="tabpanel" aria-labelledby="tab-table" hidden>
       <div class="card">
-        <h3>Les données année par année</h3>
-        <p class="take">Les mêmes chiffres que les graphiques, en euros constants 2026 par an, avec l'équivalent en euros courants pour le salaire et la pension.</p>
-        <div class="tblwrap" style="max-height:620px"><table id="data-table"></table></div>
+        <div><h3>Les données année par année</h3><p class="sub">Montants annuels en euros constants 2026, et l'équivalent en euros courants pour le salaire ou la pension.</p></div>
+        <div class="tblwrap" style="max-height:640px"><table id="data-table"></table></div>
       </div>
     </section>
 
     <section class="view" id="view-meth" role="tabpanel" aria-labelledby="tab-meth" hidden>
       <div class="grid2">
-        <div class="card prose" id="meth-text"></div>
-        <div class="card prose" id="meth-params"></div>
+        <div class="card prose">
+          <h3>Comment le simulateur calcule</h3>
+          <h4>Une carrière, année par année</h4>
+          <p>Le salaire de chaque année garde sa place dans la distribution des salaires : un salaire médian de 2026 correspond, en 1975, au salaire médian de 1975. Avant 2026 il suit la croissance réelle historique des salaires (Insee), ensuite le scénario. Le profil Smicard·e touche le SMIG puis le SMIC réels de chaque année.</p>
+          <h4>Les cotisations</h4>
+          <p>Barème officiel de la cotisation vieillesse depuis octobre 1967 (CNAV, COR), complémentaire ARRCO, AGIRC puis Agirc-Arrco, salarié et employeur. Elles sont comptées au taux légal, sans les allègements de charges sur les bas salaires.</p>
+          <h4>La pension de répartition</h4>
+          <p>Règles de la génération : âge légal, trimestres, 10 puis 25 meilleures années revalorisées (sur les salaires avant 1987, sur les prix ensuite), décote et surcote, plafond de la Sécurité sociale, points de complémentaire, minimum contributif. Fonctionnaires : 75 % du dernier traitement, primes via la RAFP. Avocats : forfait CNBF et points. Agriculteurs : minimum de 85 % du SMIC.</p>
+          <h4>La capitalisation</h4>
+          <p>Les mêmes cotisations (salarié, et employeur si la case est cochée) sont placées chaque année au rendement réel choisi, net de frais, puis converties en rente viagère réversible. La fourchette P10–P90 vient de 400 tirages avec la volatilité indiquée.</p>
+          <h4>Les indicateurs</h4>
+          <p>Le rendement réel est le taux de rendement interne des cotisations versées et des pensions reçues, en euros constants. « Pour 1 € cotisé » compare les sommes sans actualisation. Le taux de remplacement compare la première pension nette de prélèvements sociaux au dernier salaire net.</p>
+          <h4>Simplifications</h4>
+          <p>Pas de majorations pour enfants, de carrière longue, de catégorie active, d'allègements de charges, ni de conditions de ressources sur la réversion ; barème d'impôt 2026 pour toutes les époques. Taux complémentaires d'avant 1993, rendements des points d'avant 2019, taux immobiliers d'avant 2000, régimes spéciaux et agricoles : approximations.</p>
+        </div>
+        <div class="card prose">
+          <h3>Paramètres 2026 et sources</h3>
+          <div class="tblwrap"><table><tbody>
+            <tr><td>Plafond de la Sécurité sociale</td><td>48 060 €/an</td></tr>
+            <tr><td>SMIC brut mensuel (juin 2026)</td><td>1 867,02 €</td></tr>
+            <tr><td>Point Agirc-Arrco : service / achat</td><td>1,4386 € / 20,1877 €</td></tr>
+            <tr><td>Vieillesse plafonnée / déplafonnée</td><td>15,45 % / 2,51 %</td></tr>
+            <tr><td>Agirc-Arrco T1 / T2 (+ CEG)</td><td>7,87 % / 21,59 % (+2,15 / 2,70)</td></tr>
+            <tr><td>Retenue pension civile</td><td>11,10 %</td></tr>
+            <tr><td>Employeur État / CNRACL / SNCF</td><td>82,28 % / 37,65 % / 37,51 %</td></tr>
+            <tr><td>RAFP, rendement du point</td><td>3,89 %</td></tr>
+            <tr><td>CNBF : forfait de base / point</td><td>19 154 €/an / 1,0262 €</td></tr>
+            <tr><td>Minimum agricole</td><td>1 214,40 €/mois</td></tr>
+            <tr><td>Âge légal / trimestres (nés en 1969 et après)</td><td>64 ans / 172</td></tr>
+          </tbody></table></div>
+          <ul class="srclist">
+            <li><a href="https://www.cor-retraites.fr/sites/default/files/2026-06/RA_2026_def.pdf" target="_blank" rel="noopener">COR, rapport annuel 2026</a> · <a href="https://www.cor-retraites.fr/sites/default/files/2019-06/doc-1071.pdf" target="_blank" rel="noopener">COR, paramètres de la CNAV 1945–2009</a></li>
+            <li><a href="https://www.insee.fr/fr/statistiques/1375188" target="_blank" rel="noopener">Insee, SMIC</a> · <a href="https://www.brut-vers-net.fr/evolution-smic" target="_blank" rel="noopener">historique du SMIG et du SMIC</a> · <a href="https://www.info.gouv.fr/actualite/le-smic-revalorise-le-1er-juin-2026" target="_blank" rel="noopener">SMIC au 1er juin 2026</a></li>
+            <li><a href="https://reglementation.agirc-arrco.fr/home/baremes/listes-area/baremes-1/valeur-de-service-du-point-agirc-arrco.html" target="_blank" rel="noopener">Agirc-Arrco, valeur du point</a> · <a href="https://www.rafp.fr/retraite" target="_blank" rel="noopener">RAFP</a> · <a href="https://www.cnbf.fr/wp-content/uploads/2026/01/Bareme-CNBF-2026.01.01.pdf" target="_blank" rel="noopener">CNBF, barème 2026</a></li>
+            <li><a href="https://www.cnracl.retraites.fr/employeur/actualites/augmentation-des-taux-de-cotisations-au-1er-janvier-2026-contribution-et-surcotisation" target="_blank" rel="noopener">CNRACL, taux 2026</a> · <a href="https://www.budget.gouv.fr/documentation/file-download/31546" target="_blank" rel="noopener">Jaune budgétaire, pensions de la fonction publique</a> · <a href="https://www.cor-retraites.fr/sites/default/files/2024-07/Fiche_CPRPF%20(SNCF).pdf" target="_blank" rel="noopener">COR, fiche SNCF</a></li>
+            <li><a href="https://www.msa.fr/lfp/en/retraite/revalorisation-retraites-agricoles-loi-3-juillet" target="_blank" rel="noopener">MSA, retraites agricoles</a> · <a href="https://www.ofce.fr/blog2024/fr/2026/20260129_MD/" target="_blank" rel="noopener">OFCE, suspension de la réforme (LFSS 2026)</a></li>
+            <li><a href="https://selectra.info/finance/guides/livrets-epargne/livret-a/taux" target="_blank" rel="noopener">Taux du Livret A</a> · <a href="https://fr.wikipedia.org/wiki/Friggit" target="_blank" rel="noopener">Indice Friggit</a> · taux immobiliers : séries de presse, ordres de grandeur</li>
+          </ul>
+        </div>
       </div>
     </section>
   </main>
 </div>
 
-<script>
-'use strict';
-/* =====================================================================
-   1. DONNÉES (euros ; les francs sont convertis à 6,55957 F = 1 €)
-   ===================================================================== */
-const Y0 = 2026, YMIN = 1950, YMAX = 2150;
-const PASS0 = 48060;                 // plafond annuel de la Sécurité sociale 2026
-const NETMOY_2026 = 2802;            // salaire net moyen du privé, € 2026 (Insee : 2 733 € en 2024)
-
-// Inflation annuelle moyenne (Insee, indice des prix à la consommation), %
-const INFL = {1950:10.0,1951:16.3,1952:11.9,1953:-1.7,1954:0.4,1955:0.9,1956:2.0,1957:3.1,1958:15.1,1959:5.7,
-1960:4.1,1961:2.4,1962:4.7,1963:4.8,1964:3.4,1965:2.5,1966:2.7,1967:2.7,1968:4.5,1969:6.4,
-1970:5.2,1971:5.5,1972:6.2,1973:7.3,1974:13.7,1975:11.8,1976:9.6,1977:9.4,1978:9.1,1979:10.8,
-1980:13.6,1981:13.4,1982:11.8,1983:9.6,1984:7.4,1985:5.8,1986:2.5,1987:3.3,1988:2.7,1989:3.5,
-1990:3.4,1991:3.2,1992:2.4,1993:2.1,1994:1.7,1995:1.8,1996:2.0,1997:1.2,1998:0.7,1999:0.5,
-2000:1.7,2001:1.6,2002:1.9,2003:2.1,2004:2.1,2005:1.7,2006:1.7,2007:1.5,2008:2.8,2009:0.1,
-2010:1.5,2011:2.1,2012:2.0,2013:0.9,2014:0.5,2015:0.0,2016:0.2,2017:1.0,2018:1.8,2019:1.1,
-2020:0.5,2021:1.6,2022:5.2,2023:4.9,2024:2.0,2025:0.9,2026:1.6};
-
-// SMIG (1950-1969) puis SMIC : taux horaire brut, moyenne annuelle pondérée, en euros
-const SMIC_H = {1950:0.12,1951:0.14,1952:0.15,1953:0.15,1954:0.18,1955:0.19,1956:0.19,1957:0.20,1958:0.22,1959:0.24,
-1960:0.25,1961:0.25,1962:0.26,1963:0.28,1964:0.29,1965:0.30,1966:0.31,1967:0.32,1968:0.41,1969:0.48,
-1970:0.52,1971:0.57,1972:0.64,1973:0.75,1974:0.93,1975:1.11,1976:1.27,1977:1.43,1978:1.62,1979:1.82,
-1980:2.09,1981:2.48,1982:2.92,1983:3.28,1984:3.58,1985:3.88,1986:4.04,1987:4.20,1988:4.32,1989:4.50,
-1990:4.70,1991:4.93,1992:5.12,1993:5.25,1994:5.37,1995:5.53,1996:5.73,1997:5.90,1998:6.07,1999:6.17,
-2000:6.31,2001:6.54,2002:6.75,2003:7.01,2004:7.40,2005:7.82,2006:8.15,2007:8.36,2008:8.61,2009:8.77,
-2010:8.86,2011:9.02,2012:9.31,2013:9.43,2014:9.53,2015:9.61,2016:9.67,2017:9.76,2018:9.88,2019:10.03,
-2020:10.15,2021:10.31,2022:10.85,2023:11.44,2024:11.69,2025:11.88,2026:12.19};
-const smicHours = y => y <= 1981 ? 173.33 : y <= 2002 ? 169 : y === 2003 ? 165 : y === 2004 ? 160 : 151.67;
-
-// Croissance réelle du salaire net moyen (Insee, séries longues : ×3,0 de 1951 à 1980, +7,8 % de 2000 à 2024), %
-function netG(y){
-  if (y <= 1967) return 4.2; if (y <= 1973) return 5.0; if (y <= 1979) return 2.3; if (y <= 1983) return 1.5;
-  if (y <= 1999) return 0.7; if (y <= 2019) return 0.4;
-  return {2020:-0.5,2021:1.0,2022:-1.0,2023:-0.8,2024:1.0,2025:0.8,2026:0.4}[y];
-}
-// le brut a crû plus vite que le net : la part salariale des cotisations est passée d'environ 6 % à 21 %
-const brutG = y => netG(y) + (y <= 1979 ? 0.23 : y <= 1999 ? 0.54 : 0);
-
-// Cotisations vieillesse du régime général (CNAV), barème officiel COR/CNAV.
-// [date d'effet, salarié plafonné, salarié déplafonné, employeur plafonné, employeur déplafonné] en %
-// Avant le 1/10/1967 la vieillesse était fondue dans les « assurances sociales » : part vieillesse estimée.
-const CNAV = [[1950,3.0,0,5.5,0],[1970.58,3.0,0,5.75,0],[1974,3.0,0,7.25,0],[1976,3.25,0,7.5,0],[1976.75,3.45,0,7.7,0],
-[1979,4.7,0,8.2,0],[1981,4.7,0.1,8.2,0],[1984,5.7,0.1,8.2,0],[1986.58,6.4,0.1,8.2,0],[1987.5,6.6,0.1,8.2,0],[1989,7.6,0.1,8.2,0],
-[1991.08,6.55,0.1,8.2,1.6],[1998.5,6.55,0,8.2,1.6],[2004.5,6.55,0.1,8.2,1.6],[2006,6.65,0.1,8.3,1.6],[2012.83,6.75,0.1,8.4,1.6],
-[2014,6.8,0.25,8.45,1.75],[2015,6.85,0.3,8.5,1.8],[2016,6.9,0.35,8.55,1.85],[2017,6.9,0.4,8.55,1.9],[2024,6.9,0.4,8.55,2.02],[2025,6.9,0.4,8.55,2.11]];
-// Complémentaire des non-cadres (UNIRS/ARRCO puis Agirc-Arrco), sous le plafond : [année, taux payé ouvrant des points, taux sans points (AGFF, CEG)]
-const COMPL1 = [[1950,1.0,0],[1957,2.0,0],[1962,4.0,0],[1973,4.0,0],[1979,4.8,0],[1985,5.0,0],[1990,5.4,0],[1993,6.0,0],[1996,6.9,0],[1999,7.5,0],[2000.99,7.5,0],[2001,7.5,2.0],[2015.99,7.5,2.0],[2016,7.75,2.0],[2018.99,7.75,2.0],[2019,7.87,2.15]];
-// Au-dessus du plafond (AGIRC puis Agirc-Arrco tranche 2)
-const COMPL2 = [[1950,8,0],[1970,12,0],[1980,14,0],[1990,16,0],[1996,18.5,0],[1996.99,18.5,0],[1997,18.5,0.35],[2000.99,19.5,0.35],[2001,20.25,2.55],[2015.99,20.25,2.55],[2016,20.55,2.55],[2018.99,20.55,2.55],[2019,21.59,3.05]];
-const APPEL = [[1950,1.0],[1978,1.0],[1979,1.10],[1993,1.20],[1996,1.25],[2015,1.25],[2016,1.27]];
-// Rendement du point de complémentaire (valeur de service / prix d'achat), % : 7,126 % en 2026 (1,4386 / 20,1877)
-const AA_REND = [[1950,10.8],[1972,10.8],[1985,10.3],[1993,9.3],[1996,8.5],[2000,7.9],[2010,7.6],[2015,7.3],[2019,7.2],[2026,7.126]];
-// Fonction publique : retenue pension civile (salarié), contribution employeur réelle
-const fpEmployee = (reg, y) => {
-  if (reg === 'sncf') return y <= 2010 ? 7.85 : y >= 2026 ? 10.95 : 7.85 + (y - 2010) * (3.10 / 16);
-  return y <= 1990 ? 6.0 : y <= 2010 ? 7.85 : y >= 2020 ? 11.10 : 7.85 + (y - 2010) * 0.325;
-};
-const FPE_EMP = [[1950,49.9],[2006,49.9],[2007,50.74],[2008,55.71],[2009,60.14],[2010,62.14],[2011,65.39],[2012,68.59],[2013,74.28],[2024,74.28],[2025,78.28],[2026,82.28]];
-const CNRACL_EMP = [[1950,25],[2003,27.3],[2012,27.4],[2013,28.85],[2014,30.4],[2017,30.65],[2023,30.65],[2024,31.65],[2025,34.65],[2026,37.65],[2027,40.65],[2028,43.65]];
-
-// Contexte économique (ordres de grandeur, voir Méthode)
-const LIVRETA = {1950:2.75,1951:2.75,1952:2.75,1953:2.75,1954:2.75,1955:2.75,1956:2.75,1957:2.75,1958:2.75,1959:2.75,1960:3.25,1961:3.25,1962:3.25,1963:3.25,1964:3.25,1965:3.25,1966:3.0,1967:3.0,1968:3.5,1969:3.8,
-1970:4.25,1971:4.25,1972:4.25,1973:4.25,1974:6.0,1975:7.5,1976:6.5,1977:6.5,1978:6.5,1979:6.5,1980:6.5,1981:6.9,1982:8.5,1983:8.1,1984:7.1,1985:6.25,1986:5.0,1987:4.5,1988:4.5,1989:4.5,
-1990:4.5,1991:4.5,1992:4.5,1993:4.5,1994:4.5,1995:4.5,1996:3.67,1997:3.5,1998:3.25,1999:2.7,2000:2.6,2001:3.0,2002:3.0,2003:2.7,2004:2.25,2005:2.15,2006:2.5,2007:2.85,2008:3.7,2009:1.75,
-2010:1.45,2011:2.05,2012:2.25,2013:1.6,2014:1.15,2015:0.9,2016:0.75,2017:0.75,2018:0.75,2019:0.75,2020:0.5,2021:0.5,2022:1.4,2023:3.0,2024:3.0,2025:2.1,2026:1.6};
-const MORTGAGE = {1965:7.0,1966:7.2,1967:7.4,1968:7.6,1969:8.2,1970:8.5,1971:8.8,1972:8.8,1973:9.8,1974:11.3,1975:11.0,1976:10.8,1977:11.0,1978:11.0,1979:11.5,
-1980:13.3,1981:15.3,1982:15.9,1983:15.1,1984:14.2,1985:13.3,1986:11.5,1987:11.0,1988:10.8,1989:10.9,1990:11.0,1991:10.6,1992:10.5,1993:9.3,1994:8.4,1995:8.4,1996:7.3,1997:6.6,1998:5.9,1999:5.0,
-2000:5.9,2001:5.6,2002:5.3,2003:4.6,2004:4.2,2005:3.8,2006:4.0,2007:4.5,2008:5.0,2009:4.3,2010:3.6,2011:3.9,2012:3.6,2013:3.0,2014:2.7,2015:2.2,2016:1.6,2017:1.5,2018:1.4,2019:1.2,
-2020:1.2,2021:1.1,2022:1.6,2023:3.6,2024:3.6,2025:3.2,2026:3.3};
-const FRIGGIT = [[1965,1.0],[1970,0.97],[1975,1.03],[1980,1.08],[1985,0.95],[1991,1.10],[1995,0.92],[1998,0.88],[2000,0.93],[2002,1.07],[2004,1.33],[2006,1.62],[2007,1.70],[2008,1.68],[2009,1.57],[2011,1.72],[2013,1.65],[2015,1.56],[2017,1.61],[2019,1.70],[2021,1.83],[2022,1.84],[2023,1.72],[2024,1.62],[2025,1.55],[2026,1.55]];
-const RATIO_DEMO = [[1950,4.2],[1960,4.0],[1970,3.0],[1980,2.5],[1990,2.1],[2000,2.0],[2010,1.8],[2020,1.7],[2026,1.7]];
-const LE60 = [[1950,17.4],[1960,18.4],[1970,19.0],[1980,20.3],[1990,21.9],[2000,23.0],[2010,24.4],[2019,25.2],[2020,24.6],[2023,25.3],[2026,25.5],[2070,29.0]];
-const NIVVIE = [[1970,70],[1979,80],[1990,95],[1996,100],[2010,103],[2023,100.2],[2026,99.5]];
-
-// Scénarios de projection après 2026
-const SCEN = {
-  pess:{name:'Pessimiste', pi:3.0, g:0.3, under:0.5, rShift:-1.5, demo2070:1.1, niv2070:85, desc:'Inflation 3 %, salaires +0,3 %/an, pensions sous-indexées de 0,5 pt/an, marchés −1,5 pt'},
-  real:{name:'Réaliste', pi:1.8, g:0.7, under:0.0, rShift:0, demo2070:1.2, niv2070:90.3, desc:'Inflation 1,8 %, salaires +0,7 %/an, pensions indexées sur les prix'},
-  opt:{name:'Optimiste', pi:1.5, g:1.2, under:0.0, rShift:1.0, demo2070:1.35, niv2070:95, desc:'Inflation 1,5 %, salaires +1,2 %/an, marchés +1 pt'},
-};
-const PLACEMENTS = [
-  {id:'livret', name:'Livret A', r:0.3, fees:0, vol:1.5, note:'moyenne réelle long terme'},
-  {id:'euros', name:'Fonds euros', r:0.8, fees:0, vol:1, note:'net de frais de gestion'},
-  {id:'oblig', name:"Obligations d'État", r:1.5, fees:0.2, vol:6, note:'réel, long terme'},
-  {id:'equil', name:'Portefeuille 50/50', r:3.0, fees:0.6, vol:9, note:'actions et obligations'},
-  {id:'actions', name:'Actions monde', r:5.0, fees:0.3, vol:16, note:'indice, long terme'},
-];
-
-const REG = {
-  prive:{kind:'prive', name:'Salarié·e du privé', caisses:'CNAV + Agirc-Arrco', rev:55, taux:50},
-  fpe:{kind:'fp', name:"Fonction publique d'État", caisses:'SRE + RAFP', rev:50, taux:75},
-  cnracl:{kind:'fp', name:'Fonction publique hospitalière', caisses:'CNRACL + RAFP', rev:50, taux:75},
-  sncf:{kind:'fp', name:'Régime spécial SNCF', caisses:'CPRPF', rev:50, taux:75},
-  cnbf:{kind:'cnbf', name:'Avocat·e libéral·e', caisses:'CNBF', rev:57, taux:100},
-  msa:{kind:'msa', name:'Exploitant·e agricole', caisses:'MSA', rev:54, taux:50},
-};
-const PROFILES = [
-  {id:'smic', name:'Smicard·e', regime:'prive', net:1478, smic:true, slope:0, start:20, gaps:0, death:83, desc:'Salarié·e du privé payé·e au SMIC à temps plein toute sa carrière (SMIG puis SMIC réels avant 2026).'},
-  {id:'median', name:'Salaire médian', regime:'prive', net:2000, slope:0.12, start:21, gaps:0, death:85, desc:'Salarié·e du privé autour du salaire médian, 2 000 € net par mois en niveau 2026.'},
-  {id:'inge', name:'Ingénieur·e', regime:'prive', net:3000, slope:0.22, start:23, gaps:0, death:87, desc:'Cadre du privé à 3 000 € net en moyenne, carrière progressive.'},
-  {id:'cadresup', name:'Cadre dirigeant·e', regime:'prive', net:7000, slope:0.28, start:24, gaps:0, death:88, desc:'Haut salaire du privé : plus de la moitié du salaire dépasse le plafond de la Sécurité sociale.'},
-  {id:'hachee', name:'Carrière hachée', regime:'prive', net:1650, slope:0.08, start:20, gaps:7, death:84, desc:'Salarié·e du privé avec 7 ans de chômage indemnisé en milieu de carrière.'},
-  {id:'prof', name:'Professeur·e', regime:'fpe', net:2700, primes:12, slope:0.25, start:24, gaps:0, death:87, desc:"Enseignant·e certifié·e de la fonction publique d'État : pension sur le dernier traitement, primes exclues."},
-  {id:'infirm', name:'Infirmier·e', regime:'cnracl', net:2400, primes:22, slope:0.2, start:22, gaps:0, death:86, desc:'Fonction publique hospitalière (CNRACL), catégorie sédentaire.'},
-  {id:'cheminot', name:'Cheminot·e au statut', regime:'sncf', net:2600, primes:15, slope:0.22, start:20, gaps:0, death:85, desc:'Agent·e SNCF au statut : régime spécial fermé aux embauches depuis 2020.'},
-  {id:'avocat', name:'Avocat·e', regime:'cnbf', net:5000, slope:0.3, start:26, gaps:0, death:88, desc:'Libéral·e à la CNBF : retraite de base forfaitaire, complémentaire par points.'},
-  {id:'agri', name:'Agriculteur·rice', regime:'msa', net:1150, slope:0.05, start:20, gaps:0, death:85, desc:"Chef·fe d'exploitation (MSA) aux revenus modestes, couvert·e par le minimum de 85 % du SMIC."},
-];
-const SITUATIONS = [
-  {id:'retired15', name:'Retraité·e depuis 15 ans'},
-  {id:'pre15', name:'À 15 ans de la retraite'},
-  {id:'career10', name:'10 ans de cotisation'},
-  {id:'custom', name:'Année de naissance au choix'},
-];
-
-/* =====================================================================
-   2. OUTILS
-   ===================================================================== */
-const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-function interp(pts, x){
-  if (x <= pts[0][0]) return pts[0][1];
-  for (let i = 1; i < pts.length; i++) if (x <= pts[i][0]) { const [x0, y0] = pts[i-1], [x1, y1] = pts[i]; return y0 + (y1 - y0) * (x - x0) / (x1 - x0); }
-  return pts[pts.length-1][1];
-}
-function stepAt(steps, x){ let r = steps[0]; for (const s of steps) { if (s[0] <= x + 1e-9) r = s; else break; } return r; }
-const nf0 = new Intl.NumberFormat('fr-FR', {maximumFractionDigits:0});
-const nf1 = new Intl.NumberFormat('fr-FR', {minimumFractionDigits:1, maximumFractionDigits:1});
-const nf2 = new Intl.NumberFormat('fr-FR', {minimumFractionDigits:2, maximumFractionDigits:2});
-const NB = ' ';
-const eur = v => nf0.format(Math.round(v)) + NB + '€';
-const eurK = v => { const a = Math.abs(v); return a >= 1e6 ? nf1.format(v/1e6) + NB + 'M€' : a >= 1e4 ? nf0.format(v/1e3) + NB + 'k€' : eur(v); };
-const pct = (v, d = 1) => (d === 0 ? nf0 : d === 2 ? nf2 : nf1).format(v) + NB + '%';
-const sgnPct = (v, d = 1) => (v > 0 ? '+' : v < 0 ? '−' : '') + (d === 0 ? nf0 : nf1).format(Math.abs(v)) + NB + '%';
-const ageTxt = a => { const y = Math.floor(a + 1e-9), m = Math.round((a - y) * 12); return m ? `${y} ans ${m} mois` : `${y} ans`; };
-const el = (tag, attrs = {}, parent) => { const e = document.createElement(tag); for (const k in attrs) { if (k === 'text') e.textContent = attrs[k]; else if (k === 'html') e.innerHTML = attrs[k]; else e.setAttribute(k, attrs[k]); } if (parent) parent.appendChild(e); return e; };
-const NS = 'http://www.w3.org/2000/svg';
-function sv(tag, attrs, parent){ const e = document.createElementNS(NS, tag); for (const k in attrs) { if (k === 'fill' || k === 'stroke') e.style[k] = attrs[k]; else e.setAttribute(k, attrs[k]); } if (parent) parent.appendChild(e); return e; }
-const lin = (d0, d1, r0, r1) => { const f = v => r0 + (v - d0) / ((d1 - d0) || 1) * (r1 - r0); f.inv = p => d0 + (p - r0) / ((r1 - r0) || 1) * (d1 - d0); return f; };
-function niceStep(range, n){ const raw = Math.max(range, 1e-9) / Math.max(1, n); const p = Math.pow(10, Math.floor(Math.log10(raw))); const m = raw / p; return (m < 1.5 ? 1 : m < 3 ? 2 : m < 7 ? 5 : 10) * p; }
-function niceScale(min, max, n){ if (max - min < 1e-9) max = min + 1; const st = niceStep(max - min, n); const lo = Math.floor(min / st + 1e-9) * st, hi = Math.ceil(max / st - 1e-9) * st; const t = []; for (let v = lo; v <= hi + st * 1e-6; v += st) t.push(+v.toFixed(10)); return {lo, hi, t, st}; }
-
-/* =====================================================================
-   3. ÉCONOMIE : indices de prix et de salaires, passé réel + projection
-   ===================================================================== */
-function buildEcon(sc){
-  const n = YMAX - YMIN + 1, idx = y => clamp(Math.round(y), YMIN, YMAX) - YMIN;
-  const G = new Float64Array(n), GN = new Float64Array(n), PI = new Float64Array(n), W = new Float64Array(n), WN = new Float64Array(n), P = new Float64Array(n);
-  for (let y = YMIN; y <= YMAX; y++) { const i = y - YMIN;
-    G[i] = (y <= Y0 ? brutG(y) : sc.g) / 100; GN[i] = (y <= Y0 ? netG(y) : sc.g) / 100; PI[i] = (y <= Y0 ? INFL[y] : sc.pi) / 100; }
-  const i0 = Y0 - YMIN; W[i0] = WN[i0] = P[i0] = 1;
-  for (let i = i0 + 1; i < n; i++) { W[i] = W[i-1] * (1 + G[i]); WN[i] = WN[i-1] * (1 + GN[i]); P[i] = P[i-1] * (1 + PI[i]); }
-  for (let i = i0 - 1; i >= 0; i--) { W[i] = W[i+1] / (1 + G[i+1]); WN[i] = WN[i+1] / (1 + GN[i+1]); P[i] = P[i+1] / (1 + PI[i+1]); }
-  const E = {sc, W:y => W[idx(y)], WN:y => WN[idx(y)], P:y => P[idx(y)], G:y => G[idx(y)], PI:y => PI[idx(y)]};
-  // SMIC mensuel brut en € constants 2026 ; projeté avec les salaires
-  E.smicM = y => y <= Y0 ? SMIC_H[clamp(Math.round(y), 1950, Y0)] * smicHours(Math.round(y)) / E.P(y) : SMIC_H[Y0] * smicHours(Y0) * E.W(y);
-  return E;
-}
-
-/* =====================================================================
-   4. RÈGLES PAR GÉNÉRATION
-   ===================================================================== */
-function rulesFor(b, regime){
-  const kind = REG[regime].kind;
-  const legal = b <= 1950 ? 60 : b === 1951 ? 60 + 4/12 : b === 1952 ? 60.75 : b === 1953 ? 61 + 2/12 : b === 1954 ? 61 + 7/12 : b <= 1960 ? 62 :
-    b === 1961 ? 62.25 : b === 1962 ? 62.5 : b <= 1964 ? 62.75 : b === 1965 ? 63 : b === 1966 ? 63.25 : b === 1967 ? 63.5 : b === 1968 ? 63.75 : 64;
-  const q = b <= 1933 ? 150 : b <= 1943 ? 150 + (b - 1933) : b <= 1948 ? 160 : b === 1949 ? 161 : b === 1950 ? 162 : b === 1951 ? 163 : b === 1952 ? 164 :
-    b <= 1954 ? 165 : b <= 1957 ? 166 : b <= 1960 ? 167 : b === 1961 ? 168 : b === 1962 ? 169 : b <= 1964 ? 170 : b === 1965 ? 171 : 172;
-  const best = b <= 1933 ? 10 : b <= 1947 ? 10 + (b - 1933) : 25;
-  const annul = b <= 1950 ? 65 : b === 1951 ? 65 + 4/12 : b === 1952 ? 65.75 : b === 1953 ? 66 + 2/12 : b === 1954 ? 66 + 7/12 : 67;
-  const dec = b <= 1943 ? 2.5 : b >= 1953 ? 1.25 : 2.5 - (b - 1943) * 0.125;
-  const r = {legal, q, best, annul, dec, taux:REG[regime].taux};
-  if (kind === 'fp') {
-    r.best = 0;
-    if (b <= 1943) r.q = 150; else if (b <= 1948) r.q = 150 + 2 * (b - 1943);
-    const L = b + legal;
-    r.dec = L < 2006 ? 0 : L >= 2015 ? 1.25 : 0.125 + (L - 2006) * (1.125 / 9);
-    if (regime === 'sncf') {
-      r.legal = b < 1960 ? 55 : b <= 1966 ? 55 + (b - 1960) * 2 / 7 : b <= 1972 ? 57 : b <= 1979 ? 57 + (b - 1972) * 2 / 7 : 59;
-      r.legal = Math.round(r.legal * 4) / 4;
-      r.q = b < 1953 ? 150 : b < 1960 ? Math.round(150 + (b - 1953) * 17 / 7) : q;
-      r.annul = r.legal + 5;
-      const L2 = b + r.legal; r.dec = L2 < 2010 ? 0 : L2 >= 2024 ? 1.25 : (L2 - 2010) * (1.25 / 14);
-    }
-  }
-  return r;
-}
-function defaultRetire(start, r){
-  const tp = start + r.q / 4;
-  return Math.min(72, Math.ceil(Math.max(r.legal, Math.min(r.annul, tp)) - 1e-9));
-}
-function birthForSituation(sit, prof, custom){
-  if (sit === 'career10') return clamp(Y0 - 10 - prof.start, 1930, 2006);
-  if (sit === 'custom') return custom;
-  const L = sit === 'retired15' ? Y0 - 15 : Y0 + 15;
-  let b = L - 62;
-  for (let k = 0; k < 6; k++) b = L - defaultRetire(prof.start, rulesFor(b, prof.regime));
-  return clamp(b, 1930, 2006);
-}
-
-/* =====================================================================
-   5. CALCUL ANNUEL PAR RÉGIME (montants annuels, € constants 2026)
-   ===================================================================== */
-function privRates(y){
-  const c = stepAt(CNAV, y + 0.5), a = interp(COMPL1, y + 0.5), an = stepAt(COMPL1, y + 0.5)[2], b2 = interp(COMPL2, y + 0.5), bn = stepAt(COMPL2, y + 0.5)[2], ap = interp(APPEL, y);
-  return {sp:c[1], sd:c[2], pp:c[3], pd:c[4], c1:a, c1n:an, c2:b2, c2n:bn, appel:ap};
-}
-function totalT1(y){ const r = privRates(y); return r.sp + r.sd + r.pp + r.pd + r.c1 + r.c1n; }
-const T1_2026 = totalT1(Y0);
-const ZERO = {B:0, net:0, retSal:0, retPat:0, othSal:0, othPat:0, base:0, tib:0, uAA:0, uCN:0, uRCO:0, rafp:0};
-function yearCalc(S, B, y, E, k){
-  if (B <= 0) return ZERO;
-  const kind = REG[S.regime].kind, W = E.W(y), pass = PASS0 * W;
-  const o = {B, net:0, retSal:0, retPat:0, othSal:0, othPat:0, base:0, tib:0, uAA:0, uCN:0, uRCO:0, rafp:0};
-  if (kind === 'prive') {
-    const r = privRates(y), t1 = Math.min(B, pass), t2 = clamp(B - pass, 0, 7 * pass);
-    const c1 = r.c1 + r.c1n, c2 = r.c2 + r.c2n;
-    o.retSal = (t1 * (r.sp + 0.4 * c1) + B * r.sd + t2 * 0.38 * c2) / 100;
-    o.retPat = (t1 * (r.pp + 0.6 * c1) + B * r.pd + t2 * 0.62 * c2) / 100;
-    o.othSal = 0.0953 * B;
-    o.othPat = (B / 12 <= 2.25 * E.smicM(y) ? 0.194 : 0.27) * B;
-    o.base = t1;
-    o.uAA = ((t1 * r.c1 + t2 * r.c2) / 100 / r.appel) / W;
-  } else if (kind === 'fp') {
-    const p = S.primesInBase ? 0 : S.primes / 100, tib = B * (1 - p), pr = B * p;
-    const emp = fpEmployee(S.regime, y) / 100;
-    const er = S.realEmployer ? (S.regime === 'fpe' ? interp(FPE_EMP, y) : S.regime === 'cnracl' ? interp(CNRACL_EMP, y) : 37.51) / 100 : (privRates(y).pp + privRates(y).pd + 0.6 * (privRates(y).c1 + privRates(y).c1n)) / 100;
-    const rafp = (S.regime !== 'sncf' && y >= 2005) ? 0.05 * Math.min(pr, 0.2 * tib) : 0;
-    o.retSal = emp * tib + rafp; o.retPat = er * tib + rafp;
-    o.othSal = 0.0953 * B; o.othPat = 0.15 * B;
-    o.tib = tib; o.rafp = 2 * rafp;
-  } else if (kind === 'cnbf') {
-    const f = totalT1(y) / T1_2026;
-    const forf = ([363, 730, 1145, 1558, 1558][k] ?? 1988) * W;
-    const prop = 0.032 * Math.min(B, 297549 * W);
-    const tr = 42507 * W, rates = [0.07, 0.104, 0.122, 0.14, 0.158];
-    let comp = 0; for (let i = 0; i < 5; i++) comp += rates[i] * clamp(B - i * tr, 0, tr);
-    o.retSal = f * (forf + prop + comp);
-    o.othSal = 0.20 * B;
-    o.uCN = f * comp / W;
-  } else { // msa
-    const f = totalT1(y) / T1_2026, t1 = Math.min(B, pass);
-    const ava = (0.0332 + 0.1155) * t1 + 0.0224 * B, rco = 0.04 * Math.max(B, 22404 * W);
-    o.retSal = f * (ava + rco); o.othSal = 0.17 * B;
-    o.base = t1; o.uRCO = f * rco / W;
-  }
-  o.net = B - o.retSal - o.othSal;
-  return o;
-}
-function brutFromNet(S, netMonthly, E){
-  const target = netMonthly * 12; let lo = target, hi = target * 2.2;
-  for (let i = 0; i < 60; i++) { const m = (lo + hi) / 2; if (yearCalc(S, m, Y0, E, 6).net < target) lo = m; else hi = m; }
-  return (lo + hi) / 2;
-}
-
-/* =====================================================================
-   6. IMPÔTS ET PRÉLÈVEMENTS (barème 2026, appliqué en euros constants)
-   ===================================================================== */
-function irBareme(rev, parts){
-  const q = rev / parts, T = [[11600,0],[29579,0.11],[84577,0.30],[181917,0.41],[Infinity,0.45]];
-  let tax = 0, prev = 0; for (const [lim, r] of T) { if (q > prev) tax += (Math.min(q, lim) - prev) * r; prev = lim; }
-  tax *= parts;
-  const dc = parts >= 2 ? 1483 : 897;
-  if (tax < dc / 0.4525) tax = Math.max(0, tax - (dc - 0.4525 * tax));
-  return tax;
-}
-function irSalary(net, B, S, indep){
-  if (S.taxMode === 'fixe') return S.taxA / 100 * net;
-  const imp = net + 0.0285 * B, ab = indep ? 0 : clamp(imp * 0.1, 504, 14555);
-  return irBareme(Math.max(0, imp - ab), S.parts);
-}
-function netPension(gross, compl, S){
-  if (gross <= 0) return {net:0, soc:0, ir:0};
-  let rate, ded;
-  if (S.csgMode === 'plein') { rate = 0.091; ded = 0.059; }
-  else { const rfr = gross * 0.9 / S.parts;
-    if (rfr <= 12817) { rate = 0; ded = 0; } else if (rfr <= 16755) { rate = 0.043; ded = 0.038; } else if (rfr <= 26004) { rate = 0.074; ded = 0.042; } else { rate = 0.091; ded = 0.059; } }
-  const soc = gross * rate + (rate > 0 ? 0.01 * compl : 0);
-  let ir;
-  if (S.taxMode === 'fixe') ir = S.taxR / 100 * (gross - soc);
-  else { const imp = gross - gross * ded, ab = clamp(imp * 0.1, 450, 4439); ir = irBareme(Math.max(0, imp - ab), S.parts); }
-  return {net:gross - soc - ir, soc, ir, rate};
-}
-
-/* =====================================================================
-   7. SIMULATION D'UNE VIE
-   ===================================================================== */
-const MC_N = 400, MC_Y = 64;
-const ZM = (() => { let s = 0x2545F491; const rnd = () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
-  const z = new Float64Array(MC_N * MC_Y); for (let i = 0; i < z.length; i += 2) { const u1 = Math.max(1e-12, rnd()), u2 = rnd(), R = Math.sqrt(-2 * Math.log(u1)); z[i] = R * Math.cos(2 * Math.PI * u2); if (i + 1 < z.length) z[i+1] = R * Math.sin(2 * Math.PI * u2); } return z; })();
-function irr(flows){
-  const npv = r => { let s = 0; for (const f of flows) s += f.v / Math.pow(1 + r, f.t); return s; };
-  let lo = -0.2, hi = 0.3; const flo = npv(lo), fhi = npv(hi);
-  if (!(flo > 0 && fhi < 0)) return flo <= 0 ? -Infinity : Infinity;
-  for (let i = 0; i < 80; i++) { const m = (lo + hi) / 2; if (npv(m) > 0) lo = m; else hi = m; }
-  return (lo + hi) / 2;
-}
-const rendAA = (y, E, S) => y <= Y0 ? interp(AA_REND, y) : 7.126 * (S.indexW ? 1 : E.W(Y0) / E.W(y)) * Math.pow(1 - S.under / 100, y - Y0);
-const rendPts = (r0, y, E, S) => y <= Y0 ? r0 : r0 * (S.indexW ? 1 : E.W(Y0) / E.W(y)) * Math.pow(1 - S.under / 100, y - Y0);
-const idxBase = (y, E, S) => y < 1987 ? E.G(y) : y <= Y0 ? -0.001 : (S.indexW ? E.G(y) : 0) - S.under / 100;
-function revalF(y, L, E, S){ let f = 1; for (let k = y + 1; k <= L; k++) f *= 1 + (k < 1987 ? E.G(k) : k <= Y0 ? 0 : (S.indexW ? E.G(k) : 0)); return f; }
-const agriShare = y => y < 2014 ? 0.65 : y < 2017 ? 0.70 : y < 2022 ? 0.75 : 0.85;
-const agriChg = y => y < 2014 ? 0 : y < 2017 ? 2014 : y < 2022 ? 2017 : 2022;
-
-function simulate(S, E, opt = {}){
-  const kind = REG[S.regime].kind;
-  const b = S.birth, a0 = S.start, aR = Math.max(S.retire, a0 + 1), aD = Math.max(S.death, aR + 1);
-  const N = aR - a0, L = b + aR, yS = b + a0, N2 = S.couple ? S.survive : 0, rev = S.rev / 100;
-  const gapStart = a0 + Math.min(8, Math.max(0, N - S.gaps - 1));
-  const work = [];
-  let uAA = 0, uCN = 0, uRCO = 0, rafp = 0, lastNet = 0, lastBase = 0, lastTib = 0, lastB = 0;
-  const baseVals = [], tibVals = [];
-  for (let a = a0; a < aR; a++) {
-    const y = b + a, i = a - a0, x = (i + 0.5) / N;
-    const gap = S.gaps > 0 && a >= gapStart && a < gapStart + S.gaps;
-    const shape = S.smic ? 1 : 1 + S.slope * 3 * ((1 - (1 - x) ** 2) - 2 / 3);
-    const B = gap ? 0 : (S.smic ? E.smicM(y) * 12 : S.brutRef * E.W(y) * shape);
-    const c = yearCalc(S, B, y, E, i);
-    const ir = c.net > 0 ? irSalary(c.net, B, S, kind === 'cnbf' || kind === 'msa') : 0;
-    uAA += c.uAA; uCN += c.uCN; uRCO += c.uRCO; rafp += c.rafp;
-    if (B > 0) { const rv = revalF(y, L, E, S); baseVals.push(c.base * rv); tibVals.push(c.tib * rv); lastNet = c.net; lastBase = c.base; lastTib = c.tib; lastB = B; }
-    const C = c.retSal + (S.incEmp ? c.retPat : 0);
-    work.push({a, y, gap, B, c, ir, C});
-  }
-  // --- liquidation ---
-  const Q = N * 4, missing = Math.max(0, S.q - Q);
-  const decQ = aR >= S.annul ? 0 : Math.min(missing, Math.max(0, Math.ceil((S.annul - aR) * 4 - 1e-9)), 20);
-  const surQ = (L >= 2004 && aR >= S.legal) ? Math.max(0, Math.min(Q - S.q, Math.floor((aR - S.legal) * 4 + 1e-9))) : 0;
-  const surRate = L >= 2009 ? 0.0125 : L >= 2004 ? 0.0075 : 0;
-  const prorata = Math.min(1, Q / S.q), decF = Math.max(0, 1 - S.dec / 100 * decQ), surF = 1 + surRate * surQ;
-  const pickRef = (vals, last) => { if (S.best <= 0) return last; const v = [...vals].sort((p, q) => q - p), n = Math.min(S.best, v.length); return n ? v.slice(0, n).reduce((t, z) => t + z, 0) / n : 0; };
-  let base0 = 0, compl0 = 0, rafp0 = 0, mico0 = 0, complKind = null;
-  if (kind === 'prive' || kind === 'msa') {
-    base0 = pickRef(baseVals, lastBase) * S.taux / 100 * prorata * decF * surF;
-    if (kind === 'msa' && L < 2026) base0 *= 0.6;
-    if (kind === 'prive') { compl0 = uAA * E.W(L) * rendAA(L, E, S) / 100 * decF; complKind = 'aa'; }
-    else { compl0 = uRCO * E.W(L) * rendPts(6.0, L, E, S) / 100 * decF; complKind = 'rco'; }
-    if (kind === 'prive' && L >= 1983 && decQ === 0) { const mico = 905 * 12 * prorata, cap = 1410 * 12; if (base0 < mico && base0 + compl0 < cap) mico0 = Math.max(0, Math.min(mico - base0, cap - base0 - compl0)); }
-  } else if (kind === 'fp') {
-    base0 = pickRef(tibVals, lastTib) * S.taux / 100 * prorata * decF * surF;
-    rafp0 = rafp * 0.03885;
-  } else {
-    base0 = 19154 * S.taux / 100 * prorata * decF * surF;
-    compl0 = uCN * E.W(L) * rendPts(8.19, L, E, S) / 100 * decF; complKind = 'cn';
-  }
-  const complVS = y => complKind === 'aa' ? rendAA(y, E, S) * E.W(y) : complKind === 'cn' ? rendPts(8.19, y, E, S) * E.W(y) : complKind === 'rco' ? rendPts(6.0, y, E, S) * E.W(y) : 1;
-  const vsL = complVS(L);
-  // --- capitalisation ---
-  const rn = (1 + S.r / 100) * (1 - S.fees / 100) - 1, rd = S.rd / 100, N1 = aD - aR;
-  let K = 0; const Kw = [];
-  for (const w of work) { K = (K + w.C) * (1 + rn); Kw.push(K); }
-  const v = 1 / (1 + rd); let fac = 0;
-  for (let k = 0; k < N1; k++) fac += Math.pow(v, k);
-  for (let k = N1; k < N1 + N2; k++) fac += rev * Math.pow(v, k);
-  const rente = K / fac;
-  // --- retraite ---
-  const ret = []; let fB = 1, fBfl = 1, Kd = K;
-  for (let a = aR; a < aD + N2; a++) {
-    const y = b + a, k = a - aR;
-    if (a > aR) fB *= 1 + idxBase(y, E, S);
-    let compl = compl0 * (complKind ? complVS(y) / vsL : 1);
-    let gross = (base0 + mico0) * fB + compl + rafp0 * (y > Y0 ? Math.pow(1 - S.under / 100, y - Math.max(L, Y0)) : 1);
-    let floor = 0;
-    if (kind === 'msa') {
-      const ref = Math.max(L, agriChg(y));
-      if (y <= Y0) floor = agriShare(y) / 0.85 * 1214.40 * 12 * E.W(Math.min(ref, Y0));
-      else { if (a > aR && y > Math.max(L, Y0)) fBfl *= 1 + idxBase(y, E, S); floor = 1214.40 * 12 * E.W(Math.max(L, Y0)) * fBfl; }
-      floor *= prorata;
-      if (gross < floor) gross = floor;
-    }
-    const surv = a >= aD;
-    const capG = surv ? rente * rev : rente;
-    if (surv) { gross *= rev; compl *= rev; }
-    ret.push({a, y, gross, compl, surv, capG, floorOn: kind === 'msa' && gross <= floor * (surv ? rev : 1) + 1, K:Kd});
-    Kd = Math.max(0, (Kd - capG) * (1 + rd));
-  }
-  // --- indicateurs ---
-  const flowsRep = [], flowsCap = [], flowsNom = [];
-  let paid = 0, recv = 0, paidN = 0, recvN = 0, paidToday = 0, recvToday = 0;
-  for (const w of work) { flowsRep.push({t:w.y - yS, v:-w.C}); flowsCap.push({t:w.y - yS, v:-w.C}); flowsNom.push({t:w.y - yS, v:-w.C * E.P(w.y)}); paid += w.C; paidN += w.C * E.P(w.y); if (w.y < Y0) paidToday += w.C; }
-  let cum = 0, breakeven = null;
-  for (const r of ret) { flowsRep.push({t:r.y - yS, v:r.gross}); flowsCap.push({t:r.y - yS, v:r.capG}); flowsNom.push({t:r.y - yS, v:r.gross * E.P(r.y)}); recv += r.gross; recvN += r.gross * E.P(r.y); if (r.y < Y0) recvToday += r.gross;
-    if (breakeven === null && cum + r.gross >= paid) breakeven = r.a + (paid - cum) / r.gross; cum += r.gross; }
-  const irrRep = irr(flowsRep), irrCap = irr(flowsCap), irrNom = irr(flowsNom);
-  const first = ret[0] || {gross:0, compl:0, capG:0};
-  const np1 = netPension(first.gross, first.compl, S);
-  const tr = lastNet > 0 ? (first.gross - np1.soc) / lastNet : 0;
-  const out = {S, E, kind, b, a0, aR, aD, N2, L, yS, work, ret, Q, decQ, surQ, prorata, decF, surF, base0, compl0, rafp0, mico0,
-    K, Kw, rente, rn, irrRep, irrCap, irrNom, paid, recv, paidN, recvN, paidToday, recvToday, breakeven, lastNet, lastB, tr,
-    floorOn: ret.length && ret[0].floorOn, aToday: Y0 - b};
-  // --- Monte-Carlo sur le capital ---
-  if (opt.mc && work.length) {
-    const mu = Math.log(1 + rn), sig = S.vol / 100, nW = work.length;
-    const cols = Array.from({length:nW}, () => new Float64Array(MC_N)); const KL = new Float64Array(MC_N);
-    for (let p = 0; p < MC_N; p++) { let k = 0; for (let j = 0; j < nW; j++) { k = (k + work[j].C) * Math.exp(mu + sig * ZM[p * MC_Y + Math.min(j, MC_Y - 1)]); cols[j][p] = k; } KL[p] = k; }
-    const pc = (arr, q) => { const s = Float64Array.from(arr).sort(); return s[Math.min(s.length - 1, Math.floor(q * s.length))]; };
-    out.band = cols.map(c => [pc(c, 0.1), pc(c, 0.5), pc(c, 0.9)]);
-    out.KL = [pc(KL, 0.1), pc(KL, 0.5), pc(KL, 0.9)];
-    out.rentePct = out.KL.map(k => k / fac);
-  }
-  return out;
-}
-
-/* =====================================================================
-   8. ÉTAT ET CONSTRUCTION DES PARAMÈTRES
-   ===================================================================== */
-const state = {
-  profile:'median', situation:'pre15', birth:1977, customBirth:1985,
-  net:2000, smic:false, primes:0, slope:0.12, start:21, retire:64, gaps:0,
-  legal:64, q:172, best:25, taux:50, dec:1.25, annul:67, indexW:false, under:0, primesInBase:false, realEmployer:false,
-  death:85, couple:true, survive:6, rev:55,
-  scen:'real', pi:1.8, g:0.7,
-  placement:'equil', r:3.0, fees:0.6, vol:9, rd:1.0, mix:0, incEmp:true,
-  taxMode:'bareme', parts:1, taxA:5, taxR:4, csgMode:'auto',
-  unit:'real', tab:'cycle', owner:true, rent:700, demoRatio:1.7, demoRate:28, demoTarget:48,
-};
-let defaults = {};
-const prof = () => PROFILES.find(p => p.id === state.profile);
-const kindNow = () => REG[prof().regime].kind;
-const RULE_KEYS = ['legal','q','best','taux','dec','annul'];
-
-function applyRules(){ const r = rulesFor(state.birth, prof().regime); for (const k of RULE_KEYS) state[k] = r[k]; }
-function applySituation(sit){
-  state.situation = sit;
-  state.birth = birthForSituation(sit, {start:state.start, regime:prof().regime}, state.customBirth);
-  applyRules();
-  state.retire = defaultRetire(state.start, rulesFor(state.birth, prof().regime));
-}
-function applyProfile(id){
-  state.profile = id; const p = prof();
-  Object.assign(state, {net:p.net, smic:!!p.smic, primes:p.primes || 0, slope:p.slope, start:p.start, gaps:p.gaps || 0, death:p.death, rev:REG[p.regime].rev});
-  applySituation(state.situation);
-  snapshotDefaults();
-}
-function applyScenario(id){
-  const sc = SCEN[id]; state.scen = id; state.pi = sc.pi; state.g = sc.g; state.under = sc.under;
-  const pl = PLACEMENTS.find(x => x.id === state.placement) || PLACEMENTS[3];
-  state.r = +(pl.r + sc.rShift).toFixed(1);
-}
-function snapshotDefaults(){ defaults = JSON.parse(JSON.stringify(state)); }
-function simInput(over = {}){
-  const S = Object.assign({}, state, over);
-  S.regime = (PROFILES.find(p => p.id === S.profile) || prof()).regime;
-  S.brutRef = S.smic ? 0 : brutFromNet(S, S.net, ECON);
-  return S;
-}
-
-// ---------- schéma des champs ----------
-const fmtSlope = s => '×' + nf1.format((1 + s) / (1 - 2 * s)) + ' fin / début';
-const FIELDS = {
-  career:[
-    {key:'net', label:() => (kindNow() === 'cnbf' || kindNow() === 'msa') ? 'Revenu net mensuel moyen' : 'Salaire net mensuel moyen', min:900, max:15000, step:10, numbox:true, fmt:v => eur(v), when:() => !state.smic,
-      hint:'En niveau de salaire 2026, avant impôt sur le revenu. Les années passées suivent la croissance réelle des salaires de chaque époque.'},
-    {key:'smic', type:'check', label:'Payé·e au SMIC toute la carrière (SMIG puis SMIC réels)', when:() => kindNow() === 'prive'},
-    {key:'primes', label:'Part des primes dans la rémunération', min:0, max:50, step:1, fmt:v => pct(v, 0), when:() => kindNow() === 'fp', hint:'Les primes ne comptent pas dans la pension, sauf via la RAFP (régime par points, capitalisé).'},
-    {key:'slope', label:'Progression de carrière', min:0, max:0.35, step:0.01, fmt:fmtSlope, when:() => !state.smic, hint:'Écart entre le premier et le dernier salaire, à salaire moyen identique.'},
-    {key:'start', label:'Âge du premier emploi', min:16, max:30, step:1, fmt:v => v + ' ans'},
-    {key:'retire', label:'Âge de départ à la retraite', min:50, max:72, step:1, fmt:v => v + ' ans'},
-    {key:'gaps', label:'Années sans salaire (chômage indemnisé)', min:0, max:15, step:1, fmt:v => v + ' an' + (v > 1 ? 's' : ''), hint:'Trimestres validés, aucun salaire porté au compte.'},
-  ],
-  rules:[
-    {key:'legal', label:'Âge légal de départ', min:55, max:67, step:0.25, fmt:v => ageTxt(v)},
-    {key:'q', label:'Trimestres requis pour le taux plein', min:120, max:180, step:1, fmt:v => v + ' trim.'},
-    {key:'best', label:'Salaires retenus pour le calcul', min:0, max:43, step:1, when:() => kindNow() !== 'cnbf', fmt:v => v <= 0 ? 'dernier salaire' : v >= 43 ? 'toute la carrière' : v + ' meilleures années'},
-    {key:'taux', label:() => kindNow() === 'fp' ? 'Taux plein (du dernier traitement)' : kindNow() === 'cnbf' ? 'Part du forfait CNBF (19 154 €/an)' : 'Taux plein du régime de base', min:20, max:100, step:1, fmt:v => pct(v, 0)},
-    {key:'dec', label:'Décote par trimestre manquant', min:0, max:3, step:0.125, fmt:v => pct(v, 2)},
-    {key:'annul', label:"Âge d'annulation de la décote", min:60, max:70, step:0.25, fmt:v => ageTxt(v)},
-    {key:'indexW', type:'seg', label:'Revalorisation future des pensions et des points', opts:[[false,'Sur les prix'],[true,'Sur les salaires']], hint:"Depuis 1987, les pensions et les salaires portés au compte suivent les prix. Avant, ils suivaient les salaires."},
-    {key:'under', label:'Sous-indexation future des pensions', min:0, max:1.5, step:0.1, fmt:v => v ? '−' + nf1.format(v) + ' pt/an' : 'aucune'},
-    {key:'realEmployer', type:'seg', label:'Cotisation employeur publique comptée', when:() => kindNow() === 'fp', opts:[[false,'Taux du privé'],[true,'Taux réel']],
-      hint:"Taux réel 2026 : 82,28 % (État), 37,65 % (CNRACL), 37,51 % (SNCF). Ce taux équilibre le régime ; il n'ouvre pas de droits."},
-    {key:'primesInBase', type:'check', label:'Intégrer les primes au calcul de la pension (et aux cotisations)', when:() => kindNow() === 'fp'},
-  ],
-  life:[
-    {key:'death', label:'Âge au décès', min:65, max:100, step:1, fmt:v => v + ' ans', hint:"Insee : 13 ans d'espérance de vie à la naissance séparent les 5 % d'hommes les plus aisés des 5 % les plus modestes."},
-    {key:'couple', type:'check', label:'Un conjoint vous survit et touche une réversion'},
-    {key:'survive', label:'Années de survie du conjoint', min:0, max:25, step:1, fmt:v => v + ' an' + (v > 1 ? 's' : ''), when:() => state.couple},
-    {key:'rev', label:'Taux de réversion', min:0, max:100, step:1, fmt:v => pct(v, 0), when:() => state.couple, hint:'Privé : 54 % pour la base (sous conditions de ressources), 60 % pour Agirc-Arrco. Fonction publique : 50 %.'},
-  ],
-  eco:[
-    {key:'scen', type:'seg', label:'Scénario de projection après 2026', opts:[['pess','Pessimiste'],['real','Réaliste'],['opt','Optimiste']]},
-    {key:'pi', label:'Inflation future', min:0, max:6, step:0.1, fmt:v => pct(v) + '/an'},
-    {key:'g', label:'Croissance réelle future des salaires', min:-1, max:3, step:0.1, fmt:v => sgnPct(v) + '/an', hint:"Elle fait le rendement de la répartition. Avant 2026, inflation, SMIC et salaires sont les séries historiques (Insee)."},
-  ],
-  capi:[
-    {key:'placement', type:'chips', label:'Placement de référence', opts:PLACEMENTS.map(p => [p.id, p.name])},
-    {key:'r', label:'Rendement réel annuel (avant frais)', min:-1, max:8, step:0.1, fmt:v => sgnPct(v)},
-    {key:'fees', label:'Frais de gestion annuels', min:0, max:3, step:0.05, fmt:v => pct(v, 2)},
-    {key:'vol', label:'Volatilité annuelle', min:0, max:25, step:0.5, fmt:v => pct(v), hint:'Dispersion des rendements : sert à la fourchette P10–P90 (400 tirages).'},
-    {key:'rd', label:'Rendement réel pendant la rente', min:0, max:4, step:0.1, fmt:v => pct(v), hint:"Taux technique de l'assureur qui convertit le capital en rente viagère."},
-    {key:'mix', label:"Part de l'effort placée en capitalisation", min:0, max:100, step:5, fmt:v => v ? pct(v, 0) : 'aucune (système actuel)', hint:'Système mixte : le reste finance la répartition.'},
-    {key:'incEmp', type:'check', label:"Compter la part employeur dans l'effort de cotisation"},
-  ],
-  tax:[
-    {key:'taxMode', type:'seg', label:"Impôt sur le revenu", opts:[['bareme','Barème 2026'],['fixe','Taux fixe']]},
-    {key:'parts', label:'Parts fiscales', min:1, max:4, step:0.5, fmt:v => nf1.format(v), when:() => state.taxMode === 'bareme', hint:'Une part par personne : célibataire, ou couple aux revenus proches.'},
-    {key:'taxA', label:"Taux moyen d'impôt pendant la carrière", min:0, max:40, step:0.5, fmt:v => pct(v), when:() => state.taxMode === 'fixe'},
-    {key:'taxR', label:"Taux moyen d'impôt à la retraite", min:0, max:40, step:0.5, fmt:v => pct(v), when:() => state.taxMode === 'fixe'},
-    {key:'csgMode', type:'seg', label:'CSG, CRDS et Casa sur la pension', opts:[['auto','Selon le revenu'],['plein','Taux plein 9,1 %']]},
-  ],
-};
-const GROUPS = [
-  {id:'who', title:'Profil et époque', tag:'both', open:true},
-  {id:'career', title:'Carrière', tag:'both', open:true},
-  {id:'rules', title:'Règles de la répartition', tag:'rep', open:false},
-  {id:'life', title:'Durée de vie et conjoint', tag:'both', open:false},
-  {id:'eco', title:'Économie et projection', tag:'both', open:true},
-  {id:'capi', title:'Capitalisation', tag:'cap', open:false},
-  {id:'tax', title:'Impôts et prélèvements', tag:'both', open:false},
-];
-const TAGTXT = {rep:['var(--rep)','agit sur la répartition'], cap:['var(--cap)','agit sur la capitalisation'], both:['var(--ink-3)','agit sur les deux']};
-
-function buildInputs(){
-  const host = document.getElementById('groups');
-  for (const g of GROUPS) {
-    const d = el('details', {class:'group', id:'grp-' + g.id}, host); if (g.open) d.open = true;
-    const s = el('summary', {}, d);
-    const left = el('div', {class:'sumleft'}, s);
-    el('h3', {text:g.title}, left);
-    const t = el('span', {class:'tag'}, left); const sw = el('i', {class:'sw'}, t); sw.style.setProperty('--c', TAGTXT[g.tag][0]); t.append(TAGTXT[g.tag][1]);
-    el('span', {class:'chev', 'aria-hidden':'true'}, s);
-    const body = el('div', {class:'gbody', id:'gbody-' + g.id}, d);
-    if (g.id === 'who') buildWho(body);
-    if (g.id === 'rules') { const sh = el('div', {class:'subhead', id:'rules-head'}, body); el('span', {id:'rules-label'}, sh); const bt = el('button', {class:'btn small', type:'button', id:'btn-rules'}, sh); bt.textContent = 'Rétablir'; bt.addEventListener('click', () => { applyRules(); syncInputs(); schedule(); }); }
-    for (const f of (FIELDS[g.id] || [])) buildField(body, f);
-  }
-}
-function buildWho(body){
-  const grid = el('div', {class:'profiles', role:'group', 'aria-label':'Profil type'}, body);
-  for (const p of PROFILES) {
-    const bt = el('button', {class:'pbtn', type:'button', id:'prof-' + p.id, 'aria-pressed':'false'}, grid);
-    el('b', {text:p.name}, bt); el('small', {text:REG[p.regime].caisses + ' · ' + (p.smic ? 'SMIC' : eur(p.net) + ' net')}, bt);
-    bt.addEventListener('click', () => { applyProfile(p.id); syncInputs(); schedule(); });
-  }
-  el('p', {class:'pdesc', id:'prof-desc'}, body);
-  const lab = el('div', {class:'ftop'}, body); el('label', {text:'Où en est cette personne aujourd’hui ?'}, lab);
-  const sits = el('div', {class:'sits', role:'group', 'aria-label':'Situation'}, body);
-  for (const s of SITUATIONS) {
-    const bt = el('button', {class:'sbtn', type:'button', id:'sit-' + s.id, 'aria-pressed':'false'}, sits);
-    el('b', {text:s.name}, bt); el('small', {id:'sit-y-' + s.id}, bt);
-    bt.addEventListener('click', () => { applySituation(s.id); syncInputs(); schedule(); });
-  }
-  const f = el('div', {class:'field'}, body);
-  const top = el('div', {class:'ftop'}, f); el('label', {for:'in-birth', text:'Année de naissance'}, top); el('output', {id:'out-birth'}, top);
-  const r = el('input', {type:'range', id:'in-birth', min:1930, max:2006, step:1}, f);
-  r.addEventListener('input', () => { state.customBirth = +r.value; state.situation = 'custom'; state.birth = +r.value; applyRules(); state.retire = defaultRetire(state.start, rulesFor(state.birth, prof().regime)); syncInputs(); schedule(); });
-}
-function buildField(body, f){
-  const wrap = el('div', {class:'field', id:'fld-' + f.key}, body);
-  const lbl = typeof f.label === 'function' ? f.label() : f.label;
-  if (f.type === 'check') {
-    const l = el('label', {class:'check'}, wrap); const c = el('input', {type:'checkbox', id:'in-' + f.key}, l); el('span', {id:'lbl-' + f.key, text:lbl}, l);
-    c.addEventListener('change', () => { state[f.key] = c.checked; onChange(f.key); });
-  } else if (f.type === 'seg' || f.type === 'chips') {
-    const top = el('div', {class:'ftop'}, wrap); el('label', {id:'lbl-' + f.key, text:lbl}, top); el('span', {class:'val', id:'mod-' + f.key}, top);
-    const seg = el('div', {class:f.type === 'seg' ? 'seg' : 'chips', role:'group', 'aria-label':lbl}, wrap);
-    f.opts.forEach(([val, txt], i) => {
-      const bt = el('button', {type:'button', class:f.type === 'chips' ? 'chip' : '', id:`in-${f.key}-${i}`, 'aria-pressed':'false'}, seg); bt.textContent = txt;
-      bt.addEventListener('click', () => {
-        if (f.key === 'scen') applyScenario(val);
-        else if (f.key === 'placement') { const pl = PLACEMENTS.find(p => p.id === val); state.placement = val; state.r = +(pl.r + SCEN[state.scen].rShift).toFixed(1); state.fees = pl.fees; state.vol = pl.vol; }
-        else state[f.key] = val;
-        onChange(f.key); syncInputs();
-      });
-    });
-  } else {
-    const top = el('div', {class:'ftop'}, wrap); el('label', {for:'in-' + f.key, id:'lbl-' + f.key, text:lbl}, top);
-    if (f.numbox) { const nb = el('input', {type:'number', class:'numbox', id:'nb-' + f.key, min:f.min, max:f.max, step:f.step, 'aria-label':lbl + ' (saisie)'}, top);
-      nb.addEventListener('change', () => { const v = clamp(+nb.value || f.min, f.min, f.max); state[f.key] = v; onChange(f.key); syncInputs(); }); }
-    else el('output', {id:'out-' + f.key, for:'in-' + f.key}, top);
-    const r = el('input', {type:'range', id:'in-' + f.key, min:f.min, max:f.max, step:f.step}, wrap);
-    r.addEventListener('input', () => { state[f.key] = +r.value; onChange(f.key); paintRange(r); syncOutput(f); });
-  }
-  if (f.hint) el('p', {class:'hint', text:f.hint}, wrap);
-}
-function onChange(key){
-  if (key === 'start' && state.situation === 'career10') { state.birth = birthForSituation('career10', {start:state.start, regime:prof().regime}, state.customBirth); applyRules(); }
-  if (key === 'smic' && state.smic) state.slope = 0;
-  if (key === 'pi' || key === 'g') state.scenCustom = true;
-  if (['couple','taxMode','smic','scen','placement','realEmployer','primesInBase','start'].includes(key)) syncInputs();
-  else markMods();
-  schedule();
-}
-function paintRange(r){ const p = (r.value - r.min) / (r.max - r.min) * 100; r.style.setProperty('--p', p + '%'); }
-function syncOutput(f){ const o = document.getElementById('out-' + f.key); if (o && f.fmt) o.textContent = f.fmt(state[f.key]); const nb = document.getElementById('nb-' + f.key); if (nb && document.activeElement !== nb) nb.value = Math.round(state[f.key]); }
-function markMods(){
-  for (const g in FIELDS) for (const f of FIELDS[g]) {
-    const l = document.getElementById('lbl-' + f.key); if (!l) continue;
-    const changed = defaults[f.key] !== undefined && JSON.stringify(defaults[f.key]) !== JSON.stringify(state[f.key]) && !['scen','placement'].includes(f.key);
-    let m = l.querySelector('.mod'); if (changed && !m) { m = el('i', {class:'mod', title:'Modifié par rapport au profil'}); l.appendChild(m); } else if (!changed && m) m.remove();
-  }
-  const r = rulesFor(state.birth, prof().regime);
-  const custom = RULE_KEYS.some(k => Math.abs(r[k] - state[k]) > 1e-6);
-  document.getElementById('rules-label').textContent = custom ? `Règles modifiées (génération ${state.birth})` : `Règles de la génération ${state.birth}`;
-  document.getElementById('btn-rules').hidden = !custom;
-}
-function syncInputs(){
-  for (const p of PROFILES) document.getElementById('prof-' + p.id).setAttribute('aria-pressed', p.id === state.profile);
-  document.getElementById('prof-desc').textContent = prof().desc;
-  for (const s of SITUATIONS) {
-    document.getElementById('sit-' + s.id).setAttribute('aria-pressed', s.id === state.situation);
-    const b = birthForSituation(s.id, {start:state.start, regime:prof().regime}, state.customBirth);
-    document.getElementById('sit-y-' + s.id).textContent = 'né·e en ' + (s.id === state.situation ? state.birth : b);
-  }
-  const rb = document.getElementById('in-birth'); rb.value = state.birth; paintRange(rb); document.getElementById('out-birth').textContent = state.birth + ' · ' + (Y0 - state.birth) + ' ans en 2026';
-  for (const g in FIELDS) for (const f of FIELDS[g]) {
-    const wrap = document.getElementById('fld-' + f.key); if (!wrap) continue;
-    wrap.hidden = f.when ? !f.when() : false;
-    const lbl = document.getElementById('lbl-' + f.key); if (lbl) { const t = typeof f.label === 'function' ? f.label() : f.label; if (lbl.firstChild && lbl.firstChild.nodeType === 3) lbl.firstChild.nodeValue = t; else lbl.prepend(t); }
-    if (f.type === 'check') document.getElementById('in-' + f.key).checked = !!state[f.key];
-    else if (f.type === 'seg' || f.type === 'chips') f.opts.forEach(([val], i) => document.getElementById(`in-${f.key}-${i}`).setAttribute('aria-pressed', state[f.key] === val));
-    else { const r = document.getElementById('in-' + f.key); r.value = state[f.key]; paintRange(r); syncOutput(f); }
-  }
-  const sc = SCEN[state.scen], scm = document.getElementById('mod-scen');
-  scm.textContent = (Math.abs(sc.pi - state.pi) > 1e-9 || Math.abs(sc.g - state.g) > 1e-9 || Math.abs(sc.under - state.under) > 1e-9) ? 'ajusté' : '';
-  markMods();
-}
-
-/* =====================================================================
-   9. RENDU DES RÉSULTATS
-   ===================================================================== */
-let ECON = buildEcon(SCEN.real), SIM = null, SIMS3 = null;
-let raf = 0;
-function schedule(){ if (raf) return; raf = requestAnimationFrame(() => { raf = 0; update(); }); }
-function econFor(scId){ const sc = SCEN[scId]; return buildEcon({pi:sc.pi, g:sc.g}); }
-function update(){
-  ECON = buildEcon({pi:state.pi, g:state.g});
-  const S = simInput();
-  SIM = simulate(S, ECON, {mc:true});
-  // fourchette de scénarios (passé identique, futur différent)
-  SIMS3 = {};
-  for (const id of ['pess','opt']) { const sc = SCEN[id]; const E2 = buildEcon({pi:sc.pi, g:sc.g}); const pl = PLACEMENTS.find(p => p.id === state.placement) || PLACEMENTS[3];
-    const S2 = simInput({pi:sc.pi, g:sc.g, under:sc.under, r:+(pl.r + sc.rShift).toFixed(1)}); S2.brutRef = S.brutRef; SIMS3[id] = simulate(S2, E2, {}); }
-  renderContext(); renderKPIs(); renderNotes(); renderView();
-}
-
-function mixNet(r, S){
-  const x = S.mix / 100, gross = r.gross * (1 - x) + r.capG * x, compl = r.compl * (1 - x);
-  const n = netPension(gross, compl, S);
-  return {gross, net:n.net, tax:n.soc + n.ir, repNet:gross ? n.net * r.gross * (1 - x) / gross : 0, capNet:gross ? n.net * r.capG * x / gross : 0};
-}
-function renderContext(){
-  const s = SIM, p = prof(), sit = SITUATIONS.find(x => x.id === state.situation);
-  document.getElementById('ctx-title').textContent = `${p.name}, ${sit.id === 'custom' ? 'né·e en ' + s.b : sit.name.toLowerCase()}`;
-  const today = s.aToday;
-  const phase = today < s.a0 ? `pas encore en activité en 2026 (${today} ans)` : today < s.aR ? `${today} ans en 2026, en activité` : today < s.aD ? `${today} ans en 2026, à la retraite` : `décédé·e avant 2026 selon l'hypothèse`;
-  document.getElementById('ctx-line').textContent = `${REG[p.regime].name} · né·e en ${s.b} · 1er emploi en ${s.yS} · départ en ${s.L} à ${s.aR} ans · ${phase}`;
-}
-function kpi(host, {c, label, value, unit, sub}){
-  const k = el('div', {class:'kpi'}, host);
-  const l = el('div', {class:'kpi-l'}, k); const sw = el('i', {class:'sw'}, l); sw.style.setProperty('--c', c); l.append(label);
-  const v = el('div', {class:'kpi-v'}, k); v.append(value); if (unit) el('span', {class:'u', text:unit}, v);
-  if (sub) { const sb = el('div', {class:'kpi-s'}, k); sb.innerHTML = sub; }
-  return k;
-}
-const irrTxt = v => v === -Infinity ? '< −20 %' : v === Infinity ? '> 30 %' : sgnPct(v * 100);
-function renderKPIs(){
-  const s = SIM, S = s.S, host = document.getElementById('kpis'); host.innerHTML = '';
-  const r0 = s.ret[0] || {gross:0, compl:0, capG:0};
-  const m = mixNet(r0, S), capOnly = netPension(r0.capG, 0, S), repOnly = netPension(r0.gross, r0.compl, S);
-  const future = s.L > Y0;
-  const rng = id => { const t = SIMS3[id]; const r = t.ret[0]; return r ? mixNet(r, t.S).net / 12 : 0; };
-  kpi(host, {c:'var(--rep)', label:S.mix ? `Pension nette, système mixte` : 'Pension nette (répartition)', value:eur(m.net / 12), unit:'/mois',
-    sub:(S.mix ? `dont ${eur(m.repNet / 12)} de répartition et ${eur(m.capNet / 12)} de rente · ` : '') + `Taux de remplacement <b>${pct(s.tr * 100, 0)}</b> du dernier net` + (future ? `<br>Pessimiste ${eur(rng('pess'))} · optimiste ${eur(rng('opt'))}` : '')});
-  const d = repOnly.net ? capOnly.net / repOnly.net - 1 : 0;
-  kpi(host, {c:'var(--cap)', label:'Si tout était capitalisé', value:eur(capOnly.net / 12), unit:'/mois',
-    sub:`<span class="pill ${d >= 0 ? 'info' : 'info'}">${sgnPct(d * 100, 0)} vs répartition</span>` + (s.rentePct ? ` P10–P90 : ${eur(netPension(s.rentePct[0], 0, S).net / 12)} – ${eur(netPension(s.rentePct[2], 0, S).net / 12)}` : '')});
-  kpi(host, {c:'var(--rep)', label:'Rendement réel de vos cotisations', value:irrTxt(s.irrRep), unit:'/an',
-    sub:`Soit ${irrTxt(s.irrNom)} en nominal. Capitalisation, même effort : <b>${irrTxt(s.irrCap)}</b>`});
-  kpi(host, {c:'var(--rep)', label:'Pour 1 € cotisé, vous recevez', value:nf2.format(s.paid ? s.recv / s.paid : 0) + NB + '€', unit:'constants',
-    sub:`${nf2.format(s.paidN ? s.recvN / s.paidN : 0)} € en euros courants (sans tenir compte de l'inflation)`});
-  kpi(host, {c:'var(--ink-3)', label:'Total cotisé → total reçu', value:`${eurK(s.paid)} → ${eurK(s.recv)}`, unit:'',
-    sub:`€ constants 2026${S.couple && s.N2 ? ', réversion comprise' : ''}. En € courants : ${eurK(s.paidN)} → ${eurK(s.recvN)}`});
-  kpi(host, {c:'var(--rep)', label:'Mise récupérée à', value:s.breakeven ? ageTxt(Math.floor(s.breakeven * 12) / 12).replace(/ \d+ mois/, '') : 'jamais', unit:'',
-    sub:s.breakeven ? `Décès supposé à ${s.aD} ans` + (s.N2 ? `, puis ${s.N2} ans de réversion` : '') : `<span class="pill bad">Non récupérée</span> en euros constants avant le décès supposé à ${s.aD} ans`});
-  kpi(host, {c:'var(--cap)', label:'Capital constitué au départ', value:eurK(s.K), unit:'',
-    sub:s.KL ? `P10–P90 : ${eurK(s.KL[0])} – ${eurK(s.KL[2])}. Rendement net de frais ${sgnPct(s.rn * 100)}` : ''});
-  const qPill = s.decQ ? `<span class="pill warn">Décote −${pct((1 - s.decF) * 100, 0)}</span>` : s.surQ ? `<span class="pill good">Surcote +${pct((s.surF - 1) * 100, 1)}</span>` : `<span class="pill good">Taux plein</span>`;
-  kpi(host, {c:'var(--ink-3)', label:'Trimestres validés', value:`${s.Q} / ${S.q}`, unit:'',
-    sub:`${qPill} Départ à ${s.aR} ans, âge légal ${ageTxt(S.legal)}`});
-}
-const ICON = {
-  info:'<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="6" style="fill:none;stroke:var(--ink-3);stroke-width:1.4"/><rect x="6.3" y="6" width="1.4" height="4.2" style="fill:var(--ink-3)"/><rect x="6.3" y="3.6" width="1.4" height="1.4" style="fill:var(--ink-3)"/></svg>',
-  warn:'<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1.5 13 12.5H1Z" style="fill:var(--warn)"/><rect x="6.35" y="5" width="1.3" height="4" style="fill:var(--sheet)"/><rect x="6.35" y="10" width="1.3" height="1.3" style="fill:var(--sheet)"/></svg>',
-  bad:'<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="6" style="fill:var(--bad)"/><rect x="4" y="6.3" width="6" height="1.4" style="fill:var(--sheet)"/></svg>',
-};
-function renderNotes(){
-  const s = SIM, S = s.S, host = document.getElementById('notes'); host.innerHTML = '';
-  const add = (sev, txt) => { const li = el('li', {class:sev}, host); li.innerHTML = ICON[sev]; const sp = el('span', {}, li); sp.textContent = txt; };
-  if (s.aR < S.legal) add('warn', `Départ à ${s.aR} ans, avant l'âge légal (${ageTxt(S.legal)}) : possible seulement en carrière longue ou en catégorie active.`);
-  if (s.decQ) add('warn', `Décote de ${s.decQ} trimestre${s.decQ > 1 ? 's' : ''} : la pension de base est réduite de ${pct((1 - s.decF) * 100, 1)} à vie.`);
-  if (s.kind === 'prive' && s.lastB > PASS0 * ECON.W(s.L - 1)) add('info', `Une partie du salaire dépasse le plafond de la Sécurité sociale : au-delà, seule la complémentaire Agirc-Arrco ouvre des droits.`);
-  if (S.smic) add('info', `Au SMIC, les cotisations patronales sont en grande partie exonérées depuis les années 1990 ; l'État compense les caisses par des impôts affectés. Le simulateur compte les cotisations au taux légal.`);
-  if (s.mico0 > 0) add('info', `Minimum contributif appliqué : la pension de base est portée à environ 905 € par mois pour une carrière complète.`);
-  if (s.kind === 'fp' && !S.realEmployer) add('info', `Cotisation employeur comptée au taux du privé. En 2026 l'employeur public verse en réalité ${S.regime === 'fpe' ? '82,28 %' : S.regime === 'cnracl' ? '37,65 %' : '37,51 %'} du traitement pour équilibrer le régime.`);
-  if (s.kind === 'fp' && S.realEmployer) add('info', `Taux employeur réel : il finance le déséquilibre démographique du régime et n'ouvre aucun droit. Il fait baisser le rendement apparent.`);
-  if (S.regime === 'sncf') add('warn', `Régime fermé aux embauches depuis 2020. Il reçoit environ 3,2 Md€ par an de subvention d'équilibre pour 2,0 Md€ de cotisations (COR).`);
-  if (s.kind === 'msa' && s.floorOn) add('info', `Pension portée au minimum agricole (85 % du SMIC net depuis la loi Chassaigne de 2021, 1 214 € brut par mois en 2026), financé par la solidarité nationale.`);
-  if (s.kind === 'cnbf') add('info', `Retraite de base forfaitaire : 19 154 € par an pour une carrière complète, quel que soit le revenu. La CNBF verse aussi des compensations aux autres régimes.`);
-  if (s.yS < 1967) add('info', `Avant octobre 1967, la cotisation vieillesse était fondue dans les « assurances sociales » : sa part est estimée.`);
-  if (s.L <= Y0) add('info', `Carrière et départ passés : inflation, SMIC, salaires et taux de cotisation réels ; règles de calcul de la génération ${s.b}.`);
-}
-
-// ---------------- views ----------------
-const VIEWS = {cycle:renderCycle, rend:renderRend, gen:renderGen, ctx:renderCtx, cost:renderCost, demo:renderDemo, prof:renderProf, table:renderTable, meth:renderMeth};
-function renderView(){ const f = VIEWS[state.tab]; if (f && SIM) f(); }
-function legend(host, items){ host.innerHTML = ''; for (const it of items) { const s = el('span', {}, host); const sw = el('i', {class:'sw' + (it.line ? ' line' : '')}, s); sw.style.setProperty('--c', it.c); if (it.op) sw.style.opacity = it.op; s.append(it.t); } }
-function tipBox(host){ let t = host.querySelector('.tip'); if (!t) { t = el('div', {class:'tip', hidden:''}, host); } return t; }
-function placeTip(host, tip, px, py){
-  const W = host.clientWidth; tip.hidden = false; const tw = tip.offsetWidth, th = tip.offsetHeight;
-  let x = px + 14; if (x + tw > W) x = px - tw - 14; if (x < 0) x = 0;
-  tip.style.left = x + 'px'; tip.style.top = clamp(py - th / 2, 0, Math.max(0, host.clientHeight - th)) + 'px';
-}
-function tipRows(tip, head, rows){
-  tip.innerHTML = ''; el('div', {class:'tip-h', text:head}, tip);
-  for (const r of rows) { if (r.sep) { el('div', {class:'tip-sep'}, tip); continue; } const d = el('div', {class:'tip-r'}, tip); const k = el('i', {class:'k' + (r.box ? ' box' : '')}, d); k.style.setProperty('--c', r.c); if (r.op) k.style.opacity = r.op; el('span', {class:'v', text:r.v}, d); el('span', {class:'n', text:r.n}, d); }
-}
-const U = () => state.unit === 'nom';
-const conv = (v, y) => U() ? v * ECON.P(y) : v;
-
-// ---- 9.1 Cycle de vie : flux mensuels et stock ----
-let hoverAge = null; const cycleCharts = [];
-function cycleData(){
-  const s = SIM, S = s.S, x = S.mix / 100, rows = [];
-  for (const w of s.work) {
-    const c = w.c, capPart = w.C * x, sal = c.retSal, pat = c.retPat;
-    const repSal = sal - x * sal, repPat = pat - (S.incEmp ? x * pat : 0);
-    rows.push({a:w.a, y:w.y, ph:'work', gap:w.gap, L:{net:(c.net - w.ir) / 12, pr:0, pc:0, tax:(w.ir + c.othSal + c.othPat) / 12, cs:repSal / 12, cp:repPat / 12, cc:capPart / 12}, B:w.B / 12, net:c.net / 12});
-  }
-  for (const r of s.ret) {
-    const m = mixNet(r, S), cap100 = netPension(r.capG, 0, S).net / 12, rep100 = netPension(r.gross, r.compl, S).net / 12;
-    rows.push({a:r.a, y:r.y, ph:r.surv ? 'surv' : 'ret', L:{net:0, pr:m.repNet / 12, pc:m.capNet / 12, tax:m.tax / 12, cs:0, cp:0, cc:0}, cap100, rep100, gross:m.gross / 12});
-  }
-  return rows;
-}
-const LAYERS = [
-  {k:'net', n:'Revenu net disponible (après impôt)', c:'var(--fill-net)'},
-  {k:'pr', n:'Pension de répartition, nette', c:'var(--rep)'},
-  {k:'pc', n:'Rente de capitalisation, nette', c:'var(--cap)'},
-  {k:'tax', n:'Impôt et autres prélèvements', c:'var(--fill-tax)'},
-  {k:'cs', n:'Cotisations retraite salarié', c:'var(--rep)'},
-  {k:'cp', n:'Cotisations retraite employeur', c:'var(--rep-tint)'},
-  {k:'cc', n:'Cotisations placées (capitalisation)', c:'var(--cap)'},
-];
-function renderCycle(){
-  const s = SIM, S = s.S, rows = cycleData();
-  const r0 = s.ret[0], lastW = s.work.filter(w => !w.gap).slice(-1)[0];
-  const lastDisp = lastW ? (lastW.c.net - lastW.ir) / 12 : 0;
-  const m0 = r0 ? mixNet(r0, S).net / 12 : 0, cap0 = r0 ? netPension(r0.capG, 0, S).net / 12 : 0;
-  const take = document.getElementById('flows-take');
-  take.innerHTML = `À ${s.aR} ans (${s.L}), le revenu disponible passe de <b>${eur(lastDisp)}</b> à <b>${eur(m0)}</b> par mois. Les mêmes cotisations placées à ${sgnPct(s.rn * 100)} réel net de frais donneraient <b>${eur(cap0)}</b>. Les cotisations retraite (en bleu) représentent ${pct(lastW ? (lastW.c.retSal + lastW.c.retPat) / (lastW.B + lastW.c.retPat + lastW.c.othPat) * 100 : 0, 0)} du coût total du travail en fin de carrière.`;
-  const leg = [{c:'var(--fill-net)', t:'Revenu net disponible'}, {c:'var(--fill-tax)', t:'Impôt et autres prélèvements'}, {c:'var(--rep)', t:'Cotisations retraite salarié, puis pension de répartition nette'}, {c:'var(--rep-tint)', t:'Cotisations retraite employeur'}];
-  if (S.mix) leg.push({c:'var(--cap)', t:'Part capitalisée : cotisations, puis rente'});
-  leg.push({c:'var(--cap)', t:'Rente nette si 100 % capitalisé', line:true});
-  if (S.mix) leg.push({c:'var(--rep)', t:'Pension nette si 100 % répartition', line:true});
-  legend(document.getElementById('flows-legend'), leg);
-  const hostF = document.getElementById('plot-flows'), hostS = document.getElementById('plot-stock');
-  cycleCharts.length = 0;
-  cycleCharts.push(drawFlows(hostF, rows), drawStock(hostS));
-  // stock text
-  const st = document.getElementById('stock-take');
-  st.innerHTML = s.breakeven ? `En euros constants, les pensions reçues rattrapent les cotisations versées à <b>${Math.floor(s.breakeven)} ans</b>. Placé, le même effort aurait formé un capital de <b>${eurK(s.K)}</b> au départ (une chance sur dix sous ${eurK(s.KL ? s.KL[0] : s.K)}), converti ensuite en rente viagère.` : `En euros constants, les pensions reçues ne rattrapent pas les cotisations versées avant le décès supposé. Placé, le même effort aurait formé <b>${eurK(s.K)}</b> au départ.`;
-  legend(document.getElementById('stock-legend'), [{c:'var(--cap)', t:'Capital si cotisations placées (médiane)', line:true}, {c:'var(--cap-tint)', t:'Fourchette P10–P90'}, {c:'var(--ink)', t:'Cotisations versées, cumul', line:true}, {c:'var(--rep)', t:'Pensions reçues, cumul', line:true}]);
-}
-function axisAges(svg, x, a0, a1, H, m, b){
-  const g = sv('g', {class:'ax'}, svg); const W = x(a1) - x(a0); const step = W / (a1 - a0) * 5 >= 34 ? 5 : 10;
-  for (let a = Math.ceil(a0 / step) * step; a <= a1; a += step) { const px = x(a);
-    sv('line', {x1:px, x2:px, y1:H - m.b, y2:H - m.b + 4, stroke:'var(--rule)'}, g);
-    const t = sv('text', {x:px, y:H - m.b + 15, 'text-anchor':'middle'}, g); t.textContent = a;
-    const t2 = sv('text', {x:px, y:H - m.b + 27, 'text-anchor':'middle', class:'yr'}, g); t2.textContent = b + a; }
-  const t = sv('text', {x:m.l - 12, y:H - m.b + 15, 'text-anchor':'end'}, g); t.textContent = 'âge'; const t2 = sv('text', {x:m.l - 12, y:H - m.b + 27, 'text-anchor':'end', class:'yr'}, g); t2.textContent = 'année';
-}
-function unitLabel(svg, m, txt){ const t = sv('text', {x:m.l - 6, y:m.t - 8, 'text-anchor':'end', class:'lbl-s'}, svg); t.textContent = txt; }
-function axisY(svg, y, sc, m, W, fmt){
-  const g = sv('g', {class:'ax'}, svg);
-  for (const v of sc.t) { const py = y(v); sv('line', {x1:m.l, x2:W - m.r, y1:py, y2:py, stroke:v === 0 ? 'var(--ink-3)' : 'var(--grid)', 'stroke-width':1}, g); const t = sv('text', {x:m.l - 6, y:py + 3.5, 'text-anchor':'end'}, g); t.textContent = fmt(v); }
-}
-function markers(svg, x, m, H, s){
-  const items = [{a:s.aR, t:`Départ ${s.aR} ans`}, {a:s.aD, t:`Décès ${s.aD} ans`}];
-  if (s.aToday > s.a0 - 3 && s.aToday < s.aD + s.N2) items.push({a:s.aToday, t:'2026', today:true});
-  const g = sv('g', {}, svg);
-  const W = +svg.getAttribute('width');
-  for (const it of items) { const px = x(it.a);
-    sv('line', {x1:px, x2:px, y1:m.t - 4, y2:H - m.b, stroke:it.today ? 'var(--ink)' : 'var(--ink-3)', 'stroke-width':it.today ? 1.5 : 1}, g);
-    const left = it.today || px > W - 90;
-    const t = sv('text', {x:left ? px - 4 : px + 4, y:m.t - 8, 'text-anchor':left ? 'end' : 'start', class:it.today ? 'lbl' : 'lbl-s'}, g); t.textContent = it.today ? 'Aujourd’hui' : it.t; }
-}
-function projBand(svg, x, m, H, W, s, a1){
-  if (s.aToday >= a1) return; const xs = x(Math.max(s.a0, s.aToday));
-  sv('rect', {x:xs, y:m.t, width:Math.max(0, W - m.r - xs), height:H - m.b - m.t, fill:'var(--proj)'}, svg);
-  if (W - m.r - xs > 170) { const t = sv('text', {x:xs + 6, y:m.t + 13, class:'lbl-s'}, svg); t.textContent = `projection · scénario ${SCEN[state.scen].name.toLowerCase()} →`; }
-}
-function drawFlows(host, rows){
-  host.querySelectorAll('svg').forEach(n => n.remove());
-  const W = host.clientWidth, H = host.clientHeight; if (W < 60 || H < 60) return null;
-  const s = SIM, m = {l:58, r:12, t:22, b:36};
-  const a0 = rows[0].a, a1 = rows[rows.length - 1].a + 1;
-  const x = lin(a0, a1, m.l, W - m.r);
-  let ymax = 0;
-  const tot = rows.map(r => { const t = LAYERS.reduce((sum, l) => sum + conv(r.L[l.k], r.y), 0); ymax = Math.max(ymax, t, conv(r.cap100 || 0, r.y), conv(r.rep100 || 0, r.y)); return t; });
-  const sc = niceScale(0, ymax, Math.max(3, Math.floor((H - m.t - m.b) / 46)));
-  const y = lin(0, sc.hi, H - m.b, m.t);
-  const svg = sv('svg', {width:W, height:H, viewBox:`0 0 ${W} ${H}`, role:'img', 'aria-label':'Flux mensuels sur la vie'}, host);
-  projBand(svg, x, m, H, W, s, a1);
-  axisY(svg, y, sc, m, W, v => v >= 10000 ? nf0.format(v / 1000) + ' k' : nf0.format(v));
-  // couches empilées, par séquences contiguës
-  const base = rows.map(() => 0);
-  for (const l of LAYERS) {
-    let run = [];
-    const flush = () => { if (!run.length) return; let d = '';
-      run.forEach((i, j) => { const r = rows[i], t = base[i] + conv(r.L[l.k], r.y); d += (j ? 'L' : 'M') + x(r.a) + ',' + y(t) + 'L' + x(r.a + 1) + ',' + y(t); });
-      for (let j = run.length - 1; j >= 0; j--) { const i = run[j], r = rows[i]; d += 'L' + x(r.a + 1) + ',' + y(base[i]) + 'L' + x(r.a) + ',' + y(base[i]); }
-      const p = sv('path', {d:d + 'Z', fill:l.c, stroke:'var(--sheet)', 'stroke-width':1.5, 'stroke-linejoin':'round'}, svg);
-      if (l.k === 'pr' && rows[run[0]].ph === 'surv') p.style.opacity = 0.6;
-      run = []; };
-    rows.forEach((r, i) => { const v = r.L[l.k]; const brk = run.length && (rows[run[run.length - 1]].ph === 'surv') !== (r.ph === 'surv');
-      if (v > 0.01 && !brk) run.push(i); else { flush(); if (v > 0.01) run.push(i); } });
-    flush();
-    rows.forEach((r, i) => base[i] += conv(r.L[l.k], r.y));
-  }
-  // lignes de comparaison
-  const line = (key, color) => { let d = '', on = false; rows.forEach(r => { const v = r[key]; if (v == null) { on = false; return; } const yy = y(conv(v, r.y)); d += (on ? 'L' : 'M') + x(r.a) + ',' + yy + 'L' + x(r.a + 1) + ',' + yy; on = true; });
-    if (d) sv('path', {d, fill:'none', stroke:color, 'stroke-width':2, 'stroke-linejoin':'round', 'stroke-linecap':'round'}, svg); };
-  line('cap100', 'var(--cap)'); if (s.S.mix) line('rep100', 'var(--rep)');
-  // réversion
-  const sv0 = rows.find(r => r.ph === 'surv');
-  if (sv0) { const xs = x(sv0.a), xe = x(a1); if (xe - xs > 50) { const t = sv('text', {x:(xs + xe) / 2, y:y(tot[rows.indexOf(sv0)]) - 6, 'text-anchor':'middle', class:'lbl-s'}, svg); t.textContent = 'réversion'; } }
-  markers(svg, x, m, H, s);
-  axisAges(svg, x, a0, a1, H, m, s.b);
-  unitLabel(svg, m, U() ? '€/mois cour.' : '€/mois');
-  // survol
-  const hl = sv('rect', {x:0, y:m.t, width:0, height:H - m.t - m.b, fill:'var(--ink)'}, svg); hl.style.opacity = 0; hl.style.pointerEvents = 'none';
-  const tip = tipBox(host);
-  const ov = sv('rect', {x:m.l, y:m.t, width:W - m.l - m.r, height:H - m.t - m.b, fill:'transparent'}, svg);
-  const show = a => {
-    const i = rows.findIndex(r => r.a === a); if (i < 0) { hl.style.opacity = 0; tip.hidden = true; return; }
-    const r = rows[i]; hl.setAttribute('x', x(r.a)); hl.setAttribute('width', Math.max(1, x(r.a + 1) - x(r.a))); hl.style.opacity = 0.07;
-    const items = [];
-    const f = v => eur(conv(v, r.y));
-    if (r.ph === 'work') {
-      items.push({c:'var(--rep)', box:1, v:f(r.L.cs + r.L.cp + r.L.cc), n:'cotisations retraite (sal. + empl.)'});
-      if (r.L.cc) items.push({c:'var(--cap)', box:1, v:f(r.L.cc), n:'dont placées'});
-      items.push({c:'var(--fill-tax)', box:1, v:f(r.L.tax), n:'impôt et autres prélèvements'});
-      items.push({c:'var(--fill-net)', box:1, v:f(r.L.net), n:'revenu disponible'});
-      items.push({sep:1}); items.push({c:'var(--ink-3)', v:f(r.B), n:'salaire brut'}); items.push({c:'var(--ink-3)', v:f(r.net), n:'salaire net avant impôt'});
-      if (r.gap) items.push({c:'var(--warn)', v:'—', n:'année sans salaire'});
-    } else {
-      items.push({c:'var(--rep)', box:1, op:r.ph === 'surv' ? 0.6 : 1, v:f(r.L.pr), n:r.ph === 'surv' ? 'réversion nette (conjoint)' : 'pension de répartition nette'});
-      if (r.L.pc) items.push({c:'var(--cap)', box:1, v:f(r.L.pc), n:'rente capitalisée nette'});
-      items.push({c:'var(--fill-tax)', box:1, v:f(r.L.tax), n:'CSG, CRDS, Casa et impôt'});
-      items.push({sep:1}); items.push({c:'var(--cap)', v:f(r.cap100), n:'si 100 % capitalisé'});
-      if (s.S.mix) items.push({c:'var(--rep)', v:f(r.rep100), n:'si 100 % répartition'});
-    }
-    tipRows(tip, `${r.a} ans · ${r.y} · ${r.ph === 'work' ? (r.y < Y0 ? 'activité, réalisé' : 'activité, projeté') : r.ph === 'ret' ? 'retraite' : 'réversion'} · €/mois${U() ? ' courants' : ' constants'}`, items);
-    placeTip(host, tip, x(r.a + 0.5), (m.t + H - m.b) / 2);
-  };
-  const hide = () => { hl.style.opacity = 0; tip.hidden = true; };
-  bindHover(host, ov, x, a0, a1, show, hide);
-  return {show, hide};
-}
-function bindHover(host, ov, x, a0, a1, show, hide){
-  ov.addEventListener('pointermove', e => { const rect = host.getBoundingClientRect(); const a = Math.floor(x.inv(e.clientX - rect.left)); hoverAge = clamp(a, a0, a1 - 1); cycleCharts.forEach(c => c && c.show(hoverAge)); });
-  ov.addEventListener('pointerleave', () => { hoverAge = null; cycleCharts.forEach(c => c && c.hide()); });
-  host.onkeydown = e => { if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return; e.preventDefault(); hoverAge = clamp((hoverAge ?? a0) + (e.key === 'ArrowRight' ? 1 : -1), a0, a1 - 1); cycleCharts.forEach(c => c && c.show(hoverAge)); };
-  host.onblur = () => { cycleCharts.forEach(c => c && c.hide()); };
-}
-function drawStock(host){
-  host.querySelectorAll('svg').forEach(n => n.remove());
-  const W = host.clientWidth, H = host.clientHeight; if (W < 60 || H < 60) return null;
-  const s = SIM, m = {l:58, r:12, t:22, b:36};
-  const a0 = s.a0, a1 = s.aD + s.N2;
-  const x = lin(a0, a1, m.l, W - m.r);
-  // séries aux fins d'année
-  const pts = []; let cp = 0, cr = 0;
-  s.work.forEach((w, j) => { cp += conv(w.C, w.y); pts.push({a:w.a + 1, y:w.y, cp, cr, K:conv(s.Kw[j], w.y), lo:s.band ? conv(s.band[j][0], w.y) : null, hi:s.band ? conv(s.band[j][2], w.y) : null}); });
-  const kl = s.KL || [s.K, s.K, s.K];
-  s.ret.forEach(r => { cr += conv(r.gross, r.y); const ratio = s.K ? r.K / s.K : 0; const Kn = Math.max(0, (r.K - r.capG) * (1 + s.S.rd / 100));
-    const rat2 = s.K ? Kn / s.K : 0; pts.push({a:r.a + 1, y:r.y, cp, cr, K:conv(Kn, r.y), lo:conv(kl[0] * rat2, r.y), hi:conv(kl[2] * rat2, r.y)}); });
-  const ymaxCore = Math.max(...pts.map(p => Math.max(p.cp, p.cr, p.K)));
-  const ymax = Math.max(ymaxCore, Math.min(Math.max(...pts.map(p => p.hi || 0)), ymaxCore * 1.6));
-  const sc = niceScale(0, ymax, Math.max(3, Math.floor((H - m.t - m.b) / 44)));
-  const y = lin(0, sc.hi, H - m.b, m.t);
-  const svg = sv('svg', {width:W, height:H, viewBox:`0 0 ${W} ${H}`, role:'img', 'aria-label':'Cumuls et capital'}, host);
-  const cid = 'clip-stock'; const defs = sv('defs', {}, svg); const cl = sv('clipPath', {id:cid}, defs); sv('rect', {x:m.l, y:m.t, width:W - m.l - m.r, height:H - m.t - m.b}, cl);
-  projBand(svg, x, m, H, W, s, a1);
-  axisY(svg, y, sc, m, W, v => v >= 1e6 ? nf1.format(v / 1e6) + ' M' : v >= 1000 ? nf0.format(v / 1000) + ' k' : nf0.format(v));
-  const P0 = {a:a0, cp:0, cr:0, K:0, lo:0, hi:0}; const all = [P0, ...pts];
-  if (s.band) { let d = 'M' + all.map(p => x(p.a) + ',' + y(p.hi)).join('L'); d += 'L' + all.slice().reverse().map(p => x(p.a) + ',' + y(p.lo)).join('L') + 'Z';
-    const band = sv('path', {d, fill:'var(--cap-tint)', 'clip-path':`url(#${cid})`}, svg); band.style.opacity = 0.75; }
-  const ln = (k, c, w = 2) => sv('path', {d:'M' + all.map(p => x(p.a) + ',' + y(p[k])).join('L'), fill:'none', stroke:c, 'stroke-width':w, 'stroke-linejoin':'round', 'clip-path':`url(#${cid})`}, svg);
-  const kA = sv('path', {d:'M' + all.map(p => x(p.a) + ',' + y(p.K)).join('L') + `L${x(a1)},${y(0)}L${x(a0)},${y(0)}Z`, fill:'var(--cap)'}, svg); kA.style.opacity = 0.1;
-  ln('K', 'var(--cap)'); ln('cp', 'var(--ink)'); ln('cr', 'var(--rep)');
-  markers(svg, x, m, H, s);
-  // point de récupération
-  if (s.breakeven && !U()) { const bx = x(s.breakeven + 1), by = y(cp); sv('circle', {cx:bx, cy:by, r:5, fill:'var(--rep)', stroke:'var(--sheet)', 'stroke-width':2}, svg);
-    const t = sv('text', {x:bx + 8, y:by + 14, class:'lbl'}, svg); t.textContent = `mise récupérée à ${Math.floor(s.breakeven)} ans`; if (bx + 150 > W) { t.setAttribute('x', bx - 8); t.setAttribute('text-anchor', 'end'); } }
-  axisAges(svg, x, a0, a1, H, m, s.b);
-  unitLabel(svg, m, U() ? '€ cour.' : '€');
-  const hl = sv('line', {x1:0, x2:0, y1:m.t, y2:H - m.b, stroke:'var(--ink-3)'}, svg); hl.style.opacity = 0;
-  const tip = tipBox(host);
-  const ov = sv('rect', {x:m.l, y:m.t, width:W - m.l - m.r, height:H - m.t - m.b, fill:'transparent'}, svg);
-  const show = a => { const p = pts.find(q => q.a === a + 1); if (!p) return; const px = x(p.a); hl.setAttribute('x1', px); hl.setAttribute('x2', px); hl.style.opacity = 1;
-    tipRows(tip, `fin de l'année ${p.y} · ${a} ans · ${U() ? '€ courants cumulés' : '€ constants'}`, [
-      {c:'var(--cap)', v:eurK(p.K), n:'capital médian si placé'}, ...(p.lo != null ? [{c:'var(--cap-tint)', box:1, v:`${eurK(p.lo)} – ${eurK(p.hi)}`, n:'P10–P90'}] : []),
-      {c:'var(--ink)', v:eurK(p.cp), n:'cotisations versées, cumul'}, {c:'var(--rep)', v:eurK(p.cr), n:'pensions reçues, cumul'}]);
-    placeTip(host, tip, px, (m.t + H - m.b) / 2); };
-  const hide = () => { hl.style.opacity = 0; tip.hidden = true; };
-  bindHover(host, ov, x, a0, a1, show, hide);
-  return {show, hide};
-}
-
-// ---- 9.2 Rendement ----
-function renderRend(){
-  const s = SIM, S = s.S;
-  const span = Math.max(1, (s.b + s.aD) - s.yS), gAvg = Math.pow(ECON.W(s.b + s.aD) / ECON.W(s.yS), 1 / span) - 1;
-  const items = [
-    {l:'Répartition : vos cotisations', sub:`taux de rendement interne, réversion comprise`, v:s.irrRep * 100, c:'var(--rep)'},
-    {l:'Capitalisation : le même effort', sub:`placé à ${sgnPct(s.rn * 100)} net de frais, rente à ${pct(S.rd)}`, v:s.irrCap * 100, c:'var(--cap)'},
-    {l:'Croissance réelle des salaires', sub:`moyenne ${s.yS}–${s.b + s.aD}, la référence de la répartition`, v:gAvg * 100, c:'var(--ink-3)'},
-    {sep:'Placements de référence, rendement réel net de frais (ordres de grandeur long terme)'},
-    ...PLACEMENTS.map(p => ({l:p.name, sub:p.note, v:((1 + p.r / 100) * (1 - p.fees / 100) - 1) * 100, c:'var(--fill-tax)', id:p.id})),
-  ];
-  const vals = items.filter(i => !i.sep).map(i => isFinite(i.v) ? i.v : 0);
-  const lo = Math.min(-1, ...vals), hi = Math.max(5.5, ...vals);
-  const host = document.getElementById('rend-bars'); host.innerHTML = '';
-  const xp = v => (v - lo) / (hi - lo) * 100;
-  for (const it of items) {
-    if (it.sep) { el('div', {class:'sep', text:it.sep}, host); continue; }
-    const l = el('div', {class:'bl'}, host); l.append(it.l); if (it.id) { const b = el('button', {class:'use', type:'button', text:'utiliser'}, l); b.addEventListener('click', () => { const pl = PLACEMENTS.find(p => p.id === it.id); state.placement = pl.id; state.r = +(pl.r + SCEN[state.scen].rShift).toFixed(1); state.fees = pl.fees; state.vol = pl.vol; syncInputs(); schedule(); }); }
-    el('small', {text:it.sub}, l);
-    const t = el('div', {class:'bt'}, host); const z = el('i', {class:'z'}, t); z.style.left = xp(0) + '%';
-    const v = isFinite(it.v) ? it.v : (it.v > 0 ? hi : lo);
-    const b = el('i', {class:'b'}, t); b.style.setProperty('--c', it.c); b.style.left = Math.min(xp(0), xp(v)) + '%'; b.style.width = Math.abs(xp(v) - xp(0)) + '%';
-    b.style.borderRadius = v >= 0 ? '0 4px 4px 0' : '4px 0 0 4px';
-    el('div', {class:'bv', text:isFinite(it.v) ? sgnPct(it.v) : irrTxt(it.v / 100)}, host);
-  }
-  const better = s.irrCap > s.irrRep;
-  document.getElementById('rend-take').innerHTML = `Vos cotisations à la répartition rapportent l'équivalent d'un placement à <b>${irrTxt(s.irrRep)} par an</b> au-dessus de l'inflation, soit ${irrTxt(s.irrNom)} en euros courants. ${better ? `Placées dans un « ${(PLACEMENTS.find(p => p.id === state.placement) || {}).name} » sans accident de marché, elles auraient rapporté davantage.` : `C'est mieux que le placement choisi, net de frais.`}`;
-  document.getElementById('rend-aaron').innerHTML = `<h3>La règle d'Aaron (1966)</h3>
-    <p>La répartition rapporte à long terme <b>la croissance de la masse salariale</b> : hausse des salaires réels plus hausse du nombre de cotisants. La capitalisation rapporte <b>le rendement du capital</b>, moins les frais.</p>
-    <p>Sur votre période, les salaires réels ont crû ou croîtront de <b>${sgnPct(gAvg * 100)} par an</b> en moyenne. Les générations qui ont cotisé pendant les Trente Glorieuses (salaires +4 à 5 % par an, taux de cotisation bas, puis pensions payées par des taux élevés) ont obtenu des rendements que les suivantes ne retrouveront pas. L'onglet Générations le montre année de naissance par année de naissance.</p>
-    <p>Quand le rendement du capital dépasse durablement la croissance, la capitalisation est plus rentable en moyenne, mais elle porte un risque individuel (P10–P90) et un coût de transition.</p>`;
-}
-
-// ---- 9.3 Générations ----
-let genCache = {key:'', data:null};
-function stateKeyFor(extra){ const k = {...state}; delete k.tab; delete k.unit; delete k.situation; delete k.birth; delete k.customBirth; delete k.owner; delete k.rent; return JSON.stringify(k) + (extra || ''); }
-function simForBirth(b, over = {}){
-  const r = rulesFor(b, prof().regime);
-  const S = simInput(Object.assign({birth:b, legal:r.legal, q:r.q, best:r.best, taux:r.taux, dec:r.dec, annul:r.annul, retire:defaultRetire(state.start, r)}, over));
-  return simulate(S, ECON, {});
-}
-function genSweep(){
-  const key = stateKeyFor(); if (genCache.key === key) return genCache.data;
-  const xs = [], rep = [], cap = [], tr = [];
-  for (let b = 1930; b <= 2006; b++) { const s = simForBirth(b); xs.push(b); rep.push(isFinite(s.irrRep) ? s.irrRep * 100 : null); cap.push(isFinite(s.irrCap) ? s.irrCap * 100 : null); tr.push(s.tr * 100); }
-  genCache = {key, data:{xs, rep, cap, tr}}; return genCache.data;
-}
-function renderGen(){
-  const d = genSweep(), s = SIM, p = prof();
-  const cards = document.getElementById('gen-cards'); cards.innerHTML = '';
-  const sitB = ['retired15','pre15','career10'].map(id => ({id, b:birthForSituation(id, {start:state.start, regime:p.regime}, state.customBirth)}));
-  for (const it of sitB) {
-    const t = simForBirth(it.b); const r0 = t.ret[0];
-    const bt = el('button', {class:'gcard', type:'button', 'aria-pressed':String(state.situation === it.id)}, cards);
-    el('b', {text:`${SITUATIONS.find(x => x.id === it.id).name} · né·e en ${it.b}`}, bt);
-    const dl = el('dl', {}, bt);
-    const row = (k, v) => { el('dt', {text:k}, dl); el('dd', {text:v}, dl); };
-    row('Carrière', `${t.yS}–${t.L}`); row('Pension nette', eur((r0 ? mixNet(r0, t.S).net : 0) / 12) + '/mois'); row('Taux de remplacement', pct(t.tr * 100, 0));
-    row('Rendement réel', irrTxt(t.irrRep)); row('Pour 1 € cotisé', nf2.format(t.paid ? t.recv / t.paid : 0) + ' €');
-    bt.addEventListener('click', () => { applySituation(it.id); syncInputs(); schedule(); });
-  }
-  const marks = sitB.filter(it => Math.abs(it.b - s.b) > 3).map(it => ({x:it.b, label:it.id === 'retired15' ? 'retraité·e' : it.id === 'pre15' ? '−15 ans' : '10 ans'}));
-  marks.push({x:s.b, label:'vous', strong:true});
-  lineChart(document.getElementById('plot-gen1'), {xs:d.xs, series:[{name:'Répartition', c:'var(--rep)', vals:d.rep}, {name:'Capitalisation (même effort)', c:'var(--cap)', vals:d.cap}], yFmt:v => nf1.format(v) + ' %', tipFmt:v => sgnPct(v), xLabel:'année de naissance', marks, zero:true, projFrom:Y0 - 65});
-  legend(document.getElementById('gen-legend1'), [{c:'var(--rep)', t:'Répartition', line:true}, {c:'var(--cap)', t:'Capitalisation, même effort', line:true}]);
-  lineChart(document.getElementById('plot-gen2'), {xs:d.xs, series:[{name:'Taux de remplacement net', c:'var(--rep)', vals:d.tr}], yFmt:v => nf0.format(v) + ' %', tipFmt:v => pct(v, 0), xLabel:'année de naissance', marks, projFrom:Y0 - 65});
-  legend(document.getElementById('gen-legend2'), []);
-  const iMax = d.rep.reduce((bi, v, i) => v != null && v > (d.rep[bi] ?? -99) ? i : bi, 0);
-  const i50 = d.xs.indexOf(1950), i2000 = d.xs.indexOf(2000);
-  document.getElementById('gen-take1').innerHTML = `Pour ce profil, le rendement réel culmine pour les personnes nées vers <b>${d.xs[iMax]}</b> (${sgnPct(d.rep[iMax])}). Né·e en 1950 : ${d.rep[i50] != null ? sgnPct(d.rep[i50]) : '—'} ; né·e en 2000 : ${d.rep[i2000] != null ? sgnPct(d.rep[i2000]) : '—'}. Les générations à droite de la zone grisée partent après 2026 : leur rendement dépend du scénario.`;
-  document.getElementById('gen-take2').innerHTML = `Pension nette de la première année rapportée au dernier salaire net. Chaque génération applique ses propres règles (âge, trimestres, 10 puis 25 meilleures années, décote) et part à l'âge du taux plein.`;
-  renderParents();
-}
-function renderParents(){
-  const s = SIM, gens = [{t:'Vous', b:s.b}, {t:'Vos parents', b:s.b - 30}, {t:'Vos grands-parents', b:s.b - 60}].filter(g => g.b >= 1920 && g.b + 30 >= 1950);
-  const tbl = document.getElementById('par-table'); tbl.innerHTML = '';
-  const th = el('thead', {}, tbl), trh = el('tr', {}, th); el('th', {text:'À 30 ans, puis à la retraite'}, trh); gens.forEach(g => el('th', {text:`${g.t} (né·e en ${g.b})`}, trh));
-  const tb = el('tbody', {}, tbl);
-  const sims = gens.map(g => g.b >= 1930 ? simForBirth(g.b) : null);
-  const row = (label, f) => { const tr = el('tr', {}, tb); el('td', {text:label}, tr); gens.forEach((g, i) => el('td', {text:f(g.b + 30, g, sims[i])}, tr)); };
-  const avgInfl = y => { let s2 = 0, n = 0; for (let k = y; k < y + 10; k++) { s2 += ECON.PI(k) * 100; n++; } return s2 / n; };
-  row('Année de leurs 30 ans', y => String(y));
-  row('SMIC brut mensuel (€ 2026)', y => eur(ECON.smicM(y)));
-  row('Salaire net moyen (€ 2026)', y => eur(NETMOY_2026 * ECON.WN(y)));
-  row('Cotisation retraite salarié + employeur', y => pct(totalT1(y), 1));
-  row('Inflation l’année des 30 ans', y => pct(ECON.PI(y) * 100));
-  row('Taux d’emprunt immobilier', y => MORTGAGE[y] != null ? pct(MORTGAGE[y]) : '—');
-  row('Taux réel du crédit sur 10 ans', y => MORTGAGE[y] != null ? sgnPct(MORTGAGE[y] - avgInfl(y)) : '—');
-  row('Prix du logement / revenu (Friggit)', y => y >= 1965 && y <= Y0 ? nf2.format(interp(FRIGGIT, y)) : '—');
-  row('Livret A, rendement réel', y => LIVRETA[y] != null ? sgnPct(LIVRETA[y] - ECON.PI(y) * 100) : '—');
-  row('Cotisants par retraité', y => nf1.format(y <= Y0 ? interp(RATIO_DEMO, y) : interp([[Y0, 1.7], [2070, SCEN[state.scen].demo2070]], y)));
-  row('Âge de départ (taux plein)', (y, g, t) => t ? `${t.aR} ans, en ${t.L}` : '—');
-  row('Pension nette, 1re année', (y, g, t) => t && t.ret[0] ? eur(mixNet(t.ret[0], t.S).net / 12) + '/mois' : '—');
-  row('Rendement réel de la répartition', (y, g, t) => t ? irrTxt(t.irrRep) : '—');
-  row('Pour 1 € cotisé, reçu', (y, g, t) => t && t.paid ? nf2.format(t.recv / t.paid) + ' €' : '—');
-  document.getElementById('par-title').textContent = `Au même âge, vous et vos aînés (profil ${prof().name.toLowerCase()})`;
-}
-
-// ---- générique : graphique en lignes ----
-function lineChart(host, cfg){
-  host.querySelectorAll('svg').forEach(n => n.remove());
-  const W = host.clientWidth, H = host.clientHeight; if (W < 60 || H < 60) return;
-  const m = {l:cfg.ml || 46, r:cfg.mr || 14, t:cfg.mt || 18, b:cfg.mb || 30};
-  const xs = cfg.xs, x = lin(xs[0], xs[xs.length - 1], m.l, W - m.r);
-  const all = cfg.series.flatMap(s => s.vals.filter(v => v != null && isFinite(v)));
-  let lo = cfg.yMin != null ? cfg.yMin : Math.min(...all), hi = cfg.yMax != null ? cfg.yMax : Math.max(...all);
-  if (cfg.zero) { lo = Math.min(lo, 0); hi = Math.max(hi, 0); }
-  if (cfg.fromZero) lo = Math.min(0, lo);
-  const sc = niceScale(lo, hi, Math.max(2, Math.floor((H - m.t - m.b) / 40)));
-  const y = lin(sc.lo, sc.hi, H - m.b, m.t);
-  const svg = sv('svg', {width:W, height:H, viewBox:`0 0 ${W} ${H}`, role:'img', 'aria-label':cfg.aria || 'Graphique'}, host);
-  if (cfg.bands) for (const b of cfg.bands) { const x0 = x(clamp(b.x0, xs[0], xs[xs.length - 1])), x1 = x(clamp(b.x1, xs[0], xs[xs.length - 1])); if (x1 > x0) { const r = sv('rect', {x:x0, y:m.t, width:x1 - x0, height:H - m.t - m.b, fill:b.c}, svg); r.style.opacity = b.op || 1; if (b.label && x1 - x0 > 46) { const t = sv('text', {x:x0 + 4, y:m.t + 11, class:'lbl-s'}, svg); t.textContent = b.label; } } }
-  if (cfg.projFrom != null && cfg.projFrom < xs[xs.length - 1]) { const xp = x(Math.max(xs[0], cfg.projFrom)); sv('rect', {x:xp, y:m.t, width:W - m.r - xp, height:H - m.t - m.b, fill:'var(--proj)'}, svg); }
-  const g = sv('g', {class:'ax'}, svg);
-  for (const v of sc.t) { const py = y(v); sv('line', {x1:m.l, x2:W - m.r, y1:py, y2:py, stroke:v === 0 && cfg.zero ? 'var(--ink-3)' : 'var(--grid)'}, g); const t = sv('text', {x:m.l - 5, y:py + 3.5, 'text-anchor':'end'}, g); t.textContent = cfg.yFmt(v); }
-  const span = xs[xs.length - 1] - xs[0], stp = niceStep(span, Math.max(2, Math.floor((W - m.l - m.r) / 56)));
-  for (let v = Math.ceil(xs[0] / stp) * stp; v <= xs[xs.length - 1]; v += stp) { const t = sv('text', {x:x(v), y:H - m.b + 15, 'text-anchor':'middle'}, g); t.textContent = v; sv('line', {x1:x(v), x2:x(v), y1:H - m.b, y2:H - m.b + 4, stroke:'var(--rule)'}, g); }
-  if (cfg.marks) for (const mk of cfg.marks) { if (mk.x < xs[0] || mk.x > xs[xs.length - 1]) continue; const px = x(mk.x); sv('line', {x1:px, x2:px, y1:m.t, y2:H - m.b, stroke:mk.strong ? 'var(--ink)' : 'var(--ink-3)', 'stroke-width':mk.strong ? 1.5 : 1}, svg); const t = sv('text', {x:px + 3, y:m.t - 5, class:mk.strong ? 'lbl' : 'lbl-s'}, svg); t.textContent = mk.label; }
-  for (const se of cfg.series) {
-    let d = '', on = false, d2 = '', on2 = false;
-    se.vals.forEach((v, i) => { if (v == null || !isFinite(v)) { on = on2 = false; return; } const px = x(xs[i]), py = y(v);
-      if (se.projFrom != null && xs[i] > se.projFrom) { if (!on2) { const j = i - 1; if (j >= 0 && se.vals[j] != null) d2 += 'M' + x(xs[j]) + ',' + y(se.vals[j]); else d2 += 'M' + px + ',' + py; } d2 += 'L' + px + ',' + py; on2 = true; }
-      else { d += (on ? 'L' : 'M') + px + ',' + py; on = true; } });
-    if (se.area) { const pa = sv('path', {d:d + `L${x(xs[se.vals.length - 1])},${y(sc.lo)}L${x(xs[0])},${y(sc.lo)}Z`, fill:se.c}, svg); pa.style.opacity = 0.1; }
-    sv('path', {d, fill:'none', stroke:se.c, 'stroke-width':2, 'stroke-linejoin':'round', 'stroke-linecap':'round'}, svg);
-    if (d2) { const p2 = sv('path', {d:d2, fill:'none', stroke:se.c, 'stroke-width':2, 'stroke-linejoin':'round'}, svg); p2.style.opacity = 0.45; }
-    if (cfg.endLabels) { let i = se.vals.length - 1; while (i > 0 && se.vals[i] == null) i--; const t = sv('text', {x:x(xs[i]) + 4, y:y(se.vals[i]) + 3.5, class:'lbl-s'}, svg); t.textContent = se.name; }
-  }
-  const cross = sv('line', {x1:0, x2:0, y1:m.t, y2:H - m.b, stroke:'var(--ink-3)'}, svg); cross.style.opacity = 0;
-  const dots = cfg.series.map(se => { const c = sv('circle', {r:4, fill:se.c, stroke:'var(--sheet)', 'stroke-width':2}, svg); c.style.opacity = 0; return c; });
-  const tip = tipBox(host);
-  const ov = sv('rect', {x:m.l, y:m.t, width:W - m.l - m.r, height:H - m.t - m.b, fill:'transparent'}, svg);
-  let cur = null;
-  const show = i => { cur = i; const px = x(xs[i]); cross.setAttribute('x1', px); cross.setAttribute('x2', px); cross.style.opacity = 1;
-    cfg.series.forEach((se, j) => { const v = se.vals[i]; if (v == null || !isFinite(v)) { dots[j].style.opacity = 0; return; } dots[j].setAttribute('cx', px); dots[j].setAttribute('cy', y(v)); dots[j].style.opacity = 1; });
-    tipRows(tip, (cfg.tipHead ? cfg.tipHead(xs[i]) : String(xs[i])), cfg.series.map(se => ({c:se.c, v:se.vals[i] == null ? '—' : (cfg.tipFmt || cfg.yFmt)(se.vals[i]), n:se.name})));
-    placeTip(host, tip, px, (m.t + H - m.b) / 2); };
-  const hide = () => { cross.style.opacity = 0; dots.forEach(d => d.style.opacity = 0); tip.hidden = true; };
-  const near = px => { const v = x.inv(px); let bi = 0; xs.forEach((q, i) => { if (Math.abs(q - v) < Math.abs(xs[bi] - v)) bi = i; }); return bi; };
-  ov.addEventListener('pointermove', e => { const r = host.getBoundingClientRect(); show(near(e.clientX - r.left)); });
-  ov.addEventListener('pointerleave', hide);
-  host.onkeydown = e => { if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return; e.preventDefault(); show(clamp((cur ?? 0) + (e.key === 'ArrowRight' ? 1 : -1), 0, xs.length - 1)); };
-  host.onblur = hide;
-}
-
-// ---- 9.4 Contexte économique ----
-function renderCtx(){
-  const s = SIM, sc = SCEN[state.scen];
-  const xs = []; for (let y = 1950; y <= 2070; y++) xs.push(y);
-  const bands = [{x0:s.yS, x1:s.L, c:'var(--rep)', op:0.08, label:'votre carrière'}, {x0:s.L, x1:s.b + s.aD, c:'var(--ink-3)', op:0.1, label:'votre retraite'}];
-  const proj = Y0;
-  document.getElementById('ctx-take').innerHTML = `Séries réelles de 1950 à 2026, projection ensuite selon le scénario <b>${sc.name.toLowerCase()}</b> (trait plus clair). La bande bleue couvre votre carrière (${s.yS}–${s.L}), la bande grise votre retraite. Survolez un graphique pour lire les valeurs.`;
-  const host = document.getElementById('minis'); host.innerHTML = '';
-  const mini = (title, take, series, opt = {}) => {
-    const c = el('div', {class:'card mini'}, host); el('h3', {text:title}, c); if (take) el('p', {class:'take', text:take}, c);
-    if (series.length > 1) legend(el('div', {class:'legend'}, c), series.map(se => ({c:se.c, t:se.name, line:true})));
-    const p = el('div', {class:'plot', tabindex:'0'}, c);
-    lineChart(p, Object.assign({xs, series:series.map(se => Object.assign({projFrom:proj}, se)), bands, ml:44, mt:14, mb:24}, opt));
-  };
-  const val = (f, from = 1950, to = 2070) => xs.map(y => y < from || y > to ? null : f(y));
-  mini('Inflation annuelle', 'Prix à la consommation, Insee. Choc pétrolier en 1974 et 1980, retour en 2022–2023.', [{name:'inflation', c:'var(--ink)', vals:val(y => ECON.PI(y) * 100)}], {yFmt:v => nf0.format(v) + ' %', tipFmt:v => pct(v), zero:true});
-  mini('SMIC et salaire net moyen, en euros constants 2026', `Le SMIG brut de 1950 (78 anciens francs de l’heure à Paris) valait environ ${eur(ECON.smicM(1950))} d’aujourd’hui par mois, pour 40 heures par semaine.`, [{name:'SMIC net (≈ 79 % du brut)', c:'var(--teal)', vals:val(y => ECON.smicM(y) * 0.79)}, {name:'salaire net moyen', c:'var(--ink)', vals:val(y => NETMOY_2026 * ECON.WN(y))}], {yFmt:v => nf0.format(v), tipFmt:v => eur(v), fromZero:true});
-  mini('Taux de cotisation retraite du privé', 'Salarié + employeur, sous le plafond, base + complémentaire. Il a presque triplé depuis 1950.', [{name:'total', c:'var(--rep)', vals:val(y => totalT1(Math.min(y, Y0)), 1950, 2070)}, {name:'dont salarié', c:'var(--ink-3)', vals:val(y => { const r = privRates(Math.min(y, Y0)); return r.sp + r.sd + 0.4 * (r.c1 + r.c1n); })}], {yFmt:v => nf0.format(v) + ' %', tipFmt:v => pct(v), fromZero:true});
-  mini('Taux des crédits immobiliers, nominal et réel', 'Réel : taux moins l’inflation des 10 années suivantes. Dans les années 1970, l’inflation effaçait la dette.', [{name:'nominal', c:'var(--ink)', vals:val(y => MORTGAGE[y] ?? null, 1965, Y0)}, {name:'réel', c:'var(--teal)', vals:val(y => { if (MORTGAGE[y] == null) return null; let a = 0; for (let k = y; k < y + 10; k++) a += ECON.PI(k) * 100; return MORTGAGE[y] - a / 10; }, 1965, Y0)}], {yFmt:v => nf0.format(v) + ' %', tipFmt:v => pct(v), zero:true});
-  mini('Prix des logements rapporté au revenu des ménages', 'Indice Friggit, 1965–2000 = 1 : environ 2,5 années de revenu pour un logement, plus de 4 depuis 2007.', [{name:'prix / revenu', c:'var(--ink)', vals:val(y => interp(FRIGGIT, y), 1965, Y0)}], {yFmt:v => nf1.format(v), tipFmt:v => nf2.format(v) + ' (≈ ' + nf1.format(v * 2.5) + ' ans de revenu)'});
-  mini('Livret A, rendement nominal et réel', 'Négatif en réel pendant presque toute la période 1974–1985.', [{name:'nominal', c:'var(--ink)', vals:val(y => LIVRETA[y] ?? null, 1950, Y0)}, {name:'réel', c:'var(--teal)', vals:val(y => LIVRETA[y] != null ? LIVRETA[y] - ECON.PI(y) * 100 : null, 1950, Y0)}], {yFmt:v => nf0.format(v) + ' %', tipFmt:v => pct(v), zero:true});
-  mini('Cotisants par retraité', 'Tous régimes, ordres de grandeur COR. Projection selon le scénario.', [{name:'cotisants par retraité', c:'var(--rep)', vals:val(y => y <= Y0 ? interp(RATIO_DEMO, y) : interp([[Y0, 1.7], [2070, sc.demo2070]], y))}], {yFmt:v => nf1.format(v), tipFmt:v => nf1.format(v), fromZero:true});
-  mini('Espérance de vie à 60 ans', 'Moyenne femmes et hommes, Insee. Les années de retraite ont augmenté d’environ 8 ans depuis 1950.', [{name:'années', c:'var(--ink)', vals:val(y => interp(LE60, y))}], {yFmt:v => nf0.format(v), tipFmt:v => nf1.format(v) + ' ans'});
-  mini('Niveau de vie des retraités, en % de celui de toute la population', 'COR : 100,2 % en 2023, 90,3 % en 2070 dans le scénario de référence.', [{name:'niveau de vie relatif', c:'var(--rep)', vals:val(y => y <= Y0 ? interp(NIVVIE, y) : interp([[Y0, 99.5], [2070, sc.niv2070]], y), 1970)}], {yFmt:v => nf0.format(v) + ' %', tipFmt:v => pct(v, 1)});
-}
-
-// ---- 9.5 Coût de la vie ----
-function renderCost(){
-  const s = SIM, S = s.S, rs = s.ret.filter(r => !r.surv);
-  if (!rs.length) return;
-  const g0 = rs[0].gross, xs = rs.map(r => r.y);
-  const real = rs.map(r => r.gross / g0 * 100), nom = rs.map(r => r.gross * ECON.P(r.y) / (g0 * ECON.P(rs[0].y)) * 100), rel = rs.map(r => (r.gross / ECON.W(r.y)) / (g0 / ECON.W(rs[0].y)) * 100);
-  lineChart(document.getElementById('plot-cost'), {xs, series:[{name:'en euros courants', c:'var(--ink-3)', vals:nom}, {name:'en euros constants (pouvoir d’achat)', c:'var(--rep)', vals:real}, {name:'rapportée au salaire moyen des actifs', c:'var(--teal)', vals:rel}], yFmt:v => nf0.format(v), tipFmt:v => nf0.format(v), tipHead:y => `${y} · ${y - s.b} ans · indice 100 au départ`, projFrom:Y0, endLabels:false});
-  legend(document.getElementById('cost-legend'), [{c:'var(--ink-3)', t:'en euros courants', line:true}, {c:'var(--rep)', t:'en euros constants', line:true}, {c:'var(--teal)', t:'rapportée au salaire moyen', line:true}]);
-  const last = rs.length - 1;
-  document.getElementById('cost-take').innerHTML = `Indice 100 la première année. Après ${last} ans de retraite, la pension vaut <b>${nf0.format(real[last])}</b> en pouvoir d'achat et <b>${nf0.format(rel[last])}</b> par rapport aux salaires des actifs : indexée sur les prix, elle décroche du niveau de vie des actifs quand les salaires progressent.`;
-  const f = document.getElementById('cost-facts'); f.innerHTML = '';
-  const fact = (v, l) => { const d = el('div', {class:'fact'}, f); el('span', {class:'fv', text:v}, d); el('span', {class:'fl', text:l}, d); };
-  const pm = ECON.P(s.L) / ECON.P(s.yS);
-  fact('×' + nf1.format(pm), `Les prix entre votre premier salaire (${s.yS}) et votre départ (${s.L}).`);
-  fact(eur(1000 / ECON.P(s.yS)), `Ce que valent, en euros de 2026, 1 000 € gagnés en ${s.yS}.`);
-  fact(eur(1000 * ECON.P(s.b + s.aD)), `Prix en ${s.b + s.aD} de ce qui coûte 1 000 € en 2026 (scénario ${SCEN[state.scen].name.toLowerCase()}).`);
-  const sm0 = ECON.smicM(s.yS), sm1 = ECON.smicM(Math.min(s.L, Y0 + 40));
-  fact('×' + nf1.format(ECON.smicM(Y0) / ECON.smicM(1950)), 'Le pouvoir d’achat du salaire minimum entre 1950 et 2026.');
-  fact(eur(sm0), `SMIC brut mensuel de ${s.yS}, en euros de 2026.`);
-  fact(nf1.format(interp(FRIGGIT, clamp(s.yS + 10, 1965, Y0)) * 2.5) + ' ans', `De revenu d’un ménage pour un logement moyen en ${clamp(s.yS + 10, 1965, Y0)} (indice Friggit).`);
-  // budget
-  const net = mixNet(s.ret[0], S).net / 12;
-  const items = [
-    {n:state.owner ? 'Logement (taxe foncière, charges, entretien)' : 'Loyer et charges', v:state.owner ? 180 : state.rent + 60, c:'var(--ink)'},
-    {n:'Alimentation', v:420, c:'var(--rep)'}, {n:'Énergie et eau', v:170, c:'var(--teal)'}, {n:'Santé (mutuelle, reste à charge)', v:150, c:'var(--cap)', dark:true},
-    {n:'Transport', v:140, c:'var(--ink-3)'}, {n:'Assurances, téléphone, banque', v:110, c:'var(--rep-tint)', dark:true}];
-  const tot = items.reduce((a, b) => a + b.v, 0), rest = net - tot;
-  const bar = document.getElementById('budget-bar'); bar.innerHTML = '';
-  const wrap = el('div', {class:'budget'}, bar); const scale = Math.max(net, tot);
-  for (const it of items) { const d = el('div', {class:it.dark ? 'dark' : '', title:`${it.n} : ${eur(it.v)}`}, wrap); d.style.setProperty('--c', it.c); d.style.width = (it.v / scale * 100) + '%'; if (it.v / scale > 0.09) d.textContent = eur(it.v); }
-  if (rest > 0) { const d = el('div', {class:'dark', title:`Reste : ${eur(rest)}`}, wrap); d.style.setProperty('--c', 'var(--fill-net)'); d.style.width = (rest / scale * 100) + '%'; if (rest / scale > 0.09) d.textContent = eur(rest); }
-  legend(document.getElementById('budget-legend'), [...items.map(i => ({c:i.c, t:`${i.n} ${eur(i.v)}`})), ...(rest > 0 ? [{c:'var(--fill-net)', t:`Reste pour le reste de la vie ${eur(rest)}`}] : [])]);
-  document.getElementById('budget-take').innerHTML = rest >= 0 ? `Avec <b>${eur(net)}</b> net par mois, il reste <b>${eur(rest)}</b> après les dépenses courantes de ${eur(tot)} : loisirs, aide aux proches, imprévus, dépendance.` : `Avec <b>${eur(net)}</b> net par mois, il manque <b>${eur(-rest)}</b> pour couvrir les dépenses courantes de ${eur(tot)}. Les aides au logement et l'allocation de solidarité aux personnes âgées (Aspa) existent pour ces situations.`;
-}
-
-// ---- 9.6 Démographie ----
-function renderDemo(){
-  const r = state.demoRatio, t = state.demoRate, tg = state.demoTarget, pen = r * t;
-  document.getElementById('out-demo-ratio').textContent = nf2.format(r); document.getElementById('out-demo-rate').textContent = pct(t); document.getElementById('out-demo-target').textContent = pct(tg, 0);
-  ['in-demo-ratio','in-demo-rate','in-demo-target'].forEach(id => paintRange(document.getElementById(id)));
-  document.getElementById('demo-take').innerHTML = `Avec <b>${nf2.format(r)}</b> cotisant${r >= 2 ? 's' : ''} par retraité et un taux de <b>${pct(t)}</b>, la répartition peut verser une pension moyenne égale à <b>${pct(pen, 0)}</b> du salaire brut moyen.`;
-  const yrs = document.getElementById('demo-years'); if (!yrs.childElementCount) [[1960, 4.0], [1980, 2.5], [2000, 2.0], [2026, 1.7], [2070, 1.2]].forEach(([y, v]) => { const b = el('button', {class:'chip', type:'button', text:`${y} : ${nf1.format(v)}`}, yrs); b.addEventListener('click', () => { state.demoRatio = v; document.getElementById('in-demo-ratio').value = v; renderDemo(); }); });
-  [...yrs.children].forEach(b => b.setAttribute('aria-pressed', b.textContent.endsWith(nf1.format(r)) ? 'true' : 'false'));
-  const f = document.getElementById('demo-facts'); f.innerHTML = '';
-  const fact = (v, l) => { const d = el('div', {class:'fact'}, f); el('span', {class:'fv', text:v}, d); el('span', {class:'fl', text:l}, d); };
-  fact(pct(tg / r, 1), `Taux de cotisation nécessaire pour verser ${pct(tg, 0)} du salaire moyen avec ${nf2.format(r)} cotisant par retraité.`);
-  fact(pct(t * 1.2, 0), `Pension finançable en 2070 (1,2 cotisant) au même taux de ${pct(t)}, en % du salaire.`);
-  // visuel
-  const host = document.getElementById('demo-viz'); host.innerHTML = '';
-  const Wd = Math.max(260, host.clientWidth || 360), Hd = 250;
-  const svg = sv('svg', {width:'100%', height:Hd, viewBox:`0 0 ${Wd} ${Hd}`, role:'img', 'aria-label':`${nf2.format(r)} cotisants financent une pension de ${pct(pen, 0)} du salaire`}, host);
-  const n = Math.ceil(r), cw = Math.min(46, (Wd - 120) / Math.max(n, 1));
-  for (let i = 0; i < n; i++) { const frac = Math.min(1, r - i), cx = 20 + i * cw + cw / 2;
-    const g = sv('g', {}, svg); g.style.opacity = frac < 1 ? 0.35 + 0.65 * frac : 1;
-    sv('circle', {cx, cy:44, r:9, fill:'var(--ink)'}, g); sv('rect', {x:cx - 11, y:57, width:22, height:30, rx:6, fill:'var(--ink)'}, g);
-    if (frac < 1) { const t2 = sv('text', {x:cx, y:104, 'text-anchor':'middle', class:'lbl-s'}, svg); t2.textContent = nf0.format(frac * 100) + ' %'; } }
-  const lt = sv('text', {x:20, y:22, class:'lbl'}, svg); lt.textContent = `${nf2.format(r)} cotisants`;
-  const rx = Wd - 60; sv('circle', {cx:rx, cy:44, r:9, fill:'var(--rep)'}, svg); sv('rect', {x:rx - 11, y:57, width:22, height:30, rx:6, fill:'var(--rep)'}, svg);
-  const rt = sv('text', {x:rx, y:22, 'text-anchor':'middle', class:'lbl'}, svg); rt.textContent = '1 retraité';
-  // barres salaire vs pension
-  const bx = 20, bw = Wd - 40, by = 140;
-  const sl = sv('text', {x:bx, y:by - 6, class:'lbl-s'}, svg); sl.textContent = 'Salaire brut moyen d’un actif = 100';
-  sv('rect', {x:bx, y:by, width:bw, height:18, rx:3, fill:'var(--fill-tax)'}, svg);
-  const cot = sv('rect', {x:bx, y:by, width:bw * t / 100, height:18, rx:3, fill:'var(--rep-tint)'}, svg);
-  const ct = sv('text', {x:bx + 6, y:by + 13, class:'lbl'}, svg); ct.textContent = `cotisation ${pct(t, 0)}`;
-  const pl = sv('text', {x:bx, y:by + 46, class:'lbl-s'}, svg); pl.textContent = 'Pension moyenne finançable';
-  sv('rect', {x:bx, y:by + 52, width:bw, height:18, rx:3, fill:'var(--grid)'}, svg);
-  sv('rect', {x:bx, y:by + 52, width:Math.min(1, pen / 100) * bw, height:18, rx:3, fill:'var(--rep)'}, svg);
-  const pt = sv('text', {x:bx + Math.min(1, pen / 100) * bw + 6, y:by + 65, class:'lbl'}, svg); pt.textContent = pct(pen, 0); if (pen > 85) { pt.setAttribute('x', bx + 6); pt.style.fill = '#fff'; }
-}
-
-// ---- 9.7 Profils ----
-let profCache = {key:'', rows:null};
-function renderProf(){
-  const key = stateKeyFor(state.situation + state.customBirth);
-  if (profCache.key !== key) {
-    profCache.rows = PROFILES.map(p => {
-      const b = birthForSituation(state.situation, {start:p.start, regime:p.regime}, state.customBirth), r = rulesFor(b, p.regime);
-      const S = Object.assign({}, state, {profile:p.id, regime:p.regime, net:p.net, smic:!!p.smic, primes:p.primes || 0, slope:p.slope, start:p.start, gaps:p.gaps || 0, death:p.death, rev:REG[p.regime].rev, birth:b, legal:r.legal, q:r.q, best:r.best, taux:r.taux, dec:r.dec, annul:r.annul, retire:defaultRetire(p.start, r)});
-      S.brutRef = S.smic ? 0 : brutFromNet(S, S.net, ECON);
-      return {p, s:simulate(S, ECON, {})};
-    });
-    profCache.key = key;
-  }
-  const rows = profCache.rows, tbl = document.getElementById('prof-table'); tbl.innerHTML = '';
-  const th = el('thead', {}, tbl), trh = el('tr', {}, th);
-  ['Profil', 'Régime', 'Revenu net', 'Né·e', 'Départ', 'Pension nette', 'Remplacement', 'Si capitalisé', 'Rendement réel', 'Pour 1 € cotisé', 'Mise récupérée'].forEach(h => el('th', {text:h}, trh));
-  const tb = el('tbody', {}, tbl);
-  const irrs = rows.map(r => r.s.irrRep).filter(isFinite), mx = Math.max(0.03, ...irrs.map(Math.abs));
-  for (const {p, s} of rows) {
-    const tr = el('tr', {class:'clickable' + (p.id === state.profile ? ' sel' : '')}, tb);
-    const r0 = s.ret[0] || {gross:0, compl:0, capG:0};
-    el('td', {text:p.name}, tr); el('td', {text:REG[p.regime].caisses}, tr); el('td', {text:p.smic ? 'SMIC' : eur(p.net)}, tr); el('td', {text:String(s.b)}, tr); el('td', {text:`${s.aR} ans`}, tr);
-    el('td', {text:eur(mixNet(r0, s.S).net / 12)}, tr); el('td', {text:pct(s.tr * 100, 0)}, tr); el('td', {text:eur(netPension(r0.capG, 0, s.S).net / 12)}, tr);
-    const ti = el('td', {}, tr); const bar = el('i', {class:'minibar'}, ti); bar.style.setProperty('--c', s.irrRep >= 0 ? 'var(--rep)' : 'var(--bad)'); bar.style.width = (isFinite(s.irrRep) ? Math.abs(s.irrRep) / mx * 46 : 46) + 'px'; bar.style.marginRight = '6px'; ti.append(irrTxt(s.irrRep));
-    el('td', {text:nf2.format(s.paid ? s.recv / s.paid : 0) + ' €'}, tr); el('td', {text:s.breakeven ? Math.floor(s.breakeven) + ' ans' : 'jamais'}, tr);
-    tr.addEventListener('click', () => { applyProfile(p.id); syncInputs(); schedule(); });
-  }
-  const best = rows.filter(r => isFinite(r.s.irrRep)).sort((a, b) => b.s.irrRep - a.s.irrRep);
-  document.getElementById('prof-title').textContent = `Tous les profils : ${SITUATIONS.find(x => x.id === state.situation).name.toLowerCase()}`;
-  document.getElementById('prof-take').innerHTML = best.length ? `Rendement le plus élevé : <b>${best[0].p.name.toLowerCase()}</b> (${irrTxt(best[0].s.irrRep)}) ; le plus faible : <b>${best[best.length - 1].p.name.toLowerCase()}</b> (${irrTxt(best[best.length - 1].s.irrRep)}). Les minimums de pension, l'espérance de vie et le mode de calcul (dernier traitement ou 25 meilleures années) creusent ces écarts.` : '';
-}
-
-// ---- 9.8 Tableau ----
-function renderTable(){
-  const s = SIM, S = s.S, tbl = document.getElementById('data-table'); tbl.innerHTML = '';
-  const th = el('thead', {}, tbl), trh = el('tr', {}, th);
-  ['Âge', 'Année', 'Phase', 'Brut', 'Net avant impôt', 'Cotisations retraite', 'Pension brute', 'Pension nette', 'Rente capitalisée', 'Capital (médian)', 'Brut ou pension en € courants'].forEach(h => el('th', {text:h}, trh));
-  const tb = el('tbody', {}, tbl);
-  s.work.forEach((w, j) => { const tr = el('tr', {}, tb); [w.a, w.y].forEach(v => el('td', {text:String(v)}, tr)); el('td', {class:'phase', text:w.gap ? 'sans salaire' : w.y < Y0 ? 'activité (réel)' : 'activité (projeté)'}, tr);
-    [w.B, w.c.net, w.C].forEach(v => el('td', {text:eur(v)}, tr)); el('td', {text:'—'}, tr); el('td', {text:'—'}, tr); el('td', {text:'—'}, tr); el('td', {text:eurK(s.Kw[j])}, tr); el('td', {text:eur(w.B * ECON.P(w.y))}, tr); });
-  s.ret.forEach(r => { const tr = el('tr', {}, tb); [r.a, r.y].forEach(v => el('td', {text:String(v)}, tr)); el('td', {class:'phase', text:r.surv ? 'réversion' : 'retraite'}, tr);
-    el('td', {text:'—'}, tr); el('td', {text:'—'}, tr); el('td', {text:'—'}, tr); el('td', {text:eur(r.gross)}, tr); el('td', {text:eur(netPension(r.gross, r.compl, S).net)}, tr); el('td', {text:eur(r.capG)}, tr); el('td', {text:eurK(r.K)}, tr); el('td', {text:eur(r.gross * ECON.P(r.y))}, tr); });
-}
-
-// ---- 9.9 Méthode ----
-function renderMeth(){
-  const t = document.getElementById('meth-text');
-  if (!t.childElementCount) t.innerHTML = `<h3>Comment le simulateur calcule</h3>
-  <h4>Une carrière, année par année</h4><p>Le salaire de chaque année est fixé par sa position dans la distribution des salaires : un salaire médian de 2026 correspond, en 1975, au salaire médian de 1975. Il suit la croissance réelle historique des salaires (Insee) avant 2026, puis le scénario. Le profil Smicard·e touche le SMIG puis le SMIC réels de chaque année, convertis des francs en euros.</p>
-  <h4>Les cotisations</h4><p>Taux vieillesse du régime général au barème officiel depuis octobre 1967 (CNAV, COR), complémentaire ARRCO, AGIRC puis Agirc-Arrco, salarié et employeur. Elles sont comptées au taux légal, sans les allègements de charges sur les bas salaires.</p>
-  <h4>La pension de répartition</h4><p>Règles de la génération : âge légal, trimestres requis, 10 puis 25 meilleures années revalorisées (sur les salaires avant 1987, sur les prix ensuite), décote et surcote, plafond de la Sécurité sociale, points Agirc-Arrco au rendement de l'année de départ, minimum contributif. Fonctionnaires : 75 % du dernier traitement indiciaire, primes via la RAFP. Avocats : forfait CNBF et points. Agriculteurs : minimum de 85 % du SMIC depuis 2022.</p>
-  <h4>La capitalisation</h4><p>Les mêmes cotisations (salarié, et employeur si coché) sont placées chaque année au rendement réel choisi, net de frais, puis converties en rente viagère réversible au taux technique choisi. La fourchette P10–P90 vient de 400 tirages de rendements avec la volatilité indiquée.</p>
-  <h4>Les indicateurs</h4><p>Le rendement réel est le taux de rendement interne des cotisations versées et des pensions reçues, en euros constants. « Pour 1 € cotisé » rapporte la somme des pensions à la somme des cotisations, sans actualisation. Le taux de remplacement compare la première pension nette de prélèvements sociaux au dernier salaire net.</p>
-  <h4>Simplifications</h4><p>Pas de majorations pour enfants, de carrière longue, de catégorie active, d'allègements de charges, de fiscalité différente selon les époques (barème 2026 appliqué partout), ni de conditions de ressources sur la réversion. Les taux complémentaires d'avant 1993, les rendements des points d'avant 2019 et les règles des régimes spéciaux et agricoles sont des approximations.</p>`;
-  const p = document.getElementById('meth-params');
-  if (!p.childElementCount) p.innerHTML = `<h3>Paramètres 2026 et sources</h3>
-  <div class="tblwrap"><table><tbody>
-  <tr><td>Plafond de la Sécurité sociale</td><td>48 060 €/an</td></tr>
-  <tr><td>SMIC brut mensuel (juin 2026)</td><td>1 867,02 €</td></tr>
-  <tr><td>Point Agirc-Arrco : valeur de service / prix d'achat</td><td>1,4386 € / 20,1877 €</td></tr>
-  <tr><td>Cotisation vieillesse plafonnée / déplafonnée</td><td>15,45 % / 2,51 %</td></tr>
-  <tr><td>Agirc-Arrco T1 / T2 (+ CEG)</td><td>7,87 % / 21,59 % (+2,15 / 2,70)</td></tr>
-  <tr><td>Retenue pension civile</td><td>11,10 %</td></tr>
-  <tr><td>Contribution employeur État / CNRACL / SNCF</td><td>82,28 % / 37,65 % / 37,51 %</td></tr>
-  <tr><td>RAFP : rendement du point</td><td>3,89 %</td></tr>
-  <tr><td>CNBF : forfait de base / point complémentaire</td><td>19 154 €/an / 1,0262 € (achat 12,5229 €)</td></tr>
-  <tr><td>Minimum agricole (85 % du SMIC net)</td><td>1 214,40 €/mois</td></tr>
-  <tr><td>Âge légal / trimestres (né·e en 1969 et après)</td><td>64 ans / 172</td></tr>
-  </tbody></table></div>
-  <ul class="srclist">
-  <li><a href="https://www.cor-retraites.fr/sites/default/files/2026-06/RA_2026_def.pdf" target="_blank" rel="noopener">COR, rapport annuel 2026</a> · <a href="https://www.cor-retraites.fr/sites/default/files/2019-06/doc-1071.pdf" target="_blank" rel="noopener">COR, paramètres de la CNAV 1945–2009</a></li>
-  <li><a href="https://www.insee.fr/fr/statistiques/1375188" target="_blank" rel="noopener">Insee, SMIC</a> · <a href="https://www.brut-vers-net.fr/evolution-smic" target="_blank" rel="noopener">historique du SMIG et du SMIC</a> · <a href="https://www.info.gouv.fr/actualite/le-smic-revalorise-le-1er-juin-2026" target="_blank" rel="noopener">SMIC au 1er juin 2026</a></li>
-  <li><a href="https://reglementation.agirc-arrco.fr/home/baremes/listes-area/baremes-1/valeur-de-service-du-point-agirc-arrco.html" target="_blank" rel="noopener">Agirc-Arrco, valeur du point</a> · <a href="https://www.rafp.fr/retraite" target="_blank" rel="noopener">RAFP</a> · <a href="https://www.cnbf.fr/wp-content/uploads/2026/01/Bareme-CNBF-2026.01.01.pdf" target="_blank" rel="noopener">CNBF, barème 2026</a></li>
-  <li><a href="https://www.cnracl.retraites.fr/employeur/actualites/augmentation-des-taux-de-cotisations-au-1er-janvier-2026-contribution-et-surcotisation" target="_blank" rel="noopener">CNRACL, taux 2026</a> · <a href="https://www.budget.gouv.fr/documentation/file-download/31546" target="_blank" rel="noopener">Jaune budgétaire, pensions de la fonction publique</a> · <a href="https://www.cor-retraites.fr/sites/default/files/2024-07/Fiche_CPRPF%20(SNCF).pdf" target="_blank" rel="noopener">COR, fiche SNCF</a></li>
-  <li><a href="https://www.msa.fr/lfp/en/retraite/revalorisation-retraites-agricoles-loi-3-juillet" target="_blank" rel="noopener">MSA, retraites agricoles</a> · <a href="https://www.ofce.fr/blog2024/fr/2026/20260129_MD/" target="_blank" rel="noopener">OFCE, suspension de la réforme (LFSS 2026)</a></li>
-  <li><a href="https://selectra.info/finance/guides/livrets-epargne/livret-a/taux" target="_blank" rel="noopener">Taux du Livret A</a> · <a href="https://fr.wikipedia.org/wiki/Friggit" target="_blank" rel="noopener">Indice Friggit</a> · taux immobiliers : séries de presse, ordres de grandeur</li>
-  </ul>`;
-}
-
-/* =====================================================================
-   10. DÉMARRAGE
-   ===================================================================== */
-function bindStatic(){
-  document.getElementById('btn-reset').addEventListener('click', () => { applyProfile(state.profile); syncInputs(); schedule(); });
-  const setUnit = u => { state.unit = u; document.getElementById('unit-real').setAttribute('aria-pressed', u === 'real'); document.getElementById('unit-nom').setAttribute('aria-pressed', u === 'nom'); renderView(); };
-  document.getElementById('unit-real').addEventListener('click', () => setUnit('real'));
-  document.getElementById('unit-nom').addEventListener('click', () => setUnit('nom'));
-  const tabs = [...document.querySelectorAll('.tabs [role=tab]')];
-  tabs.forEach(t => t.addEventListener('click', () => { state.tab = t.id.slice(4); tabs.forEach(o => o.setAttribute('aria-selected', o === t)); document.querySelectorAll('.view').forEach(v => v.hidden = v.id !== 'view-' + state.tab); renderView(); }));
-  document.querySelector('.tabs').addEventListener('keydown', e => { if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return; const i = tabs.findIndex(t => t.getAttribute('aria-selected') === 'true'); const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length]; n.focus(); n.click(); });
-  const setOwner = o => { state.owner = o; document.getElementById('own-yes').setAttribute('aria-pressed', o); document.getElementById('own-no').setAttribute('aria-pressed', !o); renderView(); };
-  document.getElementById('own-yes').addEventListener('click', () => setOwner(true));
-  document.getElementById('own-no').addEventListener('click', () => setOwner(false));
-  const rent = document.getElementById('in-rent'); paintRange(rent); rent.addEventListener('input', () => { state.rent = +rent.value; document.getElementById('out-rent').textContent = eur(state.rent); paintRange(rent); if (!state.owner) renderView(); });
-  [['in-demo-ratio','demoRatio'],['in-demo-rate','demoRate'],['in-demo-target','demoTarget']].forEach(([id, k]) => { const r = document.getElementById(id); r.addEventListener('input', () => { state[k] = +r.value; renderDemo(); }); });
-  let rt = 0; const ro = new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(renderView, 60); });
-  ['plot-flows','plot-stock','view-gen','view-ctx','view-cost','demo-viz'].forEach(id => ro.observe(document.getElementById(id)));
-}
-buildInputs();
-applyScenario('real');
-applyProfile('median');
-syncInputs();
-bindStatic();
-update();
-{ const h = location.hash.slice(1); const t = h && document.getElementById('tab-' + h); if (t) t.click(); }
-</script>
+<script src="src/data.js"></script>
+<script src="src/engine.js"></script>
+<script src="src/charts.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>

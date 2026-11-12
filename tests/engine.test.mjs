@@ -1,0 +1,62 @@
+// Tests du moteur de calcul : npm test
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+
+const require = createRequire(import.meta.url);
+const X = require('../src/engine.js');
+const D = X.DATA;
+const E = X.econ(D.SCENARIOS.real);
+const base = {situation:'pre15', customBirth:1985, indexW:false, under:0, primesInBase:false, realEmployer:false, couple:true, survive:6,
+  pi:1.8, g:0.7, r:3, fees:0.6, vol:9, rd:1, mix:0, incEmp:true, taxMode:'bareme', parts:1, taxA:5, taxR:4, csgMode:'auto'};
+const run = (id, over = {}) => X.simulate(X.prepare(X.profileParams(X.profileById(id), Object.assign({}, base, over)), E), E, {mc:true});
+
+test('taux de cotisation 2026 du privé sous le plafond : 11,31 % salarié, 16,67 % employeur', () => {
+  assert.ok(Math.abs(X.employeeT1(2026) - 11.31) < 0.01);
+  assert.ok(Math.abs(X.employerT1(2026) - 16.67) < 0.01);
+});
+
+test('indice des prix : 1 € de 1950 vaut environ 21 € de 2026 (convertisseur Insee)', () => {
+  const v = 1 / E.P(1950);
+  assert.ok(v > 19 && v < 23, String(v));
+});
+
+test('SMIC net 2026 retrouvé à partir du brut', () => {
+  const S = X.prepare(X.profileParams(X.profileById('median'), base), E);
+  const c = X.yearCalc(S, D.P.SMIC_BRUT_M * 12, 2026, E, 6);
+  assert.ok(Math.abs(c.net / 12 - D.P.SMIC_NET_M) < 5, String(c.net / 12));
+});
+
+test('règles par génération', () => {
+  assert.deepEqual([X.rulesFor(1950, 'prive').legal, X.rulesFor(1950, 'prive').q, X.rulesFor(1950, 'prive').best], [60, 162, 25]);
+  assert.equal(X.rulesFor(1964, 'prive').q, 170); // suspension de la réforme (LFSS 2026)
+  assert.equal(X.rulesFor(1980, 'prive').legal, 64);
+  assert.equal(X.rulesFor(1980, 'fpe').best, 0);   // fonction publique : dernier traitement
+});
+
+test('le rendement de la répartition baisse entre les retraités de 2011 et ceux de 2041', () => {
+  const old = run('median', {situation:'retired15'}), now = run('median');
+  assert.ok(old.irrRep > now.irrRep);
+  assert.ok(now.irrRep > 0 && now.irrRep < 0.03);
+});
+
+test('compter le taux employeur réel de l’État fait chuter le rendement d’un professeur', () => {
+  assert.ok(run('prof', {realEmployer:true}).irrRep < run('prof').irrRep - 0.02);
+});
+
+test('minimum agricole appliqué au profil agriculteur', () => {
+  const s = run('agri');
+  assert.ok(s.floorOn);
+});
+
+test('le capital médian du Monte-Carlo reste proche du calcul déterministe', () => {
+  const s = run('inge');
+  assert.ok(s.KL[0] < s.K && s.K < s.KL[2]);
+  assert.ok(Math.abs(s.KL[1] / s.K - 1) < 0.1);
+});
+
+test('les colonnes mensuelles recomposent le salaire super-brut', () => {
+  const s = run('median'), rows = X.monthlyRows(s), w = s.work[10], r = rows[10];
+  const total = r.seg.net + r.seg.tax + r.seg.cs + r.seg.cp + r.seg.cc;
+  assert.ok(Math.abs(total - (w.B + w.c.retPat + w.c.othPat) / 12) < 0.01);
+});

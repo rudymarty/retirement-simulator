@@ -1,0 +1,348 @@
+/* Moteur de calcul du simulateur de retraite.
+   Fonctions pures : indices économiques, règles par génération, cotisations et droits année par année,
+   impôts, simulation d'une vie (répartition, capitalisation, Monte-Carlo, rendement interne).
+   Lit les constantes de data.js ; ne touche jamais au DOM. Utilisable dans le navigateur et sous Node. */
+(function (root) {
+'use strict';
+const D = (typeof module !== 'undefined' && module.exports) ? require('./data.js') : root.RETRAITE_DATA;
+const {Y0, YMIN, YMAX, P} = D;
+
+/* ---------- outils ---------- */
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+function interp(pts, x) {
+  if (x <= pts[0][0]) return pts[0][1];
+  for (let i = 1; i < pts.length; i++) if (x <= pts[i][0]) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i]; return y0 + (y1 - y0) * (x - x0) / (x1 - x0); }
+  return pts[pts.length - 1][1];
+}
+function stepRow(rows, x) { let r = rows[0]; for (const s of rows) { if (s[0] <= x + 1e-9) r = s; else break; } return r; }
+const stepVal = (rows, x) => stepRow(rows, x)[1];
+
+/* ---------- économie : prix et salaires, passé réel puis scénario ---------- */
+function econ(sc) {
+  const n = YMAX - YMIN + 1, idx = y => clamp(Math.round(y), YMIN, YMAX) - YMIN;
+  const G = new Float64Array(n), GN = new Float64Array(n), PI = new Float64Array(n);
+  const W = new Float64Array(n), WN = new Float64Array(n), PX = new Float64Array(n);
+  for (let y = YMIN; y <= YMAX; y++) {
+    const i = y - YMIN, net = stepVal(D.NET_GROWTH, y);
+    GN[i] = (y <= Y0 ? net : sc.g) / 100;
+    G[i] = (y <= Y0 ? net + stepVal(D.BRUT_EXTRA_GROWTH, y) : sc.g) / 100;
+    PI[i] = (y <= Y0 ? D.INFL[y] : sc.pi) / 100;
+  }
+  const i0 = Y0 - YMIN; W[i0] = WN[i0] = PX[i0] = 1;
+  for (let i = i0 + 1; i < n; i++) { W[i] = W[i - 1] * (1 + G[i]); WN[i] = WN[i - 1] * (1 + GN[i]); PX[i] = PX[i - 1] * (1 + PI[i]); }
+  for (let i = i0 - 1; i >= 0; i--) { W[i] = W[i + 1] / (1 + G[i + 1]); WN[i] = WN[i + 1] / (1 + GN[i + 1]); PX[i] = PX[i + 1] / (1 + PI[i + 1]); }
+  const E = {
+    sc,
+    W: y => W[idx(y)],      // salaire brut moyen réel, 2026 = 1
+    WN: y => WN[idx(y)],    // salaire net moyen réel, 2026 = 1
+    P: y => PX[idx(y)],     // prix, 2026 = 1
+    G: y => G[idx(y)],
+    PI: y => PI[idx(y)],
+  };
+  // SMIC mensuel brut en euros constants 2026 ; après 2026, il suit les salaires
+  E.smicM = y => {
+    const yy = Math.round(y);
+    if (yy <= Y0) { const k = clamp(yy, YMIN, Y0); return D.SMIC_H[k] * stepVal(D.SMIC_HOURS, k) / E.P(k); }
+    return D.SMIC_H[Y0] * stepVal(D.SMIC_HOURS, Y0) * E.W(yy);
+  };
+  return E;
+}
+
+/* ---------- règles par génération ---------- */
+function rulesFor(b, regime) {
+  const reg = D.REGIMES[regime], kind = reg.kind, qPriv = stepVal(D.Q_REQUIRED, b);
+  const r = {legal:stepVal(D.LEGAL_AGE, b), q:qPriv, best:stepVal(D.BEST_YEARS, b), annul:stepVal(D.ANNUL_AGE, b), dec:stepVal(D.DECOTE, b), taux:reg.taux};
+  if (kind === 'fp') {
+    r.best = 0;
+    if (b <= 1948) r.q = stepVal(D.FP_Q_BEFORE_1949, b);
+    const L = b + r.legal;
+    r.dec = L < 2006 ? 0 : interp(D.FP_DECOTE_BY_YEAR, L);
+    if (regime === 'sncf') {
+      r.legal = Math.round(interp(D.SNCF_LEGAL_AGE, b) * 4) / 4;
+      r.q = b < 1953 ? 150 : b < 1960 ? Math.round(150 + (b - 1953) * 17 / 7) : qPriv;
+      r.annul = r.legal + 5;
+      r.dec = interp(D.SNCF_DECOTE_BY_YEAR, b + r.legal);
+    }
+  }
+  return r;
+}
+// Âge de départ par défaut : le premier âge du taux plein, entre l'âge légal et l'âge d'annulation de la décote
+function defaultRetire(start, r) {
+  return Math.min(72, Math.ceil(Math.max(r.legal, Math.min(r.annul, start + r.q / 4)) - 1e-9));
+}
+// Année de naissance correspondant à une situation : départ il y a 15 ans, départ dans 15 ans, 10 ans de cotisation
+function birthForSituation(sit, prof, custom) {
+  if (sit === 'career10') return clamp(Y0 - 10 - prof.start, 1930, 2006);
+  if (sit === 'custom') return custom;
+  const L = sit === 'retired15' ? Y0 - 15 : Y0 + 15;
+  let b = L - 62;
+  for (let k = 0; k < 6; k++) b = L - defaultRetire(prof.start, rulesFor(b, prof.regime));
+  return clamp(b, 1930, 2006);
+}
+
+/* ---------- cotisations et droits d'une année ---------- */
+function privRates(y) {
+  const c = stepRow(D.CNAV, y + 0.5);
+  return {sp:c[1], sd:c[2], pp:c[3], pd:c[4],
+    c1:interp(D.COMPL_T1, y + 0.5), c1n:stepRow(D.COMPL_T1, y + 0.5)[2],
+    c2:interp(D.COMPL_T2, y + 0.5), c2n:stepRow(D.COMPL_T2, y + 0.5)[2],
+    appel:interp(D.APPEL, y)};
+}
+function totalT1(y) { const r = privRates(y); return r.sp + r.sd + r.pp + r.pd + r.c1 + r.c1n; }
+function employeeT1(y) { const r = privRates(y); return r.sp + r.sd + D.COMPL_EMPLOYEE_SHARE_T1 * (r.c1 + r.c1n); }
+function employerT1(y) { const r = privRates(y); return r.pp + r.pd + (1 - D.COMPL_EMPLOYEE_SHARE_T1) * (r.c1 + r.c1n); }
+const T1_2026 = totalT1(Y0);
+
+const ZERO = Object.freeze({B:0, net:0, retSal:0, retPat:0, othSal:0, othPat:0, base:0, tib:0, uAA:0, uCN:0, uRCO:0, rafp:0});
+function yearCalc(S, B, y, E, k) {
+  if (B <= 0) return ZERO;
+  const kind = D.REGIMES[S.regime].kind, W = E.W(y), pass = P.PASS * W;
+  const o = {B, net:0, retSal:0, retPat:0, othSal:0, othPat:0, base:0, tib:0, uAA:0, uCN:0, uRCO:0, rafp:0};
+  if (kind === 'prive') {
+    const r = privRates(y), t1 = Math.min(B, pass), t2 = clamp(B - pass, 0, 7 * pass);
+    const c1 = r.c1 + r.c1n, c2 = r.c2 + r.c2n, s1 = D.COMPL_EMPLOYEE_SHARE_T1, s2 = D.COMPL_EMPLOYEE_SHARE_T2;
+    o.retSal = (t1 * (r.sp + s1 * c1) + B * r.sd + t2 * s2 * c2) / 100;
+    o.retPat = (t1 * (r.pp + (1 - s1) * c1) + B * r.pd + t2 * (1 - s2) * c2) / 100;
+    o.othSal = P.CSG_CRDS_SAL * B;
+    o.othPat = (B / 12 <= 2.25 * E.smicM(y) ? P.OTHER_EMPLOYER_LOW : P.OTHER_EMPLOYER_HIGH) * B;
+    o.base = t1;
+    o.uAA = ((t1 * r.c1 + t2 * r.c2) / 100 / r.appel) / W; // cotisation ouvrant des points, ramenée au salaire moyen
+  } else if (kind === 'fp') {
+    const p = S.primesInBase ? 0 : S.primes / 100, tib = B * (1 - p), pr = B * p;
+    const emp = interp(S.regime === 'sncf' ? D.SNCF_EMPLOYEE : D.FP_EMPLOYEE, y) / 100;
+    const er = (S.realEmployer
+      ? (S.regime === 'fpe' ? interp(D.FPE_EMPLOYER, y) : S.regime === 'cnracl' ? interp(D.CNRACL_EMPLOYER, y) : P.SNCF_EMPLOYER)
+      : employerT1(y)) / 100;
+    const rafp = (S.regime !== 'sncf' && y >= 2005) ? 0.05 * Math.min(pr, 0.2 * tib) : 0;
+    o.retSal = emp * tib + rafp; o.retPat = er * tib + rafp;
+    o.othSal = P.CSG_CRDS_SAL * B; o.othPat = P.OTHER_EMPLOYER_FP * B;
+    o.tib = tib; o.rafp = 2 * rafp;
+  } else if (kind === 'cnbf') {
+    const f = totalT1(y) / T1_2026;
+    const forf = (P.CNBF_FORFAIT[Math.min(k, 5)]) * W;
+    const prop = P.CNBF_PROP * Math.min(B, P.CNBF_PROP_CAP * W);
+    const tr = P.CNBF_TRANCHE * W;
+    let comp = 0; P.CNBF_RATES.forEach((rt, i) => { comp += rt * clamp(B - i * tr, 0, tr); });
+    o.retSal = f * (forf + prop + comp);
+    o.othSal = P.OTHER_CNBF * B;
+    o.uCN = f * comp / W;
+  } else { // msa
+    const f = totalT1(y) / T1_2026, t1 = Math.min(B, pass);
+    const ava = (P.MSA_AVI + P.MSA_AVA_PLAF) * t1 + P.MSA_AVA_DEPLAF * B, rco = P.MSA_RCO * Math.max(B, P.MSA_RCO_MIN * W);
+    o.retSal = f * (ava + rco); o.othSal = P.OTHER_MSA * B;
+    o.base = t1; o.uRCO = f * rco / W;
+  }
+  o.net = B - o.retSal - o.othSal;
+  return o;
+}
+// Salaire brut (ou revenu) annuel 2026 qui donne le net mensuel demandé
+function brutFromNet(S, netMonthly, E) {
+  const target = netMonthly * 12; let lo = target, hi = target * 2.2;
+  for (let i = 0; i < 60; i++) { const m = (lo + hi) / 2; if (yearCalc(S, m, Y0, E, 6).net < target) lo = m; else hi = m; }
+  return (lo + hi) / 2;
+}
+
+/* ---------- impôts et prélèvements (barème 2026, en euros constants) ---------- */
+function irBareme(rev, parts) {
+  const q = rev / parts; let tax = 0, prev = 0;
+  for (const [lim, r] of P.IR_BRACKETS) { if (q > prev) tax += (Math.min(q, lim) - prev) * r; prev = lim; }
+  tax *= parts;
+  const dc = parts >= 2 ? P.IR_DECOTE_COUPLE : P.IR_DECOTE_SINGLE;
+  if (tax < dc / 0.4525) tax = Math.max(0, tax - (dc - 0.4525 * tax));
+  return tax;
+}
+function irSalary(net, B, S, indep) {
+  if (S.taxMode === 'fixe') return S.taxA / 100 * net;
+  const imp = net + 0.0285 * B, ab = indep ? 0 : clamp(imp * 0.1, 504, 14555);
+  return irBareme(Math.max(0, imp - ab), S.parts);
+}
+function netPension(gross, compl, S) {
+  if (gross <= 0) return {net:0, soc:0, ir:0};
+  let rate, ded;
+  if (S.csgMode === 'plein') { rate = 0.091; ded = 0.059; }
+  else { const rfr = gross * 0.9 / S.parts; const row = P.CSG_PENSION.find(t => rfr <= t[0]); rate = row[1]; ded = row[2]; }
+  const soc = gross * rate + (rate > 0 ? 0.01 * compl : 0);
+  let ir;
+  if (S.taxMode === 'fixe') ir = S.taxR / 100 * (gross - soc);
+  else { const imp = gross * (1 - ded), ab = clamp(imp * 0.1, 450, 4439); ir = irBareme(Math.max(0, imp - ab), S.parts); }
+  return {net:gross - soc - ir, soc, ir};
+}
+// Pension d'une année de retraite dans un système mixte (part « mix » capitalisée)
+function mixNet(r, S) {
+  const x = S.mix / 100, gross = r.gross * (1 - x) + r.capG * x, compl = r.compl * (1 - x);
+  const n = netPension(gross, compl, S);
+  return {gross, net:n.net, tax:n.soc + n.ir,
+    repNet:gross ? n.net * r.gross * (1 - x) / gross : 0, capNet:gross ? n.net * r.capG * x / gross : 0};
+}
+
+/* ---------- simulation d'une vie ---------- */
+const MC_N = 400, MC_Y = 64;
+const ZM = (() => { // tirages normaux, graine fixe : les résultats restent stables quand on bouge un curseur
+  let s = 0x2545F491;
+  const rnd = () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const z = new Float64Array(MC_N * MC_Y);
+  for (let i = 0; i < z.length; i += 2) { const u1 = Math.max(1e-12, rnd()), u2 = rnd(), R = Math.sqrt(-2 * Math.log(u1)); z[i] = R * Math.cos(2 * Math.PI * u2); if (i + 1 < z.length) z[i + 1] = R * Math.sin(2 * Math.PI * u2); }
+  return z;
+})();
+// Taux de rendement interne ; ±Infinity hors de [−20 %, 30 %]
+function irr(flows) {
+  const npv = r => { let s = 0; for (const f of flows) s += f.v / Math.pow(1 + r, f.t); return s; };
+  let lo = -0.2, hi = 0.3; const flo = npv(lo), fhi = npv(hi);
+  if (!(flo > 0 && fhi < 0)) return flo <= 0 ? -Infinity : Infinity;
+  for (let i = 0; i < 80; i++) { const m = (lo + hi) / 2; if (npv(m) > 0) lo = m; else hi = m; }
+  return (lo + hi) / 2;
+}
+const rendAA = (y, E, S) => y <= Y0 ? interp(D.AA_REND, y) : P.AA_REND * (S.indexW ? 1 : E.W(Y0) / E.W(y)) * Math.pow(1 - S.under / 100, y - Y0);
+const rendPts = (r0, y, E, S) => y <= Y0 ? r0 : r0 * (S.indexW ? 1 : E.W(Y0) / E.W(y)) * Math.pow(1 - S.under / 100, y - Y0);
+// Revalorisation annuelle réelle des pensions de base : salaires avant 1987, prix ensuite
+const idxBase = (y, E, S) => y < 1987 ? E.G(y) : y <= Y0 ? -0.001 : (S.indexW ? E.G(y) : 0) - S.under / 100;
+function revalF(y, L, E, S) { let f = 1; for (let k = y + 1; k <= L; k++) f *= 1 + (k < 1987 ? E.G(k) : k <= Y0 ? 0 : (S.indexW ? E.G(k) : 0)); return f; }
+const agriShare = y => y < 2014 ? 0.65 : y < 2017 ? 0.70 : y < 2022 ? 0.75 : 0.85;
+const agriChg = y => y < 2014 ? 0 : y < 2017 ? 2014 : y < 2022 ? 2017 : 2022;
+
+function simulate(S, E, opt = {}) {
+  const kind = D.REGIMES[S.regime].kind;
+  const b = S.birth, a0 = S.start, aR = Math.max(S.retire, a0 + 1), aD = Math.max(S.death, aR + 1);
+  const N = aR - a0, L = b + aR, yS = b + a0, N2 = S.couple ? S.survive : 0, rev = S.rev / 100;
+  const gapStart = a0 + Math.min(8, Math.max(0, N - S.gaps - 1));
+  const work = [];
+  let uAA = 0, uCN = 0, uRCO = 0, rafp = 0, lastNet = 0, lastBase = 0, lastTib = 0, lastB = 0;
+  const baseVals = [], tibVals = [];
+  for (let a = a0; a < aR; a++) {
+    const y = b + a, i = a - a0, x = (i + 0.5) / N;
+    const gap = S.gaps > 0 && a >= gapStart && a < gapStart + S.gaps;
+    const shape = S.smic ? 1 : 1 + S.slope * 3 * ((1 - (1 - x) ** 2) - 2 / 3);
+    const B = gap ? 0 : (S.smic ? E.smicM(y) * 12 : S.brutRef * E.W(y) * shape);
+    const c = yearCalc(S, B, y, E, i);
+    const ir = c.net > 0 ? irSalary(c.net, B, S, kind === 'cnbf' || kind === 'msa') : 0;
+    uAA += c.uAA; uCN += c.uCN; uRCO += c.uRCO; rafp += c.rafp;
+    if (B > 0) { const rv = revalF(y, L, E, S); baseVals.push(c.base * rv); tibVals.push(c.tib * rv); lastNet = c.net; lastBase = c.base; lastTib = c.tib; lastB = B; }
+    work.push({a, y, gap, B, c, ir, C:c.retSal + (S.incEmp ? c.retPat : 0)});
+  }
+  // liquidation
+  const Q = N * 4, missing = Math.max(0, S.q - Q);
+  const decQ = aR >= S.annul ? 0 : Math.min(missing, Math.max(0, Math.ceil((S.annul - aR) * 4 - 1e-9)), 20);
+  const surQ = (L >= 2004 && aR >= S.legal) ? Math.max(0, Math.min(Q - S.q, Math.floor((aR - S.legal) * 4 + 1e-9))) : 0;
+  const surRate = L >= 2009 ? 0.0125 : L >= 2004 ? 0.0075 : 0;
+  const prorata = Math.min(1, Q / S.q), decF = Math.max(0, 1 - S.dec / 100 * decQ), surF = 1 + surRate * surQ;
+  const pickRef = (vals, last) => { if (S.best <= 0) return last; const v = [...vals].sort((p, q) => q - p), n = Math.min(S.best, v.length); return n ? v.slice(0, n).reduce((t, z) => t + z, 0) / n : 0; };
+  let base0 = 0, compl0 = 0, rafp0 = 0, mico0 = 0, complKind = null;
+  if (kind === 'prive' || kind === 'msa') {
+    base0 = pickRef(baseVals, lastBase) * S.taux / 100 * prorata * decF * surF;
+    if (kind === 'msa' && L < 2026) base0 *= 0.6; // ancien calcul forfaitaire, moins favorable (approximation)
+    if (kind === 'prive') { compl0 = uAA * E.W(L) * rendAA(L, E, S) / 100 * decF; complKind = 'aa'; }
+    else { compl0 = uRCO * E.W(L) * rendPts(P.RCO_REND, L, E, S) / 100 * decF; complKind = 'rco'; }
+    if (kind === 'prive' && L >= 1983 && decQ === 0) {
+      const mico = P.MICO_M * 12 * prorata, cap = P.MICO_CAP_M * 12;
+      if (base0 < mico && base0 + compl0 < cap) mico0 = Math.max(0, Math.min(mico - base0, cap - base0 - compl0));
+    }
+  } else if (kind === 'fp') {
+    base0 = pickRef(tibVals, lastTib) * S.taux / 100 * prorata * decF * surF;
+    rafp0 = rafp * P.RAFP_REND / 100;
+  } else {
+    base0 = P.CNBF_BASE * S.taux / 100 * prorata * decF * surF;
+    compl0 = uCN * E.W(L) * rendPts(P.CNBF_REND, L, E, S) / 100 * decF; complKind = 'cn';
+  }
+  const complVS = y => complKind === 'aa' ? rendAA(y, E, S) * E.W(y) : complKind === 'cn' ? rendPts(P.CNBF_REND, y, E, S) * E.W(y) : complKind === 'rco' ? rendPts(P.RCO_REND, y, E, S) * E.W(y) : 1;
+  const vsL = complVS(L);
+  // capitalisation : mêmes cotisations placées, puis rente viagère réversible
+  const rn = (1 + S.r / 100) * (1 - S.fees / 100) - 1, rd = S.rd / 100, N1 = aD - aR;
+  let K = 0; const Kw = [];
+  for (const w of work) { K = (K + w.C) * (1 + rn); Kw.push(K); }
+  const v = 1 / (1 + rd); let fac = 0;
+  for (let k = 0; k < N1; k++) fac += Math.pow(v, k);
+  for (let k = N1; k < N1 + N2; k++) fac += rev * Math.pow(v, k);
+  const rente = K / fac;
+  // années de retraite, puis de réversion
+  const ret = []; let fB = 1, fBfl = 1, Kd = K;
+  for (let a = aR; a < aD + N2; a++) {
+    const y = b + a;
+    if (a > aR) fB *= 1 + idxBase(y, E, S);
+    let compl = compl0 * (complKind ? complVS(y) / vsL : 1);
+    let gross = (base0 + mico0) * fB + compl + rafp0 * (y > Y0 ? Math.pow(1 - S.under / 100, y - Math.max(L, Y0)) : 1);
+    let floor = 0;
+    if (kind === 'msa') {
+      if (y <= Y0) floor = agriShare(y) / 0.85 * P.MSA_MIN_M * 12 * E.W(Math.min(Math.max(L, agriChg(y)), Y0));
+      else { if (a > aR && y > Math.max(L, Y0)) fBfl *= 1 + idxBase(y, E, S); floor = P.MSA_MIN_M * 12 * E.W(Math.max(L, Y0)) * fBfl; }
+      floor *= prorata;
+      if (gross < floor) gross = floor;
+    }
+    const surv = a >= aD, capG = surv ? rente * rev : rente;
+    if (surv) { gross *= rev; compl *= rev; }
+    ret.push({a, y, gross, compl, surv, capG, floorOn:kind === 'msa' && gross <= floor * (surv ? rev : 1) + 1, K:Kd});
+    Kd = Math.max(0, (Kd - capG) * (1 + rd));
+  }
+  // indicateurs
+  const flowsRep = [], flowsCap = [], flowsNom = [];
+  let paid = 0, recv = 0, paidN = 0, recvN = 0;
+  for (const w of work) { const t = w.y - yS; flowsRep.push({t, v:-w.C}); flowsCap.push({t, v:-w.C}); flowsNom.push({t, v:-w.C * E.P(w.y)}); paid += w.C; paidN += w.C * E.P(w.y); }
+  let cum = 0, breakeven = null;
+  for (const r of ret) {
+    const t = r.y - yS;
+    flowsRep.push({t, v:r.gross}); flowsCap.push({t, v:r.capG}); flowsNom.push({t, v:r.gross * E.P(r.y)});
+    recv += r.gross; recvN += r.gross * E.P(r.y);
+    if (breakeven === null && cum + r.gross >= paid) breakeven = r.a + (paid - cum) / r.gross;
+    cum += r.gross;
+  }
+  const first = ret[0] || {gross:0, compl:0, capG:0};
+  const np1 = netPension(first.gross, first.compl, S);
+  const out = {S, E, kind, b, a0, aR, aD, N2, L, yS, work, ret, Q, decQ, surQ, prorata, decF, surF, base0, compl0, rafp0, mico0,
+    K, Kw, rente, rn, irrRep:irr(flowsRep), irrCap:irr(flowsCap), irrNom:irr(flowsNom), paid, recv, paidN, recvN, breakeven,
+    lastNet, lastB, tr:lastNet > 0 ? (first.gross - np1.soc) / lastNet : 0, floorOn:ret.length > 0 && ret[0].floorOn, aToday:Y0 - b};
+  // Monte-Carlo : dispersion du capital selon les rendements annuels
+  if (opt.mc && work.length) {
+    const mu = Math.log(1 + rn), sig = S.vol / 100, nW = work.length;
+    const cols = Array.from({length:nW}, () => new Float64Array(MC_N)), KL = new Float64Array(MC_N);
+    for (let p = 0; p < MC_N; p++) { let k = 0; for (let j = 0; j < nW; j++) { k = (k + work[j].C) * Math.exp(mu + sig * ZM[p * MC_Y + Math.min(j, MC_Y - 1)]); cols[j][p] = k; } KL[p] = k; }
+    const pc = (arr, q) => { const s = Float64Array.from(arr).sort(); return s[Math.min(s.length - 1, Math.floor(q * s.length))]; };
+    out.band = cols.map(c => [pc(c, 0.1), pc(c, 0.5), pc(c, 0.9)]);
+    out.KL = [pc(KL, 0.1), pc(KL, 0.5), pc(KL, 0.9)];
+    out.rentePct = out.KL.map(k => k / fac);
+  }
+  return out;
+}
+
+// Ventilation mensuelle de chaque année de vie, en euros constants : la matière des graphiques
+function monthlyRows(sim) {
+  const S = sim.S, x = S.mix / 100, rows = [];
+  for (const w of sim.work) {
+    const c = w.c, repSal = c.retSal * (1 - x), repPat = c.retPat - (S.incEmp ? x * c.retPat : 0);
+    rows.push({a:w.a, y:w.y, phase:'work', gap:w.gap, B:w.B / 12, net:c.net / 12,
+      seg:{net:(c.net - w.ir) / 12, tax:(w.ir + c.othSal + c.othPat) / 12, cs:repSal / 12, cp:repPat / 12, cc:w.C * x / 12, pr:0, pc:0}});
+  }
+  for (const r of sim.ret) {
+    const m = mixNet(r, S);
+    rows.push({a:r.a, y:r.y, phase:r.surv ? 'surv' : 'ret', gross:m.gross / 12,
+      cap100:netPension(r.capG, 0, S).net / 12, rep100:netPension(r.gross, r.compl, S).net / 12,
+      seg:{net:0, tax:m.tax / 12, cs:0, cp:0, cc:0, pr:m.repNet / 12, pc:m.capNet / 12}});
+  }
+  return rows;
+}
+
+/* ---------- préparation des paramètres ---------- */
+const profileById = id => D.PROFILES.find(p => p.id === id);
+// Complète les paramètres de l'interface : régime du profil et salaire brut de référence
+function prepare(params, E) {
+  const S = Object.assign({}, params);
+  S.regime = (profileById(S.profile) || D.PROFILES[1]).regime;
+  S.brutRef = S.smic ? 0 : brutFromNet(S, S.net, E);
+  return S;
+}
+// Même personne, autre génération : règles et âge de départ de cette génération
+function forBirth(params, b, E) {
+  const regime = profileById(params.profile).regime, r = rulesFor(b, regime);
+  const S = prepare(Object.assign({}, params, {birth:b, legal:r.legal, q:r.q, best:r.best, taux:r.taux, dec:r.dec, annul:r.annul, retire:defaultRetire(params.start, r)}), E);
+  return simulate(S, E, {});
+}
+// Paramètres d'un profil type, dans la situation et avec les hypothèses générales données
+function profileParams(p, params) {
+  const b = birthForSituation(params.situation, {start:p.start, regime:p.regime}, params.customBirth), r = rulesFor(b, p.regime);
+  return Object.assign({}, params, {profile:p.id, net:p.net, smic:!!p.smic, primes:p.primes || 0, slope:p.slope, start:p.start, gaps:p.gaps || 0,
+    death:p.death, rev:D.REGIMES[p.regime].rev, birth:b, legal:r.legal, q:r.q, best:r.best, taux:r.taux, dec:r.dec, annul:r.annul, retire:defaultRetire(p.start, r)});
+}
+
+const ENGINE = {DATA:D, clamp, interp, econ, rulesFor, defaultRetire, birthForSituation, privRates, totalT1, employeeT1, employerT1,
+  yearCalc, brutFromNet, irBareme, netPension, mixNet, simulate, monthlyRows, prepare, forBirth, profileParams, profileById};
+if (typeof module !== 'undefined' && module.exports) module.exports = ENGINE;
+else root.RETRAITE_ENGINE = ENGINE;
+})(typeof self !== 'undefined' ? self : this);
