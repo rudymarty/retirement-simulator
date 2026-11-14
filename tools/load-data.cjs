@@ -57,6 +57,7 @@ function load() {
     // dans un barème, un plafond vide (null) signifie « sans limite »
     P[k] = Array.isArray(o.valeur) ? JSON.parse(JSON.stringify(o.valeur), (key, v) => v === null ? Infinity : v) : o.valeur;
   }
+  const profils = readJson('hypotheses/profils.json'), scen = readJson('hypotheses/scenarios.json'), budget = readJson('hypotheses/budget.json');
   const regles = readJson('officiel/regles-generations.json');
   const rule = (name, isAge) => { const t = regles.tables[name]; return t.valeurs.map(([x, v]) => [x, isAge ? ageYears(v) : v]); };
   for (const [name, t] of Object.entries(regles.tables)) {
@@ -64,8 +65,13 @@ function load() {
     datasets.push({fichier:'data/officiel/regles-generations.json#' + name, titre:t.titre, unite:t.unite, statut:t.statut, source:t.source,
       consulte:regles.consulte, note:t.note || null, periode:[Math.max(1930, Math.min(...xs)), Math.max(...xs)]});
   }
-  const profils = readJson('hypotheses/profils.json'), scen = readJson('hypotheses/scenarios.json'), budget = readJson('hypotheses/budget.json');
   for (const h of [profils, scen, budget]) datasets.push({fichier:'data/hypotheses/', titre:h.titre, unite:h.unite || null, statut:h.statut, source:h.source, consulte:null, note:h.note || null, periode:null});
+
+  const rowsOf = (t, names) => t.rows.map(r => Object.fromEntries(names.map((n, i) => [n, r[i]])));
+  const pyr = csv('officiel/pyramide-des-ages.csv'), PYRAMID = {};
+  for (const r of pyr.rows) { const y = r[0]; (PYRAMID[y] ||= {champ:r[2]})[r[1]] = r.slice(3); }
+  const le = csv('officiel/esperance-vie-60-ans.csv');
+  const cot = csv('officiel/cotisations-salariales.csv');
 
   return {
     Y0:params.annee_reference, YMIN:params.annee_min, YMAX:params.annee_max,
@@ -74,10 +80,19 @@ function load() {
     SMIC_H:byYear(csv('officiel/smic-horaire.csv')),
     SMIC_HOURS:pairs(csv('officiel/smic-duree-mensuelle.csv')),
     CNAV:numeric(csv('officiel/cotisations-vieillesse-cnav.csv'), 5),
+    SAL_RATES:Object.fromEntries(cot.rows.map(r => [r[0], [r[1], r[2]]])),
     LIVRET_A:byYear(csv('officiel/livret-a.csv')),
     FP_EMPLOYEE:pairs(csv('officiel/retenue-pension-civile.csv')),
     FPE_EMPLOYER:pairs(csv('officiel/contribution-employeur-etat.csv')),
     CNRACL_EMPLOYER:pairs(csv('officiel/contribution-employeur-cnracl.csv')),
+    PRICES:rowsOf(csv('officiel/prix-par-poste.csv'), ['annee', 'ensemble', 'alimentation', 'energie', 'loyers', 'services', 'sante', 'carburants', 'logements', 'statut']),
+    PREENGAGED:pairs(csv('officiel/depenses-pre-engagees.csv')),
+    BIRTHS:numeric(csv('officiel/naissances-fecondite.csv'), 3),
+    COHORT_FERTILITY:csv('officiel/descendance-finale.csv').rows,
+    POP_GROUPS:numeric(csv('officiel/population-grands-groupes.csv'), 5),
+    PYRAMID,
+    LIFE_EXP_60_HF:numeric(le, 3),
+    LIFE_EXP_60:le.rows.map(r => [r[0], (r[1] + r[2]) / 2]).concat([[2070, scen.esperance_vie_60_2070.valeur]]),
     NET_GROWTH:pairs(csv('estimations/croissance-salaire-net.csv')),
     BRUT_EXTRA_GROWTH:pairs(csv('estimations/croissance-brut-supplementaire.csv')),
     COMPL_T1:numeric(csv('estimations/complementaire-sous-plafond.csv'), 3),
@@ -88,7 +103,6 @@ function load() {
     MORTGAGE:byYear(csv('estimations/credit-immobilier.csv')),
     FRIGGIT:pairs(csv('estimations/prix-logement-revenu.csv')),
     RATIO_DEMO:pairs(csv('estimations/cotisants-par-retraite.csv')),
-    LIFE_EXP_60:pairs(csv('estimations/esperance-vie-60-ans.csv')),
     RETIREE_LIVING_STD:pairs(csv('estimations/niveau-vie-retraites.csv')),
     COMPL_EMPLOYEE_SHARE_T1:P.COMPL_EMPLOYEE_SHARE_T1,
     COMPL_EMPLOYEE_SHARE_T2:P.COMPL_EMPLOYEE_SHARE_T2,

@@ -1,8 +1,8 @@
 # titre: Cotisation d’assurance vieillesse du régime général (barème)
 # unite: % du salaire
 # statut: officiel
-# source: cor-cnav; ccss-taux; urssaf
-# consulte: 2026-11-12
+# source: cor-cnav; insee-cotisations; urssaf
+# consulte: 2026-11-14
 # note: Avant le 1/10/1967 la vieillesse était fondue dans les assurances sociales (maladie + vieillesse) : part estimée au niveau du premier barème séparé. Assurance veuvage de 0,1 % salarié de 1981 à 1998.
 date_effet,salarie_plafonne,salarie_deplafonne,employeur_plafonne,employeur_deplafonne,statut
 1950,3,0,5.5,0,estimé
@@ -27,4 +27,4 @@ date_effet,salarie_plafonne,salarie_deplafonne,employeur_plafonne,employeur_depl
 2016,6.9,0.35,8.55,1.85,officiel
 2017,6.9,0.4,8.55,1.9,officiel
 2024,6.9,0.4,8.55,2.02,officiel
-2025,6.9,0.4,8.55,2.11,officiel
+2026,6.9,0.4,8.55,2.11,officiel

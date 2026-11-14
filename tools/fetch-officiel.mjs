@@ -1,0 +1,204 @@
+// Télécharge les séries officielles (Insee, Eurostat) et régénère les CSV de data/officiel/.
+//   npm run fetch-data
+// Demande une connexion internet. Les valeurs annoncées mais pas encore publiées viennent de
+// data/annonces.json ; elles sont marquées « estimé » dans les CSV. Relire le « git diff » avant de committer.
+import {readFileSync, writeFileSync} from 'node:fs';
+import {dirname, join} from 'node:path';
+import {fileURLToPath} from 'node:url';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const DATA = join(root, 'data');
+const today = new Date().toISOString().slice(0, 10);
+const annonces = JSON.parse(readFileSync(join(DATA, 'annonces.json'), 'utf8'));
+const Y0 = JSON.parse(readFileSync(join(DATA, 'parametres-2026.json'), 'utf8')).annee_reference;
+
+/* ---------- accès aux API ---------- */
+async function get(url, tries = 3) {
+  for (let i = 1; ; i++) {
+    try {
+      const r = await fetch(url, {headers:{'User-Agent':'simulateur-retraite (script de mise à jour)'}});
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      return await r.text();
+    } catch (e) {
+      if (i >= tries) throw new Error(`${url} : ${e.message}`);
+      await new Promise(res => setTimeout(res, 1500 * i));
+    }
+  }
+}
+// Banque de données macroéconomiques de l'Insee : plusieurs séries en un appel
+async function insee(ids) {
+  const xml = await get(`https://api.insee.fr/series/BDM/V1/data/SERIES_BDM/${ids.join('+')}`);
+  const out = {};
+  for (const m of xml.matchAll(/<Series ([^>]*)>(.*?)<\/Series>/gs)) {
+    const id = /IDBANK="([^"]+)"/.exec(m[1])[1];
+    const obs = [...m[2].matchAll(/TIME_PERIOD="([^"]+)" OBS_VALUE="([^"]*)"/g)]
+      .map(o => [o[1], +o[2]]).filter(o => Number.isFinite(o[1])).sort((a, b) => a[0] < b[0] ? -1 : 1);
+    out[id] = obs;
+  }
+  for (const id of ids) if (!out[id]?.length) throw new Error(`Série Insee ${id} vide ou absente`);
+  return out;
+}
+// Eurostat, format JSON-stat 2.0 : valeur d'une case par coordonnées
+async function eurostat(dataset, query) {
+  const d = JSON.parse(await get(`https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/${dataset}?${query}`));
+  const idx = Object.fromEntries(d.id.map(k => [k, d.dimension[k].category.index]));
+  return {
+    times: Object.keys(idx.time).sort(),
+    value(coords) {
+      let i = 0;
+      d.id.forEach((k, n) => { i = i * d.size[n] + (coords[k] !== undefined ? idx[k][coords[k]] : 0); });
+      return d.value[String(i)];
+    },
+  };
+}
+
+/* ---------- outils ---------- */
+const byPeriod = obs => Object.fromEntries(obs);
+const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+const round = (v, d) => +(+v).toFixed(d);
+// moyenne annuelle d'une série mensuelle ou trimestrielle : {année: [moyenne, nombre de périodes]}
+function annualMean(obs) {
+  const acc = {};
+  for (const [p, v] of obs) { const y = p.slice(0, 4); (acc[y] ||= []).push(v); }
+  return Object.fromEntries(Object.entries(acc).map(([y, a]) => [y, [a.reduce((s, x) => s + x, 0) / a.length, a.length]]));
+}
+function csv(rel, meta, cols, rows) {
+  const head = Object.entries({...meta, consulte:today}).filter(([, v]) => v != null && v !== '').map(([k, v]) => `# ${k}: ${v}`).join('\n');
+  writeFileSync(join(DATA, rel), head + '\n' + cols.join(',') + '\n' + rows.map(r => r.join(',')).join('\n') + '\n');
+  console.log(`${rel} : ${rows.length} lignes`);
+}
+
+/* ---------- 1. prix à la consommation ---------- */
+async function prix() {
+  const s = await insee(['000008965', '000441692', '011814639', '011814632',
+    '011814669', '011814260', '011815635', '011814288', '011816283', '011816630',
+    '011814630', '011814667', '011813864', '011815633', '011813906', '011816281', '011816628', '010567058']);
+  const b80 = byPeriod(s['000008965']), b90 = byPeriod(s['000441692']), b25 = byPeriod(s['011814639']);
+  const rows = [];
+  const last25 = Math.max(...Object.keys(b25).map(Number));
+  for (let y = 1950; y <= last25; y++) {
+    const v = y <= 1992 ? b80[y] / b80[y - 1] : y <= 1996 ? b90[y] / b90[y - 1] : b25[y] / b25[y - 1];
+    rows.push([y, round((v - 1) * 100, 2), 'officiel']);
+  }
+  // année en cours : moyenne des glissements annuels publiés, le dernier prolongé jusqu'en décembre
+  const yoy = s['011814632'].filter(([p]) => p.startsWith(String(last25 + 1)));
+  let partial = '';
+  if (yoy.length) {
+    const vals = yoy.map(o => o[1]); while (vals.length < 12) vals.push(vals[vals.length - 1]);
+    rows.push([last25 + 1, round(vals.reduce((a, b) => a + b, 0) / 12, 2), 'estimé']);
+    partial = `${last25 + 1} : moyenne des glissements annuels de janvier à ${MOIS[+yoy.at(-1)[0].slice(5) - 1]}, le dernier prolongé jusqu’en décembre`;
+  }
+  csv('officiel/inflation.csv', {titre:'Inflation annuelle moyenne (indice des prix à la consommation)', unite:'% par an', statut:'officiel',
+    source:'insee-ipc', note:`Indices annuels de l’Insee chaînés : base 1980 jusqu’en 1992, base 1990 de 1993 à 1996, base 2025 ensuite. ${partial}`},
+    ['annee', 'inflation', 'statut'], rows);
+
+  // prix par poste, base 100 en 2025, et prix d'achat des logements anciens (base 100 en 2015)
+  const A = {ensemble:'011814639', alimentation:'011814669', energie:'011814260', loyers:'011815635', services:'011814288', sante:'011816283', carburants:'011816630'};
+  const M = {ensemble:'011814630', alimentation:'011814667', energie:'011813864', loyers:'011815633', services:'011813906', sante:'011816281', carburants:'011816628'};
+  const ann = Object.fromEntries(Object.entries(A).map(([k, id]) => [k, byPeriod(s[id])]));
+  const cur = Object.fromEntries(Object.entries(M).map(([k, id]) => [k, annualMean(s[id])]));
+  const logt = annualMean(s['010567058']);
+  const prow = [];
+  for (let y = 1996; y <= last25 + 1; y++) {
+    const done = y <= last25, r = [y];
+    for (const k of Object.keys(A)) {
+      // indice annuel publié, sinon moyenne des 12 mois (certains postes n'ont pas d'indice annuel avant 1998)
+      const v = done ? (ann[k][y] ?? (cur[k][y]?.[1] === 12 ? cur[k][y][0] : null)) : cur[k][y]?.[0];
+      r.push(v == null ? '' : round(v, 2));
+    }
+    const lg = logt[y]; r.push(lg ? round(lg[0], 2) : '');
+    r.push(done && (!lg || lg[1] === 4) ? 'officiel' : 'estimé');
+    prow.push(r);
+  }
+  const nm = cur.ensemble[last25 + 1]?.[1] || 0, nq = logt[last25 + 1]?.[1] || 0;
+  csv('officiel/prix-par-poste.csv', {titre:'Prix à la consommation par poste, et prix d’achat des logements anciens', unite:'indice, base 100 en 2025 (logements : base 100 en 2015)', statut:'officiel',
+    source:'insee-ipc; insee-logements-anciens', note:`Moyennes annuelles. ${last25 + 1} : moyenne des mois publiés (janvier à ${MOIS[nm - 1]}) (logements : ${nq} premiers trimestres). Le prix d’achat des logements ne fait pas partie de l’indice des prix à la consommation (France métropolitaine pour les logements).`},
+    ['annee', ...Object.keys(A), 'logements_anciens', 'statut'], prow);
+}
+
+/* ---------- 2. SMIC et cotisations salariales ---------- */
+// CSG et CRDS à la charge du salarié, en % du salaire brut, d'après les lois successives :
+// CSG 1,1 % en février 1991, 2,4 % en juillet 1993, 3,4 % en 1997, 7,5 % en 1998, 9,2 % en 2018 ;
+// CRDS 0,5 % depuis février 1996 ; assiette 95 % du brut, 97 % en 2005, 98,25 % en 2012.
+function csgCrds(y, m) {
+  const t = y + (m - 1) / 12;
+  const csg = t < 1991 + 1 / 12 ? 0 : t < 1993.5 ? 1.1 : t < 1997 ? 2.4 : t < 1998 ? 3.4 : t < 2018 ? 7.5 : 9.2;
+  const crds = t < 1996 + 1 / 12 ? 0 : 0.5;
+  const base = y < 2005 ? 0.95 : y < 2012 ? 0.97 : 0.9825;
+  return (csg + crds) * base;
+}
+async function smicEtCotisations() {
+  const s = await insee(['000822484', '000077576']);
+  // SMIC horaire : moyenne des 12 mois ; mois manquants de l'année en cours : annonces, sinon dernière valeur
+  const months = byPeriod(s['000822484']);
+  for (const [p, a] of Object.entries(annonces.smic_horaire_mois || {})) if (months[p] == null) months[p] = a.valeur;
+  const rows = [];
+  for (const [y, a] of Object.entries(annonces.smic_horaire_annee || {})) rows.push([+y, a.valeur, 'estimé']);
+  for (let y = 1951; y <= Y0; y++) {
+    let last = null, sum = 0, est = false;
+    for (let m = 1; m <= 12; m++) {
+      const p = `${y}-${String(m).padStart(2, '0')}`;
+      const v = months[p];
+      if (v != null) last = v; else est = true;
+      if (annonces.smic_horaire_mois?.[p]) est = true;
+      sum += last ?? 0;
+    }
+    rows.push([y, round(sum / 12, 3), est ? 'estimé' : 'officiel']);
+  }
+  rows.sort((a, b) => a[0] - b[0]);
+  const ann = Object.entries(annonces.smic_horaire_mois || {}).map(([p, a]) => `${p} : ${a.valeur} € (${a.note})`).join(' ; ');
+  csv('officiel/smic-horaire.csv', {titre:'SMIG (1950-1969) puis SMIC : taux horaire brut, moyenne de l’année', unite:'€ courants par heure', statut:'officiel',
+    source:'insee-smic; smic-historique; smic-2026-12', note:`Moyenne des 12 mois de la série mensuelle Insee (francs convertis en euros par l’Insee). ${ann}`},
+    ['annee', 'smic_horaire', 'statut'], rows);
+
+  // cotisations salariales d'un non-cadre sous le plafond (hors CSG-CRDS) et CSG-CRDS, moyennes de l'année
+  const cot = s['000077576'], crow = [];
+  const byY = annualMean(cot);
+  for (let y = 1950; y <= Y0; y++) {
+    let c = 0; for (let m = 1; m <= 12; m++) c += csgCrds(y, m);
+    crow.push([y, round(byY[y][0], 3), round(c / 12, 3)]);
+  }
+  csv('officiel/cotisations-salariales.csv', {titre:'Prélèvements sur le salaire brut d’un salarié non cadre, sous le plafond', unite:'% du salaire brut, moyenne de l’année', statut:'officiel',
+    source:'insee-cotisations; csg-crds-lois', note:'Cotisations sociales salariales (maladie, vieillesse, chômage, retraite complémentaire…) hors CSG et CRDS : série Insee. CSG et CRDS : taux et assiettes fixés par la loi depuis 1991.'},
+    ['annee', 'cotisations_hors_csg', 'csg_crds'], crow);
+}
+
+/* ---------- 3. démographie ---------- */
+async function demographie() {
+  const s = await insee(['000067677', '001686825', '001686950', '001686955', '001686809', '001686810', '001686811', '001686812']);
+  const nais = byPeriod(s['000067677']), icf = byPeriod(s['001686825']);
+  const rows = Object.keys(nais).filter(y => +y >= 1901).map(y => [y, nais[y], icf[y] != null ? round(icf[y] / 100, 2) : '']);
+  csv('officiel/naissances-fecondite.csv', {titre:'Naissances vivantes et nombre moyen d’enfants par femme (indicateur conjoncturel de fécondité)', unite:'naissances par an ; enfants par femme', statut:'officiel',
+    source:'insee-naissances; insee-fecondite', note:'France métropolitaine. L’indicateur conjoncturel donne le nombre d’enfants qu’aurait une femme qui connaîtrait toute sa vie la fécondité de l’année.'},
+    ['annee', 'naissances', 'enfants_par_femme'], rows);
+
+  const h = byPeriod(s['001686950']), f = byPeriod(s['001686955']);
+  csv('officiel/esperance-vie-60-ans.csv', {titre:'Espérance de vie à 60 ans', unite:'années', statut:'officiel', source:'insee-esperance-vie', note:'France métropolitaine'},
+    ['annee', 'hommes', 'femmes'], Object.keys(h).map(y => [y, h[y], f[y]]));
+
+  const m20 = byPeriod(s['001686809']), a20 = byPeriod(s['001686810']), p60 = byPeriod(s['001686811']), p75 = byPeriod(s['001686812']);
+  csv('officiel/population-grands-groupes.csv', {titre:'Population au 1er janvier par grand groupe d’âges', unite:'personnes', statut:'officiel', source:'insee-population', note:'France métropolitaine'},
+    ['annee', 'moins_de_20_ans', 'de_20_a_59_ans', 'de_60_a_74_ans', 'de_75_ans_et_plus'],
+    Object.keys(a20).map(y => [y, m20[y], a20[y], p60[y] - p75[y], p75[y]]));
+
+  // pyramide : France métropolitaine jusqu'en 1990, France entière ensuite (Eurostat, d'après l'Insee)
+  const ages = ['Y_LT1', ...Array.from({length:99}, (_, i) => 'Y' + (i + 1)), 'Y_OPEN'];
+  const fx = await eurostat('demo_pjan', 'geo=FX&sex=M&sex=F&unit=NR'), fr = await eurostat('demo_pjan', 'geo=FR&sex=M&sex=F&unit=NR');
+  const prow = [];
+  for (const t of fr.times) {
+    const src = +t <= 1990 ? fx : fr, champ = +t <= 1990 ? 'metropole' : 'france';
+    for (const sex of ['M', 'F']) {
+      const vals = ages.map(a => src.value({age:a, sex, time:t}));
+      if (vals.slice(0, 90).some(v => v == null)) continue;
+      prow.push([t, sex === 'M' ? 'H' : 'F', champ, ...vals.map(v => v ?? 0)]);
+    }
+  }
+  csv('officiel/pyramide-des-ages.csv', {titre:'Population au 1er janvier par sexe et âge', unite:'personnes', statut:'officiel', source:'eurostat-demo-pjan',
+    note:'Âge révolu au 1er janvier, de 0 à 99 ans, puis 100 ans ou plus (colonne a100). Champ : France métropolitaine jusqu’en 1990, France entière ensuite. Pas de série par âge détaillé avant 1960.'},
+    ['annee', 'sexe', 'champ', ...Array.from({length:101}, (_, i) => 'a' + i)], prow);
+}
+
+await prix();
+await smicEtCotisations();
+await demographie();
+console.log('Terminé. Lancez « npm test » puis relisez « git diff data/ ».');

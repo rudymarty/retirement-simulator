@@ -48,6 +48,10 @@ function econ(sc) {
     if (yy <= Y0) { const k = clamp(yy, YMIN, Y0); return D.SMIC_H[k] * stepVal(D.SMIC_HOURS, k) / E.P(k); }
     return D.SMIC_H[Y0] * stepVal(D.SMIC_HOURS, Y0) * E.W(yy);
   };
+  // SMIC mensuel net de l'année : brut moins les cotisations salariales et la CSG-CRDS de l'époque
+  E.smicNetM = y => { const [tot, csg] = salRates(y); return E.smicM(y) * (1 - (tot + csg) / 100); };
+  // Salaire brut moyen mensuel, € constants 2026 : salaire net moyen remonté au brut avec les taux de l'époque
+  E.brutMoyM = y => { const [tot, csg] = salRates(y); return P.NETMOY_M * E.WN(y) / (1 - (tot + csg) / 100); };
   return E;
 }
 
@@ -94,6 +98,10 @@ function privRates(y) {
 function totalT1(y) { const r = privRates(y); return r.sp + r.sd + r.pp + r.pd + r.c1 + r.c1n; }
 function employeeT1(y) { const r = privRates(y); return r.sp + r.sd + D.COMPL_EMPLOYEE_SHARE_T1 * (r.c1 + r.c1n); }
 function employerT1(y) { const r = privRates(y); return r.pp + r.pd + (1 - D.COMPL_EMPLOYEE_SHARE_T1) * (r.c1 + r.c1n); }
+// Prélèvements salariaux de l'année (non-cadre sous le plafond), en % du brut : [cotisations hors CSG, CSG + CRDS]
+function salRates(y) { const k = clamp(Math.round(y), YMIN, Y0); return D.SAL_RATES[k] || D.SAL_RATES[Y0]; }
+// Autres prélèvements salariaux que la retraite (maladie, chômage… puis CSG et CRDS), en % du brut
+function otherEmployeeRate(y) { const [tot, csg] = salRates(y); return Math.max(0, tot - employeeT1(Math.min(y, Y0))) + csg; }
 const T1_2026 = totalT1(Y0);
 
 const ZERO = Object.freeze({B:0, net:0, retSal:0, retPat:0, othSal:0, othPat:0, base:0, tib:0, uAA:0, uCN:0, uRCO:0, rafp:0});
@@ -106,7 +114,7 @@ function yearCalc(S, B, y, E, k) {
     const c1 = r.c1 + r.c1n, c2 = r.c2 + r.c2n, s1 = D.COMPL_EMPLOYEE_SHARE_T1, s2 = D.COMPL_EMPLOYEE_SHARE_T2;
     o.retSal = (t1 * (r.sp + s1 * c1) + B * r.sd + t2 * s2 * c2) / 100;
     o.retPat = (t1 * (r.pp + (1 - s1) * c1) + B * r.pd + t2 * (1 - s2) * c2) / 100;
-    o.othSal = P.CSG_CRDS_SAL * B;
+    o.othSal = otherEmployeeRate(y) / 100 * B;
     o.othPat = (B / 12 <= 2.25 * E.smicM(y) ? P.OTHER_EMPLOYER_LOW : P.OTHER_EMPLOYER_HIGH) * B;
     o.base = t1;
     o.uAA = ((t1 * r.c1 + t2 * r.c2) / 100 / r.appel) / W; // cotisation ouvrant des points, ramenée au salaire moyen
@@ -118,7 +126,7 @@ function yearCalc(S, B, y, E, k) {
       : employerT1(y)) / 100;
     const rafp = (S.regime !== 'sncf' && y >= 2005) ? 0.05 * Math.min(pr, 0.2 * tib) : 0;
     o.retSal = emp * tib + rafp; o.retPat = er * tib + rafp;
-    o.othSal = P.CSG_CRDS_SAL * B; o.othPat = P.OTHER_EMPLOYER_FP * B;
+    o.othSal = salRates(y)[1] / 100 * B; o.othPat = P.OTHER_EMPLOYER_FP * B;
     o.tib = tib; o.rafp = 2 * rafp;
   } else if (kind === 'cnbf') {
     const f = totalT1(y) / T1_2026;
@@ -344,7 +352,7 @@ function profileParams(p, params) {
     death:p.death, rev:D.REGIMES[p.regime].rev, birth:b, legal:r.legal, q:r.q, best:r.best, taux:r.taux, dec:r.dec, annul:r.annul, retire:defaultRetire(p.start, r)});
 }
 
-const ENGINE = {DATA:D, clamp, interp, econ, rulesFor, defaultRetire, birthForSituation, privRates, totalT1, employeeT1, employerT1,
+const ENGINE = {DATA:D, clamp, interp, econ, rulesFor, defaultRetire, birthForSituation, privRates, totalT1, employeeT1, employerT1, salRates, otherEmployeeRate,
   yearCalc, brutFromNet, irBareme, netPension, mixNet, simulate, monthlyRows, prepare, forBirth, profileParams, profileById};
 if (typeof module !== 'undefined' && module.exports) module.exports = ENGINE;
 else root.RETRAITE_ENGINE = ENGINE;

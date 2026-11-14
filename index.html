@@ -15,11 +15,11 @@
 <header class="appbar">
   <div>
     <h1>Répartition ou capitalisation ?</h1>
-    <p>Simulateur de retraite pour la France, de 1950 à 2100, en euros constants 2026. Modèle pédagogique simplifié : vos droits réels sont sur info-retraite.fr.</p>
+    <p>Simulateur de retraite pour la France, de 1950 à 2100, en euros constants 2026 (c'est-à-dire en euros d'aujourd'hui, hausse des prix retirée). Modèle pédagogique simplifié : vos droits réels sont sur info-retraite.fr.</p>
   </div>
-  <div class="syslegend" aria-label="Code couleur">
-    <span><i class="dot" style="--c:var(--rep)"></i>Répartition</span>
-    <span><i class="dot" style="--c:var(--cap)"></i>Capitalisation</span>
+  <div class="syslegend" aria-label="Les deux systèmes">
+    <span><i class="dot" style="--c:var(--rep)"></i><span><b>Répartition</b> (système actuel) : les cotisations des actifs paient les pensions des retraités du moment.</span></span>
+    <span><i class="dot" style="--c:var(--cap)"></i><span><b>Capitalisation</b> : chacun place ses cotisations et vit à la retraite de son épargne.</span></span>
   </div>
 </header>
 
@@ -27,12 +27,12 @@
   <aside class="side" aria-label="Entrées">
     <div class="side-head">
       <div><p class="kicker">Entrées</p><h2>Vos hypothèses</h2></div>
-      <button class="btn-ghost" id="btn-reset" type="button">Valeurs du profil</button>
+      <div class="side-actions"><a class="btn-ghost to-results" href="#resultats">Voir les résultats</a><button class="btn-ghost" id="btn-reset" type="button">Valeurs du profil</button></div>
     </div>
     <div id="groups"></div>
   </aside>
 
-  <main class="main" aria-label="Résultats">
+  <main class="main" id="resultats" aria-label="Résultats">
     <section class="summary" aria-label="Indicateurs">
       <div class="summary-head"><div><p class="kicker">Résultats</p><h2 id="ctx-title"></h2><p class="muted" id="ctx-line"></p></div></div>
       <div class="kpis" id="kpis"></div>
@@ -90,8 +90,8 @@
     <section class="view" id="view-gen" role="tabpanel" aria-labelledby="tab-gen" hidden>
       <div class="gencards" id="gen-cards"></div>
       <div class="grid2">
-        <div class="card"><div><h3>Rendement réel selon l'année de naissance</h3><p class="sub" id="gen-sub1"></p></div><div class="legend" id="gen-legend1"></div><div class="plot h260" id="plot-gen1" tabindex="0"></div></div>
-        <div class="card"><div><h3>Taux de remplacement selon l'année de naissance</h3><p class="sub" id="gen-sub2"></p></div><div class="plot h260" id="plot-gen2" tabindex="0"></div></div>
+        <div class="card"><div><h3>Rendement réel selon l'année de naissance</h3><p class="sub" id="gen-sub1"></p></div><div class="legend" id="gen-legend1"></div><div class="plot h260" id="plot-gen1" tabindex="0"></div><p class="callout" id="gen-callout"></p></div>
+        <div class="card"><div><h3>Taux de remplacement selon l'année de naissance</h3><p class="sub" id="gen-sub2"></p></div><div class="plot h260" id="plot-gen2" tabindex="0"></div><p class="hint" id="gen-hint2"></p></div>
       </div>
       <div class="card">
         <div><h3 id="par-title">Au même âge, vous et vos aînés</h3><p class="sub">Les conditions économiques à 30 ans, puis la retraite de chaque génération. Même profil de salaire, mêmes hypothèses de projection.</p></div>
@@ -105,6 +105,23 @@
     </section>
 
     <section class="view" id="view-cost" role="tabpanel" aria-labelledby="tab-cost" hidden>
+      <div class="card">
+        <div class="card-head">
+          <div><h3>Les prix n'augmentent pas tous au même rythme</h3><p class="sub" id="prices-sub"></p></div>
+          <div class="seg" id="seg-prices" role="group" aria-label="Année de départ de la comparaison">
+            <button type="button" data-y="1996" aria-pressed="false">1996</button>
+            <button type="button" data-y="2000" aria-pressed="true">2000</button>
+            <button type="button" data-y="2010" aria-pressed="false">2010</button>
+            <button type="button" data-y="2020" aria-pressed="false">2020</button>
+          </div>
+        </div>
+        <div class="legend" id="prices-legend"></div>
+        <div class="cost-grid">
+          <div class="plot h320" id="plot-prices" tabindex="0"></div>
+          <div class="why"><h4>Pourquoi l'inflation officielle ne correspond pas au ressenti</h4><ul id="why-list"></ul></div>
+        </div>
+        <p class="hint" id="prices-hint"></p>
+      </div>
       <div class="grid2">
         <div class="card"><div><h3>Pouvoir d'achat de la pension pendant la retraite</h3><p class="sub" id="cost-sub"></p></div><div class="legend" id="cost-legend"></div><div class="plot h280" id="plot-cost" tabindex="0"></div></div>
         <div class="card"><h3>Ce que les prix ont fait à votre argent</h3><div class="facts" id="cost-facts"></div></div>
@@ -125,6 +142,36 @@
     </section>
 
     <section class="view" id="view-demo" role="tabpanel" aria-labelledby="tab-demo" hidden>
+      <div class="card">
+        <div class="card-head">
+          <div><h3>La pyramide des âges, de 1960 à 2025</h3><p class="sub" id="pyr-sub"></p></div>
+          <div class="pyr-ctl"><button type="button" class="btn-ghost" id="pyr-play" aria-pressed="false">Lecture</button><output class="pyr-year" id="out-pyr-year">2025</output></div>
+        </div>
+        <div class="pyr-grid">
+          <div class="pyr-main">
+            <div class="plot h460" id="plot-pyr" tabindex="0" aria-label="Pyramide des âges. Flèches haut et bas pour parcourir les âges."></div>
+            <input type="range" id="in-pyr-year" min="1960" max="2025" step="1" value="2025" aria-label="Année de la pyramide">
+            <div class="chips" id="pyr-years" role="group" aria-label="Années repères"></div>
+          </div>
+          <div class="pyr-side">
+            <div class="legend legend-col" id="pyr-legend"></div>
+            <div class="facts facts-col" id="pyr-facts"></div>
+            <p class="hint" id="pyr-note"></p>
+          </div>
+        </div>
+      </div>
+      <div class="grid2">
+        <div class="card"><div><h3>Combien d'adultes pour une personne de 60 ans ou plus</h3><p class="sub" id="ratio-sub"></p></div><div class="plot h240" id="plot-ratio" tabindex="0"></div></div>
+        <div class="card">
+          <div class="card-head"><div><h3 id="births-title">Naissances par an</h3><p class="sub" id="births-sub"></p></div>
+            <div class="seg small" role="group" aria-label="Indicateur"><button type="button" id="births-n" aria-pressed="true">Naissances</button><button type="button" id="births-icf" aria-pressed="false">Enfants par femme</button></div></div>
+          <div class="plot h240" id="plot-births" tabindex="0"></div>
+        </div>
+      </div>
+      <div class="grid2">
+        <div class="card"><div><h3>Enfants par femme, selon l'année de naissance de la mère</h3><p class="sub" id="cohort-sub"></p></div><div class="plot h240" id="plot-cohort" tabindex="0"></div></div>
+        <div class="card prose" id="boom-text"></div>
+      </div>
       <div class="card">
         <div><h3>Combien d'actifs paient chaque pension</h3><p class="sub" id="demo-sub"></p></div>
         <div class="demo-grid">
@@ -155,7 +202,10 @@
 
     <section class="view" id="view-table" role="tabpanel" aria-labelledby="tab-table" hidden>
       <div class="card">
-        <div><h3>Les données année par année</h3><p class="sub">Montants annuels en euros constants 2026, et l'équivalent en euros courants pour le salaire ou la pension.</p></div>
+        <div class="card-head">
+          <div><h3>Les données année par année</h3><p class="sub">Montants annuels en euros constants 2026, et l'équivalent en euros courants pour le salaire ou la pension.</p></div>
+          <div class="export"><button type="button" class="btn-primary" id="btn-export">Télécharger en CSV</button><span class="hint" id="export-status" role="status"></span></div>
+        </div>
         <div class="tblwrap" style="max-height:640px"><table id="data-table"></table></div>
       </div>
     </section>
@@ -181,6 +231,8 @@
           <p>Les mêmes cotisations (salarié, et employeur si la case est cochée) sont placées chaque année au rendement réel choisi, net de frais, puis converties en rente viagère réversible. La fourchette P10–P90 vient de 400 tirages avec la volatilité indiquée.</p>
           <h4>Les indicateurs</h4>
           <p>Le rendement réel est le taux de rendement interne des cotisations versées et des pensions reçues, en euros constants. « Pour 1 € cotisé » compare les sommes sans actualisation. Le taux de remplacement compare la première pension nette de prélèvements sociaux au dernier salaire net.</p>
+          <h4>Les données</h4>
+          <p>Les séries officielles (prix, SMIC, cotisations, naissances, population, espérance de vie) viennent directement de l'Insee et d'Eurostat ; le tableau ci-dessus donne pour chacune son statut et sa source. Les valeurs annoncées mais pas encore publiées, comme le SMIC de décembre 2026, sont marquées « estimé ».</p>
           <h4>Simplifications</h4>
           <p>Pas de majorations pour enfants, de carrière longue, de catégorie active, d'allègements de charges, ni de conditions de ressources sur la réversion ; barème d'impôt 2026 pour toutes les époques. Taux complémentaires d'avant 1993, rendements des points d'avant 2019, taux immobiliers d'avant 2000, régimes spéciaux et agricoles : approximations.</p>
         </div>

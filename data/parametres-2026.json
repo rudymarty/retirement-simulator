@@ -1,6 +1,6 @@
 {
   "titre": "Paramètres de l’année de référence",
-  "consulte": "2026-11-12",
+  "consulte": "2026-11-14",
   "annee_reference": 2026,
   "annee_min": 1950,
   "annee_max": 2150,
@@ -13,34 +13,35 @@
       "source": "pass-2026"
     },
     "SMIC_BRUT_M": {
-      "titre": "SMIC mensuel brut au 1er juin 2026",
-      "valeur": 1867.02,
+      "titre": "SMIC mensuel brut au 1er décembre 2026 (35 heures)",
+      "valeur": 1897.35,
       "unite": "€/mois",
-      "statut": "officiel",
-      "source": "smic-2026-06"
+      "statut": "estimé",
+      "source": "smic-2026-12",
+      "note": "Hausse de 1,6 % annoncée le 9 novembre 2026, décret attendu ; 1 867,02 € du 1er juin au 30 novembre 2026"
     },
     "SMIC_NET_M": {
-      "titre": "SMIC mensuel net au 1er juin 2026",
-      "valeur": 1477.93,
+      "titre": "SMIC mensuel net au 1er décembre 2026 (35 heures)",
+      "valeur": 1501.94,
       "unite": "€/mois",
-      "statut": "officiel",
-      "source": "smic-2026-06",
-      "note": "Estimation publiée, le net exact dépend des cotisations"
+      "statut": "estimé",
+      "source": "smic-2026-12",
+      "note": "Montant annoncé ; le net exact dépend des cotisations ; 1 477,93 € du 1er juin au 30 novembre 2026"
     },
     "NETMOY_M": {
       "titre": "Salaire net moyen du privé",
-      "valeur": 2802,
+      "valeur": 2855,
       "unite": "€/mois 2026",
       "statut": "estimé",
       "source": "salaires-france",
-      "note": "2 733 € en 2024 (Insee), porté en euros 2026"
+      "note": "2 733 € en 2024 (Insee), porté en 2026 avec l’inflation et la croissance des salaires des données"
     },
     "AA_REND": {
-      "titre": "Rendement du point Agirc-Arrco (1,4386 € / 20,1877 €)",
-      "valeur": 7.126,
+      "titre": "Rendement du point Agirc-Arrco depuis le 1er novembre 2026 (1,4587 € / 20,1877 €)",
+      "valeur": 7.226,
       "unite": "%",
       "statut": "officiel",
-      "source": "agirc-arrco-point"
+      "source": "agirc-arrco-point; agirc-arrco-2026-11"
     },
     "CNBF_BASE": {
       "titre": "CNBF : retraite de base forfaitaire, carrière complète",
@@ -84,13 +85,6 @@
       "unite": "€/mois",
       "statut": "estimé",
       "source": "auteur"
-    },
-    "CSG_CRDS_SAL": {
-      "titre": "CSG et CRDS sur le salaire (9,7 % de 98,25 % du brut)",
-      "valeur": 0.0953,
-      "unite": "part du brut",
-      "statut": "officiel",
-      "source": "urssaf"
     },
     "OTHER_EMPLOYER_LOW": {
       "titre": "Autres cotisations patronales, salaire jusqu’à 2,25 SMIC (hors allègements)",
@@ -222,28 +216,30 @@
       "titre": "Décote de l’impôt, personne seule",
       "valeur": 897,
       "unite": "€",
-      "statut": "officiel",
-      "source": "loi-finances-2026"
+      "statut": "estimé",
+      "source": "loi-finances-2026",
+      "note": "Plafond de 2025 (889 €) revalorisé comme le barème (+0,9 %)"
     },
     "IR_DECOTE_COUPLE": {
       "titre": "Décote de l’impôt, couple",
       "valeur": 1483,
       "unite": "€",
-      "statut": "officiel",
-      "source": "loi-finances-2026"
+      "statut": "estimé",
+      "source": "loi-finances-2026",
+      "note": "Plafond de 2025 (1 470 €) revalorisé comme le barème (+0,9 %)"
     },
     "CSG_PENSION": {
       "titre": "CSG, CRDS et Casa sur les pensions [plafond de revenu fiscal, taux total, part déductible]",
       "valeur": [
-        [12817, 0, 0],
-        [16755, 0.043, 0.038],
-        [26004, 0.074, 0.042],
+        [13048, 0, 0],
+        [17057, 0.043, 0.038],
+        [26471, 0.074, 0.042],
         [null, 0.091, 0.059]
       ],
       "unite": "€/an et parts",
-      "statut": "estimé",
-      "source": "auteur",
-      "note": "Seuils pour une part, approchés ; dernière ligne sans plafond (null)"
+      "statut": "officiel",
+      "source": "csg-retraites-2026",
+      "note": "Seuils 2026 pour une part, en métropole (revenu fiscal de référence 2024) ; chaque demi-part ajoute 3 484 €, 4 555 € et 7 066 €. Le simulateur les applique au revenu imposable de la pension divisé par le nombre de parts."
     },
     "COMPL_EMPLOYEE_SHARE_T1": {
       "titre": "Part salariale de la complémentaire sous le plafond",

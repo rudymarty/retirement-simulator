@@ -3,6 +3,7 @@
   "statut": "hypothèse",
   "source": "auteur; cor-ra-2026",
   "note": "Scénario réaliste proche du scénario de référence du COR ; rendements des placements : ordres de grandeur réels de long terme",
+  "esperance_vie_60_2070": {"valeur": 29.0, "note": "Moyenne femmes et hommes, ordre de grandeur des projections de l’Insee"},
   "scenarios": {
     "pess": {"name": "Pessimiste", "pi": 3, "g": 0.3, "under": 0.5, "rShift": -1.5, "demo2070": 1.1, "living2070": 85},
     "real": {"name": "Réaliste", "pi": 1.8, "g": 0.7, "under": 0, "rShift": 0, "demo2070": 1.2, "living2070": 90.3},

@@ -1,0 +1,12 @@
+# titre: Part des dépenses pré-engagées dans le revenu disponible des ménages
+# unite: % du revenu disponible brut
+# statut: officiel
+# source: insee-depenses-preengagees
+# consulte: 2026-11-14
+# note: Dépenses prévues par un contrat difficile à renégocier : logement (loyers, charges, eau, énergie), assurances, services financiers, télécommunications, cantine. Comptes nationaux, base 2020 ; seules les années publiées dans les études Insee sont reprises.
+annee,part
+1959,13.4
+2019,30.2
+2022,29.5
+2023,30.4
+2024,30.3

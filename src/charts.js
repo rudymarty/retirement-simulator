@@ -58,12 +58,16 @@ function yAxis(svg, y, sc, m, W, fmt, unit) {
   if (unit) text(g, m.l - 8, m.t - 12, unit, 'ax-u', 'end');
 }
 function markerLines(svg, xpos, markers, m, H, W) {
-  const g = sv('g', {class:'markers'}, svg);
-  for (const mk of markers || []) {
+  const g = sv('g', {class:'markers'}, svg), placed = [];
+  for (const mk of (markers || []).slice().sort((a, b) => a.x - b.x)) {
     const px = xpos(mk.x); if (px < m.l - 1 || px > W - m.r + 1) continue;
     sv('line', {x1:px, x2:px, y1:m.t - 6, y2:H - m.b, stroke:mk.strong ? 'var(--text)' : 'var(--text-3)', 'stroke-width':mk.strong ? 1.5 : 1}, g);
-    const left = mk.strong || px > W - 100;
-    text(g, left ? px - 6 : px + 6, m.t - 10, mk.label, mk.strong ? 'mk-t strong' : 'mk-t', left ? 'end' : 'start');
+    // étiquette à droite du trait (à gauche pour « aujourd'hui » et en bout de graphique), sur une 2e ligne si elle touche la précédente
+    const left = mk.strong || px > W - 100, w = mk.label.length * 5.8 + 8;
+    const x0 = left ? px - 6 - w : px + 6, x1 = x0 + w;
+    let row = 0; while (placed.some(p => p.row === row && x0 < p.x1 && x1 > p.x0) && row < 1) row++;
+    placed.push({x0, x1, row});
+    text(g, left ? px - 6 : px + 6, m.t - 10 - row * 12, mk.label, mk.strong ? 'mk-t strong' : 'mk-t', left ? 'end' : 'start');
   }
 }
 function projectionBand(svg, xpos, from, m, H, W, label) {
@@ -120,7 +124,7 @@ function columns(host, cfg) {
     rows.forEach((r, i) => { const v = l.value(r); if (v == null) { on = false; return; } d += (on ? 'L' : 'M') + cx(i) + ',' + y(v); on = true; });
     if (d) sv('path', {d, fill:'none', stroke:l.color, 'stroke-width':2.25, 'stroke-linejoin':'round', 'stroke-linecap':'round'}, svg);
   }
-  for (const a of cfg.annotations || []) { const xa = xpos(a.x0), xb = xpos(a.x1); if (xb - xa > 56) text(svg, (xa + xb) / 2, y(a.y) - 8, a.text, 'note-t', 'middle'); }
+  for (const a of cfg.annotations || []) { const xa = xpos(a.x0), xb = xpos(a.x1); if (xb - xa > 56) text(svg, (xa + xb) / 2, Math.max(m.t + 10, y(a.y) - 10), a.text, 'note-t', 'middle'); }
   markerLines(svg, xpos, cfg.markers, m, H, W);
   // axe horizontal : âge et année sous les colonnes
   const ax = sv('g', {class:'ax'}, svg), every = band * 5 >= 40 ? 5 : 10;
@@ -169,6 +173,11 @@ function lines(host, cfg) {
   }
   projectionBand(svg, x, cfg.projFrom, m, H, W, cfg.projLabel);
   yAxis(svg, y, sc, m, W, cfg.yFmt, cfg.yUnit);
+  for (const rl of cfg.refLines || []) {
+    if (rl.y < sc.lo || rl.y > sc.hi) continue;
+    sv('line', {x1:m.l, x2:W - m.r, y1:y(rl.y), y2:y(rl.y), stroke:'var(--text-2)', 'stroke-width':1}, svg);
+    if (rl.label) text(svg, m.l + 6, y(rl.y) - 5, rl.label, 'note-t');
+  }
   if (cfg.band) {
     const pts = xs.map((v, i) => [v, cfg.band.lo[i], cfg.band.hi[i]]).filter(p => p[1] != null);
     if (pts.length) sv('path', {d:'M' + pts.map(p => x(p[0]) + ',' + y(p[2])).join('L') + 'L' + pts.slice().reverse().map(p => x(p[0]) + ',' + y(p[1])).join('L') + 'Z', fill:cfg.band.color, opacity:0.18, 'clip-path':`url(#${cid})`}, svg);
@@ -185,19 +194,27 @@ function lines(host, cfg) {
       } else { d += (on ? 'L' : 'M') + px + ',' + py; on = true; }
     });
     if (s.area && areaPts.length) sv('path', {d:'M' + areaPts.map(p => p.join(',')).join('L') + `L${areaPts[areaPts.length - 1][0]},${y(Math.max(sc.lo, 0))}L${areaPts[0][0]},${y(Math.max(sc.lo, 0))}Z`, fill:s.color, opacity:0.12, 'clip-path':`url(#${cid})`}, svg);
-    if (d) sv('path', {d, fill:'none', stroke:s.color, 'stroke-width':2, 'stroke-linejoin':'round', 'stroke-linecap':'round', 'clip-path':`url(#${cid})`}, svg);
-    if (d2) sv('path', {d:d2, fill:'none', stroke:s.color, 'stroke-width':2, opacity:0.5, 'stroke-linejoin':'round', 'stroke-linecap':'round', 'clip-path':`url(#${cid})`}, svg);
+    if (d) sv('path', {d, fill:'none', stroke:s.color, 'stroke-width':s.width || 2, 'stroke-linejoin':'round', 'stroke-linecap':'round', 'clip-path':`url(#${cid})`}, svg);
+    if (d2) sv('path', {d:d2, fill:'none', stroke:s.color, 'stroke-width':s.width || 2, opacity:0.5, 'stroke-linejoin':'round', 'stroke-linecap':'round', 'clip-path':`url(#${cid})`}, svg);
+  }
+  if (cfg.endLabels) {
+    // étiquette au bout de chaque courbe, écartée de ses voisines de 13 px au plus
+    const ends = cfg.series.map(s => { let i = s.values.length - 1; while (i > 0 && (s.values[i] == null || !isFinite(s.values[i]))) i--; return {s, px:x(xs[i]), py:y(s.values[i])}; }).sort((a, b) => a.py - b.py);
+    for (let k = 1; k < ends.length; k++) if (ends[k].py - ends[k - 1].py < 13) ends[k].py = ends[k - 1].py + 13;
+    for (const e of ends) text(svg, e.px + 6, e.py + 4, e.s.short || e.s.label, 'note-t');
   }
   markerLines(svg, x, cfg.markers, m, H, W);
   for (const dt of cfg.dots || []) {
     const px = x(dt.x), py = y(dt.y);
     sv('circle', {cx:px, cy:py, r:5, fill:dt.color, stroke:'var(--surface)', 'stroke-width':2}, svg);
-    const right = px + 170 < W; text(svg, right ? px + 10 : px - 10, py + 16, dt.label, 'note-t strong', right ? 'start' : 'end');
+    const right = px + 170 < W; text(svg, right ? px + 10 : px - 10, py - 10, dt.label, 'note-t strong', right ? 'start' : 'end');
   }
   // axe horizontal
   const ax = sv('g', {class:'ax'}, svg), span = dom[1] - dom[0];
-  const step = cfg.tickEvery || niceStep(span, Math.max(2, Math.floor((W - m.l - m.r) / 60)));
-  for (let v = Math.ceil(dom[0] / step) * step; v <= dom[1] + 1e-9; v += step) {
+  let step = cfg.tickEvery || niceStep(span, Math.max(2, Math.floor((W - m.l - m.r) / 60)));
+  while ((W - m.l - m.r) / (span / step) < 38) step *= 2;               // pas de chiffres qui se touchent
+  const t0 = cfg.tickFrom != null ? cfg.tickFrom : Math.ceil(dom[0] / step) * step;
+  for (let v = t0; v <= dom[1] + 1e-9; v += step) {
     const t = cfg.xTick ? cfg.xTick(v) : [String(v)];
     text(ax, x(v), H - m.b + 16, t[0], 'ax-t', 'middle'); if (t[1]) text(ax, x(v), H - m.b + 30, t[1], 'ax-s', 'middle');
   }
@@ -223,6 +240,52 @@ function lines(host, cfg) {
   return {show, hide};
 }
 
-const CHARTS = {columns, lines, tooltip, niceScale, niceStep};
+
+/* ---------- pyramide des âges ----------
+   cfg.men, cfg.women : effectifs par âge (0 à 100) ; cfg.max : échelle fixe (pour comparer les années)
+   cfg.colorOf(age) ; cfg.bracket : {from, to, label} (âges) ; cfg.tip(age) → {head, rows} ; cfg.fmt */
+function pyramid(host, cfg) {
+  const {W, H} = reset(host); if (W < 120 || H < 120) return null;
+  const n = cfg.men.length, m = {t:26, b:30, l:12, r:12}, gap = 34;
+  const cx = W / 2, half = (W - m.l - m.r - gap) / 2;
+  const rowH = (H - m.t - m.b) / n, barH = Math.max(1, rowH - (rowH > 3 ? 0.8 : 0.3));
+  const xs = v => v / cfg.max * half, yAge = a => H - m.b - (a + 1) * rowH;
+  const svg = sv('svg', {width:W, height:H, viewBox:`0 0 ${W} ${H}`, role:'img', 'aria-label':cfg.aria || 'Pyramide des âges'}, host);
+  // graduations horizontales
+  const ax = sv('g', {class:'ax'}, svg), st = niceStep(cfg.max, Math.max(1, Math.floor(half / 70)));
+  for (let v = 0; v <= cfg.max + 1e-9; v += st) for (const sgn of [-1, 1]) {
+    const px = cx + sgn * (gap / 2 + xs(v));
+    sv('line', {x1:px, x2:px, y1:m.t, y2:H - m.b, stroke:v === 0 ? 'var(--axis)' : 'var(--grid)'}, ax);
+    if (v > 0 || sgn > 0) text(ax, px, H - m.b + 16, cfg.fmt(v), 'ax-t', 'middle');
+  }
+  text(svg, cx - gap / 2 - 4, m.t - 10, 'Hommes', 'note-t strong', 'end');
+  text(svg, cx + gap / 2 + 4, m.t - 10, 'Femmes', 'note-t strong', 'start');
+  const bars = sv('g', {}, svg), rows = [];
+  for (let a = 0; a < n; a++) {
+    const yy = yAge(a), c = cfg.colorOf(a), g = sv('g', {}, bars);
+    sv('rect', {x:cx - gap / 2 - xs(cfg.men[a]), y:yy, width:xs(cfg.men[a]), height:barH, fill:c}, g);
+    sv('rect', {x:cx + gap / 2, y:yy, width:xs(cfg.women[a]), height:barH, fill:c}, g);
+    rows.push(g);
+  }
+  for (let a = 0; a < n; a += 10) text(svg, cx, yAge(a) + rowH / 2 + 4, String(a), 'ax-t', 'middle');
+  text(svg, cx, m.t - 10, 'âge', 'ax-u', 'middle');
+  if (cfg.bracket && cfg.bracket.to >= 0 && cfg.bracket.from <= n - 1) {
+    const a0 = Math.max(0, cfg.bracket.from), a1 = Math.min(n - 1, cfg.bracket.to);
+    const bx = W - m.r - 4, y0 = yAge(a1), y1 = yAge(a0) + rowH;
+    sv('path', {d:`M${bx - 6},${y0}H${bx}V${y1}H${bx - 6}`, fill:'none', stroke:cfg.bracket.color, 'stroke-width':2}, svg);
+    text(svg, bx - 10, (y0 + y1) / 2 + 4, cfg.bracket.label, 'note-t strong', 'end');
+  }
+  const tip = tooltip(host); let cur = null;
+  const show = a => { cur = a; rows.forEach((g, k) => { g.style.opacity = k === a ? 1 : 0.55; }); const t = cfg.tip(a); tip.show(cx + gap / 2 + xs(cfg.women[a]), yAge(a), t.head, t.rows); };
+  const hide = () => { cur = null; rows.forEach(g => { g.style.opacity = 1; }); tip.hide(); };
+  const ov = sv('rect', {x:m.l, y:m.t, width:W - m.l - m.r, height:H - m.t - m.b, fill:'transparent'}, svg);
+  ov.addEventListener('pointermove', e => { const r = host.getBoundingClientRect(); const a = Math.floor((H - m.b - (e.clientY - r.top)) / rowH); if (a >= 0 && a < n) show(a); });
+  ov.addEventListener('pointerleave', hide);
+  host.onkeydown = e => { if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return; e.preventDefault(); show(Math.max(0, Math.min(n - 1, (cur == null ? 40 : cur) + (e.key === 'ArrowUp' ? 1 : -1)))); };
+  host.onblur = hide;
+  return {show, hide};
+}
+
+const CHARTS = {columns, lines, pyramid, tooltip, niceScale, niceStep};
 root.RETRAITE_CHARTS = CHARTS;
 })(typeof self !== 'undefined' ? self : this);

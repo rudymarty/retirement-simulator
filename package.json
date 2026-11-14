@@ -3,6 +3,7 @@
   "private": true,
   "description": "Simulateur de retraite : répartition ou capitalisation, France, 1950-2100",
   "scripts": {
+    "fetch-data": "node tools/fetch-officiel.mjs",
     "build": "node tools/build.mjs",
     "test": "node --test tests/*.test.mjs"
   }

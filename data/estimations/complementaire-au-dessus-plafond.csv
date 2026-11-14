@@ -1,20 +1,33 @@
-# titre: Retraite complémentaire au-dessus du plafond (AGIRC, Agirc-Arrco tranche 2)
-# unite: % du salaire, salarié + employeur
+# titre: Retraite complémentaire au-dessus du plafond (AGIRC tranche B, puis Agirc-Arrco tranche 2)
+# unite: % du salaire, salarié + employeur, taux d'appel compris
 # statut: estimé
-# source: agirc-arrco-point; auteur
-# consulte: 2026-11-12
-# note: Valeurs officielles depuis 2019 (21,59 % + CEG 2,70 % + CET 0,35 %) ; avant, ordres de grandeur
-date,taux_ouvrant_des_points,taux_sans_points
-1950,8,0
-1970,12,0
-1980,14,0
-1990,16,0
-1996,18.5,0
-1996-12-31,18.5,0
-1997,18.5,0.35
-2000-12-31,19.5,0.35
-2001,20.25,2.55
-2015-12-31,20.25,2.55
-2016,20.55,2.55
-2018-12-31,20.55,2.55
-2019,21.59,3.05
+# source: insee-cotisations; agirc-arrco-point; auteur
+# consulte: 2026-11-14
+# note: Depuis juillet 1993 : taux obligatoires publiés par l’Insee (séries 000483637 et 000483618) ; cotisations sans droits : CET depuis 1997, AGFF depuis 2001, puis 21,59 % + CEG 2,70 % + CET 0,35 % depuis 2019. Avant 1993 : ordres de grandeur ; beaucoup d’entreprises cotisaient au-delà du minimum.
+date,taux_ouvrant_des_points,taux_sans_points,statut
+1950,8.0,0,estimé
+1979,8.8,0,estimé
+1993-06-01,9.36,0,estimé
+1993-07-01,9.36,0,officiel
+1993-12-31,9.36,0,officiel
+1994,12.1,0,officiel
+1994-12-31,12.1,0,officiel
+1995,15.0,0,officiel
+1995-12-31,15.0,0,officiel
+1996,16.25,0,officiel
+1996-12-31,16.25,0,officiel
+1997,17.5,0.35,officiel
+1997-12-31,17.5,0.35,officiel
+1998,18.75,0.35,officiel
+1998-12-31,18.75,0.35,officiel
+1999,20.0,0.35,officiel
+2000-12-31,20.0,0.35,officiel
+2001,20.0,2.55,officiel
+2005-12-31,20.0,2.55,officiel
+2006,20.3,2.55,officiel
+2013-12-31,20.3,2.55,officiel
+2014,20.43,2.55,officiel
+2014-12-31,20.43,2.55,officiel
+2015,20.55,2.55,officiel
+2018-12-31,20.55,2.55,officiel
+2019,21.59,3.05,officiel

@@ -23,6 +23,7 @@ Un onglet s'ouvre directement par l'adresse : `index.html#gen`, `#ctx`, `#prof`�
 | `src/charts.js` | Graphiques SVG (colonnes empilées, courbes), survol et infobulles. |
 | `src/app.js` | Interface : formulaire des hypothèses, indicateurs, vues. Relie les données et le moteur aux graphiques. |
 | `tests/` | Tests du moteur (`engine.test.mjs`) et de cohérence des données (`data.test.mjs`). |
+| `tools/fetch-officiel.mjs` | Télécharge les séries officielles (Insee, Eurostat) et régénère les CSV de `data/officiel/` concernés. |
 | `tools/load-data.cjs` | Lit `data/` et reconstruit l'objet de données (pour Node et pour l'assemblage). |
 | `tools/build.mjs` | Écrit `dist/donnees.js` (chargé par `index.html`) et `dist/simulateur-retraite.html` (fichier unique). `dist/` n'est pas versionné. |
 
@@ -30,22 +31,25 @@ Un onglet s'ouvre directement par l'adresse : `index.html#gen`, `#ctx`, `#prof`�
 
 ```
 data/
-  officiel/       séries et règles publiées : inflation Insee, SMIG/SMIC, barème CNAV, Livret A,
-                  cotisations de la fonction publique, règles par génération (regles-generations.json)
-  estimations/    séries reconstituées ou approchées : croissance des salaires, complémentaire avant 2019,
-                  crédit immobilier, indice Friggit, démographie, espérance de vie…
+  officiel/       séries et règles publiées : inflation et prix par poste, SMIG/SMIC, barème CNAV, cotisations
+                  salariales, Livret A, fonction publique, naissances, fécondité, population par âge et sexe,
+                  espérance de vie, dépenses contraintes, règles par génération (regles-generations.json)
+  estimations/    séries reconstituées ou approchées : croissance des salaires, complémentaire avant 1993,
+                  crédit immobilier, indice Friggit, cotisants par retraité, niveau de vie des retraités…
   hypotheses/     choix du simulateur : profils types, scénarios, placements, budget de retraité
   parametres-2026.json   valeurs de l'année de référence, chacune avec son statut et sa source
   sources.json           organisme, titre et lien de chaque source citée
+  annonces.json          valeurs annoncées pas encore publiées, lues par tools/fetch-officiel.mjs
 ```
 
 Chaque CSV commence par des lignes `# clé: valeur` : `titre`, `unite`, `statut` (`officiel`, `estimé` ou `hypothèse`), `source` (identifiants de `sources.json`, séparés par `;`), `consulte` (date), `note`. Les dates s'écrivent `AAAA` ou `AAAA-MM-JJ`. Une ligne estimée dans un fichier officiel porte `estimé` dans sa colonne `statut`. L'onglet Méthode de la page affiche cet inventaire.
 
-**Mise à jour annuelle** (en janvier) : ajouter l'année dans `officiel/inflation.csv`, `officiel/smic-horaire.csv` et `officiel/livret-a.csv` ; mettre à jour `parametres-2026.json` (PASS, SMIC, point Agirc-Arrco, CNBF, RAFP…) et `consulte` ; puis `npm test` et `npm run build`. Changer d'année de référence (`annee_reference`) décale tous les euros constants.
+**Mise à jour** : `npm run fetch-data` télécharge les séries officielles (prix à la consommation et par poste, prix des logements, SMIC, cotisations salariales, naissances, fécondité, espérance de vie, population par âge) et réécrit leurs CSV ; les valeurs annoncées mais pas encore publiées (SMIC de décembre 2026…) se déclarent dans `data/annonces.json`. Mettre ensuite à jour à la main `parametres-2026.json` (PASS, point Agirc-Arrco, CNBF, RAFP, seuils de CSG…) et les tables non couvertes par le script (barème CNAV, complémentaire, Livret A), puis `npm test`, relire `git diff data/` et `npm run build`. Changer d'année de référence (`annee_reference`) décale tous les euros constants.
 
 ## Commandes
 
 ```sh
+npm run fetch-data   # met à jour les séries officielles depuis l'Insee et Eurostat (connexion internet)
 npm test         # cohérence des données et tests du moteur (Node 18 ou plus, aucune dépendance)
 npm run build    # dist/donnees.js et dist/simulateur-retraite.html
 ```

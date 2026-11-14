@@ -1,0 +1,17 @@
+{
+  "titre": "Compléments aux séries officielles : valeurs annoncées mais pas encore publiées, ou années que les séries ne couvrent pas",
+  "note": "Lu uniquement par tools/fetch-officiel.mjs. Chaque valeur est marquée « estimé » dans le CSV produit. À vider quand la valeur officielle paraît.",
+  "smic_horaire_mois": {
+    "2026-12": {"valeur": 12.51, "source": "smic-2026-12", "note": "Hausse de 1,6 % annoncée le 9 novembre 2026 ; décret attendu"}
+  },
+  "smic_horaire_annee": {
+    "1950": {"valeur": 0.12, "source": "smic-historique", "note": "SMIG créé en août 1950 (78 anciens francs de l’heure à Paris) ; la série Insee commence en janvier 1951"}
+  },
+  "smic_mensuel": {
+    "date": "2026-12-01",
+    "brut": 1897.35,
+    "net": 1501.94,
+    "source": "smic-2026-12",
+    "note": "Montants annoncés pour 35 heures par semaine ; décret attendu"
+  }
+}
