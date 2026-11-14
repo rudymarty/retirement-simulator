@@ -13,13 +13,22 @@
 </head>
 <body>
 <header class="appbar">
-  <div>
+  <div class="appbar-main">
     <h1>Répartition ou capitalisation ?</h1>
     <p>Simulateur de retraite pour la France, de 1950 à 2100, en euros constants 2026 (c'est-à-dire en euros d'aujourd'hui, hausse des prix retirée). Modèle pédagogique simplifié : vos droits réels sont sur info-retraite.fr.</p>
+    <div class="syslegend" aria-label="Les deux systèmes">
+      <span><i class="dot" style="--c:var(--rep)"></i><span><b>Répartition</b> (système actuel) : les cotisations des actifs paient les pensions des retraités du moment.</span></span>
+      <span><i class="dot" style="--c:var(--cap)"></i><span><b>Capitalisation</b> : chacun place ses cotisations et vit à la retraite de son épargne.</span></span>
+    </div>
   </div>
-  <div class="syslegend" aria-label="Les deux systèmes">
-    <span><i class="dot" style="--c:var(--rep)"></i><span><b>Répartition</b> (système actuel) : les cotisations des actifs paient les pensions des retraités du moment.</span></span>
-    <span><i class="dot" style="--c:var(--cap)"></i><span><b>Capitalisation</b> : chacun place ses cotisations et vit à la retraite de son épargne.</span></span>
+  <div class="defl" role="group" aria-labelledby="defl-label">
+    <span class="kicker" id="defl-label">Calcul des euros constants</span>
+    <div class="seg" id="seg-defl">
+      <button type="button" data-d="ipc" aria-pressed="true">Prix (Insee)</button>
+      <button type="button" data-d="logement" aria-pressed="false">Prix + logement</button>
+      <button type="button" data-d="salaire" aria-pressed="false">Salaire moyen</button>
+    </div>
+    <span class="defl-note" id="defl-note" role="status"></span>
   </div>
 </header>
 
@@ -106,10 +115,17 @@
 
     <section class="view" id="view-cost" role="tabpanel" aria-labelledby="tab-cost" hidden>
       <div class="card">
+        <div><h3>Trois façons de calculer les euros constants</h3><p class="sub" id="defl-sub"></p></div>
+        <div class="tblwrap"><table id="defl-table"></table></div>
+        <p class="hint" id="defl-hint"></p>
+      </div>
+      <div class="card">
         <div class="card-head">
           <div><h3>Les prix n'augmentent pas tous au même rythme</h3><p class="sub" id="prices-sub"></p></div>
           <div class="seg" id="seg-prices" role="group" aria-label="Année de départ de la comparaison">
-            <button type="button" data-y="1996" aria-pressed="false">1996</button>
+            <button type="button" data-y="1950" aria-pressed="false">1950</button>
+            <button type="button" data-y="1970" aria-pressed="false">1970</button>
+            <button type="button" data-y="1990" aria-pressed="false">1990</button>
             <button type="button" data-y="2000" aria-pressed="true">2000</button>
             <button type="button" data-y="2010" aria-pressed="false">2010</button>
             <button type="button" data-y="2020" aria-pressed="false">2020</button>
@@ -203,7 +219,7 @@
     <section class="view" id="view-table" role="tabpanel" aria-labelledby="tab-table" hidden>
       <div class="card">
         <div class="card-head">
-          <div><h3>Les données année par année</h3><p class="sub">Montants annuels en euros constants 2026, et l'équivalent en euros courants pour le salaire ou la pension.</p></div>
+          <div><h3>Les données année par année</h3><p class="sub" id="table-sub"></p></div>
           <div class="export"><button type="button" class="btn-primary" id="btn-export">Télécharger en CSV</button><span class="hint" id="export-status" role="status"></span></div>
         </div>
         <div class="tblwrap" style="max-height:640px"><table id="data-table"></table></div>
@@ -231,6 +247,8 @@
           <p>Les mêmes cotisations (salarié, et employeur si la case est cochée) sont placées chaque année au rendement réel choisi, net de frais, puis converties en rente viagère réversible. La fourchette P10–P90 vient de 400 tirages avec la volatilité indiquée.</p>
           <h4>Les indicateurs</h4>
           <p>Le rendement réel est le taux de rendement interne des cotisations versées et des pensions reçues, en euros constants. « Pour 1 € cotisé » compare les sommes sans actualisation. Le taux de remplacement compare la première pension nette de prélèvements sociaux au dernier salaire net.</p>
+          <h4>Les euros constants</h4>
+          <p>Tous les montants sont convertis en euros 2026 en retirant la hausse d'un indice, choisi en haut à droite : les prix à la consommation de l'Insee (la référence officielle), les prix avec l'achat du logement (18 % du budget, convention de la Banque de France ; prix des logements de la Banque des règlements internationaux depuis 1970), ou le salaire net moyen (montants rapportés au niveau de vie des actifs de chaque année). Les rendements « réels » affichés sont mesurés contre l'indice choisi ; les rendements de placement saisis dans le formulaire restent mesurés contre les prix à la consommation.</p>
           <h4>Les données</h4>
           <p>Les séries officielles (prix, SMIC, cotisations, naissances, population, espérance de vie) viennent directement de l'Insee et d'Eurostat ; le tableau ci-dessus donne pour chacune son statut et sa source. Les valeurs annoncées mais pas encore publiées, comme le SMIC de décembre 2026, sont marquées « estimé ».</p>
           <h4>Simplifications</h4>

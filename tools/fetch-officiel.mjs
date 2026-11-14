@@ -72,7 +72,7 @@ function csv(rel, meta, cols, rows) {
 async function prix() {
   const s = await insee(['000008965', '000441692', '011814639', '011814632',
     '011814669', '011814260', '011815635', '011814288', '011816283', '011816630',
-    '011814630', '011814667', '011813864', '011815633', '011813906', '011816281', '011816628', '010567058']);
+    '011814630', '011814667', '011813864', '011815633', '011813906', '011816281', '011816628']);
   const b80 = byPeriod(s['000008965']), b90 = byPeriod(s['000441692']), b25 = byPeriod(s['011814639']);
   const rows = [];
   const last25 = Math.max(...Object.keys(b25).map(Number));
@@ -92,28 +92,50 @@ async function prix() {
     source:'insee-ipc', note:`Indices annuels de l’Insee chaînés : base 1980 jusqu’en 1992, base 1990 de 1993 à 1996, base 2025 ensuite. ${partial}`},
     ['annee', 'inflation', 'statut'], rows);
 
-  // prix par poste, base 100 en 2025, et prix d'achat des logements anciens (base 100 en 2015)
-  const A = {ensemble:'011814639', alimentation:'011814669', energie:'011814260', loyers:'011815635', services:'011814288', sante:'011816283', carburants:'011816630'};
-  const M = {ensemble:'011814630', alimentation:'011814667', energie:'011813864', loyers:'011815633', services:'011813906', sante:'011816281', carburants:'011816628'};
-  const ann = Object.fromEntries(Object.entries(A).map(([k, id]) => [k, byPeriod(s[id])]));
-  const cur = Object.fromEntries(Object.entries(M).map(([k, id]) => [k, annualMean(s[id])]));
-  const logt = annualMean(s['010567058']);
-  const prow = [];
-  for (let y = 1996; y <= last25 + 1; y++) {
-    const done = y <= last25, r = [y];
-    for (const k of Object.keys(A)) {
-      // indice annuel publié, sinon moyenne des 12 mois (certains postes n'ont pas d'indice annuel avant 1998)
-      const v = done ? (ann[k][y] ?? (cur[k][y]?.[1] === 12 ? cur[k][y][0] : null)) : cur[k][y]?.[0];
-      r.push(v == null ? '' : round(v, 2));
+  // prix par poste depuis 1950, base 100 en 2025 : bases Insee 1980 (1949-1992), 1990 (1990-1998) et 2025 (depuis 1996) chaînées
+  const POSTES = {
+    ensemble:     {b80:'000008965', b90:'000441692', b25:'011814639', m:'011814630'},
+    alimentation: {b80:'000008967', b90:'000441694', b25:'011814669', m:'011814667'},
+    energie:      {b80:'000009509', b90:'000450422', b25:'011814260', m:'011813864'},
+    loyers:       {b80:'000009545', b90:'000441845', b25:'011815635', m:'011815633'},
+    services:     {b80:'000009541', b90:'000450425', b25:'011814288', m:'011813906'},
+    sante:        {b25:'011816283', m:'011816281'},
+    carburants:   {b25:'011816630', m:'011816628'},
+  };
+  const old = await insee([...new Set(Object.values(POSTES).flatMap(p => [p.b80, p.b90]).filter(Boolean))]);
+  const all = {...s, ...old};
+  const chain = {};
+  for (const [k, p] of Object.entries(POSTES)) {
+    const b80p = p.b80 ? byPeriod(all[p.b80]) : {}, b90p = p.b90 ? byPeriod(all[p.b90]) : {}, b25p = byPeriod(all[p.b25]);
+    const mon = annualMean(all[p.m]);
+    // indice annuel publié, sinon moyenne des 12 mois (certains postes n'ont pas d'indice annuel avant 1998)
+    const a25 = y => b25p[y] ?? (mon[y]?.[1] === 12 ? mon[y][0] : undefined);
+    const I = {[last25]:a25(last25)};
+    for (let y = last25; y > 1950; y--) {
+      const src = y >= 1997 ? [a25(y - 1), a25(y)] : y >= 1993 ? [b90p[y - 1], b90p[y]] : [b80p[y - 1], b80p[y]];
+      if (I[y] == null || src[0] == null || src[1] == null) break;
+      I[y - 1] = I[y] * src[0] / src[1];
     }
-    const lg = logt[y]; r.push(lg ? round(lg[0], 2) : '');
-    r.push(done && (!lg || lg[1] === 4) ? 'officiel' : 'estimé');
+    if (mon[last25 + 1]) I[last25 + 1] = mon[last25 + 1][0];
+    chain[k] = I;
+  }
+  // prix d'achat des logements : Banque des règlements internationaux (d'après l'Insee et les notaires depuis 1996), depuis 1970
+  const bis = (await get('https://stats.bis.org/api/v1/data/WS_SPP/Q.FR.N.628?format=csv&detail=dataonly')).trim().split('\n').slice(1)
+    .map(l => l.split(',')).map(c => [c[4], +c[5]]).filter(o => Number.isFinite(o[1]));
+  const logt = annualMean(bis), l25 = logt[last25][0];
+  const nm = annualMean(all[POSTES.ensemble.m])[last25 + 1]?.[1] || 0, nq = logt[last25 + 1]?.[1] || 0;
+  const prow = [];
+  for (let y = 1950; y <= last25 + (nm ? 1 : 0); y++) {
+    const r = [y];
+    for (const k of Object.keys(POSTES)) r.push(chain[k][y] == null ? '' : round(chain[k][y], 3));
+    const lg = logt[y]; r.push(lg ? round(lg[0] / l25 * 100, 3) : '');
+    r.push(y <= last25 ? 'officiel' : 'estimé');
     prow.push(r);
   }
-  const nm = cur.ensemble[last25 + 1]?.[1] || 0, nq = logt[last25 + 1]?.[1] || 0;
-  csv('officiel/prix-par-poste.csv', {titre:'Prix à la consommation par poste, et prix d’achat des logements anciens', unite:'indice, base 100 en 2025 (logements : base 100 en 2015)', statut:'officiel',
-    source:'insee-ipc; insee-logements-anciens', note:`Moyennes annuelles. ${last25 + 1} : moyenne des mois publiés (janvier à ${MOIS[nm - 1]}) (logements : ${nq} premiers trimestres). Le prix d’achat des logements ne fait pas partie de l’indice des prix à la consommation (France métropolitaine pour les logements).`},
-    ['annee', ...Object.keys(A), 'logements_anciens', 'statut'], prow);
+  csv('officiel/prix-par-poste.csv', {titre:'Prix à la consommation par poste, et prix d’achat des logements', unite:'indice, base 100 en 2025', statut:'officiel',
+    source:'insee-ipc; bis-prix-logements',
+    note:`Moyennes annuelles. Indices Insee chaînés : base 1980 jusqu’en 1992, base 1990 de 1993 à 1996, base 2025 ensuite ; loyers depuis 1957 ; santé et carburants depuis 1996. Logements : prix des logements résidentiels de la BRI (Insee et notaires depuis 1996), depuis 1970 ; le prix d’achat d’un logement ne fait pas partie de l’indice des prix à la consommation. ${nm ? `${last25 + 1} : moyenne des mois publiés (janvier à ${MOIS[nm - 1]} ; logements : ${nq} premiers trimestres), provisoire.` : ''}`},
+    ['annee', ...Object.keys(POSTES), 'logements', 'statut'], prow);
 }
 
 /* ---------- 2. SMIC et cotisations salariales ---------- */

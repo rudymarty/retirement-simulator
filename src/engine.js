@@ -21,6 +21,11 @@ function stepRow(rows, x) { let r = rows[0]; for (const s of rows) { if (s[0] <=
 const stepVal = (rows, x) => stepRow(rows, x)[1];
 
 /* ---------- économie : prix et salaires, passé réel puis scénario ---------- */
+const DEFLATORS = {
+  ipc:      {name:'Prix (Insee)', long:'Indice des prix à la consommation de l’Insee'},
+  logement: {name:'Prix + logement', long:'Prix à la consommation, achat du logement compris'},
+  salaire:  {name:'Salaire moyen', long:'Salaire net moyen : montants rapportés au niveau de vie des actifs'},
+};
 function econ(sc) {
   const n = YMAX - YMIN + 1, idx = y => clamp(Math.round(y), YMIN, YMAX) - YMIN;
   const G = new Float64Array(n), GN = new Float64Array(n), PI = new Float64Array(n);
@@ -34,8 +39,27 @@ function econ(sc) {
   const i0 = Y0 - YMIN; W[i0] = WN[i0] = PX[i0] = 1;
   for (let i = i0 + 1; i < n; i++) { W[i] = W[i - 1] * (1 + G[i]); WN[i] = WN[i - 1] * (1 + GN[i]); PX[i] = PX[i - 1] * (1 + PI[i]); }
   for (let i = i0 - 1; i >= 0; i--) { W[i] = W[i + 1] / (1 + G[i + 1]); WN[i] = WN[i + 1] / (1 + GN[i + 1]); PX[i] = PX[i + 1] / (1 + PI[i + 1]); }
+  // Indice qui sert à calculer les euros constants (« déflateur »), 2026 = 1 :
+  //   ipc       prix à la consommation (Insee)
+  //   logement  prix à la consommation, avec l'achat du logement pesant P.POIDS_LOGEMENT_ACHAT (prix BRI depuis 1970 ;
+  //             avant 1970 et après la dernière donnée, les logements suivent les revenus, comme de 1965 à 2000)
+  //   salaire   salaire net moyen en euros courants : montants rapportés au niveau de vie des actifs de chaque année
+  const mode = DEFLATORS[sc.defl] ? sc.defl : 'ipc', DF = new Float64Array(n), DPI = new Float64Array(n);
+  const house = {}; for (const r of D.PRICES) if (r.logements) house[r.annee] = r.logements;
+  const wHouse = P.POIDS_LOGEMENT_ACHAT;
+  for (let i = 1; i < n; i++) {
+    const y = YMIN + i, nomWage = (1 + GN[i]) * (1 + PI[i]) - 1;
+    const h = house[y] && house[y - 1] ? house[y] / house[y - 1] - 1 : nomWage;
+    DPI[i] = mode === 'salaire' ? nomWage : mode === 'logement' ? (1 - wHouse) * PI[i] + wHouse * h : PI[i];
+  }
+  DPI[0] = PI[0]; DF[i0] = 1;
+  for (let i = i0 + 1; i < n; i++) DF[i] = DF[i - 1] * (1 + DPI[i]);
+  for (let i = i0 - 1; i >= 0; i--) DF[i] = DF[i + 1] / (1 + DPI[i + 1]);
   const E = {
-    sc,
+    sc, defl:mode,
+    D: y => DF[idx(y)],     // indice choisi pour les euros constants, 2026 = 1
+    DPI: y => DPI[idx(y)],  // sa hausse annuelle
+    k: y => PX[idx(y)] / DF[idx(y)], // € constants au sens de l'IPC → € constants au sens de l'indice choisi
     W: y => W[idx(y)],      // salaire brut moyen réel, 2026 = 1
     WN: y => WN[idx(y)],    // salaire net moyen réel, 2026 = 1
     P: y => PX[idx(y)],     // prix, 2026 = 1
@@ -286,14 +310,16 @@ function simulate(S, E, opt = {}) {
   // indicateurs
   const flowsRep = [], flowsCap = [], flowsNom = [];
   let paid = 0, recv = 0, paidN = 0, recvN = 0;
-  for (const w of work) { const t = w.y - yS; flowsRep.push({t, v:-w.C}); flowsCap.push({t, v:-w.C}); flowsNom.push({t, v:-w.C * E.P(w.y)}); paid += w.C; paidN += w.C * E.P(w.y); }
+  const kf = E.k; // les montants du calcul sont en euros constants IPC ; kf les convertit avec l'indice choisi
+  for (const w of work) { const t = w.y - yS, c = w.C * kf(w.y); flowsRep.push({t, v:-c}); flowsCap.push({t, v:-c}); flowsNom.push({t, v:-w.C * E.P(w.y)}); paid += c; paidN += w.C * E.P(w.y); }
   let cum = 0, breakeven = null;
   for (const r of ret) {
     const t = r.y - yS;
-    flowsRep.push({t, v:r.gross}); flowsCap.push({t, v:r.capG}); flowsNom.push({t, v:r.gross * E.P(r.y)});
-    recv += r.gross; recvN += r.gross * E.P(r.y);
-    if (breakeven === null && cum + r.gross >= paid) breakeven = r.a + (paid - cum) / r.gross;
-    cum += r.gross;
+    const g = r.gross * kf(r.y);
+    flowsRep.push({t, v:g}); flowsCap.push({t, v:r.capG * kf(r.y)}); flowsNom.push({t, v:r.gross * E.P(r.y)});
+    recv += g; recvN += r.gross * E.P(r.y);
+    if (breakeven === null && cum + g >= paid) breakeven = r.a + (paid - cum) / g;
+    cum += g;
   }
   const first = ret[0] || {gross:0, compl:0, capG:0};
   const np1 = netPension(first.gross, first.compl, S);
@@ -352,7 +378,7 @@ function profileParams(p, params) {
     death:p.death, rev:D.REGIMES[p.regime].rev, birth:b, legal:r.legal, q:r.q, best:r.best, taux:r.taux, dec:r.dec, annul:r.annul, retire:defaultRetire(p.start, r)});
 }
 
-const ENGINE = {DATA:D, clamp, interp, econ, rulesFor, defaultRetire, birthForSituation, privRates, totalT1, employeeT1, employerT1, salRates, otherEmployeeRate,
+const ENGINE = {DATA:D, DEFLATORS, clamp, interp, econ, rulesFor, defaultRetire, birthForSituation, privRates, totalT1, employeeT1, employerT1, salRates, otherEmployeeRate,
   yearCalc, brutFromNet, irBareme, netPension, mixNet, simulate, monthlyRows, prepare, forBirth, profileParams, profileById};
 if (typeof module !== 'undefined' && module.exports) module.exports = ENGINE;
 else root.RETRAITE_ENGINE = ENGINE;

@@ -162,8 +162,15 @@ function lines(host, cfg) {
   if (cfg.band) cfg.band.hi.forEach(v => { if (v != null && cfg.bandInScale) vals.push(v); });
   let lo = cfg.yMin != null ? cfg.yMin : Math.min(...vals), hi = cfg.yMax != null ? cfg.yMax : Math.max(...vals);
   if (cfg.zero || cfg.fromZero) { lo = Math.min(lo, 0); hi = Math.max(hi, 0); }
-  const sc = niceScale(lo, hi, Math.max(2, Math.floor((H - m.t - m.b) / 42)));
+  // échelle logarithmique : une même pente = une même hausse en pourcentage (cfg.logTicks : graduations proposées)
+  let sc;
+  if (cfg.logY) {
+    const l0 = Math.log(lo) - 0.04, h0 = Math.log(hi) + 0.06, px = (H - m.t - m.b) / (h0 - l0), t = [];
+    for (const v of cfg.logTicks || []) { const lv = Math.log(v); if (lv < l0 || lv > h0) continue; if (t.length && (lv - t[t.length - 1]) * px < 24) continue; t.push(lv); }
+    sc = {lo:l0, hi:h0, t};
+  } else sc = niceScale(lo, hi, Math.max(2, Math.floor((H - m.t - m.b) / 42)));
   const y = lin(sc.lo, sc.hi, H - m.b, m.t);
+  const Y = cfg.logY ? v => y(Math.log(v)) : y;
   const svg = sv('svg', {width:W, height:H, viewBox:`0 0 ${W} ${H}`, role:'img', 'aria-label':cfg.aria || 'Graphique'}, host);
   const cid = 'c' + Math.random().toString(36).slice(2, 8);
   const defs = sv('defs', {}, svg), cp = sv('clipPath', {id:cid}, defs); sv('rect', {x:m.l, y:m.t, width:W - m.l - m.r, height:H - m.t - m.b}, cp);
@@ -172,40 +179,40 @@ function lines(host, cfg) {
     if (x1 > x0) { sv('rect', {x:x0, y:m.t, width:x1 - x0, height:H - m.t - m.b, fill:b.color, opacity:b.opacity || 1}, svg); if (b.label && x1 - x0 > 56) text(svg, x0 + 6, m.t + 12, b.label, 'proj-t'); }
   }
   projectionBand(svg, x, cfg.projFrom, m, H, W, cfg.projLabel);
-  yAxis(svg, y, sc, m, W, cfg.yFmt, cfg.yUnit);
+  yAxis(svg, y, sc, m, W, cfg.logY ? t => cfg.yFmt(Math.exp(t)) : cfg.yFmt, cfg.yUnit);
   for (const rl of cfg.refLines || []) {
-    if (rl.y < sc.lo || rl.y > sc.hi) continue;
-    sv('line', {x1:m.l, x2:W - m.r, y1:y(rl.y), y2:y(rl.y), stroke:'var(--text-2)', 'stroke-width':1}, svg);
-    if (rl.label) text(svg, m.l + 6, y(rl.y) - 5, rl.label, 'note-t');
+    const rv = cfg.logY ? Math.log(rl.y) : rl.y; if (rv < sc.lo || rv > sc.hi) continue;
+    sv('line', {x1:m.l, x2:W - m.r, y1:Y(rl.y), y2:Y(rl.y), stroke:'var(--text-2)', 'stroke-width':1}, svg);
+    if (rl.label) text(svg, m.l + 6, Y(rl.y) - 5, rl.label, 'note-t');
   }
   if (cfg.band) {
     const pts = xs.map((v, i) => [v, cfg.band.lo[i], cfg.band.hi[i]]).filter(p => p[1] != null);
-    if (pts.length) sv('path', {d:'M' + pts.map(p => x(p[0]) + ',' + y(p[2])).join('L') + 'L' + pts.slice().reverse().map(p => x(p[0]) + ',' + y(p[1])).join('L') + 'Z', fill:cfg.band.color, opacity:0.18, 'clip-path':`url(#${cid})`}, svg);
+    if (pts.length) sv('path', {d:'M' + pts.map(p => x(p[0]) + ',' + Y(p[2])).join('L') + 'L' + pts.slice().reverse().map(p => x(p[0]) + ',' + Y(p[1])).join('L') + 'Z', fill:cfg.band.color, opacity:0.18, 'clip-path':`url(#${cid})`}, svg);
   }
   for (const s of cfg.series) {
     const pf = s.projFrom != null ? s.projFrom : null;
     let d = '', d2 = '', on = false, on2 = false, areaPts = [];
     s.values.forEach((v, i) => {
       if (v == null || !isFinite(v)) { on = on2 = false; return; }
-      const px = x(xs[i]), py = y(v); areaPts.push([px, py]);
+      const px = x(xs[i]), py = Y(v); areaPts.push([px, py]);
       if (pf != null && xs[i] > pf) {
-        if (!on2) { const j = i - 1; d2 += 'M' + (j >= 0 && s.values[j] != null ? x(xs[j]) + ',' + y(s.values[j]) : px + ',' + py); }
+        if (!on2) { const j = i - 1; d2 += 'M' + (j >= 0 && s.values[j] != null ? x(xs[j]) + ',' + Y(s.values[j]) : px + ',' + py); }
         d2 += 'L' + px + ',' + py; on2 = true;
       } else { d += (on ? 'L' : 'M') + px + ',' + py; on = true; }
     });
-    if (s.area && areaPts.length) sv('path', {d:'M' + areaPts.map(p => p.join(',')).join('L') + `L${areaPts[areaPts.length - 1][0]},${y(Math.max(sc.lo, 0))}L${areaPts[0][0]},${y(Math.max(sc.lo, 0))}Z`, fill:s.color, opacity:0.12, 'clip-path':`url(#${cid})`}, svg);
+    if (s.area && areaPts.length) sv('path', {d:'M' + areaPts.map(p => p.join(',')).join('L') + `L${areaPts[areaPts.length - 1][0]},${y(cfg.logY ? sc.lo : Math.max(sc.lo, 0))}L${areaPts[0][0]},${y(cfg.logY ? sc.lo : Math.max(sc.lo, 0))}Z`, fill:s.color, opacity:0.12, 'clip-path':`url(#${cid})`}, svg);
     if (d) sv('path', {d, fill:'none', stroke:s.color, 'stroke-width':s.width || 2, 'stroke-linejoin':'round', 'stroke-linecap':'round', 'clip-path':`url(#${cid})`}, svg);
     if (d2) sv('path', {d:d2, fill:'none', stroke:s.color, 'stroke-width':s.width || 2, opacity:0.5, 'stroke-linejoin':'round', 'stroke-linecap':'round', 'clip-path':`url(#${cid})`}, svg);
   }
   if (cfg.endLabels) {
     // étiquette au bout de chaque courbe, écartée de ses voisines de 13 px au plus
-    const ends = cfg.series.map(s => { let i = s.values.length - 1; while (i > 0 && (s.values[i] == null || !isFinite(s.values[i]))) i--; return {s, px:x(xs[i]), py:y(s.values[i])}; }).sort((a, b) => a.py - b.py);
+    const ends = cfg.series.map(s => { let i = s.values.length - 1; while (i > 0 && (s.values[i] == null || !isFinite(s.values[i]))) i--; return {s, px:x(xs[i]), py:Y(s.values[i])}; }).sort((a, b) => a.py - b.py);
     for (let k = 1; k < ends.length; k++) if (ends[k].py - ends[k - 1].py < 13) ends[k].py = ends[k - 1].py + 13;
     for (const e of ends) text(svg, e.px + 6, e.py + 4, e.s.short || e.s.label, 'note-t');
   }
   markerLines(svg, x, cfg.markers, m, H, W);
   for (const dt of cfg.dots || []) {
-    const px = x(dt.x), py = y(dt.y);
+    const px = x(dt.x), py = Y(dt.y);
     sv('circle', {cx:px, cy:py, r:5, fill:dt.color, stroke:'var(--surface)', 'stroke-width':2}, svg);
     const right = px + 170 < W; text(svg, right ? px + 10 : px - 10, py - 10, dt.label, 'note-t strong', right ? 'start' : 'end');
   }
@@ -226,7 +233,7 @@ function lines(host, cfg) {
   const show = i => {
     if (i == null || i < 0 || i >= n) return; cur = i; const px = x(xs[i]);
     cross.setAttribute('x1', px); cross.setAttribute('x2', px); cross.style.display = '';
-    cfg.series.forEach((s, j) => { const v = s.values[i]; if (v == null || !isFinite(v)) { dots[j].style.display = 'none'; return; } dots[j].setAttribute('cx', px); dots[j].setAttribute('cy', y(v)); dots[j].style.display = ''; });
+    cfg.series.forEach((s, j) => { const v = s.values[i]; if (v == null || !isFinite(v)) { dots[j].style.display = 'none'; return; } dots[j].setAttribute('cx', px); dots[j].setAttribute('cy', Y(v)); dots[j].style.display = ''; });
     const extra = cfg.tipExtra ? cfg.tipExtra(i) : [];
     tip.show(px, (m.t + H - m.b) / 2, cfg.tipHead ? cfg.tipHead(i) : String(xs[i]),
       cfg.series.map(s => ({color:s.color, value:s.values[i] == null || !isFinite(s.values[i]) ? '—' : (cfg.tipFmt || cfg.yFmt)(s.values[i]), label:s.label})).concat(extra));

@@ -241,6 +241,14 @@
       "source": "csg-retraites-2026",
       "note": "Seuils 2026 pour une part, en métropole (revenu fiscal de référence 2024) ; chaque demi-part ajoute 3 484 €, 4 555 € et 7 066 €. Le simulateur les applique au revenu imposable de la pension divisé par le nombre de parts."
     },
+    "POIDS_LOGEMENT_ACHAT": {
+      "titre": "Poids de l’achat du logement dans l’indice « prix + logement »",
+      "valeur": 0.18,
+      "unite": "part",
+      "statut": "estimé",
+      "source": "bdf-ooh; insee-logement-ipc",
+      "note": "Convention de la Banque de France pour le logement des propriétaires en France (Eurostat) ; l’Insee mesure que la part du logement passe de 14 % à 21 % du budget quand on compte l’achat"
+    },
     "COMPL_EMPLOYEE_SHARE_T1": {
       "titre": "Part salariale de la complémentaire sous le plafond",
       "valeur": 0.4,

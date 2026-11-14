@@ -24,7 +24,6 @@
   "cor-ra-2026": {"organisme": "COR", "titre": "Évolutions et perspectives des retraites en France, rapport annuel 2026", "url": "https://www.cor-retraites.fr/sites/default/files/2026-06/RA_2026_def.pdf"},
   "insee-esperance-vie": {"organisme": "Insee", "titre": "Espérance de vie à 60 ans, France métropolitaine (séries 001686950 et 001686955)", "url": "https://www.insee.fr/fr/statistiques/serie/001686955"},
   "auteur": {"organisme": "Simulateur", "titre": "Hypothèse ou estimation propre au simulateur", "url": null},
-  "insee-logements-anciens": {"organisme": "Insee et notaires", "titre": "Indice des prix des logements anciens, France métropolitaine (série 010567058)", "url": "https://www.insee.fr/fr/statistiques/serie/010567058"},
   "insee-cotisations": {"organisme": "Insee", "titre": "Taux de cotisations sociales des salariés et des employeurs (séries 000077576, 000483613, 000483635…)", "url": "https://www.insee.fr/fr/statistiques/serie/000077576"},
   "csg-crds-lois": {"organisme": "Lois de finances et de financement de la Sécurité sociale", "titre": "CSG : 1,1 % (1991), 2,4 % (1993), 3,4 % (1997), 7,5 % (1998), 9,2 % (2018) ; CRDS : 0,5 % (1996)", "url": null},
   "insee-naissances": {"organisme": "Insee", "titre": "Naissances vivantes, France métropolitaine (série 000067677)", "url": "https://www.insee.fr/fr/statistiques/serie/000067677"},
@@ -35,5 +34,8 @@
   "insee-depenses-preengagees": {"organisme": "Insee", "titre": "Consommation et épargne des ménages, France portrait social", "url": "https://www.insee.fr/fr/statistiques/8242383"},
   "csg-retraites-2026": {"organisme": "Service des retraites de l’État", "titre": "Les prélèvements sociaux et les exonérations (seuils 2026)", "url": "https://retraitesdeletat.gouv.fr/retraite/le-paiement-de-ma-retraite/les-prelevements-sociaux-et-les-exonerations"},
   "smic-2026-12": {"organisme": "Adheo, d’après le ministère du Travail", "titre": "Smic : une revalorisation de 1,6 % au 1er décembre 2026", "url": "https://www.adheo.fr/actualites/social/smic-une-revalorisation-de-16-au-1-decembre/"},
-  "agirc-arrco-2026-11": {"organisme": "Toutsurmesfinances, d’après la circulaire Agirc-Arrco du 23 octobre 2026", "titre": "Le point Agirc-Arrco fixé à 1,4587 € au 1er novembre 2026", "url": "https://www.toutsurmesfinances.com/actualites/a/retraite-le-point-agirc-arrco-fixe-a-14587-euro-au-1er-novembre"}
+  "agirc-arrco-2026-11": {"organisme": "Toutsurmesfinances, d’après la circulaire Agirc-Arrco du 23 octobre 2026", "titre": "Le point Agirc-Arrco fixé à 1,4587 € au 1er novembre 2026", "url": "https://www.toutsurmesfinances.com/actualites/a/retraite-le-point-agirc-arrco-fixe-a-14587-euro-au-1er-novembre"},
+  "bis-prix-logements": {"organisme": "Banque des règlements internationaux, d’après l’Insee et les notaires", "titre": "Prix des logements résidentiels, France, depuis 1970", "url": "https://data.bis.org/topics/RPP"},
+  "bdf-ooh": {"organisme": "Banque de France", "titre": "La prise en compte du coût du logement des propriétaires dans la mesure de l’inflation", "url": "https://www.zonebourse.com/actualite-bourse/La-prise-en-compte-du-cout-du-logement-des-proprietaires-dans-la-mesure-de-l-inflation-37700128/"},
+  "insee-logement-ipc": {"organisme": "Insee", "titre": "Le logement dans l’indice des prix à la consommation (Insee Focus n° 152, 2019)", "url": "https://www.insee.fr/fr/statistiques/4126450"}
 }

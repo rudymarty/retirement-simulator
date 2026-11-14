@@ -12,6 +12,17 @@ Puis ouvrir `index.html` (version de travail) ou `dist/simulateur-retraite.html`
 
 Un onglet s'ouvre directement par l'adresse : `index.html#gen`, `#ctx`, `#prof`… (`cycle`, `rend`, `gen`, `ctx`, `cost`, `demo`, `prof`, `table`, `meth`).
 
+## Les euros constants
+
+Un sélecteur en haut à droite choisit l'indice qui sert à calculer les euros constants, et tous les montants,
+rendements et graphiques suivent :
+
+- **Prix (Insee)** : indice des prix à la consommation, la référence officielle (+4,1 % par an depuis 1950) ;
+- **Prix + logement** : indice proposé par le simulateur, où l'achat du logement pèse 18 % (convention de la
+  Banque de France pour le logement des propriétaires ; prix BRI depuis 1970) (+4,6 % par an) ;
+- **Salaire moyen** : montants rapportés au salaire net moyen de chaque année, c'est-à-dire au niveau de vie des
+  actifs (+6,1 % par an).
+
 ## Organisation
 
 | Fichier | Rôle |
@@ -23,9 +34,7 @@ Un onglet s'ouvre directement par l'adresse : `index.html#gen`, `#ctx`, `#prof`�
 | `src/charts.js` | Graphiques SVG (colonnes empilées, courbes), survol et infobulles. |
 | `src/app.js` | Interface : formulaire des hypothèses, indicateurs, vues. Relie les données et le moteur aux graphiques. |
 | `tests/` | Tests du moteur (`engine.test.mjs`) et de cohérence des données (`data.test.mjs`). |
-| `tools/fetch-officiel.mjs` | Télécharge les séries officielles (Insee, Eurostat) et régénère les CSV de `data/officiel/` concernés. |
-| `tools/load-data.cjs` | Lit `data/` et reconstruit l'objet de données (pour Node et pour l'assemblage). |
-| `tools/build.mjs` | Écrit `dist/donnees.js` (chargé par `index.html`) et `dist/simulateur-retraite.html` (fichier unique). `dist/` n'est pas versionné. |
+| `tools/` | Construction, mise à jour des données et vérifications : voir [tools/README.md](tools/README.md). |
 
 ## Les données
 
@@ -49,9 +58,11 @@ Chaque CSV commence par des lignes `# clé: valeur` : `titre`, `unite`, `statut`
 ## Commandes
 
 ```sh
-npm run fetch-data   # met à jour les séries officielles depuis l'Insee et Eurostat (connexion internet)
-npm test         # cohérence des données et tests du moteur (Node 18 ou plus, aucune dépendance)
-npm run build    # dist/donnees.js et dist/simulateur-retraite.html
+npm run fetch-data   # met à jour les séries officielles (Insee, Eurostat, BRI ; connexion internet)
+npm test             # cohérence des données et tests du moteur (Node 18 ou plus, aucune dépendance)
+npm run build        # dist/donnees.js et dist/simulateur-retraite.html
+npm run check        # chaque onglet, avec chaque indice, sans erreur JavaScript (Chromium)
+npm run links        # les liens des sources répondent
 ```
 
 ## Limites

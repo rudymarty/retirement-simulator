@@ -320,7 +320,8 @@ td.phase { color: var(--text-3); }
 }
 
 /* ---------- largeur de l'écran ---------- */
-@media (max-width: 1180px) { .layout { grid-template-columns: minmax(270px, 300px) minmax(0, 1fr); } .syslegend { grid-template-columns: 1fr; } }
+@media (max-width: 1180px) { .layout { grid-template-columns: minmax(270px, 300px) minmax(0, 1fr); } }
+@media (max-width: 640px) { .syslegend { grid-template-columns: 1fr; } }
 @media (max-width: 900px) {
   html, body { height: auto; }
   .layout { display: flex; flex-direction: column; flex: none; }
@@ -342,3 +343,13 @@ td.phase { color: var(--text-3); }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 .side-actions { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
 .btn-ghost { text-decoration: none; display: inline-flex; align-items: center; }
+
+/* ---------- choix de l'indice des euros constants (en-tête) ---------- */
+.appbar-main { display: flex; flex-direction: column; gap: 6px; min-width: 0; flex: 1 1 520px; }
+.appbar .syslegend { margin-top: 2px; }
+.defl { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; flex: 0 1 auto; }
+.defl .seg { background: var(--surface); border: 1px solid var(--border); }
+.defl .seg button[aria-pressed="true"] { background: var(--text); color: var(--surface); }
+.defl-note { font-size: 12px; color: var(--text-2); text-align: right; max-width: 380px; }
+@media (max-width: 900px) { .defl { align-items: stretch; width: 100%; } .defl-note { text-align: left; max-width: none; } }
+#defl-table th:nth-child(2) { text-align: left; }

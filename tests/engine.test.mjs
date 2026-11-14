@@ -60,3 +60,14 @@ test('les colonnes mensuelles recomposent le salaire super-brut', () => {
   const total = r.seg.net + r.seg.tax + r.seg.cs + r.seg.cp + r.seg.cc;
   assert.ok(Math.abs(total - (w.B + w.c.retPat + w.c.othPat) / 12) < 0.01);
 });
+
+test('indice des euros constants : « prix + logement » et « salaire » corrigent plus que l’IPC', () => {
+  const Ei = X.econ(Object.assign({}, D.SCENARIOS.real, {defl:'ipc'})), El = X.econ(Object.assign({}, D.SCENARIOS.real, {defl:'logement'})), Es = X.econ(Object.assign({}, D.SCENARIOS.real, {defl:'salaire'}));
+  assert.equal(Ei.k(1975), 1);
+  assert.ok(El.k(1975) > 1.05 && Es.k(1975) > El.k(1975));      // un euro de 1975 vaut plus en euros 2026
+  assert.ok(Math.abs(El.k(2026) - 1) < 1e-9 && Math.abs(Es.k(2026) - 1) < 1e-9);
+  const sim = E2 => X.simulate(X.prepare(X.profileParams(X.profileById('median'), Object.assign({}, base, {situation:'retired15'})), E2), E2, {});
+  const a = sim(Ei), b = sim(El), c = sim(Es);
+  assert.ok(b.irrRep < a.irrRep && c.irrRep < b.irrRep);        // le rendement réel baisse quand l'indice monte plus vite
+  assert.ok(Math.abs(a.irrNom - b.irrNom) < 1e-9);               // le rendement en euros courants ne dépend pas de l'indice
+});

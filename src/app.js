@@ -42,7 +42,7 @@ const state = {
   scen:'real', pi:1.8, g:0.7,
   placement:'equil', r:3.0, fees:0.6, vol:9, rd:1.0, mix:0, incEmp:true,
   taxMode:'bareme', parts:1, taxA:5, taxR:4, csgMode:'auto',
-  unit:'real', tab:'cycle', owner:true, rent:700, demoRatio:1.7, demoRate:28, demoTarget:48,
+  defl:'ipc', unit:'real', tab:'cycle', owner:true, rent:700, demoRatio:1.7, demoRate:28, demoTarget:48,
 };
 const VIEW_KEYS = ['unit', 'tab', 'owner', 'rent', 'demoRatio', 'demoRate', 'demoTarget'];
 const RULE_KEYS = ['legal', 'q', 'best', 'taux', 'dec', 'annul'];
@@ -253,22 +253,28 @@ function syncInputs() {
 function refresh() { syncInputs(); schedule(); }
 
 /* ---------- calcul ---------- */
-let ECON = X.econ(SC.real), SIM = null, RANGE = {};
+let ECON = X.econ(Object.assign({defl:'ipc'}, SC.real)), SIM = null, RANGE = {};
 let raf = 0;
 function schedule() { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; update(); }); }
 function update() {
-  ECON = X.econ({pi:state.pi, g:state.g});
+  ECON = X.econ({pi:state.pi, g:state.g, defl:state.defl});
   const S = X.prepare(params(), ECON);
   SIM = X.simulate(S, ECON, {mc:true});
   RANGE = {};
   for (const id of ['pess', 'opt']) {
-    const s = SC[id], E2 = X.econ({pi:s.pi, g:s.g});
+    const s = SC[id], E2 = X.econ({pi:s.pi, g:s.g, defl:state.defl});
     const S2 = Object.assign({}, S, {pi:s.pi, g:s.g, under:s.under, r:placementR(state.placement, id)});
     RANGE[id] = X.simulate(S2, E2, {});
   }
   renderSummary(); renderView();
 }
-const firstNet = s => s.ret[0] ? X.mixNet(s.ret[0], s.S).net / 12 : 0;
+// première pension nette mensuelle, en euros 2026 selon l'indice choisi
+const firstNet = s => s.ret[0] ? X.mixNet(s.ret[0], s.S).net / 12 * s.E.k(s.L) : 0;
+const kL = s => s.E.k(s.L); // conversion à l'année du départ
+// nom court de l'indice choisi, dans une phrase
+const deflName = (id = state.defl) => ({ipc:'prix Insee', logement:'prix + logement', salaire:'salaire moyen'})[id];
+// moyenne annuelle de la hausse d'un indice entre deux années
+const avgRise = (f, a, b) => { let p = 1; for (let y = a + 1; y <= b; y++) p *= 1 + f(y); return Math.pow(p, 1 / Math.max(1, b - a)) - 1; };
 
 /* ---------- résumé : contexte, indicateurs, points d'attention ---------- */
 function renderSummary() {
@@ -278,7 +284,7 @@ function renderSummary() {
   $('ctx-line').textContent = `${D.REGIMES[p.regime].name} · né·e en ${s.b} · carrière ${s.yS}–${s.L} · départ à ${s.aR} ans · ${phase}`;
 
   const r0 = s.ret[0] || {gross:0, compl:0, capG:0}, m = X.mixNet(r0, S);
-  const cap = X.netPension(r0.capG, 0, S).net, rep = X.netPension(r0.gross, r0.compl, S).net, d = rep ? cap / rep - 1 : 0;
+  const cap = X.netPension(r0.capG, 0, S).net * kL(s), rep = X.netPension(r0.gross, r0.compl, S).net, d = rep ? cap / kL(s) / rep - 1 : 0;
   const k = $('kpis'); k.replaceChildren();
   const card = (c, label, value, unit, sub) => {
     const e = el('div', {class:'kpi'}, k), l = el('div', {class:'kpi-l'}, e); el('i', {class:'dot', style:`--c:${c}`}, l); l.append(label);
@@ -286,18 +292,18 @@ function renderSummary() {
     html(el('div', {class:'kpi-s'}, e), sub);
   };
   const future = s.L > Y0;
-  card('var(--rep)', S.mix ? `Pension nette (système mixte)` : 'Pension nette', eur(m.net / 12), '/mois',
+  card('var(--rep)', S.mix ? `Pension nette (système mixte)` : 'Pension nette', eur(firstNet(s)), '/mois',
     `<b>${pct(s.tr * 100, 0)}</b> du dernier salaire net` + (future ? `<br>${eur(firstNet(RANGE.pess))} à ${eur(firstNet(RANGE.opt))} selon le scénario` : ''));
   card('var(--cap)', 'Si tout était capitalisé', eur(cap / 12), '/mois',
-    `<span class="pill neutral">${sgnPct(d * 100, 0)}</span> ` + (s.rentePct ? `selon les marchés, 8 fois sur 10 entre ${eur(X.netPension(s.rentePct[0], 0, S).net / 12)} et ${eur(X.netPension(s.rentePct[2], 0, S).net / 12)}` : ''));
-  card('var(--rep)', 'Rendement réel des cotisations', irrTxt(s.irrRep), '/an', `Par an, hausse des prix déduite. Si les mêmes cotisations avaient été placées : <b>${irrTxt(s.irrCap)}</b>`);
-  card('var(--rep)', 'Pour 1 € cotisé, reçu', nf2.format(s.paid ? s.recv / s.paid : 0) + NB + '€', '', `En euros d'aujourd'hui (constants). <b>${nf2.format(s.paidN ? s.recvN / s.paidN : 0)} €</b> en euros de l'époque (courants), sans tenir compte de la hausse des prix`);
+    `<span class="pill neutral">${sgnPct(d * 100, 0)}</span> ` + (s.rentePct ? `selon les marchés, 8 fois sur 10 entre ${eur(X.netPension(s.rentePct[0], 0, S).net / 12 * kL(s))} et ${eur(X.netPension(s.rentePct[2], 0, S).net / 12 * kL(s))}` : ''));
+  card('var(--rep)', 'Rendement réel des cotisations', irrTxt(s.irrRep), '/an', `Par an, hausse ${state.defl === 'salaire' ? 'des salaires' : 'des prix'} déduite. Si les mêmes cotisations avaient été placées : <b>${irrTxt(s.irrCap)}</b>`);
+  card('var(--rep)', 'Pour 1 € cotisé, reçu', nf2.format(s.paid ? s.recv / s.paid : 0) + NB + '€', '', `En euros constants 2026 (${deflName()}). <b>${nf2.format(s.paidN ? s.recvN / s.paidN : 0)} €</b> en euros de l'époque (courants), sans tenir compte de la hausse des prix`);
 
   const st = $('strip'); st.replaceChildren();
   const cell = (label, value, extra) => { const c = el('div', {}, st); el('span', {class:'sl', text:label}, c); const v = el('span', {class:'sv', text:value}, c); if (extra) { v.append(' '); v.insertAdjacentHTML('beforeend', extra); } };
-  cell('Cotisé → reçu (€ constants)', `${eurK(s.paid)} → ${eurK(s.recv)}`);
+  cell('Cotisé → reçu (€ constants 2026)', `${eurK(s.paid)} → ${eurK(s.recv)}`);
   cell('Mise récupérée à', s.breakeven ? Math.floor(s.breakeven) + ' ans' : 'jamais', s.breakeven ? '' : '<span class="pill bad">non récupérée</span>');
-  cell('Épargne accumulée si placée', eurK(s.K));
+  cell('Épargne accumulée si placée', eurK(s.K * kL(s)));
   cell('Trimestres validés', `${s.Q} / ${S.q}`, s.decQ ? `<span class="pill warn">décote −${pct((1 - s.decF) * 100, 0)}</span>` : s.surQ ? `<span class="pill good">surcote +${pct((s.surF - 1) * 100, 0)}</span>` : '<span class="pill good">taux plein</span>');
 
   const notes = $('notes'); notes.replaceChildren();
@@ -322,7 +328,8 @@ function legend(host, items) {
   for (const it of items) { const s = el('span', {}, host); el('i', {class:'sw' + (it.line ? ' line' : ''), style:`--c:${it.c}` + (it.op ? `;opacity:${it.op}` : '')}, s); s.append(it.t); }
 }
 const nominal = () => state.unit === 'nom';
-const conv = (v, y) => nominal() ? v * ECON.P(y) : v;
+// les calculs sont en euros constants IPC : conversion vers les euros courants, ou vers l'indice choisi
+const conv = (v, y) => nominal() ? v * ECON.P(y) : v * ECON.k(y);
 
 // 1. Cycle de vie
 const STACKS = [
@@ -338,7 +345,7 @@ let flowsChart = null, stockChart = null;
 function viewCycle() {
   const s = SIM, S = s.S, rows = X.monthlyRows(s).map(r => Object.assign({x:r.a}, r));
   const lastW = s.work.filter(w => !w.gap).slice(-1)[0];
-  const lastDisp = lastW ? (lastW.c.net - lastW.ir) / 12 : 0, m0 = firstNet(s), cap0 = s.ret[0] ? X.netPension(s.ret[0].capG, 0, S).net / 12 : 0;
+  const lastDisp = lastW ? (lastW.c.net - lastW.ir) / 12 * ECON.k(lastW.y) : 0, m0 = firstNet(s), cap0 = s.ret[0] ? X.netPension(s.ret[0].capG, 0, S).net / 12 * kL(s) : 0;
   const share = lastW ? (lastW.c.retSal + lastW.c.retPat) / (lastW.B + lastW.c.retPat + lastW.c.othPat) : 0;
   html($('flows-sub'), `À ${s.aR} ans, le revenu disponible passe de <b>${eur(lastDisp)}</b> à <b>${eur(m0)}</b> par mois ; placées, les mêmes cotisations donneraient <b>${eur(cap0)}</b>. En fin de carrière, les cotisations retraite représentent ${pct(share * 100, 0)} de ce que coûte le salaire à l'employeur (salaire brut et cotisations patronales).`);
   const leg = [{c:'var(--seg-net)', t:'Revenu disponible (net, après impôt)'}, {c:'var(--seg-tax)', t:'Impôt et autres prélèvements'}, {c:'var(--rep)', t:'Cotisations salarié, puis pension'}, {c:'var(--rep-2)', t:'Cotisations employeur'}];
@@ -380,7 +387,7 @@ function viewCycle() {
   s.ret.forEach(r => { cr += conv(r.gross, r.y); const Kn = Math.max(0, (r.K - r.capG) * (1 + S.rd / 100)), ratio = s.K ? Kn / s.K : 0;
     xs.push(r.a + 1); paid.push(cp); recv.push(cr); capV.push(conv(Kn, r.y)); lo.push(conv(kl[0] * ratio, r.y)); hi.push(conv(kl[2] * ratio, r.y)); });
   const a1 = s.aD + s.N2, host = $('plot-stock'), every = (host.clientWidth - 70) / (a1 - s.a0) * 5 >= 40 ? 5 : 10;
-  html($('stock-sub'), s.breakeven ? `En euros constants, les pensions rattrapent les cotisations à <b>${Math.floor(s.breakeven)} ans</b>. Placé, le même effort aurait formé <b>${eurK(s.K)}</b> au départ, et moins de ${eurK(kl[0])} une fois sur dix, si les marchés tournent mal.` : `En euros constants, les pensions ne rattrapent pas les cotisations avant le décès supposé. Placé, le même effort aurait formé <b>${eurK(s.K)}</b>.`);
+  html($('stock-sub'), s.breakeven ? `En euros constants, les pensions rattrapent les cotisations à <b>${Math.floor(s.breakeven)} ans</b>. Placé, le même effort aurait formé <b>${eurK(s.K * kL(s))}</b> au départ, et moins de ${eurK(kl[0] * kL(s))} une fois sur dix, si les marchés tournent mal.` : `En euros constants, les pensions ne rattrapent pas les cotisations avant le décès supposé. Placé, le même effort aurait formé <b>${eurK(s.K * kL(s))}</b>.`);
   legend($('stock-legend'), [{c:'var(--cap)', t:'Capital si les cotisations étaient placées', line:true}, {c:'var(--cap-2)', t:'Une chance sur dix au-dessus ou en dessous'}, {c:'var(--text)', t:'Cotisations versées, cumul', line:true}, {c:'var(--rep)', t:'Pensions reçues, cumul', line:true}]);
   const capMax = Math.max(...capV, ...paid, ...recv);
   stockChart = C.lines(host, {
@@ -400,13 +407,15 @@ function viewCycle() {
 
 // 2. Rendement
 function viewRend() {
-  const s = SIM, S = s.S, end = s.b + s.aD, span = Math.max(1, end - s.yS), gAvg = Math.pow(ECON.W(end) / ECON.W(s.yS), 1 / span) - 1;
+  const s = SIM, S = s.S, end = s.b + s.aD, span = Math.max(1, end - s.yS), gAvg = Math.pow(ECON.W(end) * ECON.k(end) / (ECON.W(s.yS) * ECON.k(s.yS)), 1 / span) - 1;
+  // écart moyen entre l'indice choisi et l'IPC sur la période : les rendements « réels » saisis sont mesurés contre l'IPC
+  const gap = (1 + avgRise(ECON.DPI, s.yS, end)) / (1 + avgRise(ECON.PI, s.yS, end)) - 1, adj = r => ((1 + r / 100) / (1 + gap) - 1) * 100;
   const items = [
     {l:'Répartition : vos cotisations', sub:'rendement annuel moyen, réversion comprise', v:s.irrRep * 100, c:'var(--rep)'},
-    {l:'Capitalisation : le même effort', sub:`placé à ${sgnPct(s.rn * 100)} net de frais, rente à ${pct(S.rd)}`, v:s.irrCap * 100, c:'var(--cap)'},
+    {l:'Capitalisation : le même effort', sub:`placé à ${sgnPct(adj(s.rn * 100))} net de frais, rente à ${pct(adj(S.rd))}`, v:s.irrCap * 100, c:'var(--cap)'},
     {l:'Croissance réelle des salaires', sub:`moyenne ${s.yS}–${end}`, v:gAvg * 100, c:'var(--text-3)'},
-    {sep:'Placements de référence : rendement réel net de frais, ordres de grandeur long terme'},
-    ...D.PLACEMENTS.map(p => ({l:p.name, sub:p.note, v:((1 + p.r / 100) * (1 - p.fees / 100) - 1) * 100, c:'var(--seg-net)', id:p.id})),
+    {sep:`Placements de référence : rendement net de frais au-dessus de l'indice choisi (${deflName()}), ordres de grandeur long terme`},
+    ...D.PLACEMENTS.map(p => ({l:p.name, sub:p.note, v:adj(((1 + p.r / 100) * (1 - p.fees / 100) - 1) * 100), c:'var(--seg-net)', id:p.id})),
   ];
   const vals = items.filter(i => !i.sep).map(i => isFinite(i.v) ? i.v : 0), lo = Math.min(-1, ...vals), hi = Math.max(5.5, ...vals);
   const xp = v => (v - lo) / (hi - lo) * 100, host = $('rend-bars'); host.replaceChildren();
@@ -421,7 +430,7 @@ function viewRend() {
     el('div', {class:'bv', text:isFinite(it.v) ? sgnPct(it.v) : irrTxt(it.v / 100)}, host);
   }
   const pl = D.PLACEMENTS.find(p => p.id === state.placement) || {};
-  html($('rend-sub'), `Vos cotisations rapportent l'équivalent d'un placement à <b>${irrTxt(s.irrRep)} par an</b> au-dessus de l'inflation (${irrTxt(s.irrNom)} en euros courants). ` +
+  html($('rend-sub'), `Vos cotisations rapportent l'équivalent d'un placement à <b>${irrTxt(s.irrRep)} par an</b> au-dessus de la hausse de l'indice choisi (${deflName()}), et ${irrTxt(s.irrNom)} en euros courants. ` +
     (s.irrCap > s.irrRep ? `Un placement « ${pl.name} » sans accident de marché aurait rapporté davantage.` : `C'est mieux que le placement choisi, net de frais.`));
   html($('rend-aaron'), `<h3>La règle d'Aaron (1966)</h3>
     <p>À long terme, la répartition rapporte <b>la croissance de la masse salariale</b> : hausse des salaires réels et du nombre de cotisants. La capitalisation rapporte <b>le rendement du capital</b>, moins les frais.</p>
@@ -460,7 +469,7 @@ function viewGen() {
   const iMax = d.rep.reduce((bi, v, i) => v != null && v > (d.rep[bi] == null ? -99 : d.rep[bi]) ? i : bi, 0), at = y => { const v = d.rep[d.xs.indexOf(y)]; return v == null ? '—' : sgnPct(v); };
   html($('gen-sub1'), `Pour ce profil, le rendement culmine pour les personnes nées vers <b>${d.xs[iMax]}</b> (${sgnPct(d.rep[iMax])}). Né·e en 1950 : ${at(1950)} ; en 2000 : ${at(2000)}. À droite de la zone claire, les départs ont lieu après 2026 et dépendent du scénario.`);
   html($('gen-callout'), `<b>Les « boomers », nés avant 1960, sont les grands gagnants.</b> Pour ce profil, leurs cotisations ont rapporté ${at(1950)} par an (personne née en 1950), contre ${at(1980)} pour une personne née en 1980 et ${at(2000)} pour une personne née en 2000. Ils ont donc tout intérêt à voter pour le maintien de la répartition telle qu'elle est, face à une population plus jeune qui la finance et n'en retirera jamais un tel rendement.`);
-  html($('gen-sub2'), `Le taux de remplacement est la part du dernier salaire que l'on garde une fois à la retraite : la première pension nette divisée par le dernier salaire net. Pour vous : un dernier salaire de <b>${eur(s.lastNet / 12)}</b> net par mois et une première pension de <b>${eur(s.tr * s.lastNet / 12)}</b> net (après CSG), soit <b>${pct(s.tr * 100, 0)}</b>. Plus il est bas, plus le revenu baisse au moment du départ.`);
+  html($('gen-sub2'), `Le taux de remplacement est la part du dernier salaire que l'on garde une fois à la retraite : la première pension nette divisée par le dernier salaire net. Pour vous : un dernier salaire de <b>${eur(s.lastNet / 12 * kL(s))}</b> net par mois et une première pension de <b>${eur(s.tr * s.lastNet / 12 * kL(s))}</b> net (après CSG), soit <b>${pct(s.tr * 100, 0)}</b>. Plus il est bas, plus le revenu baisse au moment du départ.`);
   $('gen-hint2').textContent = `Chaque génération applique ses propres règles (âge de départ, trimestres, 10 puis 25 meilleures années, décote) et part à l'âge du taux plein. Les variations avant 1960 viennent des réformes successives.`;
   viewParents();
 }
@@ -471,16 +480,16 @@ function viewParents() {
   const trh = el('tr', {}, el('thead', {}, tbl)); el('th', {text:'À 30 ans, puis à la retraite'}, trh); gens.forEach(g => el('th', {text:`${g.t} (${g.b})`}, trh));
   const tb = el('tbody', {}, tbl);
   const row = (label, f) => { const tr = el('tr', {}, tb); el('td', {text:label}, tr); gens.forEach((g, i) => el('td', {text:f(g.b + 30, sims[i])}, tr)); };
-  const infl10 = y => { let a = 0; for (let k = y; k < y + 10; k++) a += ECON.PI(k) * 100; return a / 10; };
+  const infl10 = y => { let a = 0; for (let k = y; k < y + 10; k++) a += ECON.DPI(k) * 100; return a / 10; };
   row('Année des 30 ans', y => String(y));
-  row('SMIC brut mensuel (€ 2026)', y => eur(ECON.smicM(y)));
-  row('Salaire net moyen (€ 2026)', y => eur(D.P.NETMOY_M * ECON.WN(y)));
+  row('SMIC brut mensuel (€ constants 2026)', y => eur(ECON.smicM(y) * ECON.k(y)));
+  row('Salaire net moyen (€ constants 2026)', y => eur(D.P.NETMOY_M * ECON.WN(y) * ECON.k(y)));
   row('Cotisation retraite, salarié + employeur', y => pct(X.totalT1(Math.min(y, Y0))));
-  row('Inflation cette année-là', y => pct(ECON.PI(y) * 100));
+  row(state.defl === 'ipc' ? 'Inflation cette année-là' : 'Hausse de l’indice choisi cette année-là', y => pct(ECON.DPI(y) * 100));
   row('Taux du crédit immobilier', y => D.MORTGAGE[y] != null ? pct(D.MORTGAGE[y]) : '—');
   row('Taux réel du crédit (10 ans)', y => D.MORTGAGE[y] != null ? sgnPct(D.MORTGAGE[y] - infl10(y)) : '—');
   row('Logement, en années de revenu', y => y >= 1965 && y <= Y0 ? nf1.format(X.interp(D.FRIGGIT, y) * D.YEARS_OF_INCOME_AT_1) + ' ans' : '—');
-  row('Livret A, rendement réel', y => D.LIVRET_A[y] != null ? sgnPct(D.LIVRET_A[y] - ECON.PI(y) * 100) : '—');
+  row('Livret A, rendement réel', y => D.LIVRET_A[y] != null ? sgnPct(D.LIVRET_A[y] - ECON.DPI(y) * 100) : '—');
   row('Cotisants par retraité', y => nf1.format(y <= Y0 ? X.interp(D.RATIO_DEMO, y) : X.interp([[Y0, 1.7], [2070, SC[state.scen].demo2070]], y)));
   row('Départ au taux plein', (y, t) => t ? `${t.aR} ans, en ${t.L}` : '—');
   row('Pension nette, 1re année', (y, t) => t ? eur(firstNet(t)) + '/mois' : '—');
@@ -518,17 +527,18 @@ function viewCtx() {
   const nomF = y => ECON.P(y), money = v => eur(v);
   const highs = xs.filter(y => y >= 1970 && y <= 1990 && ECON.PI(y) >= 0.09);
   mini('Inflation', `Hausse moyenne des prix chaque année, mesurée par l'indice des prix à la consommation (IPC) de l'Insee. Plus de 9 % par an de ${highs[0]} à ${highs[highs.length - 1]} ; ${pct(ECON.PI(2022) * 100)} en 2022 ; environ ${pct(ECON.PI(Y0) * 100)} en ${Y0} (estimation sur dix mois, tirée par l'énergie).`,
-    [{label:'inflation', color:'var(--text)', values:val(y => ECON.PI(y) * 100)}], {yFmt:v => nf0.format(v) + ' %', tipFmt:v => pct(v), zero:true});
-  const smicR = y => ECON.smicNetM(y), salR = y => D.P.NETMOY_M * ECON.WN(y);
+    [{label:'prix à la consommation (IPC)', color:'var(--text)', values:val(y => ECON.PI(y) * 100)}].concat(state.defl === 'ipc' ? [] : [{label:'indice choisi : ' + deflName(), color:'var(--c2)', values:val(y => ECON.DPI(y) * 100)}]),
+    {yFmt:v => nf0.format(v) + ' %', tipFmt:v => pct(v), zero:true});
+  const smicR = y => ECON.smicNetM(y) * ECON.k(y), salR = y => D.P.NETMOY_M * ECON.WN(y) * ECON.k(y);
   const smicNom = ctxUnits.smic === 'nom';
   mini('SMIC et salaire moyen, nets',
     smicNom
-      ? `En euros courants, c'est-à-dire les montants de l'époque (francs convertis en euros) : le SMIC net valait ${money(smicR(1951) * nomF(1951))} par mois en 1951 et ${money(D.P.SMIC_NET_M)} en décembre ${Y0}. Ces chiffres semblent sans commune mesure parce que les prix ont été multipliés par ${nf0.format(1 / nomF(1951))} depuis : seuls les euros constants permettent de comparer les époques.`
-      : `En euros constants ${Y0}, hausse des prix retirée : le SMIC net est passé d'environ ${money(smicR(1951))} par mois en 1951 à ${money(D.P.SMIC_NET_M)} en décembre ${Y0}, un pouvoir d'achat multiplié par ${nf1.format(D.P.SMIC_NET_M / smicR(1951))}. Le salaire moyen a progressé vite jusqu'en 1980, beaucoup plus lentement ensuite.`,
-    [{label:'SMIC net', color:'var(--teal)', values:val(y => smicR(y) * (smicNom ? nomF(y) : 1))}, {label:'salaire net moyen', color:'var(--text)', values:val(y => salR(y) * (smicNom ? nomF(y) : 1))}],
+      ? `En euros courants, c'est-à-dire les montants de l'époque (francs convertis en euros) : le SMIC net valait ${money(ECON.smicNetM(1951) * nomF(1951))} par mois en 1951 et ${money(D.P.SMIC_NET_M)} en décembre ${Y0}. Ces chiffres semblent sans commune mesure parce que les prix ont été multipliés par ${nf0.format(1 / nomF(1951))} depuis : seuls les euros constants permettent de comparer les époques.`
+      : `En euros constants ${Y0} (${deflName()}), hausse ${state.defl === 'salaire' ? 'des salaires' : 'des prix'} retirée : le SMIC net est passé d'environ ${money(smicR(1951))} par mois en 1951 à ${money(D.P.SMIC_NET_M)} en décembre ${Y0}, un pouvoir d'achat multiplié par ${nf1.format(D.P.SMIC_NET_M / smicR(1951))}. Le salaire moyen a progressé vite jusqu'en 1980, beaucoup plus lentement ensuite.`,
+    [{label:'SMIC net', color:'var(--teal)', values:val(y => smicNom ? ECON.smicNetM(y) * nomF(y) : smicR(y))}, {label:'salaire net moyen', color:'var(--text)', values:val(y => smicNom ? D.P.NETMOY_M * ECON.WN(y) * nomF(y) : salR(y))}],
     {yFmt:v => nf0.format(v), tipFmt:v => eur(v), fromZero:true, yUnit:smicNom ? '€ courants' : '€ 2026'},
     {key:'smic', opts:[['real', '€ constants'], ['nom', '€ courants']]});
-  const cu = ctxUnits.cot, cotM = (y, f) => f(Math.min(y, Y0)) / 100 * ECON.brutMoyM(y) * (cu === 'nom' ? nomF(y) : 1);
+  const cu = ctxUnits.cot, cotM = (y, f) => f(Math.min(y, Y0)) / 100 * ECON.brutMoyM(y) * (cu === 'nom' ? nomF(y) : ECON.k(y));
   mini('Cotisation retraite du privé',
     cu === 'pct'
       ? `Part du salaire brut versée pour la retraite par le salarié et l'employeur (salaire sous le plafond de la Sécurité sociale, base et complémentaire) : ${pct(X.totalT1(1950), 0)} en 1950, ${pct(X.totalT1(Y0), 0)} en ${Y0}. Elle a presque triplé. Avant 1967, la part retraite des cotisations est estimée.`
@@ -539,12 +549,12 @@ function viewCtx() {
     cu === 'pct' ? {yFmt:v => nf0.format(v) + ' %', tipFmt:v => pct(v), fromZero:true} : {yFmt:v => nf0.format(v), tipFmt:v => eur(v) + '/mois', fromZero:true, yUnit:cu === 'nom' ? '€ courants' : '€ 2026'},
     {key:'cot', opts:[['pct', '%'], ['real', '€ constants'], ['nom', '€ courants']]});
   mini('Crédit immobilier', 'Le taux réel est le taux du crédit moins l’inflation : c’est ce que l’emprunt coûte vraiment, une fois retirée la hausse des prix et des salaires. Dans les années 1970, il était proche de zéro, voire négatif : l’inflation faisait fondre des mensualités fixes face à des salaires qui montaient. Calcul avec l’inflation moyenne des dix années suivantes ; taux avant 2003 : ordres de grandeur.',
-    [{label:'taux du crédit', color:'var(--text)', values:val(y => D.MORTGAGE[y] != null ? D.MORTGAGE[y] : null, 1965, Y0)}, {label:'taux réel (moins l’inflation)', color:'var(--teal)', values:val(y => { if (D.MORTGAGE[y] == null) return null; let a = 0; for (let k = y; k < y + 10; k++) a += ECON.PI(k) * 100; return D.MORTGAGE[y] - a / 10; }, 1965, Y0)}],
+    [{label:'taux du crédit', color:'var(--text)', values:val(y => D.MORTGAGE[y] != null ? D.MORTGAGE[y] : null, 1965, Y0)}, {label:'taux réel (moins la hausse des prix)', color:'var(--teal)', values:val(y => { if (D.MORTGAGE[y] == null) return null; let a = 0; for (let k = y; k < y + 10; k++) a += ECON.DPI(k) * 100; return D.MORTGAGE[y] - a / 10; }, 1965, Y0)}],
     {yFmt:v => nf0.format(v) + ' %', tipFmt:v => pct(v), zero:true});
   mini('Prix des logements', 'Prix d’achat d’un logement rapporté au revenu des ménages (indice Friggit) : environ 2,5 années de revenu de 1965 à 2000, plus de 4 depuis 2007.',
     [{label:'années de revenu', color:'var(--text)', values:val(y => X.interp(D.FRIGGIT, y) * D.YEARS_OF_INCOME_AT_1, 1965, Y0)}], {yFmt:v => nf1.format(v), tipFmt:v => nf1.format(v) + ' ans de revenu'});
   mini('Livret A', 'Taux du Livret A et taux réel (taux moins l’inflation de l’année). Quand le taux réel est négatif, l’épargne perd du pouvoir d’achat : ce fut le cas presque sans interruption de 1974 à 1985.',
-    [{label:'taux', color:'var(--text)', values:val(y => D.LIVRET_A[y] != null ? D.LIVRET_A[y] : null, 1950, Y0)}, {label:'taux réel', color:'var(--teal)', values:val(y => D.LIVRET_A[y] != null ? D.LIVRET_A[y] - ECON.PI(y) * 100 : null, 1950, Y0)}], {yFmt:v => nf0.format(v) + ' %', tipFmt:v => pct(v), zero:true});
+    [{label:'taux', color:'var(--text)', values:val(y => D.LIVRET_A[y] != null ? D.LIVRET_A[y] : null, 1950, Y0)}, {label:'taux réel', color:'var(--teal)', values:val(y => D.LIVRET_A[y] != null ? D.LIVRET_A[y] - ECON.DPI(y) * 100 : null, 1950, Y0)}], {yFmt:v => nf0.format(v) + ' %', tipFmt:v => pct(v), zero:true});
   mini('Cotisants par retraité', 'Tous régimes, ordres de grandeur du COR. Projection selon le scénario. L’onglet Démographie donne le détail par âge.',
     [{label:'cotisants par retraité', color:'var(--rep)', values:val(y => y <= Y0 ? X.interp(D.RATIO_DEMO, y) : X.interp([[Y0, 1.7], [2070, sc.demo2070]], y))}], {yFmt:v => nf1.format(v), tipFmt:v => nf1.format(v), fromZero:true});
   const le = Object.fromEntries(D.LIFE_EXP_60_HF.map(r => [r[0], r])), leLast = D.LIFE_EXP_60_HF[D.LIFE_EXP_60_HF.length - 1];
@@ -560,53 +570,83 @@ function viewCtx() {
 let priceStart = 2000;
 const PRICE_SERIES = [
   {key:'ensemble', label:'Ensemble des prix (IPC)', short:'Ensemble (IPC)', color:'var(--text)', width:3},
-  {key:'alimentation', label:'Alimentation', short:'Alimentation', color:'var(--c1)'},
-  {key:'energie', label:'Énergie (électricité, gaz, carburants…)', short:'Énergie', color:'var(--c2)'},
-  {key:'loyers', label:'Loyers', short:'Loyers', color:'var(--c3)'},
-  {key:'logements', label:'Achat d’un logement ancien', short:'Achat logement', color:'var(--c4)'},
+  {key:'alimentation', label:'Alimentation', short:'Alimentation', color:'var(--c1)', fem:true},
+  {key:'energie', label:'Énergie (électricité, gaz, carburants…)', short:'Énergie', color:'var(--c2)', fem:true},
+  {key:'loyers', label:'Loyers', short:'Loyers', color:'var(--c3)', plural:true},
+  {key:'logements', label:'Achat d’un logement', short:'Achat logement', color:'var(--c4)'},
   {key:'smic', label:'SMIC horaire brut', short:'SMIC', color:'var(--c5)'},
 ];
+const fmtMult = v => '×' + (v >= 10 ? nf0 : v >= 2 ? nf1 : nf2).format(v);
+const fmtTick = v => '×' + (Math.abs(v - Math.round(v)) < 1e-9 ? nf0 : nf1).format(v);
+function viewDeflators() {
+  const tbl = $('defl-table'); tbl.replaceChildren();
+  const trh = el('tr', {}, el('thead', {}, tbl));
+  ['Indice', 'Ce qu’il mesure', 'Hausse par an depuis 1950', 'depuis 2000', '1 000 € de 1975 valent', ''].forEach(h => el('th', {text:h}, trh));
+  const tb = el('tbody', {}, tbl);
+  const what = {ipc:'Les prix d’un panier moyen de consommation. Référence officielle, mais sans l’achat du logement.',
+    logement:'Les mêmes prix, avec l’achat du logement pesant 18 % (convention de la Banque de France). Indice proposé par ce simulateur.',
+    salaire:'Le salaire net moyen : montants rapportés au niveau de vie des actifs de chaque époque.'};
+  for (const id of Object.keys(X.DEFLATORS)) {
+    const E = id === state.defl ? ECON : X.econ({pi:state.pi, g:state.g, defl:id});
+    const tr = el('tr', {class:id === state.defl ? 'sel' : ''}, tb);
+    el('td', {text:X.DEFLATORS[id].name}, tr); el('td', {text:what[id], style:'white-space:normal;min-width:260px;text-align:left'}, tr);
+    el('td', {text:sgnPct(avgRise(E.DPI, 1950, Y0) * 100)}, tr); el('td', {text:sgnPct(avgRise(E.DPI, 2000, Y0) * 100)}, tr);
+    el('td', {text:eur(1000 / E.D(1975)) + ' de 2026'}, tr);
+    const c = el('td', {}, tr);
+    if (id === state.defl) el('span', {class:'pill good', text:'utilisé'}, c);
+    else { const b = el('button', {type:'button', class:'btn-ghost', text:'Utiliser'}, c); b.addEventListener('click', () => setDefl(id)); }
+  }
+  html($('defl-sub'), `Pour comparer des montants d'époques différentes, le simulateur les convertit en euros constants 2026 en retirant la hausse d'un indice. Le résultat dépend de l'indice : l'indice officiel de l'Insee ne compte pas l'achat du logement, et ne dit rien de l'écart avec les revenus des actifs. Le choix en haut à droite recalcule tous les montants, rendements et graphiques.`);
+  $('defl-hint').textContent = `Prix + logement : prix d'achat des logements de la Banque des règlements internationaux depuis 1970 (Insee et notaires depuis 1996) ; avant 1970 et dans la projection, ils suivent les revenus, comme de 1965 à 2000. Salaire moyen : un rendement « réel » nul veut dire que l'on a exactement suivi le niveau de vie des actifs.`;
+}
 function viewCost() {
   const s = SIM, S = s.S;
-  // 1. prix par poste, base 100 l'année choisie
+  viewDeflators();
+  // 1. prix par poste, en multiplicateur depuis l'année choisie
   document.querySelectorAll('#seg-prices button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.y === priceStart)));
   const rows = D.PRICES.filter(r => r.annee >= priceStart), r0 = rows[0], xs = rows.map(r => r.annee), last = rows[rows.length - 1];
   const lastFull = D.PRICES.filter(r => r.statut === 'officiel').slice(-1)[0].annee;
-  const idx = (r, k) => k === 'smic' ? D.SMIC_H[r.annee] / D.SMIC_H[priceStart] * 100 : r[k] / r0[k] * 100;
-  const up = k => nf0.format(idx(last, k) - 100) + NB + '%';
+  const val = (r, k) => k === 'smic' ? D.SMIC_H[r.annee] : r[k];
+  // une série qui commence après l'année de départ (loyers 1957, logements 1970) part du niveau de l'ensemble des prix cette année-là
+  const first = {}; for (const se of PRICE_SERIES) { const f = rows.find(r => val(r, se.key)); first[se.key] = f; }
+  const idx = (r, k) => { const v = val(r, k), f = first[k]; if (!v || !f) return null; return v / val(f, k) * (f.ensemble / r0.ensemble); };
+  const logY = priceStart <= 1990;
   C.lines($('plot-prices'), {xs, series:PRICE_SERIES.map(se => ({label:se.label, short:se.short, color:se.color, width:se.width, projFrom:lastFull, values:rows.map(r => idx(r, se.key))})),
-    endLabels:true, margins:{l:46, r:104, t:16, b:28}, refLines:[{y:100}], yFmt:v => nf0.format(v), tipFmt:v => nf0.format(v),
-    tipHead:i => `${xs[i]}${rows[i].statut === 'estimé' ? ' (provisoire)' : ''} · base 100 en ${priceStart}`, aria:'Prix par poste depuis ' + priceStart});
+    logY, logTicks:[1, 1.5, 2, 3, 5, 10, 20, 30, 50, 100, 200], endLabels:true, margins:{l:46, r:104, t:16, b:28}, refLines:[{y:1}], tickFrom:priceStart <= 1990 ? priceStart : null,
+    yFmt:fmtTick, tipFmt:fmtMult, tipHead:i => `${xs[i]}${rows[i].statut === 'estimé' ? ' (provisoire)' : ''} · par rapport à ${priceStart}`, aria:'Prix par poste depuis ' + priceStart});
   legend($('prices-legend'), PRICE_SERIES.map(se => ({c:se.color, t:se.label, line:true})));
-  html($('prices-sub'), `Les euros constants du simulateur retirent la hausse moyenne de l'ensemble des prix (trait noir) : c'est l'indice des prix à la consommation (IPC) de l'Insee. Ce qui coûtait 100 € en ${priceStart} coûte ${nf0.format(idx(last, 'ensemble'))} € en ${last.annee}. Mais les postes ont évolué très différemment : +${up('energie')} pour l'énergie, +${up('logements')} pour l'achat d'un logement ancien, +${up('smic')} pour le SMIC horaire.`);
+  const m = k => idx(last, k), own = k => val(last, k) / val(first[k], k), since = k => first[k].annee, evo = (se, v) => v >= 2 ? `multiplié${se.fem ? 'e' : ''}${se.plural ? 's' : ''} par ${(v >= 10 ? nf0 : nf1).format(v)}` : `en hausse de ${pct((v - 1) * 100, 0)}`;
+  const S_ = Object.fromEntries(PRICE_SERIES.map(se => [se.key, se]));
+  html($('prices-sub'), `Ce qui coûtait 1 € en ${priceStart} coûte en moyenne <b>${nf2.format(m('ensemble'))} €</b> en ${last.annee} : c'est la hausse de l'indice des prix à la consommation (IPC) de l'Insee, celle que retirent les euros constants « prix ». Mais les postes ont évolué très différemment : l'énergie ${evo(S_.energie, m('energie'))}, l'achat d'un logement ${evo(S_.logements, own('logements'))}${since('logements') > priceStart ? ' depuis ' + since('logements') : ''}, le SMIC horaire ${evo(S_.smic, m('smic'))}.${logY ? ' Échelle logarithmique : chaque graduation multiplie les prix, et une même pente veut dire une même hausse en pourcentage.' : ''}`);
   const pre = D.PREENGAGED, pFirst = pre[0], pLast = pre[pre.length - 1];
   const why = [
-    `<b>C'est une moyenne.</b> Depuis ${priceStart}, l'ensemble des prix a augmenté de ${up('ensemble')}, mais l'énergie de ${up('energie')} et l'alimentation de ${up('alimentation')}. Un ménage qui consacre une grande part de son budget au chauffage, au carburant ou aux courses subit une hausse bien plus forte que la moyenne.`,
-    `<b>L'achat d'un logement n'y figure pas.</b> L'Insee le compte comme un investissement, pas comme une consommation. Or le prix des logements anciens a augmenté de ${up('logements')} depuis ${priceStart}, bien plus que les salaires : devenir propriétaire coûte beaucoup plus d'années de revenu qu'avant.`,
+    `<b>C'est une moyenne.</b> Depuis ${priceStart}, l'ensemble des prix est ${evo(S_.ensemble, m('ensemble'))}, mais l'énergie ${evo(S_.energie, m('energie'))} et l'alimentation ${evo(S_.alimentation, m('alimentation'))}. Un ménage qui consacre une grande part de son budget au chauffage, au carburant ou aux courses subit une hausse bien plus forte que la moyenne.`,
+    `<b>L'achat d'un logement n'y figure pas.</b> L'Insee le compte comme un investissement, pas comme une consommation. Or l'achat d'un logement est ${evo(S_.logements, own('logements'))} depuis ${since('logements')}, contre ${evo(S_.ensemble, val(last, 'ensemble') / val(first.logements, 'ensemble'))} pour l'ensemble des prix : devenir propriétaire coûte beaucoup plus d'années de revenu qu'avant. L'indice « prix + logement » en tient compte.`,
     `<b>Les dépenses contraintes pèsent plus lourd.</b> Loyer, énergie, assurances et abonnements prennent ${nf1.format(pLast[1])} % du revenu des ménages en ${pLast[0]}, contre ${nf1.format(pFirst[1])} % en ${pFirst[0]} (Insee). L'argent qui reste vraiment libre augmente moins vite que le revenu.`,
     `<b>On remarque surtout les achats fréquents.</b> Le pain, le carburant ou l'électricité se voient tout de suite ; les baisses de prix des téléviseurs, des ordinateurs ou des abonnements téléphoniques, qui comptent aussi dans l'indice, se remarquent beaucoup moins.`,
     `<b>L'indice tient compte de la qualité.</b> Un téléphone plus puissant vendu au même prix compte comme une baisse de prix, même si la dépense reste la même.`,
   ];
   const ul = $('why-list'); ul.replaceChildren(); why.forEach(t => html(el('li', {}, ul), t));
-  $('prices-hint').textContent = `Indices de l'Insee : prix à la consommation par poste (base 100 en 2025), prix des logements anciens (Insee et notaires, France métropolitaine) et SMIC horaire. ${last.statut === 'estimé' ? last.annee + ' : moyenne des mois déjà publiés, provisoire.' : ''}`;
+  $('prices-hint').textContent = `Indices de l'Insee (bases 1980, 1990 et 2025 chaînées), prix des logements de la Banque des règlements internationaux et SMIC horaire. Loyers suivis depuis 1957 et achat de logement depuis 1970 : avant, leur courbe part du niveau de l'ensemble des prix. ${last.statut === 'estimé' ? last.annee + ' : moyenne des mois déjà publiés, provisoire.' : ''}`;
 
   // 2. pouvoir d'achat de la pension
   const rs = s.ret.filter(r => !r.surv); if (!rs.length) return;
   const g0 = rs[0].gross, pxs = rs.map(r => r.y), y0 = rs[0].y;
-  const real = rs.map(r => r.gross / g0 * 100), nom = rs.map(r => r.gross * ECON.P(r.y) / (g0 * ECON.P(y0)) * 100), rel = rs.map(r => (r.gross / ECON.W(r.y)) / (g0 / ECON.W(y0)) * 100);
+  const real = rs.map(r => r.gross * ECON.k(r.y) / (g0 * ECON.k(y0)) * 100), nom = rs.map(r => r.gross * ECON.P(r.y) / (g0 * ECON.P(y0)) * 100), rel = rs.map(r => (r.gross / ECON.W(r.y)) / (g0 / ECON.W(y0)) * 100);
   C.lines($('plot-cost'), {xs:pxs, series:[{label:'en euros courants', color:'var(--text-3)', values:nom}, {label:'en euros constants', color:'var(--rep)', values:real}, {label:'rapportée au salaire moyen', color:'var(--teal)', values:rel}],
     yFmt:v => nf0.format(v), tipFmt:v => nf0.format(v), tipHead:i => `${pxs[i]} · ${pxs[i] - s.b} ans · base 100 au départ`, projFrom:Y0, aria:'Pouvoir d’achat de la pension'});
-  legend($('cost-legend'), [{c:'var(--text-3)', t:'en euros courants (montant versé)', line:true}, {c:'var(--rep)', t:'en euros constants (pouvoir d’achat)', line:true}, {c:'var(--teal)', t:'rapportée au salaire moyen des actifs', line:true}]);
+  legend($('cost-legend'), [{c:'var(--text-3)', t:'en euros courants (montant versé)', line:true}, {c:'var(--rep)', t:`en euros constants (${deflName()})`, line:true}, {c:'var(--teal)', t:'rapportée au salaire moyen des actifs', line:true}]);
   const lastI = rs.length - 1;
   html($('cost-sub'), `Base 100 la première année de retraite. Après ${lastI} ans, la pension vaut <b>${nf0.format(real[lastI])}</b> en pouvoir d'achat et <b>${nf0.format(rel[lastI])}</b> par rapport aux salaires des actifs : revalorisée sur les prix et non sur les salaires, elle décroche du niveau de vie des actifs.`);
   const f = $('cost-facts'); f.replaceChildren();
   const fact = (v, l) => { const d = el('div', {class:'fact'}, f); el('span', {class:'fv', text:v}, d); el('span', {class:'fl', text:l}, d); };
   const yRef = Math.min(Math.max(s.yS + 10, 1965), Y0);
-  fact('×' + nf1.format(ECON.P(s.L) / ECON.P(s.yS)), `Les prix entre votre premier salaire (${s.yS}) et votre départ (${s.L}).`);
-  fact(eur(1000 / ECON.P(s.yS)), `Valeur en euros de 2026 de 1 000 € gagnés en ${s.yS}.`);
-  fact(eur(1000 * ECON.P(s.b + s.aD)), `Prix en ${s.b + s.aD} de ce qui coûte 1 000 € en 2026.`);
-  fact('×' + nf1.format(ECON.smicM(Y0) / ECON.smicM(1950)), 'Pouvoir d’achat du salaire minimum entre 1950 et 2026.');
-  fact(eur(ECON.smicM(s.yS)), `SMIC brut mensuel de ${s.yS}, en euros de 2026.`);
+  const dn = deflName();
+  fact('×' + nf1.format(ECON.D(s.L) / ECON.D(s.yS)), `Hausse de l'indice choisi (${dn}) entre votre premier salaire (${s.yS}) et votre départ (${s.L}).`);
+  fact(eur(1000 / ECON.D(s.yS)), `Valeur en euros constants 2026 (${dn}) de 1 000 € gagnés en ${s.yS}.`);
+  fact(eur(1000 * ECON.D(s.b + s.aD)), `Équivalent en ${s.b + s.aD} de 1 000 € de 2026 (${dn}, scénario ${SC[state.scen].name.toLowerCase()}).`);
+  fact('×' + nf1.format(ECON.smicM(Y0) * ECON.k(Y0) / (ECON.smicM(1950) * ECON.k(1950))), `Pouvoir d'achat du salaire minimum entre 1950 et 2026 (${dn}).`);
+  fact(eur(ECON.smicM(s.yS) * ECON.k(s.yS)), `SMIC brut mensuel de ${s.yS}, en euros constants 2026 (${dn}).`);
   fact(nf1.format(X.interp(D.FRIGGIT, yRef) * D.YEARS_OF_INCOME_AT_1) + ' ans', `De revenu d’un ménage pour un logement moyen en ${yRef}.`);
   fact(nf0.format(pLast[1]) + ' %', `Du revenu des ménages part chaque mois en dépenses contraintes en ${pLast[0]}, contre ${nf0.format(pFirst[1])} % en ${pFirst[0]}.`);
   // budget
@@ -746,7 +786,7 @@ function viewProf() {
   for (const {p, s} of rows) {
     const tr = el('tr', {class:'clickable' + (p.id === state.profile ? ' sel' : ''), tabindex:'0'}, tb);
     const r0 = s.ret[0] || {gross:0, compl:0, capG:0};
-    [p.name, D.REGIMES[p.regime].caisses, p.smic ? 'SMIC' : eur(p.net), String(s.b), `${s.aR} ans`, eur(firstNet(s)), pct(s.tr * 100, 0), eur(X.netPension(r0.capG, 0, s.S).net / 12)].forEach(v => el('td', {text:v}, tr));
+    [p.name, D.REGIMES[p.regime].caisses, p.smic ? 'SMIC' : eur(p.net), String(s.b), `${s.aR} ans`, eur(firstNet(s)), pct(s.tr * 100, 0), eur(X.netPension(r0.capG, 0, s.S).net / 12 * kL(s))].forEach(v => el('td', {text:v}, tr));
     const ti = el('td', {}, tr); el('i', {class:'minibar', style:`--c:${s.irrRep >= 0 ? 'var(--rep)' : 'var(--bad)'};width:${isFinite(s.irrRep) ? Math.abs(s.irrRep) / mx * 48 : 48}px`}, ti); ti.append(irrTxt(s.irrRep));
     el('td', {text:nf2.format(s.paid ? s.recv / s.paid : 0) + ' €'}, tr); el('td', {text:s.breakeven ? Math.floor(s.breakeven) + ' ans' : 'jamais'}, tr);
     const go = () => { applyProfile(p.id); refresh(); };
@@ -762,13 +802,15 @@ let DOWNLOADS = null;
 if (window.claude && typeof window.claude.use === 'function') window.claude.use('downloads').then(d => { DOWNLOADS = d; }).catch(() => {});
 function tableRows() {
   const s = SIM, S = s.S, out = [];
-  s.work.forEach((w, j) => out.push({age:w.a, annee:w.y, phase:w.gap ? 'sans salaire' : w.y < Y0 ? 'activité' : 'activité (projetée)', brut:w.B, net:w.c.net, cot:w.C, pb:null, pn:null, rente:null, capital:s.Kw[j], courant:w.B * ECON.P(w.y)}));
-  s.ret.forEach(r => out.push({age:r.a, annee:r.y, phase:r.surv ? 'réversion' : 'retraite', brut:null, net:null, cot:null, pb:r.gross, pn:X.netPension(r.gross, r.compl, S).net, rente:r.capG, capital:r.K, courant:r.gross * ECON.P(r.y)}));
+  const k = ECON.k;
+  s.work.forEach((w, j) => out.push({age:w.a, annee:w.y, phase:w.gap ? 'sans salaire' : w.y < Y0 ? 'activité' : 'activité (projetée)', brut:w.B * k(w.y), net:w.c.net * k(w.y), cot:w.C * k(w.y), pb:null, pn:null, rente:null, capital:s.Kw[j] * k(w.y), courant:w.B * ECON.P(w.y)}));
+  s.ret.forEach(r => out.push({age:r.a, annee:r.y, phase:r.surv ? 'réversion' : 'retraite', brut:null, net:null, cot:null, pb:r.gross * k(r.y), pn:X.netPension(r.gross, r.compl, S).net * k(r.y), rente:r.capG * k(r.y), capital:r.K * k(r.y), courant:r.gross * ECON.P(r.y)}));
   return out;
 }
 async function exportCsv() {
   const st = $('export-status'), p = prof();
-  const head = ['Âge', 'Année', 'Phase', 'Salaire brut (€ 2026 par an)', 'Salaire net avant impôt (€ 2026 par an)', 'Cotisations retraite versées (€ 2026 par an)', 'Pension brute (€ 2026 par an)', 'Pension nette (€ 2026 par an)', 'Rente si capitalisé (€ 2026 par an)', 'Épargne placée, scénario central (€ 2026)', 'Salaire ou pension brut (€ courants par an)'];
+  const u = `€ constants 2026, indice ${deflName()}`, pa = `par an, ${u}`;
+  const head = ['Âge', 'Année', 'Phase', `Salaire brut (${pa})`, `Salaire net avant impôt (${pa})`, `Cotisations retraite versées (${pa})`, `Pension brute (${pa})`, `Pension nette (${pa})`, `Rente si capitalisé (${pa})`, `Épargne placée, scénario central (${u})`, 'Salaire ou pension brut (€ courants par an)'];
   const n = v => v == null ? '' : String(Math.round(v));
   const lines = [head.join(';')].concat(tableRows().map(r => [r.age, r.annee, r.phase, n(r.brut), n(r.net), n(r.cot), n(r.pb), n(r.pn), n(r.rente), n(r.capital), n(r.courant)].join(';')));
   const csv = '﻿' + lines.join('\r\n') + '\r\n', name = `simulation-retraite-${p.id}-ne-en-${SIM.b}.csv`;
@@ -783,14 +825,15 @@ async function exportCsv() {
   st.textContent = 'Fichier téléchargé : ' + name;
 }
 function viewTable() {
-  const s = SIM, S = s.S, tbl = $('data-table'); tbl.replaceChildren();
+  const tbl = $('data-table'); tbl.replaceChildren();
   const trh = el('tr', {}, el('thead', {}, tbl));
   ['Âge', 'Année', 'Phase', 'Brut', 'Net avant impôt', 'Cotisations retraite', 'Pension brute', 'Pension nette', 'Rente capitalisée', 'Épargne placée', '€ courants (brut ou pension)'].forEach(h => el('th', {text:h}, trh));
-  const tb = el('tbody', {}, tbl), dash = '—';
-  s.work.forEach((w, j) => { const tr = el('tr', {}, tb); [String(w.a), String(w.y)].forEach(v => el('td', {text:v}, tr)); el('td', {class:'phase', text:w.gap ? 'sans salaire' : w.y < Y0 ? 'activité' : 'activité (projetée)'}, tr);
-    [eur(w.B), eur(w.c.net), eur(w.C), dash, dash, dash, eurK(s.Kw[j]), eur(w.B * ECON.P(w.y))].forEach(v => el('td', {text:v}, tr)); });
-  s.ret.forEach(r => { const tr = el('tr', {}, tb); [String(r.a), String(r.y)].forEach(v => el('td', {text:v}, tr)); el('td', {class:'phase', text:r.surv ? 'réversion' : 'retraite'}, tr);
-    [dash, dash, dash, eur(r.gross), eur(X.netPension(r.gross, r.compl, S).net), eur(r.capG), eurK(r.K), eur(r.gross * ECON.P(r.y))].forEach(v => el('td', {text:v}, tr)); });
+  const tb = el('tbody', {}, tbl), f = v => v == null ? '—' : eur(v);
+  for (const r of tableRows()) {
+    const tr = el('tr', {}, tb); [String(r.age), String(r.annee)].forEach(v => el('td', {text:v}, tr)); el('td', {class:'phase', text:r.phase}, tr);
+    [f(r.brut), f(r.net), f(r.cot), f(r.pb), f(r.pn), f(r.rente), r.capital == null ? '—' : eurK(r.capital), f(r.courant)].forEach(v => el('td', {text:v}, tr));
+  }
+  $('table-sub').textContent = `Montants annuels en euros constants 2026 (${deflName()}), et l'équivalent en euros courants pour le salaire ou la pension.`;
 }
 
 // 9. Méthode : texte fixe dans index.html, inventaire des données construit depuis data/
@@ -842,7 +885,19 @@ function viewMeth() {
 }
 
 /* ---------- démarrage ---------- */
+function setDefl(id) {
+  state.defl = id;
+  document.querySelectorAll('#seg-defl button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.d === id)));
+  syncDeflNote(); schedule();
+}
+function syncDeflNote() {
+  const E = ECON.defl === state.defl ? ECON : X.econ({pi:state.pi, g:state.g, defl:state.defl});
+  const t = {ipc:'hausse moyenne des prix à la consommation (Insee)', logement:'prix à la consommation, achat du logement compris (18 %)', salaire:'montants rapportés au salaire moyen de chaque année'}[state.defl];
+  $('defl-note').textContent = `${t[0].toUpperCase() + t.slice(1)} : ${sgnPct(avgRise(E.DPI, 1950, Y0) * 100)} par an depuis 1950.`;
+}
 function bindStatic() {
+  document.querySelectorAll('#seg-defl button').forEach(b => b.addEventListener('click', () => setDefl(b.dataset.d)));
+  syncDeflNote();
   $('btn-reset').addEventListener('click', () => { applyProfile(state.profile); refresh(); });
   const setUnit = u => { state.unit = u; $('unit-real').setAttribute('aria-pressed', String(u === 'real')); $('unit-nom').setAttribute('aria-pressed', String(u === 'nom')); renderView(); };
   $('unit-real').addEventListener('click', () => setUnit('real'));

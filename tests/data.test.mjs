@@ -92,11 +92,16 @@ test('démographie : naissances et fécondité de 1946 à 2025, descendance des 
   assert.ok(c[1930] > 2.6 && c[1950] < 2.2);                    // les mères des boomers, puis les boomers
 });
 
-test('prix par poste : indices de 1996 à l’année de référence, base 100 en 2025', () => {
+test('prix par poste : indices depuis 1950 (loyers 1957, logements 1970), base 100 en 2025, cohérents avec l’inflation', () => {
   const r25 = D.PRICES.find(r => r.annee === 2025);
-  for (const k of ['ensemble', 'alimentation', 'energie', 'loyers', 'services', 'sante', 'carburants']) assert.equal(r25[k], 100, k);
-  assert.equal(D.PRICES[0].annee, 1996);
-  assert.ok(D.PRICES.every(r => r.ensemble > 0 && r.logements > 0));
+  for (const k of ['ensemble', 'alimentation', 'energie', 'loyers', 'services', 'sante', 'carburants', 'logements']) assert.equal(r25[k], 100, k);
+  assert.equal(D.PRICES[0].annee, 1950);
+  assert.ok(D.PRICES.every(r => r.ensemble > 0 && r.alimentation > 0 && r.energie > 0 && r.services > 0));
+  assert.ok(D.PRICES.filter(r => r.annee >= 1957).every(r => r.loyers > 0) && D.PRICES.filter(r => r.annee >= 1970).every(r => r.logements > 0));
+  for (const r of D.PRICES.filter(r => r.annee > 1950 && r.statut === 'officiel')) {
+    const prev = D.PRICES.find(q => q.annee === r.annee - 1);
+    assert.ok(Math.abs((r.ensemble / prev.ensemble - 1) * 100 - D.INFL[r.annee]) < 0.05, String(r.annee));
+  }
 });
 
 test('prélèvements salariaux : CSG-CRDS 9,53 % du brut depuis 2018, cotisations salariales 11,31 % en 2026', () => {

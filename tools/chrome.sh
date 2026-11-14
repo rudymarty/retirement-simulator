@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Trouve un Chromium ou Chrome pour les vérifications sans interface (variable CHROME pour forcer un chemin).
+# Usage : source tools/chrome.sh ; "$CHROME" --headless=new ...
+if [ -z "${CHROME:-}" ]; then
+  for c in "$HOME"/.cache/ms-playwright/chromium-*/chrome-linux64/chrome chromium chromium-browser google-chrome google-chrome-stable; do
+    if command -v "$c" >/dev/null 2>&1 || [ -x "$c" ]; then CHROME="$c"; break; fi
+  done
+fi
+[ -n "${CHROME:-}" ] || { echo "Chromium introuvable : définissez CHROME=/chemin/vers/chrome" >&2; exit 1; }
+export CHROME
+# Options communes. Attention : sans interface, Chrome ne descend pas sous ~485 px de large ;
+# une capture plus étroite est simplement rognée.
+CHROME_OPTS=(--headless=new --no-sandbox --disable-gpu --hide-scrollbars)
