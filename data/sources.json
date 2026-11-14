@@ -37,5 +37,7 @@
   "agirc-arrco-2026-11": {"organisme": "Toutsurmesfinances, d’après la circulaire Agirc-Arrco du 23 octobre 2026", "titre": "Le point Agirc-Arrco fixé à 1,4587 € au 1er novembre 2026", "url": "https://www.toutsurmesfinances.com/actualites/a/retraite-le-point-agirc-arrco-fixe-a-14587-euro-au-1er-novembre"},
   "bis-prix-logements": {"organisme": "Banque des règlements internationaux, d’après l’Insee et les notaires", "titre": "Prix des logements résidentiels, France, depuis 1970", "url": "https://data.bis.org/topics/RPP"},
   "bdf-ooh": {"organisme": "Banque de France", "titre": "La prise en compte du coût du logement des propriétaires dans la mesure de l’inflation", "url": "https://www.zonebourse.com/actualite-bourse/La-prise-en-compte-du-cout-du-logement-des-proprietaires-dans-la-mesure-de-l-inflation-37700128/"},
-  "insee-logement-ipc": {"organisme": "Insee", "titre": "Le logement dans l’indice des prix à la consommation (Insee Focus n° 152, 2019)", "url": "https://www.insee.fr/fr/statistiques/4126450"}
+  "insee-logement-ipc": {"organisme": "Insee", "titre": "Le logement dans l’indice des prix à la consommation (Insee Focus n° 152, 2019)", "url": "https://www.insee.fr/fr/statistiques/4126450"},
+  "eurostat-emploi": {"organisme": "Eurostat, d’après l’enquête Emploi de l’Insee", "titre": "Taux d’emploi par sexe, âge et nationalité (lfsa_ergan)", "url": "https://ec.europa.eu/eurostat/databrowser/view/lfsa_ergan/default/table"},
+  "eurostat-salaires-age": {"organisme": "Eurostat, enquête sur la structure des salaires", "titre": "Salaires annuels moyens par âge (earn_ses22_28)", "url": "https://ec.europa.eu/eurostat/databrowser/view/earn_ses22_28/default/table"}
 }

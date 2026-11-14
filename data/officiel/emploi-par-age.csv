@@ -1,0 +1,16 @@
+# titre: Taux d’emploi selon l’âge
+# unite: % de la population de chaque âge
+# statut: officiel
+# source: eurostat-emploi
+# note: France, 2025, enquête Emploi (Eurostat lfsa_ergan)
+# consulte: 2026-11-14
+tranche,taux_emploi
+20-24,56.4
+25-29,77.3
+30-34,82.1
+35-39,84.1
+40-44,84.8
+45-49,85
+50-54,83.9
+55-59,78.8
+60-64,44.4

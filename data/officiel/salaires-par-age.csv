@@ -1,0 +1,11 @@
+# titre: Salaire brut annuel moyen selon l’âge
+# unite: € par an
+# statut: officiel
+# source: eurostat-salaires-age
+# note: France, 2022, enquête sur la structure des salaires (entreprises de 10 salariés et plus)
+# consulte: 2026-11-14
+tranche,salaire_brut
+moins de 30,27589
+30-49,41364
+50 et plus,47258
+ensemble,40679

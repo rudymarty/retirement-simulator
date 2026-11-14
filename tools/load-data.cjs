@@ -34,7 +34,7 @@ function readCsv(rel) {
     if (line.startsWith('#')) { const m = /^#\s*([^:]+):\s*(.*)$/.exec(line); if (m) meta[m[1].trim()] = m[2].trim(); continue; }
     const cells = line.split(',').map(c => c.trim());
     if (!cols) { cols = cells; continue; }
-    rows.push(cells.map((c, i) => i === 0 ? decimalDate(c) : c === '' ? null : Number.isNaN(+c) ? c : +c));
+    rows.push(cells.map((c, i) => i === 0 ? (decimalDate(c) ?? c) : c === '' ? null : Number.isNaN(+c) ? c : +c));
   }
   return {file:rel, meta, cols, rows};
 }
@@ -44,7 +44,7 @@ function load() {
   const csv = rel => {
     const t = readCsv(rel), xs = t.rows.map(r => r[0]);
     datasets.push({fichier:'data/' + rel, titre:t.meta.titre, unite:t.meta.unite, statut:t.meta.statut, source:t.meta.source,
-      consulte:t.meta.consulte, note:t.meta.note || null, periode:[Math.floor(Math.min(...xs)), Math.floor(Math.max(...xs))]});
+      consulte:t.meta.consulte, note:t.meta.note || null, periode:xs.every(x => typeof x === 'number') ? [Math.floor(Math.min(...xs)), Math.floor(Math.max(...xs))] : null});
     return t;
   };
   const byYear = t => Object.fromEntries(t.rows.map(r => [r[0], r[1]]));
@@ -91,6 +91,8 @@ function load() {
     COHORT_FERTILITY:csv('officiel/descendance-finale.csv').rows,
     POP_GROUPS:numeric(csv('officiel/population-grands-groupes.csv'), 5),
     PYRAMID,
+    EMP_AGE:csv('officiel/emploi-par-age.csv').rows.map(r => [r[0], r[1]]),
+    WAGE_AGE:csv('officiel/salaires-par-age.csv').rows.map(r => [r[0], r[1]]),
     LIFE_EXP_60_HF:numeric(le, 3),
     LIFE_EXP_60:le.rows.map(r => [r[0], (r[1] + r[2]) / 2]).concat([[2070, scen.esperance_vie_60_2070.valeur]]),
     NET_GROWTH:pairs(csv('estimations/croissance-salaire-net.csv')),

@@ -26,9 +26,12 @@ rendements et graphiques suivent :
 ## Le système mixte
 
 L'onglet « Système mixte » simule le passage à une part de capitalisation, à partir d'un modèle d'ensemble par génération
-(salaire moyen, carrière de 42 ans, départ à 64 ans), comparé au statu quo calé sur la projection du COR (déficit de 2,4 %
-du PIB en 2070). La part placée peut évoluer selon l'année (par exemple 25 % en 2027, 67 % en 2052) ou selon l'âge
-(par exemple 66 % de 22 à 35 ans, 33 % de 36 à 49 ans, 0 % de 50 à 63 ans). Le besoin de financement de la transition
+(carrière de 42 ans, départ à 64 ans ; cotisations de chaque âge pondérées par l'effectif, le taux d'emploi et le salaire),
+comparé au statu quo calé sur la projection du COR (déficit de 2,4 % du PIB en 2070). La part placée peut évoluer selon
+l'année (par exemple 25 % en 2027, 67 % en 2052) ou par génération, en tranches glissantes (par exemple 66 % pour ceux
+qui ont 22 à 35 ans en 2027 et pour tous les nouveaux entrants, 33 % pour les 36-49 ans, 0 % pour les 50-63 ans).
+L'épargne peut aller aux marchés ou être prêtée à l'État ; une « compensation d'équité » chiffre ce qu'il faudrait verser
+aux générations futures pour qu'elles aient le rendement de leurs parents. Le besoin de financement de la transition
 (le « double paiement ») est couvert par l'effort des retraités actuels, une cotisation de transition, puis soit la dette
 publique, soit une baisse automatique des pensions par répartition.
 

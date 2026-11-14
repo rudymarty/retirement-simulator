@@ -220,7 +220,23 @@ async function demographie() {
     ['annee', 'sexe', 'champ', ...Array.from({length:101}, (_, i) => 'a' + i)], prow);
 }
 
+/* ---------- 4. activité et salaires selon l'âge (Eurostat) ---------- */
+async function ages() {
+  // taux d'emploi par tranche de 5 ans, dernière année publiée (enquête Emploi)
+  const e = await eurostat('lfsa_ergan', 'geo=FR&sex=T&citizen=TOTAL&unit=PC');
+  const last = [...e.times].reverse().find(t => e.value({age:'Y25-29', sex:'T', citizen:'TOTAL', unit:'PC', time:t}) != null);
+  const groups = ['Y20-24', 'Y25-29', 'Y30-34', 'Y35-39', 'Y40-44', 'Y45-49', 'Y50-54', 'Y55-59', 'Y60-64'];
+  csv('officiel/emploi-par-age.csv', {titre:'Taux d’emploi selon l’âge', unite:'% de la population de chaque âge', statut:'officiel', source:'eurostat-emploi', note:`France, ${last}, enquête Emploi (Eurostat lfsa_ergan)`},
+    ['tranche', 'taux_emploi'], groups.map(g => [g.slice(1), e.value({age:g, sex:'T', citizen:'TOTAL', unit:'PC', time:last})]));
+  // salaire brut annuel moyen par tranche d'âge, enquête européenne sur la structure des salaires (entreprises de 10 salariés et plus)
+  const w = await eurostat('earn_ses22_28', 'geo=FR&sex=T&indic_se=ERN&isco08=TOTAL&sizeclas=GE10&unit=EUR');
+  const t = w.times[w.times.length - 1], g2 = [['Y_LT30', 'moins de 30'], ['Y30-49', '30-49'], ['Y_GE50', '50 et plus'], ['TOTAL', 'ensemble']];
+  csv('officiel/salaires-par-age.csv', {titre:'Salaire brut annuel moyen selon l’âge', unite:'€ par an', statut:'officiel', source:'eurostat-salaires-age', note:`France, ${t}, enquête sur la structure des salaires (entreprises de 10 salariés et plus)`},
+    ['tranche', 'salaire_brut'], g2.map(([k, l]) => [l, w.value({age:k, sex:'T', indic_se:'ERN', isco08:'TOTAL', sizeclas:'GE10', unit:'EUR', time:t})]));
+}
+
 await prix();
 await smicEtCotisations();
 await demographie();
+await ages();
 console.log('Terminé. Lancez « npm test » puis relisez « git diff data/ ».');
