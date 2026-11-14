@@ -23,6 +23,15 @@ rendements et graphiques suivent :
 - **Salaire moyen** : montants rapportés au salaire net moyen de chaque année, c'est-à-dire au niveau de vie des
   actifs (+6,1 % par an).
 
+## Le système mixte
+
+L'onglet « Système mixte » simule le passage à une part de capitalisation, à partir d'un modèle d'ensemble par génération
+(salaire moyen, carrière de 42 ans, départ à 64 ans), comparé au statu quo calé sur la projection du COR (déficit de 2,4 %
+du PIB en 2070). La part placée peut évoluer selon l'année (par exemple 25 % en 2027, 67 % en 2052) ou selon l'âge
+(par exemple 66 % de 22 à 35 ans, 33 % de 36 à 49 ans, 0 % de 50 à 63 ans). Le besoin de financement de la transition
+(le « double paiement ») est couvert par l'effort des retraités actuels, une cotisation de transition, puis soit la dette
+publique, soit une baisse automatique des pensions par répartition.
+
 ## Organisation
 
 | Fichier | Rôle |

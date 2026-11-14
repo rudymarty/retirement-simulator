@@ -6,7 +6,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 source tools/chrome.sh
 TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
-TABS="cycle rend gen ctx cost demo prof table meth"
+TABS="cycle rend gen ctx cost demo mix prof table meth"
 fail=0
 for f in index.html dist/simulateur-retraite.html; do
   [ -f "$f" ] || { echo "manquant : $f (lancez npm run build)"; exit 1; }
@@ -21,4 +21,4 @@ for f in index.html dist/simulateur-retraite.html; do
     done
   done
 done
-[ $fail = 0 ] && echo "Aucune erreur : 9 onglets × 3 indices." || exit 1
+[ $fail = 0 ] && echo "Aucune erreur : 10 onglets × 3 indices." || exit 1

@@ -71,3 +71,18 @@ test('indice des euros constants : « prix + logement » et « salaire » corrig
   assert.ok(b.irrRep < a.irrRep && c.irrRep < b.irrRep);        // le rendement réel baisse quand l'indice monte plus vite
   assert.ok(Math.abs(a.irrNom - b.irrNom) < 1e-9);               // le rendement en euros courants ne dépend pas de l'indice
 });
+
+test('système mixte : statu quo calé sur le COR, double paiement, et partage par âge moins coûteux pendant la transition', () => {
+  const o = {g:0.007, pi:0.018, demo2070:1.2, start:2027, target:2052, x0:0.25, x1:0.67, rd:0.01, r:0.024, rDebt:0.012, gel:5, cut:0, surcot:0, mode:'dette'};
+  const y = (m, t) => m.years.find(r => r.t === t), c = (m, R) => m.cohorts.find(q => q.R === R);
+  const sq = X.mixTransition({...o, x0:0, x1:0, gel:0});
+  assert.ok(Math.abs(y(sq, 2070).gapSq / y(sq, 2070).gdp - 0.024) < 0.002);           // déficit 2070 du COR
+  assert.ok(Math.abs(y(sq, 2026).gapSq) < 1);                                          // équilibre en 2026
+  const year = X.mixTransition(o), age = X.mixTransition({...o, split:'age', a1:0.66, a2:0.33, a3:0});
+  assert.ok(y(year, 2030).gapMix > y(year, 2030).gapSq + 50);                          // les cotisations placées manquent aux pensions
+  assert.ok(y(age, 2052).debtMix < y(year, 2052).debtMix);                             // par âge : moins de dette de transition
+  assert.ok(c(year, 2070).life > 0.2 && c(age, 2070).life > 0.2);                      // les générations futures gagnent
+  assert.ok(Math.abs(y(age, 2060).x - (0.66 + 0.33) / 3) < 0.02);                       // un tiers placé en moyenne
+  const eq = X.mixTransition({...o, mode:'equilibre'});
+  assert.ok(Math.min(...eq.years.map(r => r.lamMix)) < 0.6 && Math.abs(y(eq, 2040).debtMix) < 1e-6);
+});

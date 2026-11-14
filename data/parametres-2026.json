@@ -241,6 +241,29 @@
       "source": "csg-retraites-2026",
       "note": "Seuils 2026 pour une part, en métropole (revenu fiscal de référence 2024) ; chaque demi-part ajoute 3 484 €, 4 555 € et 7 066 €. Le simulateur les applique au revenu imposable de la pension divisé par le nombre de parts."
     },
+    "DEPENSES_RETRAITE": {
+      "titre": "Dépenses de retraite, tous régimes, en 2025",
+      "valeur": 422,
+      "unite": "milliards d’euros",
+      "statut": "officiel",
+      "source": "cor-ra-2026",
+      "note": "Sert à convertir le modèle du système mixte en milliards d’euros"
+    },
+    "DEPENSES_RETRAITE_PIB": {
+      "titre": "Dépenses de retraite en part du PIB, en 2025",
+      "valeur": 14.1,
+      "unite": "% du PIB",
+      "statut": "officiel",
+      "source": "cor-ra-2026"
+    },
+    "COR_DEFICIT_2070": {
+      "titre": "Déficit du système de retraite projeté en 2070 (scénario de référence du COR)",
+      "valeur": 2.4,
+      "unite": "% du PIB",
+      "statut": "officiel",
+      "source": "cor-ra-2026",
+      "note": "Sert à caler le statu quo du modèle du système mixte"
+    },
     "POIDS_LOGEMENT_ACHAT": {
       "titre": "Poids de l’achat du logement dans l’indice « prix + logement »",
       "valeur": 0.18,

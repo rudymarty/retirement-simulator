@@ -293,6 +293,42 @@ function pyramid(host, cfg) {
   return {show, hide};
 }
 
-const CHARTS = {columns, lines, pyramid, tooltip, niceScale, niceStep};
+
+/* ---------- barres de part et d'autre de zéro (gains et pertes) ----------
+   cfg.xs, cfg.values ; cfg.pos / cfg.neg : couleurs ; cfg.xTick(x) → [ligne1, ligne2] ; cfg.tickEvery ; cfg.tip(i) → {head, rows} */
+function divBars(host, cfg) {
+  const {W, H} = reset(host); if (W < 80 || H < 80) return null;
+  const xs = cfg.xs, n = xs.length, m = {l:52, r:14, t:22, b:40};
+  const band = (W - m.l - m.r) / n, bw = Math.max(2, Math.min(18, band * 0.72)), cx = i => m.l + band * (i + 0.5);
+  const vals = cfg.values.filter(v => v != null && isFinite(v));
+  const sc = niceScale(Math.min(0, ...vals), Math.max(0, ...vals), Math.max(3, Math.floor((H - m.t - m.b) / 40)));
+  const y = lin(sc.lo, sc.hi, H - m.b, m.t);
+  const svg = sv('svg', {width:W, height:H, viewBox:`0 0 ${W} ${H}`, role:'img', 'aria-label':cfg.aria || 'Gains et pertes'}, host);
+  yAxis(svg, y, sc, m, W, cfg.yFmt, cfg.yUnit);
+  const g = sv('g', {}, svg), bars = [];
+  cfg.values.forEach((v, i) => {
+    if (v == null || !isFinite(v)) { bars.push(null); return; }
+    const y0 = y(0), y1 = y(v), h = Math.abs(y1 - y0), top = Math.min(y0, y1), r = Math.min(3, h, bw / 2), x0 = cx(i) - bw / 2;
+    // bout arrondi côté valeur, carré côté zéro
+    const d = v >= 0
+      ? `M${x0},${y0}V${top + r}Q${x0},${top} ${x0 + r},${top}H${x0 + bw - r}Q${x0 + bw},${top} ${x0 + bw},${top + r}V${y0}Z`
+      : `M${x0},${y0}V${top + h - r}Q${x0},${top + h} ${x0 + r},${top + h}H${x0 + bw - r}Q${x0 + bw},${top + h} ${x0 + bw},${top + h - r}V${y0}Z`;
+    bars.push(h > 0.3 ? sv('path', {d, fill:v >= 0 ? cfg.pos : cfg.neg}, g) : null);
+  });
+  markerLines(svg, v => m.l + (v - xs[0]) * band, cfg.markers, m, H, W);
+  const ax = sv('g', {class:'ax'}, svg), every = cfg.tickEvery || 10;
+  xs.forEach((v, i) => { if (v % every) return; const t = cfg.xTick ? cfg.xTick(v) : [String(v)]; text(ax, cx(i), H - m.b + 16, t[0], 'ax-t', 'middle'); if (t[1]) text(ax, cx(i), H - m.b + 30, t[1], 'ax-s', 'middle'); });
+  if (cfg.xLabels) { text(ax, m.l - 8, H - m.b + 16, cfg.xLabels[0], 'ax-u', 'end'); if (cfg.xLabels[1]) text(ax, m.l - 8, H - m.b + 30, cfg.xLabels[1], 'ax-u', 'end'); }
+  const tip = tooltip(host); let cur = null;
+  const show = i => { cur = i; bars.forEach((b, k) => { if (b) b.style.opacity = k === i ? 1 : 0.4; }); const t = cfg.tip(i); tip.show(cx(i), (m.t + H - m.b) / 2, t.head, t.rows); };
+  const hide = () => { cur = null; bars.forEach(b => { if (b) b.style.opacity = 1; }); tip.hide(); };
+  const ov = sv('rect', {x:m.l, y:m.t, width:W - m.l - m.r, height:H - m.t - m.b, fill:'transparent'}, svg);
+  ov.addEventListener('pointermove', e => { const r = host.getBoundingClientRect(); const i = Math.max(0, Math.min(n - 1, Math.floor((e.clientX - r.left - m.l) / band))); if (cfg.values[i] != null) show(i); });
+  ov.addEventListener('pointerleave', hide);
+  keyboard(host, n, () => cur, show, hide);
+  return {show, hide};
+}
+
+const CHARTS = {columns, lines, pyramid, divBars, tooltip, niceScale, niceStep};
 root.RETRAITE_CHARTS = CHARTS;
 })(typeof self !== 'undefined' ? self : this);

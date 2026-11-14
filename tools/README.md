@@ -24,7 +24,7 @@ Aucune dépendance à installer : Node 18 ou plus, Python 3, `curl`, et Chromium
 | Script | Commande | Rôle |
 |---|---|---|
 | — | `npm test` | Cohérence des données et tests du moteur de calcul. |
-| `verifier-pages.sh` | `npm run check` | Ouvre les 9 onglets avec les 3 indices d'euros constants et signale toute erreur JavaScript. |
+| `verifier-pages.sh` | `npm run check` | Ouvre les 10 onglets avec les 3 indices d'euros constants et signale toute erreur JavaScript. |
 | `verifier-liens.sh` | `npm run links` | Teste chaque lien de `data/sources.json` (403 ou 000 : souvent un site qui refuse les robots). |
 | `verifier-export.sh` | `sh tools/verifier-export.sh` | Simule l'export CSV de l'onglet Tableau et affiche le fichier produit. |
 | `verifier-debordement.sh` | `sh tools/verifier-debordement.sh 500 cycle` | Cherche ce qui dépasse à droite de l'écran à une largeur donnée. |
