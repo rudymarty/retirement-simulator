@@ -350,7 +350,7 @@ function simulate(S, E, opt = {}) {
                       (o.bands, de la plus jeune à la plus âgée) ; les nouveaux entrants prennent la part de la plus jeune.
    Droits par répartition proportionnels aux cotisations restées en répartition ; épargne convertie en rente indexée sur les prix.
    Financement (o.mode) : « dette » (l'État emprunte) ou « equilibre » (les pensions par répartition sont ajustées chaque
-   année). Leviers : effort des retraités actuels (gel, baisse), cotisation de transition. */
+   année). Leviers : effort des retraités actuels (o.gel en années, o.cut), cotisation de transition. */
 const MIX_CAREER = 42, MIX_AGE = 64, MIX_AGE0 = MIX_AGE - MIX_CAREER;
 let MIX_PROFILE = null;
 // profils par âge (22 à 63 ans) : taux d'emploi, salaire relatif, effectifs des générations
@@ -397,39 +397,50 @@ function mixCore(o) {
   const capital = (R, r, all) => { let k = 0; for (let y = R - Lc; y < R; y++) { const a = ageAt(R, y); k += (all ? 1 : share(y, a)) * tau * rel[a] * Math.pow((1 + r) / (1 + g), R - y); } return k; };
   const fundM = memo(R => capital(R, o.r) / annuity(R, o.rd));
   const fund = (R, r = o.r) => r === o.r ? fundM(R) : capital(R, r) / annuity(R, o.rd);
-  const eff = (R, t) => R > Y0 || t <= Y0 ? 1 : (1 - o.cut) * Math.pow(1 + pi, -(Math.min(t, Y0 + o.gel) - Y0));
+  // effort des retraités déjà partis au début de la transition : baisse o.cut, puis pensions gelées o.gel années (fraction possible)
+  const eff = (R, t) => R >= o.start || t < o.start ? 1 : (1 - o.cut) * Math.pow(1 + pi, -Math.min(t - o.start + 1, o.gel));
   const surcEnd = o.split === 'cohort' ? o.start + 25 : o.target;
   const surc = t => t >= o.start && t < surcEnd ? o.surcot : 0;
   const WB0 = P.DEPENSES_RETRAITE / tau, GDP0 = P.DEPENSES_RETRAITE / (P.DEPENSES_RETRAITE_PIB / 100);
   // équité : pension qui donnerait aux générations futures le rendement de leurs parents (o.rParents), sur toutes leurs cotisations
   const eqPension = memo(R => o.rParents == null ? 0 : capital(R, o.rParents, true) / annuity(R, o.rParents));
   const shareM = new Map(), shareC = (t, a) => { const k = t * 128 + a; let v = shareM.get(k); if (v === undefined) { v = share(t, a); shareM.set(k, v); } return v; };
+  // épargne détenue au début de l'année T, par actif, en unités de salaire de T : capital des actifs (cotisations jusqu'à T-1)
+  // et valeur des rentes restant à verser aux retraités (à partir de T)
+  const assetsAt = T => {
+    const L = Lr(T), q = 1 / (1 + o.rd); let ret = 0, nRet = 0;
+    for (let R = T - L + 1; R <= T; R++) {
+      const n = N(R - MIX_AGE), left = Lr(R) - (T - R); nRet += n;
+      ret += n * fund(R) * (o.rd ? (1 - Math.pow(q, left)) / (1 - q) : left) * decay[T - R];
+    }
+    let act = 0, nAct = 0;
+    for (let a = A0; a < MIX_AGE; a++) {
+      const n = N(T - a) * emp[a]; let k = 0;
+      for (let y = T - (a - A0); y < T; y++) { const ay = a - (T - y); k += shareC(y, ay) * tau * rel[ay] * grow[T - y]; }
+      act += n * k; nAct += n;
+    }
+    return act / nAct + ret / (nRet * ratio(T));
+  };
   const years = [], lamSq = {}, lamMix = {};
   let dSq = 0, dMix = 0, dEq = 0;
   for (let t = Y0; t <= o.end; t++) {
-    const L = Lr(t); let sSq = 0, sMix = 0, sEq = 0, assetsRet = 0, nRet = 0;
+    const L = Lr(t); let sSq = 0, sMix = 0, sEq = 0, nRet = 0;
     for (let R = t - L + 1; R <= t; R++) {
-      const n = N(R - MIX_AGE), dec = decay[t - R], fr = fund(R);
+      const n = N(R - MIX_AGE), dec = decay[t - R];
       nRet += n; sSq += n * rhoSq(R) * dec; sMix += n * rhoSq(R) * fP(R) * dec * eff(R, t);
       if (R >= o.start) sEq += n * Math.max(0, eqPension(R) - rhoSq(R) * (lamSq[R] ?? 1)) * dec;
-      const left = Lr(R) - (t - R), q = 1 / (1 + o.rd); assetsRet += n * fr * (o.rd ? (1 - Math.pow(q, left)) / (1 - q) : left) * dec;
     }
     const perW = 1 / (nRet * ratio(t));
-    sSq *= perW; sMix *= perW; sEq *= perW; assetsRet *= perW;
-    let assetsAct = 0, nAct = 0;
-    for (let a = A0; a < MIX_AGE; a++) {
-      const n = N(t - a) * emp[a]; let k = 0;
-      for (let y = t - (a - A0); y < t; y++) { const ay = a - (t - y); k += shareC(y, ay) * tau * rel[ay] * grow[t - y]; }
-      assetsAct += n * k; nAct += n;
-    }
-    assetsAct /= nAct;
+    sSq *= perW; sMix *= perW; sEq *= perW;
     const wb = WB0 * Math.pow(1 + g, t - Y0), gdp = GDP0 * Math.pow(1 + g, t - Y0), resSq = tau, resMix = (1 - x(t)) * tau + surc(t);
     lamSq[t] = o.mode === 'equilibre' ? Math.min(1, resSq / sSq) : 1;
     lamMix[t] = o.mode === 'equilibre' ? Math.min(1, resMix / sMix) : 1;
     const gapSq = (sSq * lamSq[t] - resSq) * wb, gapMix = (sMix * lamMix[t] - resMix) * wb, eq = sEq * wb;
-    if (t > Y0) { dSq = dSq * (1 + o.rDebt) + gapSq; dMix = dMix * (1 + o.rDebt) + gapMix; dEq = dEq * (1 + o.rDebt) + eq; }
+    // fin d'année t : le manque de l'année est emprunté comme les cotisations sont placées, avec un an d'intérêts ;
+    // l'épargne de fin d'année est celle du début de t+1
+    if (t > Y0) { dSq = (dSq + gapSq) * (1 + o.rDebt); dMix = (dMix + gapMix) * (1 + o.rDebt); dEq = (dEq + eq) * (1 + o.rDebt); }
     years.push({t, x:x(t), gapSq, gapMix, eq, gdp, debtSq:dSq / gdp * 100, debtMix:dMix / gdp * 100, debtEq:dEq / gdp * 100,
-      assets:(assetsAct + assetsRet) * wb / gdp * 100, lamSq:lamSq[t], lamMix:lamMix[t]});
+      assets:assetsAt(t + 1) * wb * (1 + g) / gdp * 100, lamSq:lamSq[t], lamMix:lamMix[t]});
   }
   // générations : première pension (unités de salaire) et pensions reçues pendant toute la retraite, à partir de o.start
   const cohorts = [];

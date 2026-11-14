@@ -84,6 +84,13 @@ test('système mixte : statu quo calé sur le COR, double paiement, tranches gli
   assert.ok(Math.abs(y(coh, 2056).x - 0.66) < 0.005);                                   // tranches glissantes : tout le monde à 66 %
   assert.ok(c(coh, 2070).life > c(year, 2070).life && c(year, 2070).life > 0.2);       // générations futures gagnantes
   assert.ok(y(coh, 2052).eq > y(coh, 2052).gapMix - y(coh, 2052).gapSq);               // la compensation d'équité dépasse le coût de la transition
+  // épargne prêtée à l'État (même taux pour l'épargne, la rente et la dette), sans effort : la dette de transition suit l'épargne
+  const st = X.mixTransition({...o, split:'cohort', bands:[0.66, 0.55, 0.44, 0.33, 0.22, 0.11, 0], r:0.015, rd:0.015, rDebt:0.015, gel:0});
+  for (const t of [2027, 2030]) assert.ok(Math.abs(y(st, t).debtMix - y(st, t).debtSq - y(st, t).assets) < 0.05 * y(st, t).assets);
+  assert.ok(y(st, 2052).assets > y(st, 2052).debtMix - y(st, 2052).debtSq);
+  // gel compté à partir du début de la transition : sans effet sur les pensions liquidées après
+  const late = X.mixTransition({...o, start:2035, target:2060}), late0 = X.mixTransition({...o, start:2035, target:2060, gel:0});
+  assert.ok(Math.abs(y(late, 2030).gapMix - y(late0, 2030).gapMix) < 1e-6 && y(late, 2036).gapMix < y(late0, 2036).gapMix);
   const eq = X.mixTransition({...o, mode:'equilibre'});
   assert.ok(Math.min(...eq.years.map(r => r.lamMix)) < 0.6 && Math.abs(y(eq, 2040).debtMix) < 1e-6);
 });
