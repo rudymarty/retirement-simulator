@@ -363,3 +363,5 @@ td.phase { color: var(--text-3); }
 @container main (max-width: 980px) { .mix-controls { grid-template-columns: 1fr; } }
 table.cmp th { white-space: normal; vertical-align: bottom; }
 table.cmp th.grp { text-align: center; border-bottom: 1px solid var(--border); }
+.state-card { border-color: color-mix(in srgb, var(--cap) 45%, var(--border)); }
+.state-card .fact .fv { color: var(--text); }
