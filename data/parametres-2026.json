@@ -287,6 +287,22 @@
       "statut": "estimé",
       "source": "agirc-arrco-point"
     },
+    "OAT_10_ANS": {
+      "titre": "Taux de l’emprunt d’État français à 10 ans (OAT), moyenne 2025",
+      "valeur": 3.37,
+      "unite": "%/an",
+      "statut": "officiel",
+      "source": "oblig-oat",
+      "note": "Taux nominal ; taux par défaut de la dette de l’État dans l’onglet Système mixte"
+    },
+    "OAT_10_ANS_RECENT": {
+      "titre": "Taux de l’emprunt d’État français à 10 ans (OAT), début novembre 2026",
+      "valeur": 4.77,
+      "unite": "%/an",
+      "statut": "officiel",
+      "source": "bondscovery-oat",
+      "note": "TEC 10 du 6 novembre 2026 ; plus de 5 % le 21 octobre 2026"
+    },
     "YEARS_OF_INCOME_AT_1": {
       "titre": "Années de revenu d’un ménage pour un logement quand l’indice Friggit vaut 1",
       "valeur": 2.5,

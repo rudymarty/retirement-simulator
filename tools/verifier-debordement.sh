@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Cherche les éléments qui dépassent à droite de l'écran (page qui défile de côté) à une largeur donnée.
-# Usage : sh tools/verifier-debordement.sh [largeur] [onglet]      (défaut : 500 cycle)
+# Usage : bash tools/verifier-debordement.sh [largeur] [onglet]      (défaut : 500 cycle)
 set -euo pipefail
 cd "$(dirname "$0")/.."
 source tools/chrome.sh

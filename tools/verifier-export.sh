@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Simule un clic sur « Télécharger en CSV » (onglet Tableau) et affiche le début et la fin du fichier produit.
-# Usage : sh tools/verifier-export.sh
+# Usage : bash tools/verifier-export.sh
 set -euo pipefail
 cd "$(dirname "$0")/.."
 source tools/chrome.sh

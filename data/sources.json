@@ -39,5 +39,7 @@
   "bdf-ooh": {"organisme": "Banque de France", "titre": "La prise en compte du coût du logement des propriétaires dans la mesure de l’inflation", "url": "https://www.zonebourse.com/actualite-bourse/La-prise-en-compte-du-cout-du-logement-des-proprietaires-dans-la-mesure-de-l-inflation-37700128/"},
   "insee-logement-ipc": {"organisme": "Insee", "titre": "Le logement dans l’indice des prix à la consommation (Insee Focus n° 152, 2019)", "url": "https://www.insee.fr/fr/statistiques/4126450"},
   "eurostat-emploi": {"organisme": "Eurostat, d’après l’enquête Emploi de l’Insee", "titre": "Taux d’emploi par sexe, âge et nationalité (lfsa_ergan)", "url": "https://ec.europa.eu/eurostat/databrowser/view/lfsa_ergan/default/table"},
-  "eurostat-salaires-age": {"organisme": "Eurostat, enquête sur la structure des salaires", "titre": "Salaires annuels moyens par âge (earn_ses22_28)", "url": "https://ec.europa.eu/eurostat/databrowser/view/earn_ses22_28/default/table"}
+  "eurostat-salaires-age": {"organisme": "Eurostat, enquête sur la structure des salaires", "titre": "Salaires annuels moyens par âge (earn_ses22_28)", "url": "https://ec.europa.eu/eurostat/databrowser/view/earn_ses22_28/default/table"},
+  "oblig-oat": {"organisme": "oblig.fr", "titre": "OAT à 10 ans : définition et historique des taux", "url": "https://www.oblig.fr/def/oat/"},
+  "bondscovery-oat": {"organisme": "Bondscovery", "titre": "Courbe des taux des OAT françaises, échéance 10 ans", "url": "https://bondscovery.com/fr/yield-curve/french-oat/10y"}
 }

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Captures d'écran de chaque onglet, à plusieurs largeurs, en thème clair et sombre.
-# Usage : sh tools/captures.sh [dossier de sortie]      (défaut : captures/ , ignoré par git)
+# Usage : bash tools/captures.sh [dossier de sortie]      (défaut : captures/ , ignoré par git)
 set -euo pipefail
 cd "$(dirname "$0")/.."
 source tools/chrome.sh

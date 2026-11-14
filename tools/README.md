@@ -26,9 +26,9 @@ Aucune dépendance à installer : Node 18 ou plus, Python 3, `curl`, et Chromium
 | — | `npm test` | Cohérence des données et tests du moteur de calcul. |
 | `verifier-pages.sh` | `npm run check` | Ouvre les 10 onglets avec les 3 indices d'euros constants et signale toute erreur JavaScript. |
 | `verifier-liens.sh` | `npm run links` | Teste chaque lien de `data/sources.json` (403 ou 000 : souvent un site qui refuse les robots). |
-| `verifier-export.sh` | `sh tools/verifier-export.sh` | Simule l'export CSV de l'onglet Tableau et affiche le fichier produit. |
-| `verifier-debordement.sh` | `sh tools/verifier-debordement.sh 500 cycle` | Cherche ce qui dépasse à droite de l'écran à une largeur donnée. |
-| `captures.sh` | `sh tools/captures.sh` | Captures d'écran de tous les onglets, à plusieurs largeurs et en thème sombre, dans `captures/` (non versionné). |
+| `verifier-export.sh` | `bash tools/verifier-export.sh` | Simule l'export CSV de l'onglet Tableau et affiche le fichier produit. |
+| `verifier-debordement.sh` | `bash tools/verifier-debordement.sh 500 cycle` | Cherche ce qui dépasse à droite de l'écran à une largeur donnée. |
+| `captures.sh` | `bash tools/captures.sh` | Captures d'écran de tous les onglets, à plusieurs largeurs et en thème sombre, dans `captures/` (non versionné). |
 | `chrome.sh` | (utilisé par les autres) | Trouve Chromium et fixe les options communes. Sans interface, Chrome ne descend pas sous ~485 px de large. |
 
 La palette des graphiques a été validée pour les daltonismes avec le validateur du skill *dataviz* de Claude Code
