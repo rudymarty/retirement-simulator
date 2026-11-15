@@ -102,7 +102,8 @@ cover title on two lines (« Retraites ? » / « Le choix de la raison »), last
 
 ## Open issues
 
-[AMELIORATIONS.md](AMELIORATIONS.md) (2026-11-15) lists what to fix before any wide diffusion, in order of priority.
+[AMELIORATIONS.md](AMELIORATIONS.md) (tool and deck), [OPPOSANT.md](OPPOSANT.md) (the opponent's sixteen attacks) and
+[ROBUSTESSE.md](ROBUSTESSE.md) (the answers, with priorities), 2026-11-15, list what to fix before any wide diffusion.
 The first item changes every figure of the mixed system: the interest on the transition debt must be paid by
 someone in the model (today it compounds, so the generational gain grows with the debt rate: +44 % at an OAT of
 3.4 %, +104 % at 4.8 %). Read it before touching `mixCore`.
