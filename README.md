@@ -38,6 +38,11 @@ de chacun suit la part de sa carrière restée en répartition. Une « compensat
 verser aux générations futures pour qu'elles aient le rendement de leurs parents : elle ne sera jamais versée, et
 coûterait bien plus que toutes les autres solutions.
 
+## La présentation
+
+Le dossier [`presentation/`](presentation/README.md) contient l'exposé de 50 minutes qui accompagne le simulateur
+(Slidev) : `npm ci && npm run export-html` y produit un fichier HTML unique à partager.
+
 ## Les propositions
 
 L'onglet « Propositions » rassemble les règles qu'il faudrait changer pour l'équité sociale et humaine : un seul régime

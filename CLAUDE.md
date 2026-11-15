@@ -67,6 +67,7 @@ framing is the author's.
 | `data/` | `officiel/` (CSV with `# titre/unite/statut/source/consulte/note` headers), `estimations/`, `hypotheses/`, `parametres-2026.json`, `sources.json`. Every source must be cited by a dataset or a parameter (test). |
 | `tools/` | `build.mjs`, `load-data.cjs`, `fetch-officiel.mjs` (INSEE BDM + Eurostat, no key), check scripts (`verifier-*.sh`, `captures.sh`, `chrome.sh`), INSEE helpers (Python). See `tools/README.md`. |
 | `tests/` | `node:test`, no dependency: data consistency and engine. |
+| `presentation/` | The 50-minute talk (Slidev, template-presentation 1.1.0, French numbers with `deck.locale: fr-FR`): 48 slides, speaker notes, `components/SlidingBands.vue`, screenshots from `tools/captures.sh`. See its README (every figure with its source). |
 
 Tabs: `cycle rend gen ctx cost demo mix regles prof table meth`; a tab opens from the address (`index.html#mix`).
 Adding a tab: button + `<section class="view">` in `index.html`, entry in `VIEWS`, and the `TABS` lists in
@@ -88,11 +89,22 @@ Published page: https://claude.ai/code/artifact/6be6fb68-a59e-48e4-9bc2-48fd8cd9
 tool from `build/artefact.html` (a fragment without doctype/html/head/body: the host adds its own), passing that `url`;
 the stored capability `{downloads: true}` (CSV export) carries over when `capabilities` is omitted.
 
+## Presentation
+
+`presentation/` follows the `project-presentation` skill. Work there with Node 24 (`nvm use`), `npm ci`,
+`npm run dev`; `npm run export-html` builds `standalone/retraites-le-choix-de-la-raison.html` (the file to share, never
+committed); walk every click with `~/Projects/templates/template-presentation/verify/deckshots.mjs`. Figures on the
+slides come from the simulator: when the model or the data change, re-read them in the page, update `slides.md`
+and the source table of `presentation/README.md`, and retake the screenshots (`bash tools/captures.sh`). Rules:
+cover title on two lines (« Retraites ? » / « Le choix de la raison »), last slide « Questions ? » only, signature
+« Rudy Marty, PhD, et Claude Opus 5.5 · 2026 » on the cover and the last slide. Box marks over screenshots use
+`v-mark="{ at, type: 'box' }"` without `v-click` (the reveal moves the element and offsets the mark).
+
 ## Clean repository
 
-After work, remove what the work created: `build/`, `captures/`, any `node_modules/`. Only
-`dist/simulateur-retraite.html` (and the deck's standalone HTML, if built) stay on disk; all are git-ignored, never
-committed. Run `npm run build` before opening `index.html` (it needs `build/donnees.js`).
+After work, remove what the work created: `build/`, `captures/`, `presentation/node_modules/` (and `dist/`,
+`.slidev/` there if made). Only `dist/simulateur-retraite.html` and
+`presentation/standalone/retraites-le-choix-de-la-raison.html` stay on disk; both are git-ignored, never committed. Run `npm run build` before opening `index.html` (it needs `build/donnees.js`).
 
 ## Model notes (mixed system)
 

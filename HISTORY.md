@@ -99,8 +99,18 @@ euros constants) ; signature sous le titre, en italique ; onglet « Solution : b
 une note complète du travail dans le dépôt ; signature « Fait par Rudy Marty, PhD, et Claude Opus 5.5 (2026) » avec
 l'icône de Claude ; puis une présentation de 45 à 60 minutes.
 
-- Nouveau titre, en-tête en trois colonnes (deux rangées puis une colonne sur les écrans étroits), signature avec
-  icône, titre de l'onglet, `CLAUDE.md` et ce fichier.
+- `513ec90` Nouveau titre, en-tête en trois colonnes (deux rangées puis une colonne sur les écrans étroits),
+  signature avec icône, titre de l'onglet, `CLAUDE.md` et ce fichier.
+
+**Demande.** Une présentation de 45 à 60 minutes, sur le modèle `template-presentation` : les grandes lignes, les
+points importants, les injustices avec leurs indicateurs, les conclusions, et surtout la solution du système mixte.
+Titre de couverture sur deux lignes après le point d'interrogation ; dernière diapositive « Questions ? » seule.
+
+- Présentation `presentation/` : 48 diapositives en six parties (introduction, l'outil, les injustices, la solution,
+  des règles justes, conclusion), notes de l'orateur pour environ 50 minutes, schéma des tranches glissantes,
+  captures du simulateur en thème sombre (`presentation/tools/captures.sh`), chaque chiffre sourcé dans son README.
+- Template `template-presentation` 1.1.0 : option `deck.locale` pour écrire les nombres à la française (4,0 et non
+  4.0), sans changement pour les autres présentations.
 
 ## Vérifications à chaque étape
 

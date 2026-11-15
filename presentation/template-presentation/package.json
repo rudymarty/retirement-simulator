@@ -1,0 +1,11 @@
+{
+  "name": "slidev-addon-template-presentation",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "description": "The shared look and tools of the Slidev decks of the projects (template-presentation): glow, stage, components, standalone export",
+  "keywords": ["slidev-addon"],
+  "engines": {
+    "slidev": ">=53.0.0"
+  }
+}

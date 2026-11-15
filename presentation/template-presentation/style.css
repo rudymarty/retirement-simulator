@@ -1,0 +1,181 @@
+@import '@fontsource-variable/nunito';
+@import '@fontsource-variable/comfortaa';
+@import '@fontsource-variable/dm-sans';
+@import '@fontsource-variable/jetbrains-mono';
+
+/* Dark stage, glowing background (global-bottom.vue), blurred reveals (template-presentation).
+   The motion design is adapted from nekomeowww/talks, "2026-07-18-vueconf-agent-vue-way" (ISC).
+   A deck adds its own rules in its style.css, loaded after this one. */
+
+:root {
+  --stage-ink: #0b0f17;
+  --slidev-code-padding: 10px 14px;
+  --slidev-code-font-size: 12px;
+  --slidev-code-line-height: 18px;
+  --slidev-code-background: #0d111a99 !important;
+  --slidev-code-font-family: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
+  --deck-pad-x: 3.6rem;
+  --deck-pad-top: 2.6rem;
+  --deck-pad-bottom: 2.2rem;
+}
+
+html,
+body,
+#app {
+  background: var(--stage-ink);
+}
+
+.slidev-layout {
+  color: rgb(255 255 255 / 92%);
+  font-family: 'Nunito Variable', 'Nunito', 'DM Sans Variable', ui-sans-serif, system-ui, sans-serif,
+    'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji';
+  font-size: 1.1rem;
+  line-height: 1.55;
+}
+
+.slidev-layout.default,
+.slidev-layout.two-cols {
+  padding: var(--deck-pad-top) var(--deck-pad-x) var(--deck-pad-bottom);
+}
+
+.slidev-layout h1 {
+  font-size: 2.1rem;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.4rem;
+}
+
+.slidev-layout h1 + p {
+  opacity: 1;
+}
+
+.slidev-layout code {
+  font-family: var(--slidev-code-font-family);
+}
+
+/* Clicks: blur in, rise */
+.slidev-vclick-target {
+  transition:
+    opacity 500ms ease,
+    filter 500ms ease,
+    color 300ms ease,
+    translate 500ms cubic-bezier(0.16, 1, 0.3, 1);
+  translate: 0 0;
+}
+
+.slidev-vclick-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.slidev-vclick-hidden:not(.slidev-vclick-anim-none) {
+  filter: blur(6px);
+  translate: 0 1.6rem;
+}
+
+/* Slides: fade out blurred, the next one comes in */
+.fade-out-leave-active {
+  transition:
+    opacity calc(var(--slidev-transition-duration) * 0.6) ease-out,
+    filter 300ms ease,
+    transform 400ms ease;
+}
+
+.fade-out-enter-active {
+  transition:
+    opacity calc(var(--slidev-transition-duration) * 0.8) ease-in,
+    filter 300ms ease,
+    transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(var(--slidev-transition-duration) * 0.6);
+}
+
+.fade-out-enter-from,
+.fade-out-leave-to {
+  opacity: 0;
+  filter: blur(9px);
+  transform: translateY(0.6rem) scale(0.99);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slidev-vclick-target,
+  .fade-out-enter-active,
+  .fade-out-leave-active {
+    transition-duration: 1ms !important;
+  }
+}
+
+.slidev-code {
+  backdrop-filter: blur(10px);
+}
+
+.slidev-code,
+.slidev-code .line {
+  transition: opacity 200ms ease;
+}
+
+.shiki-magic-move-enter-from {
+  opacity: 0;
+  filter: blur(6px);
+  transform: translateY(0.6rem);
+}
+
+.shiki-magic-move-leave-to {
+  opacity: 0;
+  filter: blur(6px);
+  transform: translateY(-0.6rem);
+}
+
+.rough-annotation > path[stroke-width='2'] {
+  stroke-width: calc(2px * var(--slidev-slide-scale));
+}
+
+/* Building blocks of the slides */
+.kicker {
+  font-size: 0.8rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgb(255 255 255 / 45%);
+}
+
+.card {
+  border-radius: 0.9rem;
+  background: rgb(255 255 255 / 5%);
+  border: 1px solid rgb(255 255 255 / 8%);
+  padding: 0.9rem 1.1rem;
+}
+
+.shot {
+  border-radius: 0.6rem;
+  box-shadow: 0 1.2rem 3rem rgb(0 0 0 / 45%);
+  border: 1px solid rgb(255 255 255 / 10%);
+}
+
+.footnote {
+  font-size: 0.7rem;
+  color: rgb(255 255 255 / 40%);
+}
+
+.footnote a,
+.slidev-layout a {
+  color: inherit;
+  border-bottom: 1px dashed rgb(255 255 255 / 30%);
+}
+
+/* A flowing dash along the data paths of the diagrams */
+@keyframes deck-flow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.flow {
+  stroke-dasharray: 6 6;
+  animation: deck-flow 0.9s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flow {
+    animation: none;
+  }
+}

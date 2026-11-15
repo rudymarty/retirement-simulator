@@ -1,0 +1,38 @@
+{
+  "name": "retraites-presentation",
+  "type": "module",
+  "private": true,
+  "description": "Présentation « Retraites ? Le choix de la raison » (Slidev). Fait par Rudy Marty, PhD, et Claude Opus 5.5 (2026).",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "slidev --open",
+    "build": "slidev build",
+    "export-browser": "playwright install chromium-headless-shell",
+    "export": "slidev export --timeout 120000 --wait 1500 --output pdf/retraites-le-choix-de-la-raison.pdf",
+    "export-clicks": "slidev export --with-clicks --timeout 120000 --wait 1500 --output pdf/retraites-le-choix-de-la-raison-avec-clics.pdf",
+    "export-html": "node template-presentation/tools/standalone.mjs"
+  },
+  "dependencies": {
+    "@slidev/cli": "53.0.0",
+    "@slidev/theme-default": "0.25.0",
+    "vue": "3.5.43"
+  },
+  "devDependencies": {
+    "@fontsource-variable/comfortaa": "5.3.0",
+    "@fontsource-variable/dm-sans": "5.3.0",
+    "@fontsource-variable/jetbrains-mono": "5.3.0",
+    "@fontsource-variable/nunito": "5.3.0",
+    "@iconify-json/carbon": "1.2.28",
+    "@iconify-json/logos": "1.2.15",
+    "@iconify-json/ph": "1.2.2",
+    "@iconify-json/simple-icons": "1.2.98",
+    "playwright-chromium": "1.64.1"
+  },
+  "overrides": {
+    "dompurify": "3.4.17",
+    "image-size": "2.0.4"
+  },
+  "author": "Rudy Marty, PhD, et Claude Opus 5.5"
+}

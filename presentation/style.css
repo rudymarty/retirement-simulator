@@ -1,0 +1,39 @@
+/* Fait par Rudy Marty, PhD, et Claude Opus 5.5 (2026).
+   Les règles de cette présentation, après le style de scène de template-presentation (template-presentation/style.css). */
+
+/* Lignes d'une liste en couches : icône, nom, description (la grille se règle par diapositive avec !grid-cols-[…]) */
+.layer {
+  display: grid;
+  grid-template-columns: 2rem 11rem 1fr;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 1rem;
+  border-radius: 0.8rem;
+  background: rgb(255 255 255 / 5%);
+  border: 1px solid rgb(255 255 255 / 8%);
+}
+
+.layer > span:first-child {
+  font-size: 1.5rem;
+}
+
+.layer > span:last-child {
+  font-size: 0.82rem;
+  color: rgb(255 255 255 / 62%);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 6%);
+  border: 1px solid rgb(255 255 255 / 10%);
+  color: rgb(255 255 255 / 80%);
+}
+
+/* Une dépense qui ne sera jamais faite : barre hachurée, comme dans le simulateur */
+.hatch {
+  background: repeating-linear-gradient(135deg, #a78bfa 0 7px, rgb(167 139 250 / 25%) 7px 12px);
+}
