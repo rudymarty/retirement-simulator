@@ -12,7 +12,7 @@ npm run build    # une fois, puis après chaque modification de data/
 
 Puis ouvrir `index.html` (version de travail) ou `dist/simulateur-retraite.html` (fichier unique autonome, à partager) dans un navigateur. Aucun serveur, aucune dépendance. Seule la police (Google Fonts) demande une connexion ; sans elle, la page prend la police du système.
 
-Un onglet s'ouvre directement par l'adresse : `index.html#gen`, `#ctx`, `#prof`… (`cycle`, `rend`, `gen`, `ctx`, `cost`, `demo`, `prof`, `table`, `meth`).
+Un onglet s'ouvre directement par l'adresse : `index.html#gen`, `#ctx`, `#prof`… (`cycle`, `rend`, `gen`, `ctx`, `cost`, `demo`, `mix`, `regles`, `prof`, `table`, `meth`).
 
 ## Les euros constants
 
@@ -29,13 +29,21 @@ rendements et graphiques suivent :
 
 L'onglet « Système mixte » simule le passage à une part de capitalisation, à partir d'un modèle d'ensemble par génération
 (carrière de 42 ans, départ à 64 ans ; cotisations de chaque âge pondérées par l'effectif, le taux d'emploi et le salaire),
-comparé au statu quo calé sur la projection du COR (déficit de 2,4 % du PIB en 2070). La part placée peut évoluer selon
-l'année (par exemple 25 % en 2027, 67 % en 2052) ou par génération, en tranches glissantes (par exemple 66 % pour ceux
-qui ont 22 à 35 ans en 2027 et pour tous les nouveaux entrants, 33 % pour les 36-49 ans, 0 % pour les 50-63 ans).
-L'épargne peut aller aux marchés ou être prêtée à l'État ; une « compensation d'équité » chiffre ce qu'il faudrait verser
-aux générations futures pour qu'elles aient le rendement de leurs parents. Le besoin de financement de la transition
-(le « double paiement ») est couvert par l'effort des retraités actuels, une cotisation de transition, puis soit la dette
-publique, soit une baisse automatique des pensions par répartition.
+comparé au statu quo calé sur la projection du COR (déficit de 2,4 % du PIB en 2070). La part placée est fixée par
+génération, en tranches glissantes : chaque génération garde toute sa carrière la part de sa tranche d'âge au départ, et
+les nouveaux entrants prennent celle des plus jeunes. La proposition par défaut compte 7 tranches de 6 ans en courbe au
+carré (66, 46, 29, 17, 7, 2 et 0 %), avec l'épargne prêtée à l'État au taux de l'OAT à 10 ans, un gel des pensions de
+24 mois et une cotisation de transition de 1,5 point pendant 25 ans ; le reste est emprunté. La pension par répartition
+de chacun suit la part de sa carrière restée en répartition. Une « compensation d'équité » chiffre ce qu'il faudrait
+verser aux générations futures pour qu'elles aient le rendement de leurs parents : elle ne sera jamais versée, et
+coûterait bien plus que toutes les autres solutions.
+
+## Les propositions
+
+L'onglet « Propositions » rassemble les règles qu'il faudrait changer pour l'équité sociale et humaine : un seul régime
+pour tous (fin progressive des régimes spéciaux), une durée de cotisation qui dépend de l'espérance de vie du métier,
+un départ anticipé au taux plein en cas de maladie grave qui réduit l'espérance de vie, et le système mixte. Les faits
+cités viennent de l'Insee, de la Drees, du COR et des textes officiels (voir l'onglet).
 
 ## Organisation
 

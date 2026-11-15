@@ -1,0 +1,14 @@
+# titre: Espérance de vie à 35 ans selon la catégorie sociale
+# unite: années
+# statut: officiel
+# source: insee-ip1584
+# note: France métropolitaine, mortalité de 2009 à 2013 ; « Ensemble » comprend les inactifs non retraités
+# consulte: 2026-11-15
+categorie,hommes,femmes
+Cadres,49.0,53.0
+Professions intermédiaires,46.7,51.9
+Agriculteurs exploitants,46.2,51.1
+Artisans commerçants et chefs d’entreprise,46.0,51.4
+Employés,44.9,51.1
+Ouvriers,42.6,49.8
+Ensemble,44.5,50.5

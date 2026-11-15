@@ -303,6 +303,74 @@
       "source": "bondscovery-oat",
       "note": "TEC 10 du 6 novembre 2026 ; plus de 5 % le 21 octobre 2026"
     },
+    "AGE_DEPART_REGIME_GENERAL": {
+      "titre": "Âge conjoncturel moyen de départ à la retraite au régime général, fin 2023",
+      "valeur": 63.5,
+      "unite": "ans",
+      "statut": "officiel",
+      "source": "drees-age-depart-2025",
+      "note": "63 ans et 6 mois ; fonction publique civile de l’État : 62 ans et 8 mois"
+    },
+    "AGE_DEPART_SPECIAUX_MIN": {
+      "titre": "Âge conjoncturel moyen de départ le plus bas parmi les régimes de la RATP, de la SNCF et des industries électriques et gazières, fin 2023",
+      "valeur": 56.2,
+      "unite": "ans",
+      "statut": "officiel",
+      "source": "drees-age-depart-2025"
+    },
+    "AGE_DEPART_SPECIAUX_MAX": {
+      "titre": "Âge conjoncturel moyen de départ le plus haut parmi les régimes de la RATP, de la SNCF et des industries électriques et gazières, fin 2023",
+      "valeur": 59.8,
+      "unite": "ans",
+      "statut": "officiel",
+      "source": "drees-age-depart-2025"
+    },
+    "FERMETURE_REGIMES_SPECIAUX": {
+      "titre": "Année de fermeture aux nouveaux embauchés des régimes de la RATP, des IEG, de la Banque de France, des clercs et employés de notaires et du CESE",
+      "valeur": 2023,
+      "unite": "année",
+      "statut": "officiel",
+      "source": "an-etude-impact-2023",
+      "note": "Loi du 14 avril 2023, à partir du 1er septembre 2023 ; régime de la SNCF fermé aux nouveaux embauchés depuis 2020 ; les agents déjà en poste y restent"
+    },
+    "ECART_ESPERANCE_VIE_NIVEAU_VIE_H": {
+      "titre": "Écart d’espérance de vie à la naissance entre les 5 % d’hommes les plus aisés et les 5 % les plus modestes",
+      "valeur": 12.7,
+      "unite": "années",
+      "statut": "officiel",
+      "source": "insee-ip1687",
+      "note": "84,4 ans contre 71,7 ans, période 2012-2016"
+    },
+    "ECART_ESPERANCE_VIE_NIVEAU_VIE_F": {
+      "titre": "Écart d’espérance de vie à la naissance entre les 5 % de femmes les plus aisées et les 5 % les plus modestes",
+      "valeur": 8.3,
+      "unite": "années",
+      "statut": "officiel",
+      "source": "insee-ip1687",
+      "note": "88,3 ans contre 80,0 ans, période 2012-2016"
+    },
+    "C2P_TRIMESTRES_MAX": {
+      "titre": "Trimestres de départ anticipé au plus avec le compte professionnel de prévention (pénibilité)",
+      "valeur": 8,
+      "unite": "trimestres",
+      "statut": "officiel",
+      "source": "carsat-c2p",
+      "note": "Six facteurs de risque depuis 2017 : bruit, températures extrêmes, travail répétitif, milieu hyperbare, travail de nuit, équipes successives alternantes"
+    },
+    "AGE_RETRAITE_INAPTITUDE": {
+      "titre": "Âge de départ au taux plein pour inaptitude au travail",
+      "valeur": 62,
+      "unite": "ans",
+      "statut": "officiel",
+      "source": "service-public-inaptitude"
+    },
+    "AGE_RETRAITE_HANDICAP": {
+      "titre": "Âge minimal de la retraite anticipée des assurés handicapés (incapacité d’au moins 50 %)",
+      "valeur": 55,
+      "unite": "ans",
+      "statut": "officiel",
+      "source": "code-travail-handicap"
+    },
     "YEARS_OF_INCOME_AT_1": {
       "titre": "Années de revenu d’un ménage pour un logement quand l’indice Friggit vaut 1",
       "valeur": 2.5,

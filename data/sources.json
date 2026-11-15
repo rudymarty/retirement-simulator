@@ -41,5 +41,12 @@
   "eurostat-emploi": {"organisme": "Eurostat, d’après l’enquête Emploi de l’Insee", "titre": "Taux d’emploi par sexe, âge et nationalité (lfsa_ergan)", "url": "https://ec.europa.eu/eurostat/databrowser/view/lfsa_ergan/default/table"},
   "eurostat-salaires-age": {"organisme": "Eurostat, enquête sur la structure des salaires", "titre": "Salaires annuels moyens par âge (earn_ses22_28)", "url": "https://ec.europa.eu/eurostat/databrowser/view/earn_ses22_28/default/table"},
   "oblig-oat": {"organisme": "oblig.fr", "titre": "OAT à 10 ans : définition et historique des taux", "url": "https://www.oblig.fr/def/oat/"},
-  "bondscovery-oat": {"organisme": "Bondscovery", "titre": "Courbe des taux des OAT françaises, échéance 10 ans", "url": "https://bondscovery.com/fr/yield-curve/french-oat/10y"}
+  "bondscovery-oat": {"organisme": "Bondscovery", "titre": "Courbe des taux des OAT françaises, échéance 10 ans", "url": "https://bondscovery.com/fr/yield-curve/french-oat/10y"},
+  "insee-ip1584": {"organisme": "Insee", "titre": "Les hommes cadres vivent toujours 6 ans de plus que les hommes ouvriers (Insee Première n° 1584, 2016)", "url": "https://www.insee.fr/fr/statistiques/1908110"},
+  "insee-ip1687": {"organisme": "Insee", "titre": "L’espérance de vie par niveau de vie : chez les hommes, 13 ans d’écart entre les plus aisés et les plus modestes (Insee Première n° 1687, 2018)", "url": "https://www.insee.fr/fr/statistiques/3319895"},
+  "drees-age-depart-2025": {"organisme": "Drees", "titre": "Les retraités et les retraites, édition 2025, fiche 15 : l’âge moyen de départ à la retraite et son évolution", "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2025-07/Fiche%2015%20-%20L'%C3%A2ge%20moyen%20de%20d%C3%A9part%20%C3%A0%20la%20retraite%20et%20son%20%C3%A9volution.pdf"},
+  "an-etude-impact-2023": {"organisme": "Assemblée nationale", "titre": "Projet de loi de financement rectificative de la sécurité sociale pour 2023 : étude d’impact (fermeture des régimes spéciaux)", "url": "https://www.assemblee-nationale.fr/dyn/16/textes/l16b0760_etude-impact"},
+  "carsat-c2p": {"organisme": "Carsat Bretagne", "titre": "Le compte professionnel de prévention (C2P)", "url": "https://www.carsat-bretagne.fr/home/Actif/votre-sante-au-travail/le-compte-professionnel-de-prevention-c2p.html"},
+  "service-public-inaptitude": {"organisme": "Service Public", "titre": "Retraite complémentaire dans le privé : Agirc-Arrco (taux plein à 62 ans pour inaptitude au travail)", "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F15396"},
+  "code-travail-handicap": {"organisme": "Code du travail numérique", "titre": "Retraite du salarié handicapé", "url": "https://code.travail.gouv.fr/fiche-service-public/retraite-du-salarie-handicape"}
 }

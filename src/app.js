@@ -315,7 +315,7 @@ function renderSummary() {
   const add = (sev, txt) => { const li = el('li', {class:sev}, notes); el('span', {class:'ic', 'aria-hidden':'true', text:sev === 'warn' ? '!' : 'i'}, li); el('span', {text:txt}, li); };
   if (s.aR < S.legal) add('warn', `Départ avant l'âge légal (${ageTxt(S.legal)}) : possible seulement en carrière longue ou catégorie active.`);
   if (s.decQ) add('warn', `Décote de ${s.decQ} trimestre${s.decQ > 1 ? 's' : ''} : pension de base réduite de ${pct((1 - s.decF) * 100, 1)} à vie.`);
-  if (S.regime === 'sncf') add('warn', `Régime fermé depuis 2020 : 3,2 Md€ de subvention d'équilibre par an pour 2,0 Md€ de cotisations (COR).`);
+  if (S.regime === 'sncf') add('warn', `Régime fermé depuis 2020 : 3,2 Md€ de subvention d'équilibre par an pour 2,0 Md€ de cotisations (COR). Les régimes spéciaux, trop favorisés, devraient disparaître progressivement : onglet Propositions.`);
   if (s.kind === 'prive' && s.lastB > D.P.PASS * ECON.W(s.L - 1)) add('info', `Au-dessus du plafond de la Sécurité sociale, seule Agirc-Arrco ouvre des droits.`);
   if (S.smic) add('info', `Au SMIC, l'État compense par l'impôt les allègements de charges patronales ; ici, cotisations au taux légal.`);
   if (s.mico0 > 0) add('info', `Minimum contributif appliqué à la pension de base.`);
@@ -326,7 +326,7 @@ function renderSummary() {
 }
 
 /* ---------- vues ---------- */
-const VIEWS = {cycle:viewCycle, rend:viewRend, gen:viewGen, ctx:viewCtx, cost:viewCost, demo:viewDemo, mix:viewMix, prof:viewProf, table:viewTable, meth:viewMeth};
+const VIEWS = {cycle:viewCycle, rend:viewRend, gen:viewGen, ctx:viewCtx, cost:viewCost, demo:viewDemo, mix:viewMix, regles:viewRegles, prof:viewProf, table:viewTable, meth:viewMeth};
 function renderView() { if (SIM && VIEWS[state.tab]) { VIEWS[state.tab](); clampSubs($('view-' + state.tab)); } }
 // Textes d'introduction des cartes : trois lignes, puis « Lire la suite » (le texte reste entier dans la page)
 const openSubs = new Set();
@@ -804,7 +804,8 @@ const MIX_PRESETS = [
   {id:'prudent', name:'Plus prudent', note:'7 tranches de 6 ans, de 33 à 0 % placés. À terme, 33 % pour tous.', bands:[33, 28, 22, 17, 11, 6, 0]},
   {id:'sq', name:'Statu quo', note:'Rien n’est placé. Les nouveaux retraités ne retrouveront jamais le capital de leurs cotisations, dont leurs aînés ont profité.', bands:[0]},
 ];
-const mixState = {start:2027, nBands:7, bands:[66, 46, 29, 17, 7, 2, 0], gel:24, cut:0, surcot:1.5, invest:'etat', r:null, debtNom:null};
+const MIX_PROP = {gel:24, surcot:1.5};   // effort partagé de la proposition : gel des pensions (mois), cotisation de transition (points)
+const mixState = {start:2027, nBands:7, bands:[66, 46, 29, 17, 7, 2, 0], gel:MIX_PROP.gel, cut:0, surcot:MIX_PROP.surcot, invest:'etat', r:null, debtNom:null};
 // tranche i de la carrière (22 à 63 ans) : âges [début, fin]
 const bandAges = (i, n) => [22 + Math.round(i * X.MIX_CAREER / n), 22 + Math.round((i + 1) * X.MIX_CAREER / n) - 1];
 // valeurs proposées quand on change le nombre de tranches : de 66 % pour les plus jeunes à 0 % en fin de carrière, selon une
@@ -1059,6 +1060,84 @@ function viewMix() {
    `<b>Un modèle d'ensemble.</b> Carrière de 42 ans, départ à 64 ans, retraite d'une durée égale à l'espérance de vie à 60 ans moins quatre ans. Des ordres de grandeur, pas une prévision.`].forEach(t => html(el('li', {}, t2), t));
 }
 
+// 8. Propositions : les règles qu'il faudrait changer pour l'équité sociale et humaine
+const PROP_SOURCES = ['drees-age-depart-2025', 'cor-fiche-sncf', 'an-etude-impact-2023', 'insee-ip1584', 'insee-ip1687', 'carsat-c2p', 'service-public-inaptitude', 'code-travail-handicap'];
+function viewRegles() {
+  const P = D.P, list = (id, items) => { const ul = $(id); ul.replaceChildren(); items.forEach(t => html(el('li', {}, ul), t)); };
+  const yrs = v => nf1.format(v) + NB + 'ans', qRef = D.Q_REQUIRED[D.Q_REQUIRED.length - 1][1];
+  const csp = D.LIFE_EXP_CSP.filter(r => r[0] !== 'Ensemble'), by = name => csp.find(r => r[0] === name), cad = by('Cadres'), ouv = by('Ouvriers');
+
+  // 1. un seul régime
+  list('prop1-facts', [
+    `<b>On part plus tôt dans les régimes spéciaux.</b> Fin 2023, l'âge moyen de départ va de ${yrs(P.AGE_DEPART_SPECIAUX_MIN)} à ${yrs(P.AGE_DEPART_SPECIAUX_MAX)} dans les régimes de la RATP, de la SNCF et des industries électriques et gazières, contre ${ageTxt(P.AGE_DEPART_REGIME_GENERAL)} au régime général (Drees).`,
+    `<b>Ces avantages sont payés par les autres.</b> Le régime de la SNCF reçoit chaque année 3,2 Md€ de subvention d'équilibre de l'État pour 2,0 Md€ de cotisations (COR) : l'impôt de tous comble l'écart.`,
+    `<b>Fermés, mais pas éteints.</b> La loi de ${P.FERMETURE_REGIMES_SPECIAUX} a fermé aux nouveaux embauchés les régimes de la RATP, des industries électriques et gazières, de la Banque de France, des clercs et employés de notaires et du CESE, après celui de la SNCF en 2020. Les agents déjà en poste y restent : ces régimes verseront des pensions pendant des décennies.`,
+    `<b>Des règles différentes selon le statut.</b> La pension d'un fonctionnaire est calculée sur ses six derniers mois de traitement, hors primes ; celle d'un salarié du privé, sur ses 25 meilleures années. D'autres régimes restent à part : Opéra de Paris, Comédie-Française, marins, professions libérales, avocats.`,
+  ]);
+  list('prop1-rule', [
+    `<b>Les régimes spéciaux sont trop favorisés.</b> Ils doivent disparaître progressivement, pour que toutes les retraites fonctionnent ensemble, comme un seul organisme.`,
+    `<b>Une caisse unique.</b> Les mêmes cotisations et le même calcul pour tous : salariés du privé, fonctionnaires, indépendants, professions libérales, anciens régimes spéciaux.`,
+    `<b>Les différences de métier ne passent plus par le statut</b>, mais par l'espérance de vie mesurée de chaque métier (proposition 2) et par la santé de chacun (proposition 3).`,
+  ]);
+  list('prop1-how', [
+    `<b>Les droits acquis sont gardés</b>, au trimestre près, dans chaque régime.`,
+    `<b>Des tranches d'âge glissantes</b>, comme pour le système mixte : les plus proches de la retraite gardent leurs règles ; les plus jeunes passent aux règles communes pour le reste de leur carrière.`,
+    `<b>Un seul financement.</b> Les régimes qui s'éteignent sont rattachés à la caisse commune : les pensions en cours restent versées, et chaque nouveau droit s'acquiert aux règles communes.`,
+  ]);
+
+  // 2. l'espérance de vie du métier
+  list('prop2-facts', [
+    `<b>Les cadres vivent plus longtemps que les ouvriers.</b> À 35 ans, un homme cadre peut espérer vivre encore ${yrs(cad[1])}, un homme ouvrier ${yrs(ouv[1])} : ${yrs(cad[1] - ouv[1])} d'écart. Chez les femmes, ${yrs(cad[2])} contre ${yrs(ouv[2])} : ${yrs(cad[2] - ouv[2])} (Insee, mortalité de 2009 à 2013).`,
+    `<b>L'écart suit aussi le niveau de vie.</b> ${yrs(P.ECART_ESPERANCE_VIE_NIVEAU_VIE_H)} d'espérance de vie à la naissance séparent les 5 % d'hommes les plus aisés des 5 % les plus modestes, ${yrs(P.ECART_ESPERANCE_VIE_NIVEAU_VIE_F)} chez les femmes (Insee, 2012-2016).`,
+    `<b>La loi demande pourtant la même durée à tous.</b> ${qRef} trimestres de cotisation pour le taux plein, quel que soit le métier. Le compte de pénibilité ne retient que six risques depuis 2017 et fait gagner ${P.C2P_TRIMESTRES_MAX} trimestres au plus.`,
+    `<b>Résultat : les ouvriers financent en partie la retraite des cadres.</b> À durée de cotisation égale, l'ouvrier touche sa retraite moins longtemps que le cadre.`,
+  ]);
+  list('prop2-rule', [
+    `<b>Quatre trimestres par année d'espérance de vie.</b> Dans un métier où l'on vit un an de moins que la moyenne, on cotise quatre trimestres de moins pour le taux plein ; un an de plus, quatre trimestres de plus.`,
+    `<b>Mesuré par l'Insee, métier par métier</b>, à partir de la mortalité observée, et révisé régulièrement. La même règle pour les femmes et les hommes d'un même métier.`,
+    `<b>Au prorata de la carrière.</b> Chaque année passée dans un métier compte avec la règle de ce métier : changer de métier ne fait perdre aucun droit.`,
+    `<b>Le but : la même durée de retraite espérée pour tous</b>, au lieu de la même durée de cotisation.`,
+  ]);
+  const mixLE = r => (r[1] + r[2]) / 2, ref = csp.reduce((a, r) => a + mixLE(r), 0) / csp.length, q = r => Math.round(qRef + 4 * (mixLE(r) - ref));   // un an de vie en plus : quatre trimestres de plus
+  $('prop2-hint').textContent = `Ordre de grandeur, par grande catégorie sociale : espérance de vie à 35 ans (Insee), moyenne des femmes et des hommes, comparée à la moyenne des six catégories (${yrs(ref)}), qui garde ${qRef} trimestres. La loi la mesurerait métier par métier, avec les effectifs réels de chaque sexe.`;
+  const tbl = $('prop2-table'); tbl.replaceChildren();
+  const hr = el('tr', {}, el('thead', {}, tbl)); ['Catégorie sociale', 'Espérance de vie à 35 ans, hommes', 'Femmes', 'Écart avec la moyenne', 'Trimestres pour le taux plein', 'Départ'].forEach(t => el('th', {text:t}, hr));
+  const tb = el('tbody', {}, tbl);
+  for (const r of csp) {
+    const tr = el('tr', {}, tb), d = q(r) - qRef, y = Math.abs(d) / 4, e = mixLE(r) - ref;
+    const dur = Math.floor(y) ? ageTxt(y) : Math.round(y * 12) + ' mois', gap = (Math.abs(e) < 0.05 ? '' : e > 0 ? '+' : '−') + nf1.format(Math.abs(e)) + NB + (Math.abs(e) >= 2 ? 'ans' : 'an');
+    el('td', {text:r[0], style:'text-align:left;white-space:normal;min-width:160px'}, tr);
+    [yrs(r[1]), yrs(r[2]), gap, String(q(r)), d ? `${dur} ${d < 0 ? 'plus tôt' : 'plus tard'}` : 'comme aujourd’hui'].forEach(v => el('td', {text:v}, tr));
+  }
+
+  // 3. la maladie grave
+  list('prop3-facts', [
+    `<b>Les dispositifs actuels sont étroits.</b> Inaptitude au travail : taux plein, mais pas avant ${P.AGE_RETRAITE_INAPTITUDE} ans. Handicap : départ dès ${P.AGE_RETRAITE_HANDICAP} ans, avec une incapacité permanente d'au moins 50 % et sous conditions de durée d'assurance. Incapacité permanente : seulement après un accident du travail ou une maladie professionnelle.`,
+    `<b>Une double peine.</b> Une personne atteinte d'une maladie qui réduit fortement son espérance de vie cotise souvent toute sa carrière pour une retraite qu'elle touchera peu, ou pas du tout.`,
+  ]);
+  list('prop3-rule', [
+    `<b>Un droit ouvert par la maladie, pas par son origine.</b> Une maladie grave reconnue, qui réduit l'espérance de vie, ouvre droit à un départ anticipé au taux plein, qu'elle soit liée au travail ou non.`,
+    `<b>Le même calcul que pour les métiers.</b> Quatre trimestres de cotisation en moins par année d'espérance de vie perdue, estimée par une commission médicale à partir de référentiels publics.`,
+    `<b>Un droit acquis.</b> Il n'est pas repris si la santé s'améliore, et les périodes de maladie ou d'invalidité comptent comme cotisées.`,
+    `<b>Une démarche simple.</b> Une seule demande, instruite par la caisse commune, sans attendre l'âge légal.`,
+  ]);
+
+  // 4. le système mixte : la proposition par défaut de l'onglet Système mixte
+  const pr = MIX_PRESETS[0];
+  list('prop4-rule', [
+    `<b>Une part des cotisations placée</b> sur un compte au nom de chacun, par tranches d'âge glissantes, en courbe : ${pr.bands.join(', ')} %, des plus jeunes aux plus proches de la retraite. À terme, ${pr.bands[0]} % pour tous.`,
+    `<b>L'épargne prêtée à l'État</b>, au taux de sa dette : les Français financent eux-mêmes la transition, et touchent les intérêts.`,
+    `<b>Un effort partagé.</b> Pensions en cours gelées ${MIX_PROP.gel} mois, ${numFr(MIX_PROP.surcot)} point de cotisation pendant 25 ans, le reste emprunté auprès des épargnants.`,
+    `<b>Des droits respectés.</b> La pension par répartition de chacun suit la part de sa carrière restée en répartition.`,
+  ]);
+
+  const src = $('prop-sources'); src.replaceChildren();
+  for (const id of PROP_SOURCES) {
+    const s = D.SOURCES[id], li = el('li', {}, src); li.append(s.organisme + ' : ');
+    if (s.url) el('a', {href:s.url, target:'_blank', rel:'noopener', text:s.titre}, li); else li.append(s.titre);
+  }
+}
+
 // 7. Profils
 let profCache = {key:'', rows:null};
 function viewProf() {
@@ -1190,6 +1269,9 @@ function bindStatic() {
   const tabs = [...document.querySelectorAll('.tabs [role=tab]')];
   const select = t => { state.tab = t.id.slice(4); tabs.forEach(o => { o.setAttribute('aria-selected', String(o === t)); o.tabIndex = o === t ? 0 : -1; }); document.querySelectorAll('.view').forEach(v => { v.hidden = v.id !== 'view-' + state.tab; }); renderView(); };
   tabs.forEach(t => t.addEventListener('click', () => select(t)));
+  // liens vers un autre onglet
+  $('prof-to-regles').addEventListener('click', e => { e.preventDefault(); select($('tab-regles')); });
+  $('prop4-go').addEventListener('click', () => select($('tab-mix')));
   document.querySelector('.tabs').addEventListener('keydown', e => {
     if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
     const i = tabs.findIndex(t => t.getAttribute('aria-selected') === 'true'), nx = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length]; nx.focus(); select(nx);

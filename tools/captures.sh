@@ -7,7 +7,7 @@ cd "$(dirname "$0")/.."
 source tools/chrome.sh
 OUT="${1:-captures}"; mkdir -p "$OUT"
 F="file://$PWD/dist/simulateur-retraite.html"
-for t in cycle rend gen ctx cost demo mix prof table meth; do
+for t in cycle rend gen ctx cost demo mix regles prof table meth; do
   timeout 60 "$CHROME" "${CHROME_OPTS[@]}" --window-size=1440,1700 --virtual-time-budget=6000 --screenshot="$OUT/$t-1440.png" "$F#$t" 2>/dev/null
 done
 for w in 1000 820 500; do
