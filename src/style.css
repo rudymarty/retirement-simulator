@@ -1,4 +1,4 @@
-/* Simulateur de retraite : feuille de style. Fait par Rudy MARTY (2026).
+/* Simulateur de retraite : feuille de style. Fait par Rudy Marty, PhD, et Claude Opus 5.5 (2026).
    Mise en page : un écran. À gauche le formulaire des hypothèses (entrées), à droite les résultats
    (indicateurs puis graphiques à onglets). Sous 1080 px, tout passe sur une colonne qui défile. */
 :root {
@@ -86,11 +86,14 @@ h1, h2, h3 { text-wrap: balance; }
 .muted { color: var(--text-2); }
 
 /* ---------- barre du haut ---------- */
-.appbar { flex: none; display: flex; align-items: flex-end; justify-content: space-between; gap: 8px 24px; flex-wrap: wrap; padding-block: 14px 12px; }
+/* trois colonnes : titre et présentation, légende des deux systèmes, choix des euros constants */
+.appbar { flex: none; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) auto; align-items: end; gap: 12px 32px; padding-block: 14px 12px; }
 .appbar h1 { margin: 0; font-size: 19px; font-weight: 650; letter-spacing: -.015em; }
 .appbar p { margin: 2px 0 0; font-size: 13px; color: var(--text-3); max-width: 70ch; }
-.appbar p.credit { margin: 0; font-size: 12px; color: var(--text-3); }
-.syslegend { display: grid; grid-template-columns: repeat(2, minmax(0, 300px)); gap: 6px 20px; font-size: 12.5px; color: var(--text-2); line-height: 1.4; }
+.appbar p.credit { margin: 0; font-size: 11.5px; font-style: italic; color: var(--text-3); }
+.credit .claude { white-space: nowrap; }
+.ico-claude { width: 11px; height: 11px; margin: 0 3px 0 1px; vertical-align: -1px; fill: none; stroke: #D97757; stroke-width: 2.8; stroke-linecap: round; }
+.syslegend { display: flex; flex-direction: column; gap: 8px; font-size: 12.5px; color: var(--text-2); line-height: 1.4; max-width: 380px; }
 .syslegend > span { display: flex; align-items: flex-start; gap: 8px; }
 .syslegend .dot { margin-top: 4px; }
 .syslegend b { color: var(--text); font-weight: 600; }
@@ -330,7 +333,6 @@ td.phase { color: var(--text-3); }
 
 /* ---------- largeur de l'écran ---------- */
 @media (max-width: 1180px) { .layout { grid-template-columns: minmax(270px, 300px) minmax(0, 1fr); } }
-@media (max-width: 640px) { .syslegend { grid-template-columns: 1fr; } }
 @media (max-width: 900px) {
   html, body { height: auto; }
   .layout { display: flex; flex-direction: column; flex: none; }
@@ -354,8 +356,10 @@ td.phase { color: var(--text-3); }
 .btn-ghost { text-decoration: none; display: inline-flex; align-items: center; }
 
 /* ---------- choix de l'indice des euros constants (en-tête) ---------- */
-.appbar-main { display: flex; flex-direction: column; gap: 6px; min-width: 0; flex: 1 1 520px; }
-.appbar .syslegend { margin-top: 2px; }
+.appbar-main { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+/* moins large : titre sur toute la largeur, puis légende et euros constants côte à côte ; téléphone : tout empilé */
+@media (max-width: 1180px) { .appbar { grid-template-columns: minmax(0, 1fr) auto; } .appbar-main { grid-column: 1 / -1; } }
+@media (max-width: 900px) { .appbar { grid-template-columns: minmax(0, 1fr); } .syslegend { max-width: none; } }
 .defl { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; flex: 0 1 auto; }
 .defl .seg { background: var(--surface); border: 1px solid var(--border); }
 .defl .seg button[aria-pressed="true"] { background: var(--text); color: var(--surface); }

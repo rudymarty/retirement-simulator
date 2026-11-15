@@ -1,4 +1,4 @@
-// Tests du moteur de calcul : npm test. Fait par Rudy MARTY (2026).
+// Tests du moteur de calcul : npm test. Fait par Rudy Marty, PhD, et Claude Opus 5.5 (2026).
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';

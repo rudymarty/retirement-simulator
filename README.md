@@ -1,6 +1,6 @@
-# Répartition ou capitalisation ?
+# Retraites ? Le choix de la raison
 
-Fait par Rudy MARTY (2026).
+Fait par Rudy Marty, PhD, et Claude Opus 5.5 (2026).
 
 Simulateur de retraite pour la France, de 1950 à 2100. Pour dix profils types (smicard·e, salaire médian, ingénieur·e, cadre dirigeant·e, carrière hachée, professeur·e, infirmier·e, cheminot·e, avocat·e, agriculteur·rice), il compare la pension par répartition à la rente qu'auraient données les mêmes cotisations placées.
 

@@ -1,4 +1,4 @@
-// Fait par Rudy MARTY (2026).
+// Fait par Rudy Marty, PhD, et Claude Opus 5.5 (2026).
 // Assemble le simulateur à partir des sources :
 //   dist/simulateur-retraite.html  LE fichier à partager : page complète en un seul fichier HTML
 //                                  (styles, scripts et données intégrés), qui s'ouvre dans tout navigateur
@@ -17,7 +17,7 @@ const loadData = createRequire(import.meta.url)('./load-data.cjs');
 const distDir = join(root, 'dist'), buildDir = join(root, 'build');
 rmSync(distDir, {recursive:true, force:true});                 // dist/ ne contient que la page finale
 mkdirSync(distDir, {recursive:true}); mkdirSync(buildDir, {recursive:true});
-const SIGN = 'Fait par Rudy MARTY (2026)';
+const SIGN = 'Fait par Rudy Marty, PhD, et Claude Opus 5.5 (2026)';
 
 // 1. données : JavaScript plutôt que JSON, pour garder Infinity (tranches sans plafond)
 const data = loadData();

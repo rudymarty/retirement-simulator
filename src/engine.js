@@ -1,4 +1,4 @@
-/* Moteur de calcul du simulateur de retraite. Fait par Rudy MARTY (2026).
+/* Moteur de calcul du simulateur de retraite. Fait par Rudy Marty, PhD, et Claude Opus 5.5 (2026).
    Fonctions pures : indices économiques, règles par génération, cotisations et droits année par année,
    impôts, simulation d'une vie (répartition, capitalisation, Monte-Carlo, rendement interne).
    Lit les données du dossier data/ : sous Node via tools/load-data.cjs, dans le navigateur via

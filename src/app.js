@@ -1,4 +1,4 @@
-/* Interface du simulateur : formulaire des hypothèses, indicateurs, vues et graphiques. Fait par Rudy MARTY (2026).
+/* Interface du simulateur : formulaire des hypothèses, indicateurs, vues et graphiques. Fait par Rudy Marty, PhD, et Claude Opus 5.5 (2026).
    Lit les données (data.js), appelle le moteur (engine.js), dessine avec charts.js.
    Aucune règle de retraite n'est codée ici. */
 (function () {

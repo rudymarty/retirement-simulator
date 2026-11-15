@@ -1,4 +1,4 @@
-// Fait par Rudy MARTY (2026).
+// Fait par Rudy Marty, PhD, et Claude Opus 5.5 (2026).
 // Télécharge les séries officielles (Insee, Eurostat) et régénère les CSV de data/officiel/.
 //   npm run fetch-data
 // Demande une connexion internet. Les valeurs annoncées mais pas encore publiées viennent de

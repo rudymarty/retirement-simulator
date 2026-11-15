@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Fait par Rudy MARTY (2026).
+# Fait par Rudy Marty, PhD, et Claude Opus 5.5 (2026).
 # Ouvre chaque onglet de la page (index.html et le fichier unique de dist/) dans Chromium sans interface,
 # pour chacun des trois indices d'euros constants, et signale toute erreur JavaScript.
 # Usage : npm run check     (lance d'abord npm run build)

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Fait par Rudy MARTY (2026).
+# Fait par Rudy Marty, PhD, et Claude Opus 5.5 (2026).
 # Simule un clic sur « Télécharger en CSV » (onglet Tableau) et affiche le début et la fin du fichier produit.
 # Usage : bash tools/verifier-export.sh
 set -euo pipefail

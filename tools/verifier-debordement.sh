@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Fait par Rudy MARTY (2026).
+# Fait par Rudy Marty, PhD, et Claude Opus 5.5 (2026).
 # Cherche les éléments qui dépassent à droite de l'écran (page qui défile de côté) à une largeur donnée.
 # Usage : bash tools/verifier-debordement.sh [largeur] [onglet]      (défaut : 500 cycle)
 set -euo pipefail

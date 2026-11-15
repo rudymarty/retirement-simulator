@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Fait par Rudy MARTY (2026).
+# Fait par Rudy Marty, PhD, et Claude Opus 5.5 (2026).
 # Captures d'écran de chaque onglet, à plusieurs largeurs, en thème clair et sombre.
 # Usage : bash tools/captures.sh [dossier de sortie]      (défaut : captures/ , ignoré par git)
 set -euo pipefail

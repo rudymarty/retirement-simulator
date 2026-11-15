@@ -1,0 +1,109 @@
+# Historique du travail
+
+Fait par Rudy Marty, PhD, et Claude Opus 5.5 (2026).
+
+Journal du projet « Retraites ? Le choix de la raison », du premier prototype à aujourd'hui : ce qui a été demandé,
+ce qui a été fait, et pourquoi. Le guide de travail (architecture, règles à respecter, commandes) est dans
+[CLAUDE.md](CLAUDE.md) ; le mode d'emploi dans [README.md](README.md).
+
+## 12 novembre 2026 : le simulateur
+
+**Demande.** Un site interactif pour comparer retraite par répartition et par capitalisation, avec le coût de la vie
+et l'évolution entre générations : profils smicard·e, médian (2 000 € net), ingénieur·e (3 000 € net), puis avocat·e,
+fonctionnaire, régimes spéciaux… ; des paramètres à manipuler (impôts, âge de départ, réversion, années retenues) ;
+des indicateurs (versé / reçu, en euros courants et constants, rendement équivalent d'un placement) ; un graphique
+mensuel des revenus et des charges ; des situations dans le temps (retraité·e depuis 15 ans, à 15 ans de la retraite,
+10 ans de cotisation, année libre) ; entrées et sorties bien séparées, sur une seule page ; vraies données avant 2026
+(inflation, SMIC converti des francs, taux de cotisation complets avec la part patronale) et trois projections après.
+
+- `1309b65` Premier simulateur, dépôt git local.
+- `328bab7` Code séparé en données / calcul / page ; nouveau design sobre ; graphique principal en colonnes empilées
+  par mois, année après année.
+- `8a701e9` Données officielles déplacées dans `data/` (CSV et JSON avec titre, unité, statut, source, date), lues par
+  un script de construction (option retenue : fichiers séparés + étape de construction).
+
+## 14 novembre 2026 : données vérifiées, coût de la vie, système mixte
+
+**Demandes.** Corriger l'affichage des blocs ; revérifier toutes les données et sources ; SMIC au 1er décembre 2026 ;
+une phrase sur les « boomers » ; mieux expliquer le taux de remplacement ; boutons € courants / € constants ; taux
+réel du crédit expliqué simplement ; inflation officielle et inflation ressentie ; pyramide des âges et fécondité ;
+export CSV. Textes simples mais complets. Puis : un indice d'euros constants plus réaliste que l'inflation officielle,
+choisi en haut à droite et appliqué partout ; les prix depuis 1950 ; les scripts dans un dossier d'outils.
+
+- `9996c5b` Séries Insee et Eurostat récupérées par API (sans clé), démographie, coût de la vie, export CSV, mise en
+  page adaptative.
+- `3a25515` Choix de l'indice des euros constants (prix Insee, prix + logement, salaire moyen), prix par poste depuis
+  1950, outils rangés dans `tools/`.
+
+**Demande.** Un onglet de simulation d'avenir : passer à un système mixte (25 % de capitalisation puis le modèle
+suisse, 67 %, d'ici 2052), en montrant qu'un effort des retraités actuels rend l'avenir plus serein. Puis : découper
+les 42 ans de carrière en tranches (66 %, 33 %, 0 %), avec un nombre de tranches et des valeurs réglables. Puis :
+tranches **glissantes** (chaque génération garde sa part), jeunes moins nombreux et moins payés, « compensation
+d'équité » (le rendement des parents), épargne vue comme un crédit des Français à leur État. Puis : 7 tranches de
+6 ans ; l'écart entre générations est une **injustice** (« on demande encore aux plus pauvres des futurs retraités de
+payer pour les plus riches des retraités actuels »), pas une simple dette implicite ; insister sur l'épargne prêtée à
+l'État, signe de confiance des Français dans leur économie.
+
+- `e12117a` Onglet Système mixte : modèle d'ensemble par génération, statu quo calé sur le COR (déficit de 2,4 % du
+  PIB en 2070), financement par la dette ou par baisse des pensions, tableau comparatif.
+- `5bab2c0` Tranches glissantes par génération, pondération par effectifs, emploi et salaire par âge (Eurostat),
+  compensation d'équité, épargne prêtée à l'État.
+- `b450de2` Proposition en 7 tranches de 6 ans (66 à 0 %), épargne prêtée à l'État mise en avant, paragraphe sur
+  l'injustice.
+
+**Demandes.** Onglets trop chargés ; scénarios en haut, description en liste ; modèles toujours glissants ; pourquoi
+le rendement des parents et le taux de la dette étaient des réglages.
+
+- `ac8025e` Scénarios d'abord, description en liste, réglages repliés ; découpage par année retiré ; rendement des
+  parents calculé par le simulateur (profil né 30 ans plus tôt) ; taux de la dette = OAT à 10 ans (3,37 % en 2025),
+  ramené en réel avec l'inflation du scénario ; introductions longues coupées à trois lignes avec « Lire la suite ».
+
+**Demande.** La part répartition chutait de 1 825 € à 1 303 € dès 2027 : la pension doit suivre le mix glissant subi.
+
+- `2b36cbc` Le mode « les pensions baissent » coupait toutes les pensions de 29 % pour ne pas emprunter : retiré. La
+  pension par répartition suit toujours la part de carrière restée en répartition ; le manque est emprunté.
+
+**Demandes.** Gel des pensions de 2 ans, réglé en mois (0 à 60) ; la dette dépassait l'épargne sur le graphique du
+financement, et il semblait ne pas s'actualiser.
+
+- `fe30cdd` Gel en mois (24 par défaut), compté depuis le début de la transition. Le graphique comparait l'épargne à
+  la dette totale, statu quo compris : il compare maintenant l'épargne à la seule dette de transition. Moteur
+  corrigé : épargne et dette mesurées toutes deux en fin d'année ; rente de l'épargne prêtée à l'État au taux de la
+  dette. Introduction chiffrée qui suit les réglages.
+
+## 15 novembre 2026 : proposition en courbe, propositions de loi, signature
+
+**Demandes.** Séparer « Profil » et « Époque » ; dire que le statu quo est injuste pour les nouveaux retraités ;
+tranches en courbe au carré, comme proposition de base ; cotisation de transition de 1,5 point ; signe < ou > entre
+dette et épargne ; montrer que la compensation d'équité ne sera jamais versée et coûterait bien plus que tout ;
+rappeler que le coût de la transition est celui des choix passés, à absorber tous ensemble ; un seul fichier HTML à
+partager ; signer le code et la page.
+
+- `efa4c78` Proposition 66, 46, 29, 17, 7, 2, 0 % (courbe au carré), l'ancienne gardée « en ligne droite » ;
+  cotisation de transition de 1,5 point pendant 25 ans ; statu quo chiffré pour le profil choisi ; indicateur
+  « Dette et épargne » avec le signe ; barres du coût moyen de chaque solution (la justice : 24 % du PIB par an,
+  jamais versée) ; « Ce qu'il faut retenir » réécrit ; sections Profil et Époque ; espace insécable réelle ;
+  `dist/` réduit à un fichier HTML complet, signé.
+
+**Demandes.** Une note sur les régimes spéciaux, trop favorisés, qui doivent disparaître progressivement ; la notion
+de corps de métier (espérance de vie plus courte ou plus longue, départ avant 172 trimestres au taux plein) ; les
+maladies graves ; un onglet sur les nouvelles règles à apporter pour l'équité sociale et humaine.
+
+- `6dda28c` Onglet « Propositions » : un seul régime pour tous ; durée de cotisation selon l'espérance de vie du
+  métier (4 trimestres par année, tableau par catégorie sociale : 162 trimestres pour les ouvriers, 181 pour les
+  cadres) ; départ anticipé au taux plein pour maladie grave ; le système mixte. Faits sourcés (Insee Première
+  n° 1584 et n° 1687, Drees 2025, loi de 2023, compte de pénibilité, inaptitude, handicap).
+
+**Demandes.** Titre « Retraites ? Le choix de la raison » ; en-tête en trois colonnes (titre, légende empilée,
+euros constants) ; signature sous le titre, en italique ; onglet « Solution : basculer vers un système mixte » ;
+une note complète du travail dans le dépôt ; signature « Fait par Rudy Marty, PhD, et Claude Opus 5.5 (2026) » avec
+l'icône de Claude ; puis une présentation de 45 à 60 minutes.
+
+- Nouveau titre, en-tête en trois colonnes (deux rangées puis une colonne sur les écrans étroits), signature avec
+  icône, titre de l'onglet, `CLAUDE.md` et ce fichier.
+
+## Vérifications à chaque étape
+
+`npm test` (cohérence des données, moteur), `npm run check` (chaque onglet avec chaque indice dans Chromium sans
+interface), `tools/verifier-debordement.sh` à 500, 900 et 1440 px, `tools/verifier-export.sh`, captures d'écran
+relues. La page publiée est mise à jour à la même adresse après chaque étape.

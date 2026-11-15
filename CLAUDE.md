@@ -1,0 +1,121 @@
+# CLAUDE.md : Retraites ? Le choix de la raison
+
+Fait par Rudy Marty, PhD, et Claude Opus 5.5 (2026).
+
+Read this file first. It is self-contained: what the project is, the author's binding choices, how the code is laid
+out, how to build, check and publish, and the traps already met. The chronological log of the work is in
+[HISTORY.md](HISTORY.md).
+
+## What it is
+
+An interactive, single-page French pension simulator (France, 1950–2100). It compares répartition (PAYG) with
+capitalisation (funded) for ten profile types and four situations in time, puts each generation in its economic context
+(prices, wages, housing, loans, demography), and argues for a **generation-based mixed system** with sliding age bands
+and savings lent to the State. The page is the author's advocacy tool: the facts must be sourced and honest, the
+framing is the author's.
+
+- Site title: « Retraites ? Le choix de la raison ». Signature: « Fait par Rudy Marty, PhD, et Claude Opus 5.5 (2026) » (the author holds
+  to the PhD title). It appears in the page header (italic, small, under the title), as an HTML comment and
+  `<meta name="author">` in the built file, in the header comment of **every** code file, in both READMEs and in
+  `package.json`. Any new file gets the same line. Data files (CSV, JSON) are official figures and are not signed.
+- Language: French for everything the reader sees; neutral forms (salarié·e, né·e, « cette personne »).
+- Texts: simple for non-experts **but complete**. Simplify or complete sentences; never strip content. Long card
+  introductions are clamped to three lines with « Lire la suite » (CSS + `clampSubs()`), not shortened.
+
+## The author's binding choices (do not undo)
+
+1. **Inputs on the left, results on the right**, one screen on desktop. Left panel groups: Profil, Époque (separate),
+   Carrière, Économie, then the folded rule groups.
+2. **Real data before 2026** (INSEE, Eurostat, COR, official texts), francs converted to euros, full contribution rates
+   (employee + employer); three projections after 2026 (pessimiste, réaliste, optimiste).
+3. **Constant euros are a choice**: top-right selector ipc / logement (IPC with 18 % home purchase, BIS prices) /
+   salaire (net average wage), applied everywhere through `ECON.k(y)`. The official CPI alone is a bias the author
+   cares about: keep the alternatives visible.
+4. **Système mixte** (the main message, tab title « Solution : basculer vers un système mixte »):
+   - tranches **always sliding**: each generation keeps for its whole career the share of the age band it was in when
+     the transition starts; new entrants take the youngest band's share. Never static age bands, never year-based;
+   - default proposal: **7 bands of 6 years on a squared curve, 66 / 46 / 29 / 17 / 7 / 2 / 0 %**
+     (`defaultBands(n)` = 66·((n−1−i)/(n−1))²); the linear 66→0 is kept as « En ligne droite »;
+   - savings **lent to the State** at the 10-year OAT rate (nominal, converted to real with the scenario's inflation;
+     the annuity uses the same rate) — « les Français ont confiance en leur propre économie »;
+   - shared effort: current pensions **frozen 24 months** (slider 0–60 months) and a **transition contribution of
+     +1.5 pt for 25 years**; the rest is borrowed. No effort applies in the status quo;
+   - each retiree's PAYG pension follows the share of **their own** career left in PAYG (`fP(R)`); the transition gap is
+     always borrowed, **never** cut from earned rights (the « pensions baissent » mode was removed on purpose; the
+     cut it would need is only quoted as the reason to borrow);
+   - the intergenerational gap is an **injustice**, not a mere implicit debt: on demande aux plus modestes des futurs
+     retraités de payer pour les plus aisés des retraités actuels. The « compensation d'équité » (parents' return for
+     the young) is shown as **never paid** and far costlier than every solution;
+   - the status quo is described as unjust to new retirees: it will never give back the capital their contributions
+     would have formed, which their elders did enjoy;
+   - « Dette et épargne » KPI shows the sign (`132 % < 168 %`).
+5. **Propositions tab** (`#regles`): one single regime for all (special regimes too favoured, to disappear
+   progressively, sliding bands, rights kept); contribution length set by the occupation's life expectancy (4 quarters
+   per year of life expectancy, same rule for women and men); early full-rate retirement for a serious illness that
+   shortens life, whatever its origin; the mixed system.
+6. **One file to share**: `dist/` holds only `simulateur-retraite.html`, a complete HTML document.
+
+## Layout
+
+| Path | Role |
+|---|---|
+| `index.html` | Page structure, fixed texts (method, propositions skeleton). Loads `build/donnees.js` then `src/*.js`. |
+| `src/engine.js` | Pure calculation (Node-testable): economy and deflators `econ()`, rules per generation, contributions, taxes, `simulate()`, `forBirth()`, the mixed-system model `mixCore()/mixTransition()`. No DOM. |
+| `src/charts.js` | Hand-made SVG charts: `columns`, `lines`, `pyramid`, `divBars`, tooltips. No business logic. |
+| `src/app.js` | Interface: inputs, KPIs, one `view*()` per tab, mixed-system controls, propositions, CSV export. |
+| `src/style.css` | Tokens (light and dark), layout, components. |
+| `data/` | `officiel/` (CSV with `# titre/unite/statut/source/consulte/note` headers), `estimations/`, `hypotheses/`, `parametres-2026.json`, `sources.json`. Every source must be cited by a dataset or a parameter (test). |
+| `tools/` | `build.mjs`, `load-data.cjs`, `fetch-officiel.mjs` (INSEE BDM + Eurostat, no key), check scripts (`verifier-*.sh`, `captures.sh`, `chrome.sh`), INSEE helpers (Python). See `tools/README.md`. |
+| `tests/` | `node:test`, no dependency: data consistency and engine. |
+
+Tabs: `cycle rend gen ctx cost demo mix regles prof table meth`; a tab opens from the address (`index.html#mix`).
+Adding a tab: button + `<section class="view">` in `index.html`, entry in `VIEWS`, and the `TABS` lists in
+`tools/verifier-pages.sh` and `tools/captures.sh`.
+
+## Commands
+
+```
+npm test            # 22 tests (data + engine)
+npm run build       # dist/simulateur-retraite.html (share) + build/donnees.js (index.html) + build/artefact.html (claude.ai)
+npm run check       # every tab × every deflator in headless Chromium, no JavaScript error
+npm run links       # every link of data/sources.json answers
+npm run fetch-data  # refresh official series (internet)
+bash tools/verifier-debordement.sh 500 mix   # horizontal overflow at a width, for a tab
+bash tools/verifier-export.sh                # CSV export
+```
+
+Published page: https://claude.ai/code/artifact/6be6fb68-a59e-48e4-9bc2-48fd8cd96450 — republish with the Artifact
+tool from `build/artefact.html` (a fragment without doctype/html/head/body: the host adds its own), passing that `url`;
+the stored capability `{downloads: true}` (CSV export) carries over when `capabilities` is omitted.
+
+## Clean repository
+
+After work, remove what the work created: `build/`, `captures/`, any `node_modules/`. Only
+`dist/simulateur-retraite.html` (and the deck's standalone HTML, if built) stay on disk; all are git-ignored, never
+committed. Run `npm run build` before opening `index.html` (it needs `build/donnees.js`).
+
+## Model notes (mixed system)
+
+- Aggregate cohort model: career 22–63 (42 years), departure at 64, retirement length = life expectancy at 60 − 4.
+  Contributions by age weighted by cohort size (2025 pyramid), employment rate and relative wage (Eurostat): the young
+  are fewer and paid less, so 66 % for them is far less than 66 % of all contributions.
+- Status quo balanced in 2026 and calibrated (`mixCalibration`, bisection on `f2070`) to the COR deficit of 2.4 % of
+  GDP in 2070.
+- Debt and savings are both measured at year end (`assetsAt(t + 1)`, debt `(d + gap)(1 + r)`); with no effort and the
+  same rate everywhere, the transition debt equals the savings at the start (test).
+- `o.gel` is in years in the engine; the page passes months / 12. The freeze applies to people retired before
+  `o.start`, counted from `o.start`.
+- Equity compensation: pension that would give the young their parents' real return; the parents' return is computed
+  by `forBirth()` for the selected profile born 30 years earlier (not a setting).
+- Costs compared in the equity bars: average of yearly gaps / GDP from the start to 2100.
+
+## Traps already met
+
+- Headless Chromium: `requestAnimationFrame` fires late with `--virtual-time-budget`; a slider test must trigger a
+  synchronous render (click a segmented button) before reading the DOM. Minimum window width is ~485 px.
+- `NB` in `app.js` must stay a real no-break space (`' '`), or « 22 % » breaks across lines.
+- Shell edits: `$` inside `sed`/`grep` patterns of template literals; prefer small Python replacements with a count
+  assertion. Re-serialising JSON with Python reformats the whole file: insert text instead.
+- Charts drawn before their card exists get a zero size: draw after the layout (two passes in the context tab).
+- The quarters formula of the propositions table: a longer life expectancy means **more** quarters
+  (`qRef + 4 × (LE − mean)`).
