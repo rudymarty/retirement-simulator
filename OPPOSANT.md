@@ -1,6 +1,6 @@
 # Le plaidoyer de l'opposant
 
-Fait par Rudy Marty, PhD, et Claude Opus 5.5 (2026). Analyse rédigée avec Claude Fable 5.1, le 15 novembre 2026.
+Fait par Rudy Marty, PhD, et Claude Opus 5.5 / Fable 5.1 (2026). Analyse rédigée avec Claude Fable 5.1, le 15 novembre 2026.
 
 Ce que dirait quelqu'un qui veut démonter la proposition et l'outil, dans l'ordre où il le dirait. Chaque attaque a sa
 réponse dans [ROBUSTESSE.md](ROBUSTESSE.md) ; les faiblesses de l'outil qu'elles exploitent sont dans

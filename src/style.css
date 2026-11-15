@@ -1,4 +1,4 @@
-/* Simulateur de retraite : feuille de style. Fait par Rudy Marty, PhD, et Claude Opus 5.5 (2026).
+/* Simulateur de retraite : feuille de style. Fait par Rudy Marty, PhD, et Claude Opus 5.5 / Fable 5.1 (2026).
    Mise en page : un écran. À gauche le formulaire des hypothèses (entrées), à droite les résultats
    (indicateurs puis graphiques à onglets). Sous 1080 px, tout passe sur une colonne qui défile. */
 :root {
@@ -394,6 +394,13 @@ table.cmp th { white-space: normal; vertical-align: bottom; }
 table.cmp th.grp { text-align: center; border-bottom: 1px solid var(--border); }
 .state-card { border-color: color-mix(in srgb, var(--cap) 45%, var(--border)); }
 .state-card .fact .fv { color: var(--text); }
+
+/* en bref, actions du système mixte, lien partageable */
+.brief { margin: 2px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--text-2); background: var(--surface-2); border-radius: var(--radius-sm); padding: 10px 12px; }
+.brief b { color: var(--text); font-weight: 600; }
+.mix-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+.linkbox { width: 100%; min-width: 240px; font: inherit; font-size: 12px; padding: 4px 8px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--text-2); }
+.field label.check { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; color: var(--text-2); }
 
 /* ---------- propositions ---------- */
 .prop h3 { display: flex; align-items: center; gap: 10px; }

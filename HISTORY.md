@@ -1,6 +1,6 @@
 # Historique du travail
 
-Fait par Rudy Marty, PhD, et Claude Opus 5.5 (2026).
+Fait par Rudy Marty, PhD, et Claude Opus 5.5 / Fable 5.1 (2026).
 
 Journal du projet « Retraites ? Le choix de la raison », du premier prototype à aujourd'hui : ce qui a été demandé,
 ce qui a été fait, et pourquoi. Le guide de travail (architecture, règles à respecter, commandes) est dans
@@ -96,7 +96,7 @@ maladies graves ; un onglet sur les nouvelles règles à apporter pour l'équit�
 
 **Demandes.** Titre « Retraites ? Le choix de la raison » ; en-tête en trois colonnes (titre, légende empilée,
 euros constants) ; signature sous le titre, en italique ; onglet « Solution : basculer vers un système mixte » ;
-une note complète du travail dans le dépôt ; signature « Fait par Rudy Marty, PhD, et Claude Opus 5.5 (2026) » avec
+une note complète du travail dans le dépôt ; signature « Fait par Rudy Marty, PhD, et Claude Opus 5.5 / Fable 5.1 (2026) » avec
 l'icône de Claude ; puis une présentation de 45 à 60 minutes.
 
 - `513ec90` Nouveau titre, en-tête en trois colonnes (deux rangées puis une colonne sur les écrans étroits),
@@ -119,6 +119,26 @@ politique, et ce qui rendrait la proposition plus solide.
   la dette : +104 % à 4,8 % d'OAT, dette supérieure à l'épargne dès 2082), faiblesses de fond, textes, interface,
   présentation, plaidoyer de l'opposant en seize attaques, et les réponses à inscrire dans la proposition (service
   des intérêts, règle d'or, OATi, exemption des petites pensions, garanties des comptes, discours).
+
+**Demande.** Appliquer les recommandations de l'analyse ; placer « hold-up social », « la cigale et la fourmi »,
+garder « boomers » et dire que la gérontocratie a voté pour garder ses privilèges ; signature « Claude Opus 5.5 /
+Fable 5.1 ».
+
+- Moteur : dans les deux mondes, le déficit s'emprunte et ses intérêts sont payés chaque année par un prélèvement sur
+  les salaires (affiché en points) ; gain **net** par génération (pensions moins cotisation de transition et
+  prélèvement, face au statu quo net de son propre prélèvement) ; règle d'or (la dette de transition ne dépasse jamais
+  l'épargne) ; gel protégé (20 % de pensions épargnées, perte plafonnée à 4 %) ; allègements généraux de charges
+  comptés sous 1,6 SMIC. Résultat : +29 % net pour un départ en 2070 (au lieu de +44 % brut), premiers gagnants
+  nets en 2052, prélèvement de 4,1 points en 2052 et 8,6 au plus en 2080 ; le salaire médian passe à +1,7 % (né en
+  1977) et +1,9 % (né en 1995) une fois les allègements comptés.
+- Onglet Système mixte : « En bref » en tête, réglages des intérêts, de la règle d'or et du gel protégé, carte « Qui
+  paie les intérêts », tableau de robustesse (scénarios, OAT à 4,8 %, taux = croissance), gains nets partout,
+  « Rétablir la proposition », lien partageable (`#mix?…`), encadré « Un hold-up social », la cigale et la fourmi.
+- Onglet Propositions : écart plafonné à huit trimestres, sens favorable d'abord, maladie grave sur la base des ALD,
+  bascule à droits constants pour la fonction publique. Encadré boomers : la thèse de la gérontocratie.
+- Présentation : 55 diapositives ; chiffres nets ; nouvelles diapositives « Qui paie les intérêts », « Et si les
+  hypothèses changent ? », « Ce qui existe déjà en France », « Les objections, et les réponses », « Les garanties »,
+  « Le calendrier », « Ce que nous vous demandons ».
 
 ## Vérifications à chaque étape
 

@@ -1,6 +1,6 @@
 # Rendre la proposition plus solide
 
-Fait par Rudy Marty, PhD, et Claude Opus 5.5 (2026). Analyse rédigée avec Claude Fable 5.1, le 15 novembre 2026.
+Fait par Rudy Marty, PhD, et Claude Opus 5.5 / Fable 5.1 (2026). Analyse rédigée avec Claude Fable 5.1, le 15 novembre 2026.
 
 Les réponses aux attaques de [OPPOSANT.md](OPPOSANT.md). Chacune est une modification de la proposition, du modèle ou
 du discours, pas une réplique. Les faiblesses de l'outil (F1 à F12) sont décrites dans [AMELIORATIONS.md](AMELIORATIONS.md).
@@ -90,6 +90,11 @@ du discours, pas une réplique. Les faiblesses de l'outil (F1 à F12) sont décr
 
 
 ## Par où commencer
+
+État au 15 novembre 2026 au soir : les points 1 à 6 sont faits (moteur, onglet, présentation : voir HISTORY.md) ; restent
+le regroupement des onglets (7), les données Insee récentes et la citation du COR mot pour mot (8), l'avis d'expert sur
+le traitement comptable (9) et la version courte de la présentation (10). Le coût budgétaire de la fonction publique
+(F3) et l'aléa de marché dans le modèle d'ensemble (F9) restent à faire.
 
 1. F1 + F2 : le service des intérêts et la règle d'or dans le moteur, le gain net par génération (une journée de
    travail, change tous les chiffres : à faire avant toute diffusion).

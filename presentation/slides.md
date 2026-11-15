@@ -19,8 +19,8 @@ title: Retraites ? Le choix de la raison
 info: |
   Présentation du simulateur « Retraites ? Le choix de la raison » : les deux systèmes, les injustices entre
   générations chiffrées, et la solution d'un système mixte par générations. Fait par Rudy Marty, PhD, et
-  Claude Opus 5.5 (2026).
-author: Rudy Marty, PhD, et Claude Opus 5.5
+  Claude Opus 5.5 / Fable 5.1 (2026).
+author: Rudy Marty, PhD, et Claude Opus 5.5 / Fable 5.1
 colorSchema: dark
 highlighter: shiki
 lineNumbers: false
@@ -52,7 +52,7 @@ layout: center
   <div class="mt-10 flex items-center gap-2 text-sm text-white/45">
     <span>Rudy Marty, PhD, et</span>
     <span class="i-ph-asterisk-bold text-[#D97757]" />
-    <span>Claude Opus 5.5 · 2026</span>
+    <span>Claude Opus 5.5 / Fable 5.1 · 2026</span>
   </div>
 </div>
 
@@ -61,7 +61,7 @@ Bonjour à toutes et à tous. Pendant les cinquante prochaines minutes, je vais 
 
 Le titre dit l'intention : sortir des slogans, regarder les faits, et choisir avec raison. Nous verrons comment fonctionnent nos retraites, ce que chaque génération y a gagné ou perdu, et surtout une solution : basculer, génération par génération, vers un système mixte.
 
-Ce travail a été fait à deux mains : les idées et les choix sont les miens ; Claude Opus 5.5, un assistant d'intelligence artificielle, a écrit le code, rassemblé et vérifié les données.
+Ce travail a été fait à deux mains : les idées et les choix sont les miens ; Claude Opus 5.5 / Fable 5.1, un assistant d'intelligence artificielle, a écrit le code, rassemblé et vérifié les données.
 -->
 
 ---
@@ -87,7 +87,7 @@ glowSeed: 11
   <div v-click class="card !p-6">
     <span class="i-ph-student-duotone text-5xl text-amber-300" />
     <div class="mt-3 text-xl font-semibold">Les jeunes</div>
-    <div class="mt-2 text-white/60">Le même effort, pour un rendement deux fois plus faible que leurs aînés.</div>
+    <div class="mt-2 text-white/60">Le même effort, pour un rendement d'un tiers plus faible que les boomers, trois fois plus faible que la génération de 1930.</div>
   </div>
 </div>
 
@@ -98,7 +98,7 @@ Les retraites touchent tout le monde, mais pas de la même façon.
 
 [click] Les actifs : près de 28 % de leur salaire brut, part salariale et part patronale comprises, partent chaque mois vers les caisses de retraite.
 
-[click] Et les jeunes, qui commencent leur carrière : ils feront le même effort que leurs aînés, mais nous allons voir que leurs cotisations leur rapporteront deux fois moins.
+[click] Et les jeunes, qui commencent leur carrière : ils feront le même effort que leurs aînés, mais nous allons voir que leurs cotisations leur rapporteront un tiers de moins que celles des boomers, et trois fois moins que celles de la génération de 1930.
 
 C'est cet écart, et la façon de le réparer, qui est au cœur de cette présentation.
 -->
@@ -137,27 +137,27 @@ glow: top-right
 glowSeed: 19
 ---
 
-# Deux façons de payer les retraites
+# La cigale et la fourmi : deux façons de payer les retraites
 
 <div class="grid grid-cols-2 gap-8 mt-12">
   <div v-click class="card !p-7" style="border-color: rgb(107 138 242 / 55%)">
-    <div class="flex items-center gap-3"><span class="i-ph-arrows-left-right-duotone text-5xl text-[#8ea6f7]" /><span class="text-2xl font-bold">Répartition</span></div>
+    <div class="flex items-center gap-3"><span class="i-ph-arrows-left-right-duotone text-5xl text-[#8ea6f7]" /><span class="text-2xl font-bold">Répartition <span class="text-white/50 text-lg font-normal">· la cigale</span></span></div>
     <div class="mt-4 text-lg text-white/75">Les cotisations des actifs paient les pensions des retraités <b>du moment</b>.</div>
     <div class="mt-3 text-white/55">Rien n'est mis de côté : tout dépend du nombre de cotisants par retraité.</div>
   </div>
   <div v-click class="card !p-7" style="border-color: rgb(245 158 11 / 55%)">
-    <div class="flex items-center gap-3"><span class="i-ph-piggy-bank-duotone text-5xl text-amber-300" /><span class="text-2xl font-bold">Capitalisation</span></div>
+    <div class="flex items-center gap-3"><span class="i-ph-piggy-bank-duotone text-5xl text-amber-300" /><span class="text-2xl font-bold">Capitalisation <span class="text-white/50 text-lg font-normal">· la fourmi</span></span></div>
     <div class="mt-4 text-lg text-white/75">Chacun place ses cotisations sur un compte <b>à son nom</b>.</div>
     <div class="mt-3 text-white/55">À la retraite, l'épargne devient une rente ; elle dépend du rendement du placement.</div>
   </div>
 </div>
 
 <!--
-Il existe deux grandes façons de financer les retraites.
+Il existe deux grandes façons de financer les retraites. La fable de La Fontaine les résume : la cigale dépense au jour le jour, la fourmi met de côté.
 
-[click] La répartition, notre système : les cotisations payées ce mois-ci par les actifs servent à payer, ce même mois, les pensions des retraités. Rien n'est mis de côté. La solidité du système dépend donc d'une chose : combien de cotisants pour chaque retraité.
+[click] La répartition, notre système, c'est la cigale : les cotisations payées ce mois-ci par les actifs servent à payer, ce même mois, les pensions des retraités. Rien n'est mis de côté. La solidité du système dépend donc d'une chose : combien de cotisants pour chaque retraité.
 
-[click] La capitalisation : chacun place ses cotisations sur un compte à son nom. Au moment de la retraite, cette épargne est transformée en rente. Elle ne dépend plus du nombre de cotisants, mais du rendement du placement.
+[click] La capitalisation, c'est la fourmi : chacun place ses cotisations sur un compte à son nom. Au moment de la retraite, cette épargne est transformée en rente. Elle ne dépend plus du nombre de cotisants, mais du rendement du placement.
 
 Aucune des deux n'est parfaite. Toute la question est de savoir dans quelle proportion les combiner, et comment passer de l'une à l'autre sans léser personne.
 -->
@@ -386,7 +386,7 @@ glowSeed: 47
 
 <div class="grid grid-cols-4 gap-5 mt-10 text-center">
   <div class="card !py-6">
-    <div class="text-5xl font-bold text-sky-300">+<CountUp :value="1.4" :decimals="1" /> %</div>
+    <div class="text-5xl font-bold text-sky-300">+<CountUp :value="1.7" :decimals="1" /> %</div>
     <div class="mt-2 text-sm text-white/60">par an au-dessus des prix, en répartition</div>
   </div>
   <div v-click class="card !py-6">
@@ -394,27 +394,27 @@ glowSeed: 47
     <div class="mt-2 text-sm text-white/60">si les mêmes cotisations avaient été placées</div>
   </div>
   <div v-click class="card !py-6">
-    <div class="text-5xl font-bold text-teal-300"><CountUp :value="548" /> k€</div>
-    <div class="mt-2 text-sm text-white/60">de pensions reçues, pour 353 k€ versés</div>
+    <div class="text-5xl font-bold text-teal-300"><CountUp :value="1.73" :decimals="2" /> €</div>
+    <div class="mt-2 text-sm text-white/60">reçus pour 1 € cotisé : 317 k€ versés, 548 k€ reçus</div>
   </div>
   <div v-click class="card !py-6">
-    <div class="text-5xl font-bold text-amber-300"><CountUp :value="583" /> k€</div>
-    <div class="mt-2 text-sm text-white/60">de capital à 64 ans, si l'effort avait été placé</div>
+    <div class="text-5xl font-bold text-amber-300"><CountUp :value="2.52" :decimals="2" /> €</div>
+    <div class="mt-2 text-sm text-white/60">reçus pour 1 € cotisé par ses parents, nés en 1947</div>
   </div>
 </div>
 
-<div class="footnote mt-8">Euros constants 2026, prix Insee. Placement « portefeuille 50/50 » : +2,4 % par an net de frais ; rente à 1 %.</div>
+<div class="footnote mt-8">Euros constants 2026, prix Insee ; allègements de charges comptés. Placement « portefeuille 50/50 » : +2,4 % par an net de frais ; rente à 1 %.</div>
 
 <!--
 Prenons un exemple concret : le salaire médian, né en 1977, qui partira à 64 ans en 2041.
 
-Ses cotisations lui rapportent l'équivalent d'un placement à 1,4 % par an au-dessus de l'inflation.
+Ses cotisations lui rapportent l'équivalent d'un placement à 1,7 % par an au-dessus de l'inflation, en comptant les allègements de charges dont bénéficie son employeur.
 
 [click] Placées dans un portefeuille prudent, moitié actions, moitié obligations, les mêmes cotisations auraient rapporté 1,9 %, rente comprise.
 
-[click] En euros d'aujourd'hui, cette personne aura versé 353 000 euros de cotisations et recevra 548 000 euros de pensions.
+[click] En euros d'aujourd'hui, cette personne aura versé 317 000 euros de cotisations et recevra 548 000 euros de pensions : 1,73 euro pour un euro.
 
-[click] Mais si ces cotisations avaient été placées, elle aurait à 64 ans un capital de 583 000 euros, qui continuerait de rapporter, et qu'elle pourrait transmettre.
+[click] Ses parents, nés en 1947, ont reçu 2,52 euros pour un euro. Même profil, même métier : un tiers de moins pour l'enfant.
 -->
 
 ---
@@ -489,16 +489,16 @@ glowSeed: 59
     <div class="mt-2 text-white/60">né·e en 1950</div>
   </div>
   <div v-click class="card !py-7">
-    <div class="text-5xl font-bold text-sky-300">+<CountUp :value="1.3" :decimals="1" /> %</div>
+    <div class="text-5xl font-bold text-sky-300">+<CountUp :value="1.8" :decimals="1" /> %</div>
     <div class="mt-2 text-white/60">né·e en 1980</div>
   </div>
   <div v-click class="card !py-7">
-    <div class="text-5xl font-bold text-sky-300">+<CountUp :value="1.3" :decimals="1" /> %</div>
+    <div class="text-5xl font-bold text-sky-300">+<CountUp :value="1.9" :decimals="1" /> %</div>
     <div class="mt-2 text-white/60">né·e en 2000</div>
   </div>
 </div>
 
-<div class="footnote mt-8">Par an, au-dessus des prix (Insee), réversion comprise. Simulateur, scénario réaliste après 2026.</div>
+<div class="footnote mt-8">Par an, au-dessus des prix (Insee), réversion comprise, allègements de charges comptés (sans eux : +1,3 % pour les générations récentes). Simulateur, scénario réaliste après 2026.</div>
 
 <!--
 Premier constat : le rendement de la répartition s'est effondré.
@@ -507,9 +507,9 @@ Pour une personne née vers 1930, chaque euro cotisé a rapporté l'équivalent 
 
 [click] Née en 1950 : encore 2,8 %.
 
-[click] Née en 1980 : 1,3 %.
+[click] Née en 1980 : 1,8 %.
 
-[click] Née en 2000 : 1,3 %. Deux fois moins que la génération du baby-boom, quatre fois moins que celle de 1930.
+[click] Née en 2000 : 1,9 %. Un tiers de moins que la génération du baby-boom, trois fois moins que celle de 1930. Et ces chiffres comptent les allègements de charges, qui réduisent la cotisation réellement payée pour les salaires moyens : sans eux, on tombe à 1,3 %.
 
 Même travail, même salaire, même effort : un contrat très différent selon l'année de naissance.
 -->
@@ -539,7 +539,7 @@ Voici la courbe complète, telle que la montre le simulateur.
 
 [click] Les deux courbes se croisent pour les générations nées dans les années 1960. Avant, la répartition était une affaire en or. Après, elle rapporte moins qu'un placement prudent.
 
-Les générations nées avant 1960 ont donc tout intérêt au maintien du système tel qu'il est. Les plus jeunes, qui le financent, n'en retireront jamais un tel rendement.
+Les générations nées avant 1960 ont donc tout intérêt au maintien du système tel qu'il est, et elles ont voté pour : les boomers sont nombreux, ils votent plus que les jeunes, et chaque réforme a protégé leurs règles. C'est une gérontocratie, qui garde ses privilèges et les fait payer par ses enfants et petits-enfants. Les plus jeunes, qui financent le système, n'en retireront jamais un tel rendement. La cigale a fait payer la fourmi.
 -->
 
 ---
@@ -551,15 +551,15 @@ glowSeed: 67
 
 <div class="grid grid-cols-3 gap-6 mt-14 text-center">
   <div class="card !py-8">
-    <div class="text-6xl font-bold text-amber-300"><CountUp :value="2.33" :decimals="2" /> €</div>
+    <div class="text-6xl font-bold text-amber-300"><CountUp :value="2.34" :decimals="2" /> €</div>
     <div class="mt-2 text-white/60">né·e en 1949, retraité·e depuis 15 ans</div>
   </div>
   <div v-click class="card !py-8">
-    <div class="text-6xl font-bold text-sky-300"><CountUp :value="1.55" :decimals="2" /> €</div>
+    <div class="text-6xl font-bold text-sky-300"><CountUp :value="1.73" :decimals="2" /> €</div>
     <div class="mt-2 text-white/60">né·e en 1977, à 15 ans de la retraite</div>
   </div>
   <div v-click class="card !py-8">
-    <div class="text-6xl font-bold text-sky-300"><CountUp :value="1.50" :decimals="2" /> €</div>
+    <div class="text-6xl font-bold text-sky-300"><CountUp :value="1.77" :decimals="2" /> €</div>
     <div class="mt-2 text-white/60">né·e en 1995, en début de carrière</div>
   </div>
 </div>
@@ -569,11 +569,11 @@ glowSeed: 67
 <!--
 Autre façon de le dire, plus parlante : pour un euro cotisé, combien d'euros reçus, en euros d'aujourd'hui ?
 
-Pour le salaire médian né en 1949, aujourd'hui retraité depuis quinze ans : 2,33 euros pour un euro versé.
+Pour le salaire médian né en 1949, aujourd'hui retraité depuis quinze ans : 2,34 euros pour un euro versé.
 
-[click] Né en 1977 : 1,55 euro.
+[click] Né en 1977 : 1,73 euro.
 
-[click] Né en 1995 : 1,50 euro.
+[click] Né en 1995 : 1,77 euro.
 
 Les plus jeunes récupèrent encore un peu plus que leur mise, mais beaucoup moins que leurs aînés, et beaucoup moins que ce que leur mise aurait produit placée.
 -->
@@ -592,7 +592,7 @@ glowSeed: 71
   <div v-click class="layer !grid-cols-[2rem_17rem_1fr]"><span class="i-ph-house-line-duotone text-amber-300" /><b>Un logement</b><span class="!text-base">2,6 années de revenu, <b class="text-white">4,3 années</b></span></div>
   <div v-click class="layer !grid-cols-[2rem_17rem_1fr]"><span class="i-ph-users-three-duotone text-amber-300" /><b>Cotisants par retraité</b><span class="!text-base">2,7, puis <b class="text-white">1,9</b></span></div>
   <div v-click class="layer !grid-cols-[2rem_17rem_1fr]"><span class="i-ph-calendar-check-duotone text-amber-300" /><b>Départ au taux plein</b><span class="!text-base">61 ans en 2008, <b class="text-white">64 ans en 2041</b></span></div>
-  <div v-click class="layer !grid-cols-[2rem_17rem_1fr]"><span class="i-ph-trend-down-duotone text-amber-300" /><b>Rendement réel</b><span class="!text-base">+3,2 % par an, <b class="text-white">+1,4 %</b></span></div>
+  <div v-click class="layer !grid-cols-[2rem_17rem_1fr]"><span class="i-ph-trend-down-duotone text-amber-300" /><b>Rendement réel</b><span class="!text-base">+3,2 % par an, <b class="text-white">+1,7 %</b></span></div>
 </div>
 
 <!--
@@ -606,9 +606,9 @@ Mettons face à face une personne et ses parents, au même âge, 30 ans.
 
 [click] L'âge du taux plein : les parents sont partis à 61 ans, en 2008 ; l'enfant partira à 64 ans, en 2041.
 
-[click] Et au bout du compte, le rendement réel de toutes ces cotisations : 3,2 % par an pour les parents, 1,4 % pour l'enfant.
+[click] Et au bout du compte, le rendement réel de toutes ces cotisations : 3,2 % par an pour les parents, 1,7 % pour l'enfant.
 
-Plus de cotisations, un logement plus cher, un départ plus tard, et un rendement deux fois plus faible.
+Plus de cotisations, un logement plus cher, un départ plus tard, et un rendement presque deux fois plus faible.
 -->
 
 ---
@@ -669,13 +669,13 @@ glow: right
 glowSeed: 83
 ---
 
-# Les plus modestes paient pour les plus aisés
+# Entre générations, les plus modestes paient pour les plus aisés
 
-<div class="grid grid-cols-2 gap-8 mt-12">
+<div class="grid grid-cols-2 gap-8 mt-10">
   <div class="card !p-7 text-center">
     <span class="i-ph-student-duotone text-5xl text-sky-300" />
-    <div class="mt-3 text-white/60">Un salarié au SMIC né en 1996</div>
-    <div class="mt-2 text-6xl font-bold text-sky-300">+<CountUp :value="0.8" :decimals="1" /> %</div>
+    <div class="mt-3 text-white/60">Un salaire médian né en 1995</div>
+    <div class="mt-2 text-6xl font-bold text-sky-300">+<CountUp :value="1.9" :decimals="1" /> %</div>
     <div class="mt-2 text-white/60">par an, de ses cotisations</div>
   </div>
   <div v-click class="card !p-7 text-center">
@@ -686,16 +686,16 @@ glowSeed: 83
   </div>
 </div>
 
-<div v-click class="mt-8 text-center text-xl text-white/80">Les cotisations des plus modestes financent aussi les pensions les plus élevées.</div>
+<div v-click class="mt-6 text-center text-lg text-white/80">Les cotisations des jeunes modestes financent les pensions des anciens aisés. À âge égal, la répartition redistribue vers le bas : l'injustice est <b class="text-white">entre générations</b>.</div>
 
 <!--
 Voici sans doute le chiffre le plus dur.
 
-Un salarié au SMIC, né en 1996, qui commence sa carrière : ses cotisations lui rapporteront 0,8 % par an au-dessus de l'inflation.
+Un salarié au salaire médian, né en 1995, qui commence sa carrière : ses cotisations lui rapporteront 1,9 % par an au-dessus de l'inflation, allègements de charges compris.
 
-[click] Un cadre dirigeant né en 1947, parti à la retraite en 2011 : ses cotisations lui ont rapporté 2,4 % par an.
+[click] Un cadre dirigeant né en 1947, parti à la retraite en 2011 : ses cotisations lui ont rapporté 2,4 % par an. Plus que le jeune salarié médian, pour un revenu trois fois et demi supérieur.
 
-[click] Or en répartition, ce sont les cotisations de tous les actifs, y compris les plus modestes, qui paient toutes les pensions en cours, y compris les plus élevées. On demande donc aux plus modestes des futurs retraités de payer pour les plus aisés des retraités actuels. Ce n'est pas une dette abstraite : c'est une injustice.
+[click] En répartition, ce sont les cotisations de tous les actifs, y compris les plus modestes, qui paient toutes les pensions en cours, y compris les plus élevées. On demande donc aux plus modestes des futurs retraités de payer pour les plus aisés des retraités actuels. Précision importante : à l'intérieur d'une même génération, la répartition redistribue vers le bas, le cadre dirigeant d'aujourd'hui a le plus faible rendement de tous les profils. L'injustice est entre générations, pas entre riches et pauvres du même âge. Ce n'est pas une dette abstraite : c'est un hold-up social.
 -->
 
 ---
@@ -805,31 +805,37 @@ glow: right
 glowSeed: 99
 ---
 
-# Pour les jeunes, un capital qui ne reviendra jamais
+# Le statu quo : tout est cigale, rien n'est transmis
 
-<div class="text-white/55 text-lg">Salaire médian, né·e en 1995, qui commence sa carrière, dans le statu quo.</div>
+<div class="text-white/55 text-lg">Salaire médian, né·e en 1995, qui commence sa carrière, si rien ne change.</div>
 
-<div class="grid grid-cols-2 gap-8 mt-10 text-center">
+<div class="grid grid-cols-3 gap-6 mt-10 text-center">
   <div class="card !py-8">
     <div class="text-6xl font-bold text-sky-300"><CountUp :value="600" /> k€</div>
     <div class="mt-2 text-white/60">de pensions reçues, toute la retraite</div>
   </div>
   <div v-click class="card !py-8">
-    <div class="text-6xl font-bold text-amber-300"><CountUp :value="663" /> k€</div>
-    <div class="mt-2 text-white/60">de capital à son départ, si les mêmes cotisations avaient été placées</div>
+    <div class="text-6xl font-bold text-amber-300"><CountUp :value="0" :from="542" /> €</div>
+    <div class="mt-2 text-white/60">transmis aux héritiers : placées, les mêmes cotisations auraient formé 542 k€ de capital</div>
+  </div>
+  <div v-click class="card !py-8">
+    <div class="text-6xl font-bold text-rose-300">+<CountUp :value="2.8" :decimals="1" /> %</div>
+    <div class="mt-2 text-white/60">par an pour ses aînés nés en 1950, plus qu'un placement ; +1,9 % pour cette personne</div>
   </div>
 </div>
 
-<div v-click class="mt-8 text-center text-lg text-white/80">Ses aînés nés en 1950 ont obtenu +2,8 % par an, plus qu'un placement. Rien ne reviendra à ses héritiers.</div>
+<div v-click class="mt-8 text-center text-lg text-white/80">Pas de réserve, pas de capital, un déficit non financé : la cigale, génération après génération.</div>
 
-<div class="footnote mt-4">Euros constants 2026. Rendement : +1,3 % par an en répartition, +1,9 % placé.</div>
+<div class="footnote mt-4">Euros constants 2026, allègements de charges comptés. Rendement : +1,9 % par an en répartition, +1,9 % placé.</div>
 
 <!--
-Prenons maintenant un jeune, salaire médian, né en 1995, qui commence sa carrière. Si rien ne change, il recevra 600 000 euros de pensions sur toute sa retraite, en euros d'aujourd'hui.
+Prenons maintenant un jeune, salaire médian, né en 1995, qui commence sa carrière. Si rien ne change, il recevra 600 000 euros de pensions sur toute sa retraite, en euros d'aujourd'hui. Un rendement de 1,9 %, l'équivalent d'un placement prudent : ce n'est pas rien.
 
-[click] Mais si ses cotisations avaient été placées, il aurait à son départ un capital de 663 000 euros. La répartition ne lui rendra jamais ce capital. Et à son décès, rien n'en reviendra à ses héritiers.
+[click] Mais à son décès, rien ne sera transmis : zéro euro. Placées, les mêmes cotisations auraient formé un capital de 542 000 euros à son départ, qui continuerait de rapporter et reviendrait à ses enfants.
 
-[click] Ses aînés nés en 1950, eux, ont obtenu 2,8 % par an : plus qu'un placement. Ces rendements-là sont payés par les cotisations des plus jeunes.
+[click] Et ses aînés nés en 1950 ont obtenu 2,8 % par an, plus qu'un placement, payés par ses cotisations.
+
+[click] Pas de réserve, pas de capital, un déficit que personne ne finance : c'est la cigale, génération après génération.
 -->
 
 ---
@@ -837,12 +843,12 @@ glow: bottom
 glowSeed: 103
 ---
 
-# Rendre justice coûterait 24 % du PIB, chaque année
+# Rendre justice coûterait 25 % du PIB, chaque année
 
 <div class="mt-8 flex flex-col gap-3 text-lg">
   <div class="grid grid-cols-[13rem_1fr_5rem] items-center gap-4"><span>Statu quo</span><div class="h-5 rounded-r bg-white/45" style="width: 5.7%" /><b class="text-right">1,4 %</b></div>
   <div class="grid grid-cols-[13rem_1fr_5rem] items-center gap-4"><span>La proposition</span><div class="h-5 rounded-r bg-rose-400" style="width: 18%" /><b class="text-right">4,4 %</b></div>
-  <div v-click class="grid grid-cols-[13rem_1fr_5rem] items-center gap-4"><span>Rendre justice <span class="text-white/50 text-sm">(jamais versé)</span></span><div class="h-5 rounded-r hatch" style="width: 100%" /><b class="text-right">24,4 %</b></div>
+  <div v-click class="grid grid-cols-[13rem_1fr_5rem] items-center gap-4"><span>Rendre justice <span class="text-white/50 text-sm">(personne ne le propose)</span></span><div class="h-5 rounded-r hatch" style="width: 100%" /><b class="text-right">24,5 %</b></div>
 </div>
 
 <div v-click class="mt-10 text-center text-xl text-white/80">Donner aux jeunes le rendement de leurs parents coûterait <b class="text-white">six fois</b> la proposition. Personne ne le paiera.</div>
@@ -854,9 +860,9 @@ Alors, combien coûterait la justice ? Le simulateur le calcule : c'est ce que j
 
 En moyenne chaque année, de 2027 à 2100 : le statu quo coûte 1,4 % du PIB, pour combler son déficit. La proposition que je vais vous présenter coûte 4,4 %, transition comprise.
 
-[click] Rendre justice coûterait 24,4 % du PIB, chaque année.
+[click] Rendre justice coûterait 24,5 % du PIB, chaque année.
 
-[click] Six fois la proposition. Cette compensation ne sera jamais versée : personne ne peut la payer. Mais elle mesure l'ampleur de ce que l'on doit aux jeunes, et elle montre que la transition, à côté, est raisonnable.
+[click] Six fois la proposition. Personne ne propose de verser cette compensation : personne ne peut la payer. Ce chiffre mesure l'ampleur de l'écart entre générations, pas une dépense ; et il montre que la transition, à côté, est raisonnable.
 -->
 
 ---
@@ -864,22 +870,25 @@ glow: left
 glowSeed: 107
 ---
 
-# Une injustice, pas seulement une dette
+# Un hold-up social, pas seulement une dette
 
-<div class="mt-10 flex flex-col gap-4 text-xl">
+<div class="mt-8 flex flex-col gap-4 text-xl">
   <div v-click class="card"><span class="i-ph-scales-duotone text-amber-300 mr-3" />On a donné trop à certaines générations, et pas assez à d'autres.</div>
   <div v-click class="card"><span class="i-ph-hand-coins-duotone text-amber-300 mr-3" />On demande encore aux plus modestes des futurs retraités de payer pour les plus aisés des retraités actuels.</div>
+  <div v-click class="card"><span class="i-ph-users-three-duotone text-amber-300 mr-3" />Les boomers ont voté pour garder leurs règles : une gérontocratie qui fait payer ses enfants et petits-enfants.</div>
   <div v-click class="card"><span class="i-ph-hourglass-medium-duotone text-amber-300 mr-3" />Chaque année d'attente alourdit la facture des plus jeunes.</div>
 </div>
 
 <!--
-Je résume cette partie.
+Je résume cette partie, et je pèse mes mots.
 
 [click] On a donné trop à certaines générations, et pas assez à d'autres.
 
-[click] Et on demande encore aux plus modestes des futurs retraités de payer pour les plus aisés des retraités actuels. Ce n'est pas une dette implicite que personne ne serait tenu de payer : c'est une injustice, et ce sont les jeunes qui la paient, chaque mois.
+[click] Et on demande encore aux plus modestes des futurs retraités de payer pour les plus aisés des retraités actuels. Ce n'est pas une dette implicite que personne ne serait tenu de payer : c'est un hold-up social, et ce sont les jeunes qui le paient, chaque mois.
 
-[click] Chaque année d'attente alourdit leur facture. Il faut donc agir maintenant. Voici comment.
+[click] Les boomers, nombreux et organisés, ont voté pour garder leurs règles, réforme après réforme. C'est une gérontocratie : elle garde ses privilèges et les fait payer par ses enfants et petits-enfants. Le mot a fait le buzz ; les chiffres que vous venez de voir le fondent.
+
+[click] Chaque année d'attente alourdit la facture des plus jeunes. Il faut donc agir maintenant. Voici comment.
 -->
 
 ---
@@ -999,26 +1008,26 @@ glowSeed: 127
     <div class="kicker">La proposition : en courbe (x²)</div>
     <div class="mt-3 text-2xl font-bold text-emerald-300 whitespace-nowrap">66 · 46 · 29 · 17 · 7 · 2 · 0 %</div>
     <div v-click class="mt-4 flex justify-between text-white/70"><span>Part placée en 2027</span><b class="text-white">19 %</b></div>
-    <div v-click class="flex justify-between text-white/70"><span>Coût de la transition en 2030</span><b class="text-white">69 Md€</b></div>
+    <div v-click class="flex justify-between text-white/70"><span>Coût de la transition en 2030</span><b class="text-white">71 Md€</b></div>
   </div>
   <div class="card !p-6 opacity-80">
     <div class="kicker">En ligne droite</div>
     <div class="mt-3 text-2xl font-bold text-white/70 whitespace-nowrap">66 · 55 · 44 · 33 · 22 · 11 · 0 %</div>
     <div v-click="1" class="mt-4 flex justify-between text-white/60"><span>Part placée en 2027</span><b>30 %</b></div>
-    <div v-click="2" class="flex justify-between text-white/60"><span>Coût de la transition en 2030</span><b>115 Md€</b></div>
+    <div v-click="2" class="flex justify-between text-white/60"><span>Coût de la transition en 2030</span><b>117 Md€</b></div>
   </div>
 </div>
 
-<div v-click class="mt-8 text-center text-lg text-white/80">Le même but, 66 % pour tous ; un départ plus doux, et des premiers gagnants dès les départs de 2040.</div>
+<div v-click class="mt-8 text-center text-lg text-white/80">Le même but, 66 % pour tous ; un départ plus doux. Premiers gagnants nets : les départs de 2052, contre 2046 en ligne droite.</div>
 
 <!--
 Pourquoi une courbe ? Les parts suivent une courbe au carré : 66, 46, 29, 17, 7, 2 et 0 %. Comparez avec une ligne droite : 66, 55, 44, 33, 22, 11, 0.
 
 [click] Avec la courbe, la part placée de toutes les cotisations n'est que de 19 % en 2027, contre 30 % en ligne droite.
 
-[click] Et le coût de la transition en 2030 tombe à 69 milliards, contre 115.
+[click] Et le coût de la transition en 2030 tombe à 71 milliards, contre 117.
 
-[click] Le but est le même, 66 % pour tous à terme. Mais le départ est plus doux : ceux qui sont proches de la retraite placent très peu, et le besoin de financement des premières années est presque divisé par deux. En contrepartie, les premiers gagnants arrivent un peu plus tard : les départs de 2040, au lieu de 2034.
+[click] Le but est le même, 66 % pour tous à terme. Mais le départ est plus doux : ceux qui sont proches de la retraite placent très peu, et le besoin de financement des premières années est presque divisé par deux. En contrepartie, les premiers gagnants nets arrivent un peu plus tard : les départs de 2052, au lieu de 2046.
 -->
 
 ---
@@ -1095,22 +1104,51 @@ glowSeed: 139
   <img src="/screens/mix-fin.png" class="shot rounded-xl" alt="Épargne des Français et dette de transition" />
   <div class="flex flex-col gap-4">
     <div class="card !py-6 text-center">
-      <div class="text-5xl font-bold"><span class="text-rose-300">132 %</span> <span class="text-white/70">&lt;</span> <span class="text-amber-300">168 %</span></div>
+      <div class="text-5xl font-bold"><span class="text-rose-300">112 %</span> <span class="text-white/70">&lt;</span> <span class="text-amber-300">168 %</span></div>
       <div class="mt-2 text-white/60">du PIB en 2052 : dette de transition &lt; épargne des Français</div>
     </div>
-    <div v-click class="card">L'épargne couvre la dette de transition <b>jusqu'en 2100</b>.</div>
-    <div v-click class="card"><b>74 Md€</b> d'intérêts versés aux épargnants français en 2052, au lieu de prêteurs étrangers.</div>
+    <div v-click class="card"><b>Règle d'or</b> : la dette de transition ne dépasse jamais l'épargne ; ses intérêts sont payés chaque année, jamais empruntés.</div>
+    <div v-click class="card"><b>63 Md€</b> d'intérêts versés aux épargnants français en 2052, au lieu de prêteurs étrangers.</div>
   </div>
 </div>
 
 <!--
 Voici le graphique qui le montre. En orange, l'épargne retraite des Français ; en rouge, la dette de transition, celle que l'État contracte pour payer les pensions pendant que les cotisations partent vers l'épargne ; en gris, la dette que le statu quo accumule de toute façon.
 
-En 2052, la dette de transition atteint 132 % du PIB. Mais l'épargne des Français atteint 168 % : elle est plus grande que la dette qu'elle finance.
+En 2052, la dette de transition atteint 112 % du PIB. Mais l'épargne des Français atteint 168 % : elle est plus grande que la dette qu'elle finance.
 
-[click] Et cela reste vrai jusqu'en 2100 : l'épargne couvre toujours la dette de transition. 
+[click] Deux règles rendent cela solide. Les intérêts de cette dette sont payés chaque année, par un prélèvement affiché : ils ne s'empilent pas dans la dette. Et une règle d'or, inscrite dans la loi : la dette de transition ne dépasse jamais l'épargne retraite ; si elle s'en approche, le prélèvement rembourse l'excédent.
 
-[click] En 2052, ce sont 74 milliards d'euros d'intérêts qui sont versés à des épargnants français, au lieu de prêteurs étrangers. La dette existe, elle est due, mais elle est détenue par ceux qui la financent : les futurs retraités.
+[click] En 2052, ce sont 63 milliards d'euros d'intérêts qui sont versés à des épargnants français, au lieu de prêteurs étrangers. La dette existe, elle est due, elle est payée, et elle est détenue par ceux qui la financent : les futurs retraités.
+-->
+
+---
+glow: top-right
+glowSeed: 141
+---
+
+# Qui paie les intérêts, et combien
+
+<div class="grid grid-cols-[1.1fr_1fr] gap-8 mt-4 items-center">
+  <img src="/screens/mix-levy.png" class="shot rounded-xl" alt="Prélèvement payant les intérêts, en points de salaire" />
+  <div class="flex flex-col gap-4">
+    <div class="card !py-6 text-center">
+      <div class="text-5xl font-bold text-rose-300">4,1 pt</div>
+      <div class="mt-2 text-white/60">de salaire en 2052, 8,6 au plus en 2080, dont 2,1 que le statu quo exige de toute façon</div>
+    </div>
+    <div v-click class="card">Le gain d'un départ en 2070, <b>net</b> de ce qu'il a payé : <b class="text-emerald-300">+29 %</b> (44 % avant ces paiements).</div>
+    <div v-click class="card">Dont <b>+10 %</b> viennent de la capitalisation elle-même, quand le taux de la dette égale la croissance ; le reste dépend du taux.</div>
+  </div>
+</div>
+
+<!--
+Le point que tout opposant attaquera, alors disons-le nous-mêmes : qui paie les intérêts ?
+
+Les actifs et leurs employeurs, par un prélèvement sur les salaires, en plus de la cotisation de transition : 4,1 points en 2052, 8,6 points au plus en 2080, puis il baisse quand la dette se rembourse. Sur ces 8,6 points, 2,1 sont les intérêts du déficit du statu quo, que le système actuel exige de toute façon. En gris, le statu quo seul : 2,6 points en 2100.
+
+[click] Le gain des générations futures est calculé net de ce qu'elles paient : pour un départ en 2070, plus 29 % de pensions sur toute la retraite. Avant ces paiements, c'était 44 % ; la différence, c'est le prix honnête de la transition.
+
+[click] Et sur ces 29 %, dix viennent de la capitalisation elle-même, de ce qu'elle ne dépend plus du nombre de cotisants : c'est le gain que l'on obtient quand le taux de la dette égale la croissance. Le reste dépend du taux ; nous ne le promettons pas, nous le montrons.
 -->
 
 ---
@@ -1124,28 +1162,28 @@ glowSeed: 143
   <div v-click class="card !py-7">
     <span class="i-ph-armchair-duotone text-4xl text-sky-300" />
     <div class="mt-2 text-5xl font-bold text-sky-300"><CountUp :value="24" /> mois</div>
-    <div class="mt-2 text-white/60">de gel des pensions en cours : −3,5 % de pouvoir d'achat, <b class="text-white">139 Md€</b> sur 15 ans</div>
+    <div class="mt-2 text-white/60">de gel des pensions en cours : −3,5 % de pouvoir d'achat, 52 € par mois sur 1 486 € ; les 20 % de pensions les plus petites épargnées, perte plafonnée à 4 % ; <b class="text-white">111 Md€</b> sur 15 ans</div>
   </div>
   <div v-click class="card !py-7">
     <span class="i-ph-briefcase-duotone text-4xl text-teal-300" />
     <div class="mt-2 text-5xl font-bold text-teal-300">+<CountUp :value="1.5" :decimals="1" /> pt</div>
-    <div class="mt-2 text-white/60">de cotisation pendant 25 ans, actifs et employeurs : <b class="text-white">359 Md€</b> sur 15 ans</div>
+    <div class="mt-2 text-white/60">de cotisation pendant 25 ans, actifs et employeurs : 38 € par mois sur un salaire médian ; <b class="text-white">359 Md€</b> sur 15 ans</div>
   </div>
   <div v-click class="card !py-7">
     <span class="i-ph-bank-duotone text-4xl text-emerald-300" />
-    <div class="mt-2 text-5xl font-bold text-emerald-300"><CountUp :value="24" /> %</div>
-    <div class="mt-2 text-white/60">du besoin de financement des 15 premières années ; l'emprunt fait le reste</div>
+    <div class="mt-2 text-5xl font-bold text-emerald-300"><CountUp :value="22" /> %</div>
+    <div class="mt-2 text-white/60">du besoin de financement des 15 premières années ; l'emprunt, dont les intérêts sont payés, fait le reste</div>
   </div>
 </div>
 
 <!--
 La transition a un coût. Qui le paie ? Tout le monde, un peu.
 
-[click] Les retraités actuels : leurs pensions sont gelées pendant 24 mois. Avec l'inflation, c'est 3,5 % de pouvoir d'achat en moins, une fois pour toutes. Cela représente 139 milliards d'euros sur quinze ans.
+[click] Les retraités actuels : leurs pensions sont gelées pendant 24 mois. Avec l'inflation, c'est 3,5 % de pouvoir d'achat en moins, une fois pour toutes : 52 euros par mois sur une pension de 1 486 euros. Les 20 % de pensions les plus petites sont épargnées, et la perte est plafonnée à 4 % si l'inflation repartait. Cela représente 111 milliards d'euros sur quinze ans.
 
-[click] Les actifs et leurs employeurs : 1,5 point de cotisation en plus, pendant 25 ans. 359 milliards sur quinze ans.
+[click] Les actifs et leurs employeurs : 1,5 point de cotisation en plus, pendant 25 ans : 38 euros par mois sur un salaire médian, employeur compris. 359 milliards sur quinze ans.
 
-[click] Ensemble, cet effort couvre 24 % du besoin de financement des quinze premières années. Le reste est emprunté, auprès des épargnants eux-mêmes.
+[click] Ensemble, cet effort couvre 22 % du besoin de financement des quinze premières années. Le reste est emprunté, auprès des épargnants eux-mêmes, et les intérêts sont payés chaque année.
 
 Personne ne porte tout. Chacun porte une part.
 -->
@@ -1159,7 +1197,7 @@ glowSeed: 147
 
 <div class="grid grid-cols-2 gap-8 mt-10">
   <div class="card !py-8 text-center">
-    <div class="text-6xl font-bold text-rose-300"><CountUp :value="69" /> Md€</div>
+    <div class="text-6xl font-bold text-rose-300"><CountUp :value="71" /> Md€</div>
     <div class="mt-2 text-white/60">de plus que le statu quo en 2030</div>
     <div class="mt-4 text-4xl font-bold text-rose-200"><CountUp :value="274" /> Md€</div>
     <div class="mt-1 text-white/60">en 2052</div>
@@ -1172,7 +1210,7 @@ glowSeed: 147
 </div>
 
 <!--
-Un mot sur le coût de la transition, car c'est l'objection la plus fréquente. La transition coûte 69 milliards d'euros de plus que le statu quo en 2030, et 274 milliards en 2052.
+Un mot sur le coût de la transition, car c'est l'objection la plus fréquente. La transition coûte 71 milliards d'euros de plus que le statu quo en 2030, et 274 milliards en 2052.
 
 [click] Mais ce n'est pas une dépense nouvelle. Ce sont les pensions promises par les choix passés, sans aucune épargne en face.
 
@@ -1186,23 +1224,21 @@ glow: top-right
 glowSeed: 151
 ---
 
-# Qui gagne, qui perd
+# Qui gagne, qui perd, net de ce que chacun paie
 
-<img src="/screens/mix-gen.png" class="shot rounded-xl mt-4 mx-auto" style="max-height: 300px" alt="Gains et pertes selon la génération" />
+<img src="/screens/mix-gen.png" class="shot rounded-xl mt-4 mx-auto" style="max-height: 300px" alt="Gains et pertes nets selon la génération" />
 
 <div class="grid grid-cols-2 gap-6 mt-6">
-  <div v-click class="card"><b class="text-rose-300">Perdent un peu</b> : les retraités actuels, jusqu'à −3 % sur le reste de leur retraite (le gel).</div>
-  <div v-click class="card"><b class="text-emerald-300">Gagnent</b> : tous les départs à partir de 2040, jusqu'à <b>+44 %</b> de pensions sur toute la retraite.</div>
+  <div v-click class="card"><b class="text-rose-300">Perdent un peu</b> : les retraités actuels (le gel) et les départs de 2027 à 2051, qui paient sans beaucoup placer : jusqu'à −3 %.</div>
+  <div v-click class="card"><b class="text-emerald-300">Gagnent</b> : tous les départs à partir de 2052, jusqu'à <b>+29 %</b> de pensions nettes sur toute la retraite.</div>
 </div>
 
 <!--
-Le bilan, génération par génération : ce graphique compare les pensions reçues sur toute la retraite, avec le système mixte, à celles du statu quo.
+Le bilan, génération par génération : ce graphique compare les pensions reçues sur toute la retraite, moins ce que chaque génération paie pendant sa carrière (cotisation de transition, intérêts), au statu quo traité de la même façon.
 
-[click] En rouge, à gauche : les retraités actuels perdent un peu, jusqu'à 3 % de ce qui leur reste à recevoir. C'est le gel de 24 mois.
+[click] En rouge : les retraités actuels perdent un peu, c'est le gel ; et les départs de 2027 à 2051 aussi, jusqu'à 3 %, parce qu'ils paient la transition sans avoir beaucoup placé. C'est le double paiement, réduit à 3 % au pire, et nous l'assumons.
 
-[click] En vert : toutes les générations qui partent à partir de 2040 gagnent, et le gain monte jusqu'à 44 % de pensions en plus sur toute la retraite pour celles qui ont fait toute leur carrière dans le nouveau système.
-
-Entre les deux, les départs de 2027 à 2039 sont à l'équilibre : ils ne perdent rien.
+[click] En vert : toutes les générations qui partent à partir de 2052 gagnent, et le gain monte jusqu'à 29 % de pensions nettes en plus sur toute la retraite pour celles qui ont fait toute leur carrière dans le nouveau système.
 -->
 
 ---
@@ -1236,31 +1272,106 @@ glowSeed: 159
 
 # Comparer les scénarios
 
-<div class="mt-6 text-base">
-  <div class="grid grid-cols-[13rem_repeat(4,1fr)] gap-x-4 gap-y-2 items-center">
+<div class="mt-6 text-lg">
+  <div class="grid grid-cols-[12rem_repeat(5,1fr)] gap-x-4 gap-y-3 items-center">
     <span />
-    <b class="text-white/60 text-sm">Financement en plus, 2027–2052</b><b class="text-white/60 text-sm">Dette / épargne en 2052</b><b class="text-white/60 text-sm">Gain, départ 2070</b><b class="text-white/60 text-sm">Gagnants dès</b>
-    <b class="text-emerald-300">La proposition (courbe)</b><span>154 Md€/an</span><span><b>132 % &lt; 168 %</b></span><span><b>+44 %</b></span><span>2040</span>
-    <span v-click>En ligne droite</span><span v-click="1">183 Md€/an</span><span v-click="1">159 % &lt; 196 %</span><span v-click="1">+44 %</span><span v-click="1">2034</span>
-    <span v-click>En 3 tranches</span><span v-click="2">191 Md€/an</span><span v-click="2">167 % &lt; 201 %</span><span v-click="2">+44 %</span><span v-click="2">2042</span>
-    <span v-click>Plus prudent (33 %)</span><span v-click="3">77 Md€/an</span><span v-click="3">67 % &lt; 99 %</span><span v-click="3">+22 %</span><span v-click="3">2037</span>
+    <b class="text-white/60 text-sm">Financement en plus, 2027–2052</b><b class="text-white/60 text-sm">Dette / épargne en 2052</b><b class="text-white/60 text-sm">Prélèvement au plus</b><b class="text-white/60 text-sm">Gain net, départ 2070</b><b class="text-white/60 text-sm">Gagnants dès</b>
+    <b class="text-emerald-300">La proposition (courbe)</b><span>155 Md€/an</span><span><b>112 % &lt; 168 %</b></span><span>8,6 pt en 2080</span><span><b>+29 %</b></span><span>2052</span>
+    <span v-click>En ligne droite</span><span v-click="1">184 Md€/an</span><span v-click="1">133 % &lt; 196 %</span><span v-click="1">8,4 pt en 2079</span><span v-click="1">+28 %</span><span v-click="1">2046</span>
+    <span v-click>En 3 tranches</span><span v-click="2">193 Md€/an</span><span v-click="2">140 % &lt; 201 %</span><span v-click="2">8,4 pt en 2077</span><span v-click="2">+27 %</span><span v-click="2">2042</span>
+    <span v-click>Plus prudent (33 %)</span><span v-click="3">78 Md€/an</span><span v-click="3">57 % &lt; 99 %</span><span v-click="3">5,0 pt en 2085</span><span v-click="3">+13 %</span><span v-click="3">2052</span>
+    <span v-click class="text-white/60">Statu quo</span><span v-click="4" class="text-white/60">—</span><span v-click="4" class="text-white/60">—</span><span v-click="4" class="text-white/60">2,6 pt en 2100</span><span v-click="4" class="text-white/60">0</span><span v-click="4" class="text-white/60">—</span>
   </div>
 </div>
 
-<div class="footnote mt-8">Mêmes hypothèses pour tous : épargne prêtée à l'État, gel de 24 mois, +1,5 point pendant 25 ans, scénario réaliste.</div>
+<div class="footnote mt-8">Mêmes hypothèses pour tous : épargne prêtée à l'État, intérêts payés chaque année, gel de 24 mois, +1,5 point pendant 25 ans, scénario réaliste.</div>
 
 <!--
 Le simulateur compare plusieurs façons de faire, avec les mêmes hypothèses.
 
-La proposition, en courbe : 154 milliards par an de financement supplémentaire en moyenne jusqu'en 2052, une dette de transition toujours inférieure à l'épargne, 44 % de gain pour un départ en 2070, des gagnants dès 2040.
+La proposition, en courbe : 155 milliards par an de financement supplémentaire en moyenne jusqu'en 2052, une dette de transition toujours inférieure à l'épargne, un prélèvement qui culmine à 8,6 points, 29 % de gain net pour un départ en 2070, des gagnants nets dès 2052.
 
-[click] En ligne droite : plus cher au début, des gagnants un peu plus tôt, en 2034.
+[click] En ligne droite : plus cher au début, un gain à peine différent, des gagnants un peu plus tôt, en 2046.
 
-[click] En trois grandes tranches de quatorze ans : encore plus cher, des gagnants plus tard.
+[click] En trois grandes tranches de quatorze ans : encore plus cher au début, et pas mieux à l'arrivée.
 
-[click] Et une version prudente, qui ne vise que 33 % de capitalisation : moitié moins chère, mais un gain moitié moindre.
+[click] Une version prudente, qui ne vise que 33 % de capitalisation : moitié moins chère, mais un gain moitié moindre.
+
+[click] Et le statu quo : lui aussi fait payer des intérêts, 2,6 points de salaire en 2100, pour un gain nul.
 
 Dans tous les cas, la dette de transition reste inférieure à l'épargne des Français. La proposition est le meilleur compromis entre le coût de départ et le gain final.
+-->
+
+---
+glow: left
+glowSeed: 161
+---
+
+# Et si les hypothèses changent ?
+
+<div class="mt-6 text-lg">
+  <div class="grid grid-cols-[18rem_repeat(3,1fr)] gap-x-4 gap-y-3 items-center">
+    <span />
+    <b class="text-white/60 text-sm">Dette / épargne en 2052</b><b class="text-white/60 text-sm">Prélèvement au plus</b><b class="text-white/60 text-sm">Gain net, départ 2070</b>
+    <b class="text-emerald-300">Réaliste, OAT à 3,4 %</b><span>112 % &lt; 168 %</span><span>8,6 pt</span><span><b>+29 %</b></span>
+    <span v-click>Réaliste, OAT à 4,8 % (novembre 2026)</span><span v-click="1">112 % &lt; 197 %</span><span v-click="1">16,0 pt</span><span v-click="1">+80 %</span>
+    <span v-click>Réaliste, taux de la dette = croissance</span><span v-click="2">112 % &lt; 153 %</span><span v-click="2">3,8 pt</span><span v-click="2">+10 %</span>
+    <span v-click>Pessimiste, OAT à 3,4 %</span><span v-click="3">116 % &lt; 155 %</span><span v-click="3">2,7 pt</span><span v-click="3">+13 %</span>
+    <span v-click>Optimiste, OAT à 3,4 %</span><span v-click="4">108 % &lt; 164 %</span><span v-click="4">7,8 pt</span><span v-click="4">+23 %</span>
+  </div>
+</div>
+
+<div v-click class="mt-8 text-center text-lg text-white/80">Le gain net reste positif dans tous les cas. Quand le taux monte, le gain monte, mais le prélèvement aussi : les deux vont ensemble, rien n'est caché.</div>
+
+<!--
+Un outil qui ne montre que son meilleur cas n'est pas crédible. Voici la proposition sous d'autres hypothèses.
+
+[click] Si le taux de la dette reste à 4,8 %, son niveau de novembre 2026 : le gain monte à 80 %, mais le prélèvement qui paie les intérêts grimpe à 16 points. C'est le même argent : ce que la dette rapporte aux épargnants, les actifs le paient.
+
+[click] Si le taux de la dette égale la croissance : le prélèvement tombe à 3,8 points et le gain à 10 % ; c'est le gain propre de la capitalisation, celui qui ne dépend d'aucun taux.
+
+[click] Dans le scénario pessimiste, croissance faible et démographie dégradée : 13 % de gain net, et un prélèvement de 2,7 points seulement.
+
+[click] Dans le scénario optimiste : 23 %.
+
+[click] Le gain net reste positif dans tous les cas, et la dette de transition reste sous l'épargne. Quand le taux monte, le gain et le prélèvement montent ensemble : rien n'est caché.
+-->
+
+---
+glow: right
+glowSeed: 162
+---
+
+# Ce qui existe déjà en France
+
+<div class="grid grid-cols-3 gap-6 mt-10">
+  <div v-click class="card !p-6">
+    <span class="i-ph-buildings-duotone text-4xl text-emerald-300" />
+    <div class="mt-3 text-lg font-semibold">Le RAFP, depuis 2005</div>
+    <div class="mt-2 text-white/60">Les fonctionnaires ont déjà un régime obligatoire par capitalisation, sur leurs primes, géré par un établissement public.</div>
+  </div>
+  <div v-click class="card !p-6">
+    <span class="i-ph-vault-duotone text-4xl text-emerald-300" />
+    <div class="mt-3 text-lg font-semibold">85,6 Md€ de réserves</div>
+    <div class="mt-2 text-white/60">L'Agirc-Arrco, la complémentaire du privé, gère des réserves placées, fin 2024.</div>
+  </div>
+  <div v-click class="card !p-6">
+    <span class="i-ph-warning-circle-duotone text-4xl text-amber-300" />
+    <div class="mt-3 text-lg font-semibold">Le Fonds de réserve, 1999</div>
+    <div class="mt-2 text-white/60">Créé pour lisser le choc des boomers, détourné dès 2010 vers le remboursement de la dette sociale. La leçon : sanctuariser.</div>
+  </div>
+</div>
+
+<div class="footnote mt-8">ERAFP (loi du 21 août 2003, en vigueur en 2005) ; Agirc-Arrco, communiqué du 27 mars 2025 ; loi de financement de la sécurité sociale pour 1999 et réforme de 2010.</div>
+
+<!--
+La capitalisation n'est pas une idée étrangère à la France.
+
+[click] Les fonctionnaires ont déjà un régime obligatoire par capitalisation depuis 2005 : le RAFP, sur leurs primes, géré par un établissement public, l'ERAFP. Personne n'a crié à la privatisation.
+
+[click] L'Agirc-Arrco, la retraite complémentaire de tous les salariés du privé, gère 85,6 milliards d'euros de réserves placées, fin 2024. C'est déjà de la capitalisation collective.
+
+[click] Et le Fonds de réserve pour les retraites, créé en 1999 pour lisser le choc des boomers, a été détourné dès 2010 vers le remboursement de la dette sociale. C'est la leçon la plus importante : l'épargne doit être hors de portée du budget. D'où la règle d'or, et un compte au nom de chacun.
 -->
 
 ---
@@ -1288,7 +1399,95 @@ Ce n'est pas une utopie : d'autres pays l'ont fait.
 
 [click] La Suède, depuis 1999 : sur 18,5 % de cotisation retraite, 2,5 points sont placés sur des comptes individuels, et le reste reste en répartition.
 
-Ces pays ont fait la transition. Nous pouvons la faire, avec notre propre méthode : par générations, et en prêtant l'épargne à l'État.
+Ces pays ont fait la transition. On vous citera les difficultés suisses : elles viennent d'un taux de conversion garanti trop haut, un défaut de conception que l'on peut éviter, et le peuple suisse a rejeté une réforme en 2024 sans remettre en cause le principe. On vous citera le Chili : des gestionnaires privés, des frais élevés, pas de pilier de solidarité ; l'inverse de ce que nous proposons. Nous pouvons faire la transition, avec notre propre méthode : par générations, en prêtant l'épargne à l'État, en gardant un tiers de répartition.
+-->
+
+---
+glow: right
+glowSeed: 167
+---
+
+# Les objections, et les réponses
+
+<div class="mt-6 grid grid-cols-2 gap-x-8 gap-y-3 text-base">
+  <div v-click class="card"><b class="text-rose-300">« Le gain est payé par la dette. »</b><div class="text-white/70 mt-1">Les intérêts sont payés chaque année, le gain est compté net : +29 %, dont +10 % de la capitalisation seule.</div></div>
+  <div v-click class="card"><b class="text-rose-300">« Vous doublez la dette publique. »</b><div class="text-white/70 mt-1">Une dette adossée à des actifs, détenue par les Français ; la dette nette ne bouge pas, la règle d'or l'encadre.</div></div>
+  <div v-click class="card"><b class="text-rose-300">« Un cadeau à la finance. »</b><div class="text-white/70 mt-1">Pas un euro : l'épargne est prêtée à l'État, gérée par un fonds public, sans frais. L'inverse du Chili.</div></div>
+  <div v-click class="card"><b class="text-rose-300">« Vous gelez les pensions des pauvres. »</b><div class="text-white/70 mt-1">Les 20 % de pensions les plus petites sont épargnées ; la perte est plafonnée à 4 %.</div></div>
+  <div v-click class="card"><b class="text-rose-300">« Et la crise de 2008 ? »</b><div class="text-white/70 mt-1">Prêtée à l'État, l'épargne ne dépend pas des marchés. Une option marchés viendrait plus tard, publique et indicielle.</div></div>
+  <div v-click class="card"><b class="text-rose-300">« Des chiffres d'intelligence artificielle. »</b><div class="text-white/70 mt-1">Code et données ouverts, chaque source citée, tests publics : le COR peut refaire le calcul. Nous le lui demandons.</div></div>
+</div>
+
+<!--
+Les objections, nous les connaissons ; les voici, avec les réponses que la proposition contient déjà.
+
+[click] Le gain est payé par la dette ? Non : les intérêts sont payés chaque année par un prélèvement affiché, et le gain est compté net de ce prélèvement. Dix points sur vingt-neuf viennent de la capitalisation seule.
+
+[click] On double la dette publique ? C'est une dette adossée à des actifs, détenue par les Français eux-mêmes : la dette nette du pays ne bouge pas, et la règle d'or l'encadre. Les fonds de pension suédois ou japonais portent des actifs de cette taille sans que le crédit de l'État en souffre.
+
+[click] Un cadeau à la finance ? Pas un euro : l'épargne est prêtée à l'État, gérée par un fonds public, sans frais de gestion. C'est l'inverse du Chili.
+
+[click] On gèle les pensions des pauvres ? Les 20 % de pensions les plus petites sont épargnées, et la perte est plafonnée.
+
+[click] Et 2008 ? Prêtée à l'État, l'épargne ne dépend pas des marchés. Si une option marchés venait un jour, elle serait publique, indicielle, et réduirait le risque dans les dix dernières années.
+
+[click] Des chiffres d'intelligence artificielle ? Le code et les données sont ouverts, chaque source est citée, les tests sont publics. Le Conseil d'orientation des retraites peut refaire le calcul : nous le lui demandons.
+-->
+
+---
+glow: bottom-left
+glowSeed: 165
+---
+
+# Les garanties
+
+<div class="mt-8 flex flex-col gap-3">
+  <div v-click class="layer !grid-cols-[2rem_15rem_1fr]"><span class="i-ph-identification-card-duotone text-emerald-300" /><b>Un compte à son nom</b><span>incessible, insaisissable, transmis aux héritiers en cas de décès avant la retraite</span></div>
+  <div v-click class="layer !grid-cols-[2rem_15rem_1fr]"><span class="i-ph-chart-line-up-duotone text-emerald-300" /><b>Un rendement protégé</b><span>prêt à l'État indexé sur l'inflation (OATi) : le pouvoir d'achat de l'épargne est garanti</span></div>
+  <div v-click class="layer !grid-cols-[2rem_15rem_1fr]"><span class="i-ph-bank-duotone text-emerald-300" /><b>Un fonds public</b><span>gouverné paritairement, frais plafonnés, rapport annuel au Parlement, hors de portée du budget</span></div>
+  <div v-click class="layer !grid-cols-[2rem_15rem_1fr]"><span class="i-ph-scales-duotone text-emerald-300" /><b>Une loi organique</b><span>la règle d'or, les droits par répartition garantis, la rente avec réversion</span></div>
+</div>
+
+<!--
+Ce que la loi devrait garantir, pour que l'épargne ne connaisse pas le sort du Fonds de réserve.
+
+[click] Un compte au nom de chacun : incessible, insaisissable, et transmis aux héritiers si l'on meurt avant la retraite. Ce que la répartition ne fera jamais.
+
+[click] Un rendement protégé : le prêt à l'État est indexé sur l'inflation, comme les OATi qui existent déjà. L'épargne de 1974-1984, détruite par l'inflation, ne se reproduira pas.
+
+[click] Un fonds public, gouverné paritairement, aux frais plafonnés, qui rend compte au Parlement chaque année, et que le budget ne peut pas ponctionner.
+
+[click] Et une loi organique qui inscrit la règle d'or, les droits par répartition de chacun, et la rente avec réversion.
+-->
+
+---
+glow: right
+glowSeed: 166
+---
+
+# Le calendrier
+
+<div class="mt-8 flex flex-col gap-3">
+  <div v-click class="layer !grid-cols-[2rem_11rem_1fr]"><span class="i-ph-gavel-duotone text-emerald-300" /><b>Année T0 − 1</b><span>la loi, la loi organique, le fonds public ; les comptes sont ouverts</span></div>
+  <div v-click class="layer !grid-cols-[2rem_11rem_1fr]"><span class="i-ph-play-duotone text-emerald-300" /><b>Année T0</b><span>premiers versements sur les comptes ; le gel de 24 mois et la cotisation de transition commencent</span></div>
+  <div v-click class="layer !grid-cols-[2rem_11rem_1fr]"><span class="i-ph-hourglass-medium-duotone text-emerald-300" /><b>T0 + 25</b><span>fin de la cotisation de transition ; les intérêts restent payés chaque année</span></div>
+  <div v-click class="layer !grid-cols-[2rem_11rem_1fr]"><span class="i-ph-trophy-duotone text-emerald-300" /><b>T0 + 25 à T0 + 45</b><span>premiers gagnants nets, puis générations à carrière complète : +29 %</span></div>
+</div>
+
+<div v-click class="mt-8 text-center text-lg text-white/80">Le simulateur dit « 2027 » parce qu'il faut une date. Chaque année de retard ajoute une génération qui paie sans placer.</div>
+
+<!--
+Le calendrier, en quatre temps ; T0 est la première année après la loi.
+
+[click] L'année qui précède : la loi, la loi organique, la création du fonds public, l'ouverture des comptes.
+
+[click] T0 : les premiers versements ; le gel de 24 mois et la cotisation de transition commencent.
+
+[click] Vingt-cinq ans plus tard, la cotisation de transition s'arrête ; les intérêts de la dette restent payés chaque année, et baissent à mesure qu'elle se rembourse.
+
+[click] Entre T0 plus 25 et T0 plus 45, les premiers gagnants nets, puis les générations qui ont fait toute leur carrière dans le nouveau système : 29 % de plus.
+
+[click] Le simulateur dit 2027 parce qu'il lui faut une date. Ce qui compte : chaque année de retard ajoute une génération qui paie la transition sans en profiter.
 -->
 
 ---
@@ -1299,16 +1498,16 @@ glowSeed: 167
 # Les conditions de la réussite
 
 <div class="mt-8 flex flex-col gap-3">
-  <div v-click class="layer !grid-cols-[2rem_15rem_1fr]"><span class="i-ph-percent-duotone text-emerald-300" /><b>Le taux de la dette</b><span>plus il dépasse la croissance, plus la transition coûte ; il rapporte d'autant aux épargnants</span></div>
+  <div v-click class="layer !grid-cols-[2rem_15rem_1fr]"><span class="i-ph-percent-duotone text-emerald-300" /><b>Le taux de la dette</b><span>plus il dépasse la croissance, plus les actifs paient d'intérêts ; le tableau de robustesse le montre</span></div>
   <div v-click class="layer !grid-cols-[2rem_15rem_1fr]"><span class="i-ph-lock-key-duotone text-emerald-300" /><b>L'épargne sanctuarisée</b><span>un compte au nom de chacun, que l'État ne peut pas reprendre</span></div>
-  <div v-click class="layer !grid-cols-[2rem_15rem_1fr]"><span class="i-ph-shield-check-duotone text-emerald-300" /><b>Les droits garantis</b><span>la pension par répartition suit la part restée en répartition, rien de moins</span></div>
+  <div v-click class="layer !grid-cols-[2rem_15rem_1fr]"><span class="i-ph-shield-check-duotone text-emerald-300" /><b>Les droits garantis</b><span>la pension par répartition suit la part restée en répartition, rien de moins ; la règle d'or encadre la dette</span></div>
   <div v-click class="layer !grid-cols-[2rem_15rem_1fr]"><span class="i-ph-chart-bar-duotone text-emerald-300" /><b>Des ordres de grandeur</b><span>un modèle d'ensemble, pas une prévision : à affiner par le COR</span></div>
 </div>
 
 <!--
 Pour réussir, quatre conditions.
 
-[click] Le taux de la dette. Plus il dépasse la croissance de l'économie, plus la transition coûte à l'État ; mais plus elle rapporte aux épargnants. C'est un équilibre à surveiller.
+[click] Le taux de la dette. Plus il dépasse la croissance de l'économie, plus les actifs paient d'intérêts ; mais plus elle rapporte aux épargnants. Le tableau de robustesse l'a montré : c'est un équilibre à surveiller, pas un risque caché.
 
 [click] L'épargne doit être sanctuarisée : un compte au nom de chacun, que l'État ne peut pas reprendre, même s'il en est l'emprunteur.
 
@@ -1376,27 +1575,27 @@ glowSeed: 179
 
 # Partir selon l'espérance de vie de son métier
 
-<div class="text-white/55 text-lg">Quatre trimestres de moins à cotiser par année d'espérance de vie en moins, quatre de plus par année en plus.</div>
+<div class="text-white/55 text-lg">Quatre trimestres de moins à cotiser par année d'espérance de vie en moins, quatre de plus par année en plus ; huit trimestres au plus, et le sens favorable d'abord.</div>
 
 <div class="mt-6 grid grid-cols-[1fr_auto_auto] gap-x-10 gap-y-2 text-lg w-fit mx-auto">
   <b class="text-white/60 text-sm">Catégorie sociale</b><b class="text-white/60 text-sm text-right">Trimestres pour le taux plein</b><b class="text-white/60 text-sm text-right">Départ</b>
-  <span>Ouvriers</span><b class="text-right text-emerald-300">162</b><span class="text-right">2 ans 6 mois plus tôt</span>
+  <span>Ouvriers</span><b class="text-right text-emerald-300">164</b><span class="text-right">2 ans plus tôt (plafond)</span>
   <span>Employés</span><b class="text-right text-emerald-300">169</b><span class="text-right">9 mois plus tôt</span>
   <span>Agriculteurs, artisans, commerçants</span><b class="text-right">172</b><span class="text-right">comme aujourd'hui</span>
   <span>Professions intermédiaires</span><b class="text-right text-amber-300">175</b><span class="text-right">9 mois plus tard</span>
-  <span>Cadres</span><b class="text-right text-amber-300">181</b><span class="text-right">2 ans 3 mois plus tard</span>
+  <span>Cadres</span><b class="text-right text-amber-300">180</b><span class="text-right">2 ans plus tard (plafond)</span>
 </div>
 
-<div class="footnote mt-6">Ordre de grandeur : espérance de vie à 35 ans par catégorie (Insee, 2009-2013), moyenne femmes-hommes ; la loi la mesurerait métier par métier.</div>
+<div class="footnote mt-6">Ordre de grandeur : espérance de vie à 35 ans par catégorie (Insee, 2009-2013), moyenne femmes-hommes, écart plafonné à huit trimestres ; la loi la mesurerait métier par métier, au prorata des années déclarées.</div>
 
 <!--
 Deuxième règle : partir selon l'espérance de vie de son métier.
 
 Le principe : pour chaque année d'espérance de vie en moins que la moyenne, quatre trimestres de moins à cotiser pour le taux plein ; pour chaque année en plus, quatre trimestres de plus. Le but : la même durée de retraite espérée pour tous, au lieu de la même durée de cotisation.
 
-Ce que cela donnerait, par grande catégorie sociale : un ouvrier cotiserait 162 trimestres et partirait deux ans et demi plus tôt. Un cadre cotiserait 181 trimestres, et partirait un peu plus de deux ans plus tard.
+Ce que cela donnerait, par grande catégorie sociale, avec un plafond de huit trimestres dans chaque sens : un ouvrier cotiserait 164 trimestres et partirait deux ans plus tôt. Un cadre cotiserait 180 trimestres, et partirait deux ans plus tard.
 
-La mesure serait faite par l'Insee, métier par métier, la même pour les femmes et les hommes, et chacun cumulerait ses trimestres au prorata des années passées dans chaque métier.
+La mesure serait faite par l'Insee, métier par métier, la même pour les femmes et les hommes, et chacun cumulerait ses trimestres au prorata des années déclarées dans chaque métier. Et dans l'ordre : d'abord le sens favorable, le départ anticipé des métiers à vie courte, financé par la caisse commune ; l'allongement pour les métiers à vie longue viendrait dans un second temps, après évaluation.
 -->
 
 ---
@@ -1419,7 +1618,7 @@ glowSeed: 183
     <div class="kicker">Proposé</div>
     <ul class="mt-3 text-white/70 space-y-2">
       <li>Une maladie grave qui réduit l'espérance de vie ouvre le droit au <b class="text-white">taux plein</b>, quelle que soit son origine</li>
-      <li>Quatre trimestres de moins par année de vie perdue</li>
+      <li>Quatre trimestres de moins par année de vie perdue, sur la base des affections de longue durée déjà reconnues</li>
       <li>Un droit acquis, qui n'est pas repris</li>
     </ul>
   </div>
@@ -1442,25 +1641,25 @@ glowSeed: 187
 # Ce qu'il faut retenir
 
 <div class="mt-8 flex flex-col gap-3 text-lg">
-  <div v-click class="layer !grid-cols-[2rem_16rem_1fr]"><span class="i-ph-warning-duotone text-amber-300" /><b>Le statu quo est injuste</b><span>+2,8 % par an pour les boomers, +1,3 % pour leurs enfants</span></div>
-  <div v-click class="layer !grid-cols-[2rem_16rem_1fr]"><span class="i-ph-coins-duotone text-amber-300" /><b>Et il n'est pas financé</b><span>98 Md€ de déficit en 2070 ; la justice coûterait 24 % du PIB par an</span></div>
-  <div v-click class="layer !grid-cols-[2rem_16rem_1fr]"><span class="i-ph-plant-duotone text-emerald-300" /><b>Le système mixte</b><span>7 tranches glissantes en courbe, 66 % placés à terme, droits respectés</span></div>
-  <div v-click class="layer !grid-cols-[2rem_16rem_1fr]"><span class="i-ph-bank-duotone text-emerald-300" /><b>Financé par les Français</b><span>épargne prêtée à l'État : 132 % de dette &lt; 168 % d'épargne en 2052</span></div>
-  <div v-click class="layer !grid-cols-[2rem_16rem_1fr]"><span class="i-ph-users-three-duotone text-violet-300" /><b>Un effort partagé</b><span>24 mois de gel, 1,5 point pendant 25 ans ; +44 % de pensions pour les générations futures</span></div>
+  <div v-click class="layer !grid-cols-[2rem_16rem_1fr]"><span class="i-ph-warning-duotone text-amber-300" /><b>Un hold-up social</b><span>+5,8 % par an pour la génération de 1930, +2,8 % pour les boomers, +1,9 % pour leurs enfants</span></div>
+  <div v-click class="layer !grid-cols-[2rem_16rem_1fr]"><span class="i-ph-coins-duotone text-amber-300" /><b>Et il n'est pas financé</b><span>98 Md€ de déficit en 2070 ; la justice coûterait 25 % du PIB par an</span></div>
+  <div v-click class="layer !grid-cols-[2rem_16rem_1fr]"><span class="i-ph-plant-duotone text-emerald-300" /><b>La fourmi : le système mixte</b><span>7 tranches glissantes en courbe, 66 % placés à terme, droits respectés</span></div>
+  <div v-click class="layer !grid-cols-[2rem_16rem_1fr]"><span class="i-ph-bank-duotone text-emerald-300" /><b>Financé par les Français</b><span>épargne prêtée à l'État : 112 % de dette &lt; 168 % d'épargne en 2052 ; intérêts payés, règle d'or</span></div>
+  <div v-click class="layer !grid-cols-[2rem_16rem_1fr]"><span class="i-ph-users-three-duotone text-violet-300" /><b>Un effort partagé</b><span>24 mois de gel (petites pensions épargnées), 1,5 point pendant 25 ans ; +29 % net pour les générations futures</span></div>
 </div>
 
 <!--
 Je conclus.
 
-[click] Le statu quo est injuste : les cotisations des boomers leur ont rapporté 2,8 % par an, celles de leurs enfants leur rapporteront 1,3 %.
+[click] Le statu quo est un hold-up social : 5,8 % par an pour la génération de 1930, 2,8 % pour les boomers, 1,9 % pour leurs enfants, même métier, même effort.
 
-[click] Et il n'est pas financé : 98 milliards de déficit en 2070. Rendre justice coûterait 24 % du PIB chaque année : personne ne le paiera.
+[click] Et il n'est pas financé : 98 milliards de déficit en 2070. Rendre justice coûterait 25 % du PIB chaque année : personne ne le paiera.
 
-[click] La solution : un système mixte, avec sept tranches glissantes en courbe, 66 % placés à terme, et les droits de chacun respectés.
+[click] La solution, c'est la fourmi : un système mixte, avec sept tranches glissantes en courbe, 66 % placés à terme, et les droits de chacun respectés.
 
-[click] Financé par les Français eux-mêmes : l'épargne est prêtée à l'État, et en 2052, la dette de transition, 132 % du PIB, reste inférieure à l'épargne, 168 %.
+[click] Financé par les Français eux-mêmes : l'épargne est prêtée à l'État, les intérêts sont payés chaque année, et la règle d'or garantit qu'en 2052 comme après, la dette de transition reste sous l'épargne : 112 % contre 168 % du PIB.
 
-[click] Et un effort partagé : 24 mois de gel pour les retraités, 1,5 point pour les actifs pendant 25 ans. En échange, 44 % de pensions en plus pour les générations futures.
+[click] Et un effort partagé : 24 mois de gel pour les retraités, petites pensions épargnées, 1,5 point pour les actifs pendant 25 ans. En échange, 29 % de pensions nettes en plus pour les générations futures.
 -->
 
 ---
@@ -1477,7 +1676,7 @@ glowSeed: 191
   <div class="flex flex-col gap-4 mt-2">
     <div v-click="1" class="card"><b>Les scénarios</b><div class="text-sm text-white/60">La proposition, la ligne droite, 3 tranches, plus prudent, le statu quo.</div></div>
     <div v-click="2" class="card"><b>Un seul fichier</b><div class="text-sm text-white/60"><code>simulateur-retraite.html</code> : il s'ouvre dans tout navigateur, sans installation.</div></div>
-    <div v-click="3" class="card"><b>Toutes les sources</b><div class="text-sm text-white/60">L'onglet Méthode donne chaque série, chaque paramètre et son origine.</div></div>
+    <div v-click="3" class="card"><b>Toutes les sources, un lien par scénario</b><div class="text-sm text-white/60">L'onglet Méthode donne chaque série et sa source ; chaque réglage se copie en un lien.</div></div>
   </div>
 </div>
 
@@ -1488,7 +1687,42 @@ Ne me croyez pas sur parole : vérifiez.
 
 [click] Le simulateur tient dans un seul fichier, simulateur-retraite.html, qui s'ouvre dans n'importe quel navigateur, sans installation ni connexion.
 
-[click] Et l'onglet Méthode donne toutes les sources, série par série. Changez les hypothèses, mettez-vous dans le scénario pessimiste : les conclusions tiennent.
+[click] Et l'onglet Méthode donne toutes les sources, série par série. Chaque scénario que vous réglez se copie en un lien, à envoyer. Changez les hypothèses, mettez-vous dans le scénario pessimiste : les conclusions tiennent.
+-->
+
+---
+glow: top-left
+glowSeed: 195
+---
+
+# Ce que nous vous demandons
+
+<div class="grid grid-cols-3 gap-6 mt-12">
+  <div v-click class="card !p-6">
+    <span class="i-ph-magnifying-glass-duotone text-4xl text-sky-300" />
+    <div class="mt-3 text-lg font-semibold">Vérifiez</div>
+    <div class="mt-2 text-white/60">Ouvrez le simulateur, mettez vos chiffres, cherchez l'erreur. Si vous la trouvez, dites-le.</div>
+  </div>
+  <div v-click class="card !p-6">
+    <span class="i-ph-megaphone-duotone text-4xl text-teal-300" />
+    <div class="mt-3 text-lg font-semibold">Demandez le calcul au COR</div>
+    <div class="mt-2 text-white/60">Le Conseil d'orientation des retraites a les moyens de refaire ces projections : exigez qu'il le fasse.</div>
+  </div>
+  <div v-click class="card !p-6">
+    <span class="i-ph-hand-fist-duotone text-4xl text-amber-300" />
+    <div class="mt-3 text-lg font-semibold">Portez les quatre règles</div>
+    <div class="mt-2 text-white/60">Un seul régime, l'espérance de vie du métier, la maladie grave, le système mixte : auprès de vos élus.</div>
+  </div>
+</div>
+
+<!--
+Pour finir, trois demandes.
+
+[click] Vérifiez. Ouvrez le simulateur, mettez vos propres chiffres, cherchez l'erreur. Si vous la trouvez, dites-le : l'outil est fait pour cela.
+
+[click] Demandez le calcul au Conseil d'orientation des retraites. Il a les données et les modèles pour refaire ces projections avec plus de finesse : exigez qu'il le fasse, publiquement.
+
+[click] Et portez les quatre règles auprès de vos élus : un seul régime pour tous, l'espérance de vie du métier, la maladie grave, et le système mixte. C'est le choix de la raison.
 -->
 
 ---
@@ -1504,7 +1738,7 @@ glowSeed: 199
   <div class="mt-8 flex items-center gap-2 text-white/50">
     <span>Rudy Marty, PhD, et</span>
     <span class="i-ph-asterisk-bold text-[#D97757]" />
-    <span>Claude Opus 5.5 · 2026</span>
+    <span>Claude Opus 5.5 / Fable 5.1 · 2026</span>
   </div>
 </div>
 

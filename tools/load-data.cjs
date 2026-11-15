@@ -1,4 +1,4 @@
-/* Lit le dossier data/ (CSV et JSON) et reconstruit l'objet de données du simulateur. Fait par Rudy Marty, PhD, et Claude Opus 5.5 (2026).
+/* Lit le dossier data/ (CSV et JSON) et reconstruit l'objet de données du simulateur. Fait par Rudy Marty, PhD, et Claude Opus 5.5 / Fable 5.1 (2026).
    Utilisé par le moteur sous Node (tests) et par tools/build.mjs, qui l'écrit dans build/donnees.js
    pour le navigateur (un navigateur ne peut pas lire de fichiers locaux depuis une page ouverte sur le disque). */
 'use strict';

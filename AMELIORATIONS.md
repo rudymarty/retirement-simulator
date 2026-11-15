@@ -1,6 +1,6 @@
 # Suggestions, critiques et améliorations
 
-Fait par Rudy Marty, PhD, et Claude Opus 5.5 (2026). Cette analyse critique a été rédigée avec Claude Fable 5.1,
+Fait par Rudy Marty, PhD, et Claude Opus 5.5 / Fable 5.1 (2026). Cette analyse critique a été rédigée avec Claude Fable 5.1,
 le 15 novembre 2026, après relecture complète de l'outil (les onze onglets, le moteur, les données) et des 48
 diapositives, et après des tests de résistance du modèle du système mixte.
 
@@ -94,6 +94,11 @@ arrive.
   (transmis aux héritiers : c'est un argument fort, il faut l'assumer et le chiffrer).
 
 ### 2.2 Les textes et le ton
+
+Décision de l'auteur (15 novembre 2026) : le ton reste offensif. « Boomers », « gérontocratie », « hold-up social »
+et « la cigale et la fourmi » sont placés dans l'outil et la présentation, en les attribuant à la thèse de l'auteur
+et en gardant les faits sourcés à côté. Les remarques ci-dessous restent valables pour un public qu'il faudrait
+convaincre plutôt que mobiliser.
 
 - Le ton est parfois celui d'un tract : « Les boomers sont les grands gagnants… ils ont donc tout intérêt à
   voter pour le maintien ». Imputer un vote à une génération braque la moitié de l'auditoire. Dire les faits

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Fait par Rudy Marty, PhD, et Claude Opus 5.5 (2026).
+# Fait par Rudy Marty, PhD, et Claude Opus 5.5 / Fable 5.1 (2026).
 # Vérifie que chaque lien de data/sources.json répond. Certains sites refusent les robots (403, ou 000 = délai
 # dépassé) alors que la page existe : les ouvrir à la main avant de conclure.
 # Usage : npm run links

@@ -1,6 +1,6 @@
 # CLAUDE.md : Retraites ? Le choix de la raison
 
-Fait par Rudy Marty, PhD, et Claude Opus 5.5 (2026).
+Fait par Rudy Marty, PhD, et Claude Opus 5.5 / Fable 5.1 (2026).
 
 Read this file first. It is self-contained: what the project is, the author's binding choices, how the code is laid
 out, how to build, check and publish, and the traps already met. The chronological log of the work is in
@@ -14,7 +14,7 @@ capitalisation (funded) for ten profile types and four situations in time, puts 
 and savings lent to the State. The page is the author's advocacy tool: the facts must be sourced and honest, the
 framing is the author's.
 
-- Site title: « Retraites ? Le choix de la raison ». Signature: « Fait par Rudy Marty, PhD, et Claude Opus 5.5 (2026) » (the author holds
+- Site title: « Retraites ? Le choix de la raison ». Signature: « Fait par Rudy Marty, PhD, et Claude Opus 5.5 / Fable 5.1 (2026) » (the author holds
   to the PhD title). It appears in the page header (italic, small, under the title), as an HTML comment and
   `<meta name="author">` in the built file, in the header comment of **every** code file, in both READMEs and in
   `package.json`. Any new file gets the same line. Data files (CSV, JSON) are official figures and are not signed.
@@ -48,7 +48,10 @@ framing is the author's.
      the young) is shown as **never paid** and far costlier than every solution;
    - the status quo is described as unjust to new retirees: it will never give back the capital their contributions
      would have formed, which their elders did enjoy;
-   - « Dette et épargne » KPI shows the sign (`132 % < 168 %`).
+   - « Dette et épargne » KPI shows the sign (`112 % < 168 %`);
+   - wording the author insists on (2026-11-15): « hold-up social », « la cigale et la fourmi », « boomers », and
+     the thesis that the current gérontocratie voted to keep its privileges and make its children pay. Keep them;
+     the facts next to them must stay sourced.
 5. **Propositions tab** (`#regles`): one single regime for all (special regimes too favoured, to disappear
    progressively, sliding bands, rights kept); contribution length set by the occupation's life expectancy (4 quarters
    per year of life expectancy, same rule for women and men); early full-rate retirement for a serious illness that
@@ -97,10 +100,16 @@ committed); walk every click with `~/Projects/templates/template-presentation/ve
 slides come from the simulator: when the model or the data change, re-read them in the page, update `slides.md`
 and the source table of `presentation/README.md`, and retake the screenshots (`bash tools/captures.sh`). Rules:
 cover title on two lines (« Retraites ? » / « Le choix de la raison »), last slide « Questions ? » only, signature
-« Rudy Marty, PhD, et Claude Opus 5.5 · 2026 » on the cover and the last slide. Box marks over screenshots use
+« Rudy Marty, PhD, et Claude Opus 5.5 / Fable 5.1 · 2026 » on the cover and the last slide. Box marks over screenshots use
 `v-mark="{ at, type: 'box' }"` without `v-click` (the reveal moves the element and offsets the mark).
 
-## Open issues
+## Open issues (state on 2026-11-15, evening)
+
+Done from ROBUSTESSE.md: interest paid each year and net gains (F1), golden rule (F2), robustness table, protected
+freeze (F6), relief at low wages (F4), between-generations wording (F5), capped life-expectancy rule, ALD, rights-
+constant conversion, shareable link, reset, « En bref », the deck's objections / existing schemes / calendar /
+guarantees / call-to-action slides. Not done: tab regrouping, civil-service cash cost (F3), newer INSEE life-
+expectancy data (F8), Monte-Carlo in the aggregate model, national-accounts treatment of the fund, the short deck.
 
 [AMELIORATIONS.md](AMELIORATIONS.md) (tool and deck), [OPPOSANT.md](OPPOSANT.md) (the opponent's sixteen attacks) and
 [ROBUSTESSE.md](ROBUSTESSE.md) (the answers, with priorities), 2026-11-15, list what to fix before any wide diffusion.
@@ -128,6 +137,15 @@ After work, remove what the work created: `build/`, `captures/`, `presentation/n
 - Equity compensation: pension that would give the young their parents' real return; the parents' return is computed
   by `forBirth()` for the selected profile born 30 years earlier (not a setting).
 - Costs compared in the equity bars: average of yearly gaps / GDP from the start to 2100.
+- `o.service = 'preleve'` (page default): in BOTH worlds the deficit is borrowed and its interest is paid each year by a
+  levy on wages (`levy`, `levyPt`; status quo: `levySq`, `levySqPt`); the transition principal `trans` carries no
+  compound interest. `o.golden`: repay through the levy what would exceed the savings. Cohorts carry `lifeNet` =
+  (pensions − surcot − levy paid during the career) / (status quo pensions − its own levy) − 1; the page shows net
+  gains everywhere (gross in tooltips). `o.gelExempt` (share of pension mass spared) and `o.gelCap` (max loss).
+  Life sums run to death even past `o.end`.
+- `S.allege` (page default true): employer pension contributions reduced for wages under 1.6 SMIC (general relief;
+  1.33 SMIC and 60 % of the old-age part for 1996–2002; complementary since 2019). It raises the measured return of
+  low and median wages (median born 1977: +1.7 % instead of +1.4 %); the deck says so in its footnotes.
 
 ## Traps already met
 

@@ -1,4 +1,4 @@
-// Tests du moteur de calcul : npm test. Fait par Rudy Marty, PhD, et Claude Opus 5.5 (2026).
+// Tests du moteur de calcul : npm test. Fait par Rudy Marty, PhD, et Claude Opus 5.5 / Fable 5.1 (2026).
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
@@ -91,6 +91,14 @@ test('système mixte : statu quo calé sur le COR, double paiement, tranches gli
   // gel compté à partir du début de la transition : sans effet sur les pensions liquidées après
   const late = X.mixTransition({...o, start:2035, target:2060}), late0 = X.mixTransition({...o, start:2035, target:2060, gel:0});
   assert.ok(Math.abs(y(late, 2030).gapMix - y(late0, 2030).gapMix) < 1e-6 && y(late, 2036).gapMix < y(late0, 2036).gapMix);
+  // intérêts payés chaque année : le prélèvement existe, la dette de transition ne porte pas d'intérêts composés, le gain net
+  // est inférieur au gain brut ; règle d'or : la dette de transition ne dépasse jamais l'épargne ; gel protégé : effort réduit
+  const pr = X.mixTransition({...o, split:'cohort', bands:[0.66, 0.46, 0.29, 0.17, 0.07, 0.02, 0], r:0.015, rd:0.015, rDebt:0.015, gel:2, surcot:0.015, service:'preleve', golden:true});
+  assert.ok(y(pr, 2052).levy > 50 && y(pr, 2052).levyPt > 1 && y(pr, 2052).levySqPt > 0);
+  assert.ok(pr.years.filter(r => r.t > 2027).every(r => r.trans <= r.assets + 1e-6));
+  assert.ok(c(pr, 2070).lifeNet < c(pr, 2070).life && c(pr, 2070).lifeNet > 0.1 && c(pr, 2070).paid > 0);
+  const soft = X.mixTransition({...o, split:'cohort', bands:[0.66, 0.33, 0], gelExempt:0.2, gelCap:0.04}), hard = X.mixTransition({...o, split:'cohort', bands:[0.66, 0.33, 0]});
+  assert.ok(y(soft, 2029).gapMix > y(hard, 2029).gapMix);                                  // moins d'effort des retraités : plus à financer
   const eq = X.mixTransition({...o, mode:'equilibre'});
   assert.ok(Math.min(...eq.years.map(r => r.lamMix)) < 0.6 && Math.abs(y(eq, 2040).debtMix) < 1e-6);
 });

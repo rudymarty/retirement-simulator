@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * Fait par Rudy Marty, PhD, et Claude Opus 5.5 (2026).
+ * Fait par Rudy Marty, PhD, et Claude Opus 5.5 / Fable 5.1 (2026).
  * Les tranches glissantes de la proposition, pour la scène sombre : une ligne par génération (tranche d'âge en 2027,
  * puis nouveaux entrants), une colonne tous les six ans. Chaque génération garde sa part toute sa carrière ; les
  * nouveaux entrants prennent celle des plus jeunes. En bas : la part placée de toutes les cotisations (modèle du

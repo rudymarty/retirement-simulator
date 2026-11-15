@@ -1,4 +1,4 @@
-/* Moteur de calcul du simulateur de retraite. Fait par Rudy Marty, PhD, et Claude Opus 5.5 (2026).
+/* Moteur de calcul du simulateur de retraite. Fait par Rudy Marty, PhD, et Claude Opus 5.5 / Fable 5.1 (2026).
    Fonctions pures : indices économiques, règles par génération, cotisations et droits année par année,
    impôts, simulation d'une vie (répartition, capitalisation, Monte-Carlo, rendement interne).
    Lit les données du dossier data/ : sous Node via tools/load-data.cjs, dans le navigateur via
@@ -137,7 +137,12 @@ function yearCalc(S, B, y, E, k) {
     const r = privRates(y), t1 = Math.min(B, pass), t2 = clamp(B - pass, 0, 7 * pass);
     const c1 = r.c1 + r.c1n, c2 = r.c2 + r.c2n, s1 = D.COMPL_EMPLOYEE_SHARE_T1, s2 = D.COMPL_EMPLOYEE_SHARE_T2;
     o.retSal = (t1 * (r.sp + s1 * c1) + B * r.sd + t2 * s2 * c2) / 100;
-    o.retPat = (t1 * (r.pp + (1 - s1) * c1) + B * r.pd + t2 * (1 - s2) * c2) / 100;
+    // allègements généraux de cotisations patronales sur les bas salaires (S.allege) : dégressifs jusqu'à 1,6 SMIC
+    // (1,33 SMIC de 1996 à 2002, part vieillesse estimée à 60 %), nuls au-delà ; la complémentaire depuis 2019.
+    // L'État compense les caisses par l'impôt : la cotisation n'est pas payée par l'employeur du salarié.
+    const lim = y >= 2003 ? 1.6 : y >= 1996 ? 1.33 : 0, kAl = S.allege && lim ? clamp((lim * E.smicM(y) * 12 / B - 1) / (lim - 1), 0, 1) : 0;
+    const fBase = 1 - kAl * (y >= 2003 ? 1 : 0.6), fCompl = y >= 2019 ? 1 - kAl : 1;
+    o.retPat = (t1 * (r.pp * fBase + (1 - s1) * c1 * fCompl) + B * r.pd * fBase + t2 * (1 - s2) * c2 * fCompl) / 100;
     o.othSal = otherEmployeeRate(y) / 100 * B;
     o.othPat = (B / 12 <= 2.25 * E.smicM(y) ? P.OTHER_EMPLOYER_LOW : P.OTHER_EMPLOYER_HIGH) * B;
     o.base = t1;
@@ -350,7 +355,10 @@ function simulate(S, E, opt = {}) {
                       (o.bands, de la plus jeune à la plus âgée) ; les nouveaux entrants prennent la part de la plus jeune.
    Droits par répartition proportionnels aux cotisations restées en répartition ; épargne convertie en rente indexée sur les prix.
    Financement (o.mode) : « dette » (l'État emprunte) ou « equilibre » (les pensions par répartition sont ajustées chaque
-   année). Leviers : effort des retraités actuels (o.gel en années, o.cut), cotisation de transition. */
+   année). o.service 'preleve' : les intérêts de la dette de transition sont payés chaque année par un prélèvement sur les
+   salaires (sinon ils s'ajoutent à la dette) ; o.golden : la dette de transition ne dépasse jamais l'épargne.
+   Leviers : effort des retraités actuels (o.gel en années, o.gelExempt, o.gelCap, o.cut), cotisation de transition.
+   Par génération : life (pensions reçues, brut) et lifeNet (moins la cotisation de transition et le prélèvement payés). */
 const MIX_CAREER = 42, MIX_AGE = 64, MIX_AGE0 = MIX_AGE - MIX_CAREER;
 let MIX_PROFILE = null;
 // profils par âge (22 à 63 ans) : taux d'emploi, salaire relatif, effectifs des générations
@@ -398,7 +406,9 @@ function mixCore(o) {
   const fundM = memo(R => capital(R, o.r) / annuity(R, o.rd));
   const fund = (R, r = o.r) => r === o.r ? fundM(R) : capital(R, r) / annuity(R, o.rd);
   // effort des retraités déjà partis au début de la transition : baisse o.cut, puis pensions gelées o.gel années (fraction possible)
-  const eff = (R, t) => R >= o.start || t < o.start ? 1 : (1 - o.cut) * Math.pow(1 + pi, -Math.min(t - o.start + 1, o.gel));
+  // o.gelExempt : part de la masse des pensions épargnée par le gel (les plus petites) ; o.gelCap : perte maximale du gel
+  const gelEx = o.gelExempt || 0, gelCap = o.gelCap == null ? 1 : o.gelCap;
+  const eff = (R, t) => R >= o.start || t < o.start ? 1 : gelEx + (1 - gelEx) * (1 - o.cut) * Math.max(1 - gelCap, Math.pow(1 + pi, -Math.min(t - o.start + 1, o.gel)));
   const surcEnd = o.split === 'cohort' ? o.start + 25 : o.target;
   const surc = t => t >= o.start && t < surcEnd ? o.surcot : 0;
   const WB0 = P.DEPENSES_RETRAITE / tau, GDP0 = P.DEPENSES_RETRAITE / (P.DEPENSES_RETRAITE_PIB / 100);
@@ -421,8 +431,12 @@ function mixCore(o) {
     }
     return act / nAct + ret / (nRet * ratio(T));
   };
+  // o.service 'preleve' : les intérêts de la dette de transition sont payés chaque année par un prélèvement sur les
+  // salaires (levy, Md€ ; levyPt en points de salaire) ; le principal (trans) ne porte pas d'intérêts composés.
+  // o.golden : règle d'or, le principal ne dépasse jamais l'épargne retraite (l'excédent est remboursé par le prélèvement).
+  const service = o.service === 'preleve', levyRate = {}, levyRateSq = {};
   const years = [], lamSq = {}, lamMix = {};
-  let dSq = 0, dMix = 0, dEq = 0;
+  let dSq = 0, dMix = 0, dEq = 0, trans = 0;
   for (let t = Y0; t <= o.end; t++) {
     const L = Lr(t); let sSq = 0, sMix = 0, sEq = 0, nRet = 0;
     for (let R = t - L + 1; R <= t; R++) {
@@ -438,21 +452,43 @@ function mixCore(o) {
     const gapSq = (sSq * lamSq[t] - resSq) * wb, gapMix = (sMix * lamMix[t] - resMix) * wb, eq = sEq * wb;
     // fin d'année t : le manque de l'année est emprunté comme les cotisations sont placées, avec un an d'intérêts ;
     // l'épargne de fin d'année est celle du début de t+1
-    if (t > Y0) { dSq = (dSq + gapSq) * (1 + o.rDebt); dMix = (dMix + gapMix) * (1 + o.rDebt); dEq = (dEq + eq) * (1 + o.rDebt); }
+    const A = assetsAt(t + 1) * wb * (1 + g);                   // épargne retraite en fin d'année, Md€
+    let levy = 0, levySq = 0, repay = 0;
+    if (t > Y0) {
+      dEq = (dEq + eq) * (1 + o.rDebt);
+      if (service) {
+        // même règle dans les deux mondes : le déficit s'emprunte, ses intérêts sont payés chaque année par les actifs
+        dSq += gapSq; trans += gapMix - gapSq;
+        levySq = Math.max(0, dSq) * o.rDebt;
+        const intTr = Math.max(0, trans) * o.rDebt;
+        if (o.golden && trans > A) { repay = trans - A; trans = A; }
+        levy = levySq + intTr + repay; dMix = dSq + trans;
+      } else { dSq = (dSq + gapSq) * (1 + o.rDebt); dMix = (dMix + gapMix) * (1 + o.rDebt); trans = dMix - dSq; }
+    }
+    levyRate[t] = levy / wb; levyRateSq[t] = levySq / wb;
     years.push({t, x:x(t), gapSq, gapMix, eq, gdp, debtSq:dSq / gdp * 100, debtMix:dMix / gdp * 100, debtEq:dEq / gdp * 100,
-      assets:assetsAt(t + 1) * wb * (1 + g) / gdp * 100, lamSq:lamSq[t], lamMix:lamMix[t]});
+      trans:trans / gdp * 100, assets:A / gdp * 100, levy, levyPt:levy / wb * 100, levySq, levySqPt:levySq / wb * 100,
+      surcotMd:surc(t) * wb, golden:repay > 0, lamSq:lamSq[t], lamMix:lamMix[t]});
   }
   // générations : première pension (unités de salaire) et pensions reçues pendant toute la retraite, à partir de o.start
   const cohorts = [];
   for (let R = 1990; R <= o.end - 10; R++) {
     const newSq = rhoSq(R) * (lamSq[R] ?? 1), paygNew = rhoSq(R) * fP(R) * (lamMix[R] ?? 1), fundNew = fund(R);
-    let lifeSq = 0, lifeMix = 0;
-    for (let t = Math.max(R, o.start); t < R + Lr(R) && t <= o.end; t++) {
+    let lifeSq = 0, lifeMix = 0, paid = 0, paidSq = 0;
+    for (let t = Math.max(R, o.start); t < R + Lr(R); t++) {               // jusqu'au décès, même au-delà de o.end
       const dec = Math.pow(1 + g, -(t - R)), wg = Math.pow(1 + g, t - Y0);
       lifeSq += rhoSq(R) * dec * (lamSq[t] ?? 1) * wg;
       lifeMix += (rhoSq(R) * fP(R) * dec * eff(R, t) * (lamMix[t] ?? 1) + fundNew * dec) * wg;
     }
-    cohorts.push({R, birth:R - MIX_AGE, newSq, paygNew, fundNew, eqNew:eqPension(R), life:lifeSq ? lifeMix / lifeSq - 1 : null});
+    // ce que la génération paie pendant sa carrière : cotisation de transition et prélèvement (système mixte), prélèvement
+    // du statu quo (intérêts de son propre déficit) ; le gain net compare les deux mondes nets de ces paiements
+    for (let y = Math.max(Y0 + 1, R - Lc); y < R && y <= o.end; y++) {
+      const w = rel[ageAt(R, y)] * Math.pow(1 + g, y - Y0);
+      paid += (surc(y) + (levyRate[y] || 0)) * w; paidSq += (levyRateSq[y] || 0) * w;
+    }
+    const netSq = lifeSq - paidSq;
+    cohorts.push({R, birth:R - MIX_AGE, newSq, paygNew, fundNew, eqNew:eqPension(R), life:lifeSq ? lifeMix / lifeSq - 1 : null,
+      paid, paidSq, lifeNet:netSq > 0 ? (lifeMix - paid) / netSq - 1 : null});
   }
   return {years, cohorts, rho0, tau, fund, rhoSq, fP, lamSq, lamMix, Lr, x};
 }

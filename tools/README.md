@@ -1,6 +1,6 @@
 # Outils
 
-Fait par Rudy Marty, PhD, et Claude Opus 5.5 (2026).
+Fait par Rudy Marty, PhD, et Claude Opus 5.5 / Fable 5.1 (2026).
 
 Scripts pour construire, mettre à jour et vérifier le simulateur. Tous se lancent depuis la racine du dépôt.
 Aucune dépendance à installer : Node 18 ou plus, Python 3, `curl`, et Chromium pour les vérifications visuelles

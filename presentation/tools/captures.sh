@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Fait par Rudy Marty, PhD, et Claude Opus 5.5 (2026).
+# Fait par Rudy Marty, PhD, et Claude Opus 5.5 / Fable 5.1 (2026).
 # Captures d'écran du simulateur, en thème sombre, pour les diapositives : public/screens/*.png.
 # Usage (depuis presentation/) : bash tools/captures.sh      (construit d'abord la page : npm run build à la racine)
 # Chaque capture : un onglet ouvert à une taille de fenêtre donnée ; soit la fenêtre entière, soit une carte découpée
@@ -52,4 +52,5 @@ shoot gen-chart   gen    1440 5000 '#shot-gen1' "document.getElementById('plot-g
 shoot mix-new     mix    1440 5000 '#shot-new' "document.getElementById('plot-mix-new').closest('.card').id='shot-new'"
 shoot mix-gen     mix    1440 5000 '#shot-gen' "document.getElementById('plot-mix-gen').closest('.card').id='shot-gen'"
 shoot mix-fin     mix    1440 5000 '#shot-fin' "document.getElementById('plot-mix-fin').closest('.card').id='shot-fin'"
+shoot mix-levy   mix    1440 5000 '#shot-levy' "document.getElementById('plot-mix-levy').closest('.card').id='shot-levy'"
 shoot demo        demo   1440 5000 '#shot-demo' "document.getElementById('plot-pyr') ? document.getElementById('plot-pyr').closest('.card').id='shot-demo' : 0"

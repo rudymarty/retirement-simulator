@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Fait par Rudy Marty, PhD, et Claude Opus 5.5 (2026).
+# Fait par Rudy Marty, PhD, et Claude Opus 5.5 / Fable 5.1 (2026).
 """Explorer la Banque de données macroéconomiques (BDM) de l'Insee, sans clé d'accès.
 
   python3 tools/insee-series.py flux [mot]               liste les jeux de données (« dataflows »)
