@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Fait par Rudy MARTY (2026).
 # Vérifie que chaque lien de data/sources.json répond. Certains sites refusent les robots (403, ou 000 = délai
 # dépassé) alors que la page existe : les ouvrir à la main avant de conclure.
 # Usage : npm run links

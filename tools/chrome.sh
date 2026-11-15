@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Fait par Rudy MARTY (2026).
 # Trouve un Chromium ou Chrome pour les vérifications sans interface (variable CHROME pour forcer un chemin).
 # Usage : source tools/chrome.sh ; "$CHROME" --headless=new ...
 if [ -z "${CHROME:-}" ]; then

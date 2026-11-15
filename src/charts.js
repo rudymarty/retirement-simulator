@@ -1,4 +1,4 @@
-/* Graphiques SVG du simulateur : colonnes empilées et courbes, avec survol et infobulle.
+/* Graphiques SVG du simulateur : colonnes empilées et courbes, avec survol et infobulle. Fait par Rudy MARTY (2026).
    Aucune donnée ni aucun calcul métier : chaque graphique reçoit ses séries prêtes à dessiner.
    Les couleurs viennent des variables CSS du thème. */
 (function (root) {

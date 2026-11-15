@@ -1,10 +1,12 @@
 <!doctype html>
+<!-- Simulateur de retraite « Répartition ou capitalisation ? ». Fait par Rudy MARTY (2026). -->
 <html lang="fr">
 <head>
 <meta charset="utf-8">
 <title>Répartition ou capitalisation ?</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="author" content="Rudy MARTY">
 <meta name="description" content="Simulateur de retraite pour la France : répartition et capitalisation comparées, de 1950 à aujourd'hui puis en projection, pour dix profils types.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,6 +18,7 @@
   <div class="appbar-main">
     <h1>Répartition ou capitalisation ?</h1>
     <p>Simulateur de retraite pour la France, de 1950 à 2100, en euros constants 2026 (c'est-à-dire en euros d'aujourd'hui, hausse des prix retirée). Modèle pédagogique simplifié : vos droits réels sont sur info-retraite.fr.</p>
+    <p class="credit">Fait par Rudy MARTY (2026)</p>
     <div class="syslegend" aria-label="Les deux systèmes">
       <span><i class="dot" style="--c:var(--rep)"></i><span><b>Répartition</b> (système actuel) : les cotisations des actifs paient les pensions des retraités du moment.</span></span>
       <span><i class="dot" style="--c:var(--cap)"></i><span><b>Capitalisation</b> : chacun place ses cotisations et vit à la retraite de son épargne.</span></span>
@@ -232,9 +235,8 @@
         <div class="card"><div><h3>L'épargne des Français et la dette de transition</h3><p class="sub" id="mix-fin-sub"></p></div><div class="legend" id="mix-fin-legend"></div><div class="plot h240" id="plot-mix-fin" tabindex="0"></div></div>
       </div>
       <div class="card">
-        <div><h3>Ce que coûte la transition, et ce que l'on devrait aux jeunes</h3><p class="sub" id="mix-eq-sub"></p></div>
-        <div class="legend" id="mix-eq-legend"></div>
-        <div class="plot h260" id="plot-mix-eq" tabindex="0"></div>
+        <div><h3>Ce que coûterait la justice entre générations, comparé aux autres solutions</h3><p class="sub" id="mix-eq-sub"></p></div>
+        <div class="bars eqbars" id="mix-eq-bars" role="img" aria-label="Coût moyen de chaque solution, en pourcentage du PIB par an"></div>
         <div class="callout"><h4>Une injustice, pas seulement une dette</h4><ul class="desc" id="mix-eq-list"></ul></div>
       </div>
       <div class="card"><div><h3>Comparer les scénarios</h3><p class="sub">Mêmes hypothèses pour tous. La ligne surlignée est le scénario affiché.</p></div><div class="tblwrap"><table id="mix-cmp" class="cmp"></table></div></div>
@@ -297,7 +299,7 @@
   </main>
 </div>
 
-<script src="dist/donnees.js"></script>
+<script src="build/donnees.js"></script>
 <script src="src/engine.js"></script>
 <script src="src/charts.js"></script>
 <script src="src/app.js"></script>

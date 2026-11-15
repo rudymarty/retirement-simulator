@@ -1,5 +1,7 @@
 # Outils
 
+Fait par Rudy MARTY (2026).
+
 Scripts pour construire, mettre à jour et vérifier le simulateur. Tous se lancent depuis la racine du dépôt.
 Aucune dépendance à installer : Node 18 ou plus, Python 3, `curl`, et Chromium pour les vérifications visuelles
 (celui de Playwright est trouvé automatiquement ; sinon `CHROME=/chemin/vers/chrome`).
@@ -8,7 +10,7 @@ Aucune dépendance à installer : Node 18 ou plus, Python 3, `curl`, et Chromium
 
 | Script | Commande | Rôle |
 |---|---|---|
-| `build.mjs` | `npm run build` | Écrit `dist/donnees.js` (lu par `index.html`) et `dist/simulateur-retraite.html` (page en un seul fichier). |
+| `build.mjs` | `npm run build` | Écrit `dist/simulateur-retraite.html`, le fichier unique à partager, et dans `build/` les données lues par `index.html` (`donnees.js`) et la version publiée sur claude.ai (`artefact.html`). |
 | `load-data.cjs` | (utilisé par les autres) | Lit `data/` (CSV et JSON) et reconstruit l'objet de données du moteur. |
 
 ## Mettre à jour les données

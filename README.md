@@ -1,5 +1,7 @@
 # Répartition ou capitalisation ?
 
+Fait par Rudy MARTY (2026).
+
 Simulateur de retraite pour la France, de 1950 à 2100. Pour dix profils types (smicard·e, salaire médian, ingénieur·e, cadre dirigeant·e, carrière hachée, professeur·e, infirmier·e, cheminot·e, avocat·e, agriculteur·rice), il compare la pension par répartition à la rente qu'auraient données les mêmes cotisations placées.
 
 ## Ouvrir
@@ -72,7 +74,7 @@ Chaque CSV commence par des lignes `# clé: valeur` : `titre`, `unite`, `statut`
 ```sh
 npm run fetch-data   # met à jour les séries officielles (Insee, Eurostat, BRI ; connexion internet)
 npm test             # cohérence des données et tests du moteur (Node 18 ou plus, aucune dépendance)
-npm run build        # dist/donnees.js et dist/simulateur-retraite.html
+npm run build        # dist/simulateur-retraite.html (fichier unique) ; build/ pour index.html et la publication
 npm run check        # chaque onglet, avec chaque indice, sans erreur JavaScript (Chromium)
 npm run links        # les liens des sources répondent
 ```

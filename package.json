@@ -1,6 +1,7 @@
 {
   "name": "retirement-simulator",
   "private": true,
+  "author": "Rudy MARTY",
   "description": "Simulateur de retraite : répartition ou capitalisation, France, 1950-2100",
   "scripts": {
     "fetch-data": "node tools/fetch-officiel.mjs",

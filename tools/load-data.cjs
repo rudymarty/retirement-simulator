@@ -1,5 +1,5 @@
-/* Lit le dossier data/ (CSV et JSON) et reconstruit l'objet de données du simulateur.
-   Utilisé par le moteur sous Node (tests) et par tools/build.mjs, qui l'écrit dans dist/donnees.js
+/* Lit le dossier data/ (CSV et JSON) et reconstruit l'objet de données du simulateur. Fait par Rudy MARTY (2026).
+   Utilisé par le moteur sous Node (tests) et par tools/build.mjs, qui l'écrit dans build/donnees.js
    pour le navigateur (un navigateur ne peut pas lire de fichiers locaux depuis une page ouverte sur le disque). */
 'use strict';
 const fs = require('fs');

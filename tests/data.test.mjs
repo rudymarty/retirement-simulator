@@ -1,4 +1,4 @@
-// Tests de cohérence du dossier data/ : npm test
+// Tests de cohérence du dossier data/ : npm test. Fait par Rudy MARTY (2026).
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readdirSync, readFileSync} from 'node:fs';

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Fait par Rudy MARTY (2026).
 """Régénère data/officiel/descendance-finale.csv à partir de l'Insee Focus n° 239 (tableaux de la page web).
 
   python3 tools/insee-descendance-finale.py
