@@ -100,6 +100,13 @@ cover title on two lines (« Retraites ? » / « Le choix de la raison »), last
 « Rudy Marty, PhD, et Claude Opus 5.5 · 2026 » on the cover and the last slide. Box marks over screenshots use
 `v-mark="{ at, type: 'box' }"` without `v-click` (the reveal moves the element and offsets the mark).
 
+## Open issues
+
+[AMELIORATIONS.md](AMELIORATIONS.md) (2026-11-15) lists what to fix before any wide diffusion, in order of priority.
+The first item changes every figure of the mixed system: the interest on the transition debt must be paid by
+someone in the model (today it compounds, so the generational gain grows with the debt rate: +44 % at an OAT of
+3.4 %, +104 % at 4.8 %). Read it before touching `mixCore`.
+
 ## Clean repository
 
 After work, remove what the work created: `build/`, `captures/`, `presentation/node_modules/` (and `dist/`,

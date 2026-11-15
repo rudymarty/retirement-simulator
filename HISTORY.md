@@ -112,6 +112,14 @@ Titre de couverture sur deux lignes après le point d'interrogation ; dernière 
 - Template `template-presentation` 1.1.0 : option `deck.locale` pour écrire les nombres à la française (4,0 et non
   4.0), sans changement pour les autres présentations.
 
+**Demande.** Une analyse critique de l'outil et de la présentation, avec le point de vue d'un opposant
+politique, et ce qui rendrait la proposition plus solide.
+
+- `AMELIORATIONS.md` (rédigé avec Claude Fable 5.1) : tests de résistance du modèle (le gain croît avec le taux de
+  la dette : +104 % à 4,8 % d'OAT, dette supérieure à l'épargne dès 2082), faiblesses de fond, textes, interface,
+  présentation, plaidoyer de l'opposant en seize attaques, et les réponses à inscrire dans la proposition (service
+  des intérêts, règle d'or, OATi, exemption des petites pensions, garanties des comptes, discours).
+
 ## Vérifications à chaque étape
 
 `npm test` (cohérence des données, moteur), `npm run check` (chaque onglet avec chaque indice dans Chromium sans
