@@ -6,8 +6,8 @@ novembre 2026.
 Ce que dirait quelqu'un qui veut démonter la proposition et l'outil, dans l'ordre où il le dirait, et, pour chaque
 attaque, la réponse : ce que la proposition contient déjà (**fait**), et ce qui reste à faire (**reste**). Les
 faiblesses de l'outil qu'elles exploitent sont dans [AMELIORATIONS.md](AMELIORATIONS.md). Les chiffres sont ceux du
-simulateur avec ses réglages par défaut (scénario réaliste, décès à 82 ans pour la génération de 1977 et selon
-l'espérance de vie de leur époque pour les autres, épargne garantie prix + 1,5 %, aucune cotisation de transition, gel
+simulateur avec ses réglages par défaut (scénario réaliste, décès selon l'espérance de vie à 60 ans de l'Insee de
+chaque génération, premier emploi selon l'âge moyen de la Drees, épargne garantie prix + 1,5 %, aucune cotisation de transition, gel
 de 24 mois pour les retraités de 70 ans et plus, intérêts payés 33 % au plus par les gros salaires sur leur part
 au-dessus de 3,3 SMIC brut, 25 % au plus par les revenus du fonds public des héritages plafonnés, le reste par les
 bénéfices des entreprises).
@@ -22,7 +22,7 @@ pyramide.
 un prélèvement affiché, jamais empruntés à leur tour. Le gain de chaque génération est **net** de ce qu'elle paie
 pendant sa carrière (la part salariale des intérêts ; il n'y a plus de cotisation de transition), face au statu quo net de son propre
 prélèvement. Le gain est décomposé : la part qui vient de la capitalisation seule (garantie égale à la croissance,
-+30 % pour un départ en 2070) et la part qui dépend de la marge garantie. Le tableau de robustesse montre que quand la
++16 % pour un départ en 2070) et la part qui dépend de la marge garantie. Le tableau de robustesse montre que quand la
 garantie monte, le gain et les intérêts montent ensemble.
 
 **Reste.** Le modèle d'ensemble reste déterministe ; faire valider la mécanique du prélèvement par un économiste des
@@ -30,11 +30,11 @@ finances publiques.
 
 ## 2. « Vous doublez la dette publique »
 
-**Attaque.** La France est déjà autour de 115 % du PIB. Vous ajoutez 130 % en 2052. Les agences et les règles
+**Attaque.** La France est déjà autour de 115 % du PIB. Vous ajoutez 131 % en 2052. Les agences et les règles
 européennes ne distinguent pas une dette détenue par des Français d'une dette tout court.
 
 **Réponse (fait).** Règle d'or inscrite dans la proposition et simulée : la dette de transition ne dépasse jamais
-l'épargne retraite ; en 2052, 130 % du PIB de dette face à 170 % d'épargne, et 100 % de cette dette détenue par les
+l'épargne retraite ; en 2052, 131 % du PIB de dette face à 167 % d'épargne, et 100 % de cette dette détenue par les
 épargnants français. Les intérêts sont payés, donc la dette ne grossit que de l'emprunt de l'année et se rembourse
 d'elle-même quand les rentes prennent le relais.
 
@@ -88,7 +88,7 @@ démographiques maison.
 
 **Réponse (fait).** Code et données ouverts, chaque chiffre sourcé (onglet Méthode), tests publics, tableau de
 robustesse dans l'onglet lui-même, limites écrites (modèle d'ensemble, carrière de 42 ans, fonction publique non
-chiffrée). Les hypothèses sont nommées comme telles (1,2 cotisant par retraité en 2070, décès à 82 ans). Et une
+chiffrée). Les hypothèses sont nommées comme telles (1,2 cotisant par retraité en 2070) ; la durée de vie suit l'Insee. Et une
 demande explicite : que le COR refasse le calcul.
 
 **Reste.** Citer le ratio démographique du COR mot pour mot ; actualiser l'espérance de vie par catégorie (Insee
@@ -101,8 +101,8 @@ la fonction publique.
 répartition redistribue, et vous voulez la réduire de deux tiers.
 
 **Réponse (fait).** L'outil le dit lui-même : à l'intérieur d'une génération, la répartition redistribue vers le bas ;
-l'injustice démontrée est **entre générations** (+5,1 % par an pour la génération de 1930, +2,2 % pour 1950, +1,0 %
-pour 2000, espérance de vie de chaque génération comprise). La répartition conservée (34 %) garde la solidarité : minimum, réversion, accidents de la vie.
+l'injustice démontrée est **entre générations** (+5,3 % par an pour la génération de 1930, +2,9 % pour 1950, +1,6 %
+pour 2000 ; 4,02 €, 2,41 € et 1,68 € reçus pour 1 € cotisé). La répartition conservée (34 %) garde la solidarité : minimum, réversion, accidents de la vie.
 
 **Reste.** Rien.
 
@@ -230,14 +230,15 @@ bénéfices paient les intérêts des capitaux de retraite.
 **Attaque.** Vous donnez à toutes les générations le même âge au décès : vous gonflez le rendement des boomers et vous
 écrasez celui des jeunes, qui vivront plus longtemps.
 
-**Réponse (fait).** Depuis le 16 novembre, chaque génération vit selon l'espérance de vie à 60 ans de son époque (Insee
-jusqu'en 2025, puis l'hypothèse de 2070), mesurée l'année de ses 60 ans : décès à 80 ans pour une personne née en 1950,
-82 ans en 1977, 84 ans en 2000, au salaire médian. Le calcul gardait déjà l'histoire de chaque génération : croissance
-des salaires et inflation de chaque année (les Trente Glorieuses pour les aînés), taux de cotisation, règles de départ.
-Avec les cotisations au taux légal (attaque 8) : +2,2 % par an pour 1950, +0,9 % pour 1980, +1,0 % pour 2000 ; la
-courbe descend jusqu'en 1980, puis ne remonte que d'un dixième de point, l'effet des vies plus longues ; le même effort
-placé l'emporte dès les générations nées en 1953 (vers 1960 avec un décès à 85 ans pour tous). Le salaire médian né en
-1995 obtient +1,0 %, le cadre dirigeant né en 1947 +1,7 %.
+**Réponse (fait).** Depuis le 17 novembre, chaque génération vit selon l'espérance de vie à 60 ans de l'Insee de son
+époque (jusqu'en 2025, puis l'hypothèse de 2070), mesurée l'année de ses 60 ans : décès à 85 ans pour une personne née
+en 1950, 87 ans en 1977, 89 ans en 2000, au salaire médian ; et elle entre dans la vie active à l'âge moyen de sa
+génération selon la Drees (17 ans pour 1950, 21 ans pour 1977, à salaire médian). Le calcul gardait déjà l'histoire de
+chaque génération : croissance des salaires et inflation de chaque année (les Trente Glorieuses pour les aînés), taux de
+cotisation légaux, règles de départ. Résultat : +5,3 % par an pour 1930, +2,9 % pour 1950, +1,5 % pour 1980, +1,6 %
+pour 2000 ; 4,02 €, 2,41 €, 1,65 € et 1,68 € reçus pour 1 € cotisé ; la courbe descend jusque vers 1975 puis reste
+plate ; le même effort placé l'emporte dès les générations nées en 1962. C'est l'ordre de grandeur de l'Insee (Dubois et
+Marino, 2015 : 2,5 % pour la génération 1950, 1,75 % à partir de 1970). Le détail est dans [VERIFICATION.md](VERIFICATION.md).
 
 **Reste.** Utiliser les tables de mortalité par génération de l'Insee (espérance de vie de génération, et non du moment)
 et les écarts par catégorie sociale de chaque époque.
@@ -247,11 +248,15 @@ et les écarts par catégorie sociale de chaque époque.
 **Attaque.** Un prélèvement de 26 % sur la part des salaires au-dessus de 6 100 € par mois, en plus de l'impôt sur le
 revenu : les cadres partiront, ou seront payés autrement.
 
-**Réponse (fait).** Le chiffre est affiché, pas caché : 14 % de la part au-dessus du seuil en 2052, 26 % au plus en 2077
+**Réponse (fait).** Le chiffre est affiché, pas caché : 14 % de la part au-dessus du seuil en 2052, 27 % au plus en 2080
 (dont 6 points pour les intérêts du déficit du statu quo, dus de toute façon), puis il baisse quand la dette se
 rembourse ; 141 € par mois pour chaque tranche de 1 000 € au-dessus du seuil en 2052. En dessous de 3,3 SMIC brut, rien.
 Le seuil et la part des salaires sont réglables : à 15 % des intérêts au lieu de 33 %, le taux maximal tombe autour de
-12 %.
+12 %. Pourquoi 10 % des salariés paient pour les comptes de tous : chaque compte reçoit les intérêts de sa propre
+épargne, mais l'épargne prêtée à l'État paie les pensions en cours, elle ne produit rien ; ses intérêts sont donc un
+impôt, et qui le paie est un choix politique. Si tous les salariés payaient la totalité des intérêts, en proportion de
+leur salaire, le gain net d'un départ en 2070 serait de +28 % au lieu de +37 % ; à garantie égale à la croissance, +11 % :
+c'est le gain propre de la capitalisation, qui ne dépend pas du nombre de cotisants. Le reste est un transfert.
 
 **Reste.** Choisir le couple seuil et part ; chiffrer l'effet sur la fuite des hauts revenus et l'optimisation
 (dividendes au lieu de salaires), à rapprocher de la part « bénéfices ».

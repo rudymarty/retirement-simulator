@@ -110,13 +110,19 @@ test('système mixte : statu quo calé sur le COR, double paiement, tranches gli
   assert.ok(Math.min(...eq.years.map(r => r.lamMix)) < 0.6 && Math.abs(y(eq, 2040).debtMix) < 1e-6);
 });
 
-test('espérance de vie par génération : âge au décès choisi pour sa génération, décalé pour les autres', () => {
-  const pp = X.profileParams(X.profileById('median'), Object.assign({}, base, {death:82}));
+test('générations : âge au décès (Insee) et début de carrière (Drees) de chaque génération', () => {
+  const pp = X.profileParams(X.profileById('median'), base);
+  // âge au décès par défaut : 86 ans pour la génération qui a 60 ans en 2026, plus les gains d'espérance de vie
+  assert.equal(X.deathDefault(X.profileById('median'), 1966), 86);
+  assert.ok(pp.death >= 86 && pp.death <= 88, String(pp.death));
   const same = X.forBirth(pp, pp.birth, E), old = X.forBirth(pp, 1950, E), young = X.forBirth(pp, 2000, E);
-  assert.equal(same.aD, 82);
-  assert.ok(old.death < 81 && old.death > 77, String(old.death));
-  assert.ok(young.death > 82.5 && young.death < 86, String(young.death));
-  // la génération de 1950 garde un meilleur rendement que celle de 1980, même en vivant moins longtemps
+  assert.equal(same.aD, pp.death); assert.equal(same.a0, pp.start);
+  assert.ok(old.death < pp.death - 1.5 && old.death > pp.death - 5, String(old.death));
+  assert.ok(young.death > pp.death + 0.3 && young.death < pp.death + 3, String(young.death));
+  // les aînés commençaient plus tôt : environ trois ans et demi de moins pour la génération 1950 que pour 1976
+  assert.ok(Math.abs(X.careerStart(1950) - 19.05) < 1e-9 && Math.abs(X.careerStart(1990) - 22.65) < 1e-9);
+  assert.ok(old.startAge < pp.start - 2.5, String(old.startAge));
+  // la répartition rapporte plus à la génération 1950 qu'à la génération 1980
   assert.ok(old.irrRep > X.forBirth(pp, 1980, E).irrRep);
 });
 

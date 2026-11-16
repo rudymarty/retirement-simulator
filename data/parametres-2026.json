@@ -418,12 +418,12 @@
       "note": "1 306 € brut par mois contre 2 089 € ; 25,4 % une fois la réversion comptée"
     },
     "AGE_DECES_HYPOTHESE": {
-      "titre": "Âge du décès retenu par le simulateur (profil médian ; écarts par profil conservés)",
-      "valeur": 82,
+      "titre": "Âge au décès de la génération qui a 60 ans en 2026, profil médian (écarts par profil conservés)",
+      "valeur": 86,
       "unite": "ans",
-      "statut": "hypothèse",
-      "source": "auteur",
-      "note": "Plus prudent que l’espérance de vie à 60 ans de l’Insee (environ 86 ans en 2025) ; le modèle d’ensemble du système mixte s’y cale aussi"
+      "statut": "estimé",
+      "source": "insee-esperance-vie",
+      "note": "60 ans plus l’espérance de vie à 60 ans de l’Insee en 2025 (23,9 ans pour les hommes, 28,0 pour les femmes, 26,0 en moyenne) ; chaque autre génération suit l’espérance de vie de son époque. Le modèle d’ensemble du système mixte s’y cale aussi. Jusqu’au 17 novembre 2026 : 82 ans, hypothèse de l’auteur abandonnée car elle écartait le calcul de celui de l’Insee"
     },
     "REVERSION_ANNEES": {
       "titre": "Durée de la réversion retenue par défaut (écart d’espérance de vie entre femmes et hommes)",

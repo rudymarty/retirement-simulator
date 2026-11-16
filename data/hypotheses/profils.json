@@ -20,7 +20,7 @@
       "slope": 0,
       "start": 20,
       "gaps": 0,
-      "death": 80,
+      "death": 84,
       "desc": "Payé·e au SMIC à temps plein toute sa carrière (SMIG puis SMIC réels avant 2026)."
     },
     {
@@ -31,7 +31,7 @@
       "slope": 0.12,
       "start": 21,
       "gaps": 0,
-      "death": 82,
+      "death": 86,
       "desc": "Salarié·e du privé à 2 000 € net par mois, en niveau de salaire 2026."
     },
     {
@@ -42,7 +42,7 @@
       "slope": 0.22,
       "start": 23,
       "gaps": 0,
-      "death": 84,
+      "death": 88,
       "desc": "Cadre du privé à 3 000 € net en moyenne, carrière progressive."
     },
     {
@@ -53,7 +53,7 @@
       "slope": 0.28,
       "start": 24,
       "gaps": 0,
-      "death": 85,
+      "death": 89,
       "desc": "Haut salaire : plus de la moitié dépasse le plafond de la Sécurité sociale."
     },
     {
@@ -64,7 +64,7 @@
       "slope": 0.08,
       "start": 20,
       "gaps": 7,
-      "death": 81,
+      "death": 85,
       "desc": "Salarié·e du privé avec 7 ans de chômage indemnisé en milieu de carrière."
     },
     {
@@ -76,7 +76,7 @@
       "slope": 0.25,
       "start": 24,
       "gaps": 0,
-      "death": 84,
+      "death": 88,
       "desc": "Enseignant·e certifié·e : pension sur le dernier traitement, primes exclues."
     },
     {
@@ -88,7 +88,7 @@
       "slope": 0.2,
       "start": 22,
       "gaps": 0,
-      "death": 83,
+      "death": 87,
       "desc": "Fonction publique hospitalière (CNRACL), catégorie sédentaire."
     },
     {
@@ -100,7 +100,7 @@
       "slope": 0.22,
       "start": 20,
       "gaps": 0,
-      "death": 82,
+      "death": 86,
       "desc": "Agent·e SNCF au statut : régime spécial fermé aux embauches depuis 2020."
     },
     {
@@ -111,7 +111,7 @@
       "slope": 0.3,
       "start": 26,
       "gaps": 0,
-      "death": 85,
+      "death": 89,
       "desc": "Libéral·e à la CNBF : base forfaitaire, complémentaire par points."
     },
     {
@@ -122,7 +122,7 @@
       "slope": 0.05,
       "start": 20,
       "gaps": 0,
-      "death": 82,
+      "death": 86,
       "desc": "Chef·fe d'exploitation aux revenus modestes, couvert·e par le minimum de 85 % du SMIC."
     }
   ],

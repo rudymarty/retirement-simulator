@@ -314,14 +314,14 @@ function simulate(S, E, opt = {}) {
   }
   // indicateurs
   const flowsRep = [], flowsCap = [], flowsNom = [];
-  let paid = 0, recv = 0, paidN = 0, recvN = 0;
+  let paid = 0, recv = 0, paidN = 0, recvN = 0, recvCap = 0;
   const kf = E.k; // les montants du calcul sont en euros constants IPC ; kf les convertit avec l'indice choisi
   for (const w of work) { const t = w.y - yS, c = w.C * kf(w.y); flowsRep.push({t, v:-c}); flowsCap.push({t, v:-c}); flowsNom.push({t, v:-w.C * E.P(w.y)}); paid += c; paidN += w.C * E.P(w.y); }
   let cum = 0, breakeven = null;
   for (const r of ret) {
     const t = r.y - yS;
     const g = r.gross * kf(r.y);
-    flowsRep.push({t, v:g}); flowsCap.push({t, v:r.capG * kf(r.y)}); flowsNom.push({t, v:r.gross * E.P(r.y)});
+    flowsRep.push({t, v:g}); flowsCap.push({t, v:r.capG * kf(r.y)}); flowsNom.push({t, v:r.gross * E.P(r.y)}); recvCap += r.capG * kf(r.y);
     recv += g; recvN += r.gross * E.P(r.y);
     if (breakeven === null && cum + g >= paid) breakeven = r.a + (paid - cum) / g;
     cum += g;
@@ -329,7 +329,7 @@ function simulate(S, E, opt = {}) {
   const first = ret[0] || {gross:0, compl:0, capG:0};
   const np1 = netPension(first.gross, first.compl, S);
   const out = {S, E, kind, b, a0, aR, aD, N2, L, yS, work, ret, Q, decQ, surQ, prorata, decF, surF, base0, compl0, rafp0, mico0,
-    K, Kw, rente, rn, irrRep:irr(flowsRep), irrCap:irr(flowsCap), irrNom:irr(flowsNom), paid, recv, paidN, recvN, breakeven,
+    K, Kw, rente, rn, irrRep:irr(flowsRep), irrCap:irr(flowsCap), irrNom:irr(flowsNom), paid, recv, paidN, recvN, recvCap, breakeven,
     lastNet, lastB, tr:lastNet > 0 ? (first.gross - np1.soc) / lastNet : 0, floorOn:ret.length > 0 && ret[0].floorOn, aToday:Y0 - b};
   // Monte-Carlo : dispersion du capital selon les rendements annuels
   if (opt.mc && work.length) {
@@ -586,28 +586,40 @@ function prepare(params, E) {
   S.brutRef = S.smic ? 0 : brutFromNet(S, S.net, E);
   return S;
 }
-// Même personne, autre génération : règles, âge de départ et espérance de vie de cette génération. L'âge au décès choisi
-// vaut pour l'année de naissance des paramètres ; les autres générations le décalent de l'écart d'espérance de vie à 60 ans
-// (Insee jusqu'en 2025, puis l'hypothèse de 2070), mesuré l'année de leurs 60 ans. Un âge non entier mêle les deux âges
-// entiers qui l'encadrent.
-const deathFor = (params, b) => params.death + interp(D.LIFE_EXP_60, b + 60) - interp(D.LIFE_EXP_60, (params.birth || b) + 60);
+// Même personne, autre génération : règles, âge de départ, espérance de vie et âge de début de carrière de cette
+// génération. L'âge au décès et l'âge de début choisis valent pour l'année de naissance des paramètres ; les autres
+// générations les décalent de l'écart d'espérance de vie à 60 ans (Insee jusqu'en 2025, puis l'hypothèse de 2070),
+// mesurée l'année de leurs 60 ans, et de l'écart d'âge moyen de première année cotisée (Drees). Des âges non entiers
+// mêlent les âges entiers qui les encadrent.
+const LE60 = y => interp(D.LIFE_EXP_60, y);
+const deathFor = (params, b) => params.death + LE60(b + 60) - LE60((params.birth || b) + 60);
+const careerStart = b => interp(D.CAREER_START, b);
+const startFor = (params, b) => params.start + careerStart(b) - careerStart(params.birth || b);
+// Âge au décès par défaut d'un profil né en b : celui du profil pour la génération qui a 60 ans en Y0, décalé de
+// l'écart d'espérance de vie à 60 ans ; âge de début par défaut : celui du profil pour une personne née en 1977,
+// décalé de même
+const deathDefault = (p, b) => Math.round(p.death + LE60(b + 60) - LE60(Y0));
 function forBirth(params, b, E) {
   const regime = profileById(params.profile).regime, r = rulesFor(b, regime);
-  const run = death => simulate(prepare(Object.assign({}, params, {birth:b, death, legal:r.legal, q:r.q, best:r.best, taux:r.taux, dec:r.dec, annul:r.annul, retire:defaultRetire(params.start, r)}), E), E, {});
-  const d = deathFor(params, b), lo = Math.floor(d + 1e-9), f = d - lo, s0 = run(lo);
-  if (f < 1e-6) return s0;
-  const s1 = run(lo + 1), mix = k => s0[k] + f * (s1[k] - s0[k]);
-  return Object.assign({}, s0, {death:d, irrRep:mix('irrRep'), irrCap:mix('irrCap'), irrNom:mix('irrNom'), recv:mix('recv'), recvN:mix('recvN')});
+  const run = (death, start) => simulate(prepare(Object.assign({}, params, {birth:b, death, start, legal:r.legal, q:r.q, best:r.best, taux:r.taux, dec:r.dec, annul:r.annul, retire:defaultRetire(start, r)}), E), E, {});
+  const d = deathFor(params, b), st = startFor(params, b), dl = Math.floor(d + 1e-9), sl = Math.floor(st + 1e-9), fd = d - dl, fs = st - sl;
+  const sims = [[dl, sl, (1 - fd) * (1 - fs)], [dl + 1, sl, fd * (1 - fs)], [dl, sl + 1, (1 - fd) * fs], [dl + 1, sl + 1, fd * fs]]
+    .filter(q => q[2] > 1e-6).map(([dd, ss, w]) => ({s:run(dd, ss), w}));
+  const s0 = sims.reduce((a, x) => x.w > a.w ? x : a).s;
+  if (sims.length === 1) return Object.assign(s0, {death:d, startAge:st});
+  const mix = k => sims.reduce((a, x) => a + x.w * x.s[k], 0);
+  return Object.assign({}, s0, {death:d, startAge:st, irrRep:mix('irrRep'), irrCap:mix('irrCap'), irrNom:mix('irrNom'), paid:mix('paid'), paidN:mix('paidN'),
+    recv:mix('recv'), recvN:mix('recvN'), recvCap:mix('recvCap'), tr:mix('tr')});
 }
 // Paramètres d'un profil type, dans la situation et avec les hypothèses générales données
 function profileParams(p, params) {
   const b = birthForSituation(params.situation, {start:p.start, regime:p.regime}, params.customBirth), r = rulesFor(b, p.regime);
   return Object.assign({}, params, {profile:p.id, net:p.net, smic:!!p.smic, primes:p.primes || 0, slope:p.slope, start:p.start, gaps:p.gaps || 0,
-    death:p.death, rev:D.REGIMES[p.regime].rev, birth:b, legal:r.legal, q:r.q, best:r.best, taux:r.taux, dec:r.dec, annul:r.annul, retire:defaultRetire(p.start, r)});
+    death:deathDefault(p, b), rev:D.REGIMES[p.regime].rev, birth:b, legal:r.legal, q:r.q, best:r.best, taux:r.taux, dec:r.dec, annul:r.annul, retire:defaultRetire(p.start, r)});
 }
 
 const ENGINE = {DATA:D, DEFLATORS, MIX_AGE, MIX_CAREER, mixTransition, clamp, interp, econ, rulesFor, defaultRetire, birthForSituation, privRates, totalT1, employeeT1, employerT1, salRates, otherEmployeeRate,
-  yearCalc, brutFromNet, irBareme, netPension, mixNet, simulate, monthlyRows, prepare, forBirth, profileParams, profileById, wageExcess};
+  yearCalc, brutFromNet, irBareme, netPension, mixNet, simulate, monthlyRows, prepare, forBirth, profileParams, profileById, wageExcess, deathDefault, careerStart};
 if (typeof module !== 'undefined' && module.exports) module.exports = ENGINE;
 else root.RETRAITE_ENGINE = ENGINE;
 })(typeof self !== 'undefined' ? self : this);

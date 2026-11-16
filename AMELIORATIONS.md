@@ -24,10 +24,12 @@ de ce qu'il rapporte (14 Md€ en 2052), et par les bénéfices des entreprises 
 transition est supprimée (elle faisait payer les actifs deux fois, avec leur part des intérêts) ; le gel ne touche que
 les retraités de 70 ans et plus ; la part des salaires n'est payée que par les gros salaires, sur leur part au-dessus de
 3,3 SMIC brut (distribution Insee 2023) ; la part des héritages vient des revenus du fonds public qui garde le surplus
-(25 % au plus) ; les bénéfices des entreprises paient la plus grosse part : gain net de +54 %
-pour un départ en 2070, gagnants dès 2040, plus aucun perdant parmi les départs après 2027 ; décès à 82 ans
-(hypothèse de l'auteur) et réversion de cinq ans ; chaque génération vit selon l'espérance de vie à 60 ans de son
-époque (onglet Générations et comparaisons entre générations ; le croisement passe à la génération de 1953) ; tableau
+(25 % au plus) ; les bénéfices des entreprises paient la plus grosse part : gain net de +37 %
+pour un départ en 2070, gagnants dès 2040, plus aucun perdant parmi les départs après 2027 ; décès selon l'espérance
+de vie de l'Insee (depuis le 17 novembre, au lieu de 82 ans) et réversion de cinq ans ; chaque génération vit selon l'espérance de vie à 60 ans de son
+époque, et entre dans la vie active à l'âge moyen de sa génération (Drees) : le croisement est à la génération de 1962,
+le graphique en euros reçus pour 1 € cotisé est ajouté (onglet Générations ; vérification complète dans
+[VERIFICATION.md](VERIFICATION.md)) ; tableau
 de robustesse (garanties, scénarios).
 
 **Fait, dans l'interface.** « En bref » en tête du Système mixte ; intitulés des indicateurs réécrits ; carte « Qui paie
@@ -39,10 +41,10 @@ points d'attention ne s'écrase plus sous les onglets (collision de classe `info
 objections, garanties, calendrier, appel à l'action, héritages, réversion ; cigale et fourmi, hold-up social, boomers,
 1983.
 
-**Décisions de l'auteur.** Le ton offensif est gardé (§ 2.2). Le décès est fixé à 82 ans, plus prudent que l'Insee. Les
+**Décisions de l'auteur.** Le ton offensif est gardé (§ 2.2). Le décès suit l'espérance de vie de l'Insee pour chaque génération (82 ans jusqu'au 17 novembre ; l'écart avec l'Insee faussait le graphique par génération, voir VERIFICATION.md). Les
 allègements, d'abord comptés par défaut, ne le sont plus depuis le 17 novembre : compensés aux caisses par la TVA, ils
 ne réduisent pas le coût de la retraite, et les compter faisait remonter la courbe des jeunes (salaire médian né en
-1977 : +0,9 % par an ; né en 1995 : +1,0 %, espérance de vie de sa génération comprise). Pas de cotisation de transition : les actifs paient leur part par les intérêts.
+1977 : +1,5 % par an, 1,65 € reçu pour 1 € cotisé ; né en 1995 : +1,5 %). Pas de cotisation de transition : les actifs paient leur part par les intérêts.
 
 **Reste.** F3 (coût budgétaire de la fonction publique), F7 (citer le ratio du COR mot pour mot), F8 (espérance de vie
 par catégorie récente), F9 (aléa de marché dans le modèle d'ensemble) ; le regroupement des onglets, le téléphone et

@@ -1,0 +1,10 @@
+# titre: Âge moyen de première validation d'une année complète pour la retraite, selon la génération
+# unite: années (moyenne des femmes et des hommes)
+# statut: officiel
+# source: drees-retraites-2022-fiche12
+# note: DREES, Les retraités et les retraites, édition 2022, fiche 12, graphique 1 (EIC 2017) : 19,2 et 19,1 ans pour la génération 1946, 19,3 et 18,8 ans pour 1950, 23,0 et 22,3 ans pour 1976, stable ensuite. Avant 1946, la valeur de 1946 (les aînés ont sans doute commencé plus tôt) ; entre deux générations, interpolation linéaire. Âge atteint le 31 décembre de l'année de validation
+# consulte: 2026-11-17
+generation,age
+1946,19.15
+1950,19.05
+1976,22.65

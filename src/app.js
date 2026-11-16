@@ -41,7 +41,7 @@ const state = {
   profile:'median', situation:'pre15', birth:1977, customBirth:1985,
   net:2000, smic:false, primes:0, slope:0.12, start:21, retire:64, gaps:0,
   legal:64, q:172, best:25, taux:50, dec:1.25, annul:67, indexW:false, under:0, primesInBase:false, realEmployer:false,
-  death:82, couple:true, survive:5, rev:55,
+  death:86, couple:true, survive:5, rev:55,
   scen:'real', pi:1.8, g:0.7,
   placement:'equil', r:3.0, fees:0.6, vol:9, rd:1.0, mix:0, incEmp:true, allege:false,
   taxMode:'bareme', parts:1, taxA:5, taxR:4, csgMode:'auto',
@@ -55,15 +55,20 @@ const kindNow = () => D.REGIMES[prof().regime].kind;
 const params = () => { const p = Object.assign({}, state); VIEW_KEYS.forEach(k => delete p[k]); return p; };
 
 function applyRules() { const r = X.rulesFor(state.birth, prof().regime); RULE_KEYS.forEach(k => { state[k] = r[k]; }); }
+// l'âge au décès suit l'espérance de vie de la génération, sauf s'il a été réglé à la main
+function setBirth(b) {
+  const keep = state.death != null && state.death !== X.deathDefault(prof(), state.birth);
+  state.birth = b; if (!keep) state.death = X.deathDefault(prof(), b);
+}
 function applySituation(sit) {
   state.situation = sit;
-  state.birth = X.birthForSituation(sit, {start:state.start, regime:prof().regime}, state.customBirth);
+  setBirth(X.birthForSituation(sit, {start:state.start, regime:prof().regime}, state.customBirth));
   applyRules();
   state.retire = X.defaultRetire(state.start, X.rulesFor(state.birth, prof().regime));
 }
 function applyProfile(id) {
   state.profile = id; const p = prof();
-  Object.assign(state, {net:p.net, smic:!!p.smic, primes:p.primes || 0, slope:p.slope, start:p.start, gaps:p.gaps || 0, death:p.death, rev:D.REGIMES[p.regime].rev});
+  Object.assign(state, {net:p.net, smic:!!p.smic, primes:p.primes || 0, slope:p.slope, start:p.start, gaps:p.gaps || 0, death:null, rev:D.REGIMES[p.regime].rev});
   applySituation(state.situation);
   defaults = JSON.parse(JSON.stringify(state));
 }
@@ -80,7 +85,7 @@ const FIELDS = {
     {key:'smic', type:'check', label:'Payé·e au SMIC toute la carrière', when:() => kindNow() === 'prive'},
     {key:'primes', label:'Part des primes', min:0, max:50, step:1, fmt:v => pct(v, 0), when:() => kindNow() === 'fp', hint:'Les primes ne comptent pas dans la pension, sauf via la RAFP, un petit régime par points.'},
     {key:'slope', label:'Progression de carrière', min:0, max:0.35, step:0.01, fmt:slopeTxt, when:() => !state.smic, hint:'Rapport entre le dernier et le premier salaire, à salaire moyen identique.'},
-    {key:'start', label:'Âge du premier emploi', min:16, max:30, step:1, fmt:v => v + ' ans'},
+    {key:'start', label:'Âge du premier emploi', min:16, max:30, step:1, fmt:v => v + ' ans', hint:'Pour votre génération. L’onglet Générations décale cet âge selon l’âge moyen de la première année cotisée de chaque génération (Drees) : 19 ans pour les générations 1946 à 1950, 22,7 ans à partir de 1976.'},
     {key:'retire', label:'Âge de départ', min:50, max:72, step:1, fmt:v => v + ' ans'},
     {key:'gaps', label:'Années sans salaire', min:0, max:15, step:1, fmt:v => v ? v + ' an' + (v > 1 ? 's' : '') : 'aucune', hint:'Chômage indemnisé : trimestres validés, aucun salaire porté au compte.'},
   ],
@@ -98,7 +103,7 @@ const FIELDS = {
     {key:'primesInBase', type:'check', label:'Intégrer les primes au calcul de la pension', when:() => kindNow() === 'fp'},
   ],
   life:[
-    {key:'death', label:'Âge au décès', min:65, max:100, step:1, fmt:v => v + ' ans', hint:"Pour votre génération ; l'onglet Générations décale cet âge selon l'espérance de vie de chaque époque. Insee : 13 ans d'espérance de vie à la naissance séparent les 5 % d'hommes les plus aisés des 5 % les plus modestes."},
+    {key:'death', label:'Âge au décès', min:65, max:100, step:1, fmt:v => v + ' ans', hint:"Par défaut, l'espérance de vie à 60 ans de votre génération (Insee, moyenne des femmes et des hommes), plus l'écart de votre profil ; l'onglet Générations décale cet âge selon l'espérance de vie de chaque époque. Insee : 13 ans d'espérance de vie à la naissance séparent les 5 % d'hommes les plus aisés des 5 % les plus modestes."},
     {key:'couple', type:'check', label:'Un conjoint touche une réversion'},
     {key:'survive', label:'Années de survie du conjoint', min:0, max:25, step:1, fmt:v => v + ' an' + (v > 1 ? 's' : ''), when:() => state.couple},
     {key:'rev', label:'Taux de réversion', min:0, max:100, step:1, fmt:v => pct(v, 0), when:() => state.couple, hint:'Privé : 54 % pour la base (sous conditions de ressources), 60 % pour Agirc-Arrco. Fonction publique : 50 %.'},
@@ -175,7 +180,7 @@ function buildWhen(body) {
   el('label', {for:'in-birth', text:'Année de naissance'}, row); el('span', {class:'val', id:'out-birth'}, row);
   const r = el('input', {type:'range', id:'in-birth', min:1930, max:2006, step:1}, fb);
   r.addEventListener('input', () => {
-    Object.assign(state, {customBirth:+r.value, situation:'custom', birth:+r.value}); applyRules();
+    Object.assign(state, {customBirth:+r.value, situation:'custom'}); setBirth(+r.value); applyRules();
     state.retire = X.defaultRetire(state.start, X.rulesFor(state.birth, prof().regime)); refresh();
   });
 }
@@ -468,11 +473,11 @@ let genCache = {key:'', data:null};
 function genSweep() {
   const p = params(); delete p.situation; delete p.customBirth;
   const key = JSON.stringify(p); // l'année de naissance reste dans la clé : l'âge au décès des autres générations en dépend if (genCache.key === key) return genCache.data;
-  const xs = [], rep = [], cap = [], tr = [], death = [];
-  for (let b = 1930; b <= 2006; b++) { const s = X.forBirth(params(), b, ECON); xs.push(b); rep.push(isFinite(s.irrRep) ? s.irrRep * 100 : null); cap.push(isFinite(s.irrCap) ? s.irrCap * 100 : null); tr.push(s.tr * 100); death.push(s.death || s.aD); }
+  const xs = [], rep = [], cap = [], tr = [], death = [], start = [], per = [], perCap = [];
+  for (let b = 1930; b <= 2006; b++) { const s = X.forBirth(params(), b, ECON); xs.push(b); rep.push(isFinite(s.irrRep) ? s.irrRep * 100 : null); cap.push(isFinite(s.irrCap) ? s.irrCap * 100 : null); tr.push(s.tr * 100); death.push(s.death || s.aD); start.push(s.startAge ?? s.a0); per.push(s.paid ? s.recv / s.paid : null); perCap.push(s.paid ? s.recvCap / s.paid : null); }
   // croisement : première génération pour qui le même effort placé rapporte plus que la répartition
   const iX = xs.findIndex((b, i) => rep[i] != null && cap[i] != null && cap[i] > rep[i]);
-  genCache = {key, data:{xs, rep, cap, tr, death, cross:iX < 0 ? null : xs[iX]}}; return genCache.data;
+  genCache = {key, data:{xs, rep, cap, tr, death, start, per, perCap, cross:iX < 0 ? null : xs[iX]}}; return genCache.data;
 }
 function viewGen() {
   const d = genSweep(), s = SIM, p = prof();
@@ -489,12 +494,18 @@ function viewGen() {
   }
   const markers = sits.filter(it => Math.abs(it.b - s.b) > 3).map(it => ({x:it.b, label:it.id === 'retired15' ? 'retraité·e' : it.id === 'pre15' ? '−15 ans' : '10 ans'}));
   markers.push({x:s.b, label:'vous', strong:true});
-  const common = {xs:d.xs, markers, projFrom:Y0 - 64, tickEvery:10, tipHead:i => `né·e en ${d.xs[i]}, décès à ${nf1.format(d.death[i])} ans`};
+  const common = {xs:d.xs, markers, projFrom:Y0 - 64, tickEvery:10, tipHead:i => `né·e en ${d.xs[i]}, premier emploi à ${nf1.format(d.start[i])} ans, décès à ${nf1.format(d.death[i])} ans`};
   C.lines($('plot-gen1'), Object.assign({}, common, {series:[{label:'répartition', color:'var(--rep)', values:d.rep}, {label:'capitalisation, même effort', color:'var(--cap)', values:d.cap}], yFmt:v => nf1.format(v) + ' %', tipFmt:v => sgnPct(v), zero:true, aria:'Rendement réel selon l’année de naissance'}));
   C.lines($('plot-gen2'), Object.assign({}, common, {series:[{label:'taux de remplacement net', color:'var(--rep)', values:d.tr}], yMin:0, yMax:100, yFmt:v => nf0.format(v) + ' %', tipFmt:v => pct(v, 0), aria:'Taux de remplacement selon l’année de naissance'}));
   legend($('gen-legend1'), [{c:'var(--rep)', t:'Répartition', line:true}, {c:'var(--cap)', t:'Capitalisation, même effort', line:true}]);
+  // pour 1 € cotisé, combien reçu : pensions jusqu'au décès / cotisations, en euros constants, sans actualisation
+  C.lines($('plot-gen3'), Object.assign({}, common, {series:[{label:'répartition', color:'var(--rep)', values:d.per}, {label:'capitalisation, même effort', color:'var(--cap)', values:d.perCap}], yMin:0, yFmt:v => nf1.format(v) + ' €', tipFmt:v => nf2.format(v) + ' €', aria:'Pour 1 € cotisé, euros reçus selon l’année de naissance'}));
+  legend($('gen-legend3'), [{c:'var(--rep)', t:'Répartition', line:true}, {c:'var(--cap)', t:'Capitalisation, même effort', line:true}]);
+  const pe = y => d.per[d.xs.indexOf(y)], peTxt = y => pe(y) == null ? '—' : nf2.format(pe(y)) + NB + '€', you = d.xs.includes(s.b) ? s.b : null;
+  html($('gen-sub3'), `Pensions reçues jusqu'au décès (réversion comprise), divisées par les cotisations versées par le salarié et l'employeur, en euros constants ${Y0} (${X.DEFLATORS[state.defl].long[0].toLowerCase() + X.DEFLATORS[state.defl].long.slice(1)}), sans actualisation : ce que chaque génération récupère pour chaque euro cotisé. Né·e en 1930 : <b>${peTxt(1930)}</b> ; en 1950 : ${peTxt(1950)} ; ${you ? `dans votre génération (${you}) : ${peTxt(you)} ; ` : ''}en 2000 : ${peTxt(2000)}. En orange, ce qu'aurait rendu le même effort placé.`);
+  html($('gen-callout3'), you ? `<b>Le hold-up, en euros.</b> Pour chaque euro cotisé, une personne née en 1930 a reçu ${peTxt(1930)}, une personne née en 1950 ${peTxt(1950)}. Vous recevrez ${peTxt(you)}, une personne née en 2000 ${peTxt(2000)}. Même métier, même effort : la génération 1930 a reçu ${nf1.format(pe(1930) / pe(you))} fois plus que la vôtre pour chaque euro versé, la génération 1950 ${nf1.format(pe(1950) / pe(you))} fois plus.` : '');
   const iMax = d.rep.reduce((bi, v, i) => v != null && v > (d.rep[bi] == null ? -99 : d.rep[bi]) ? i : bi, 0), at = y => { const v = d.rep[d.xs.indexOf(y)]; return v == null ? '—' : sgnPct(v); };
-  html($('gen-sub1'), `Pour ce profil, le rendement culmine pour les personnes nées vers <b>${d.xs[iMax]}</b> (${sgnPct(d.rep[iMax])}). Né·e en 1950 : ${at(1950)} ; en 2000 : ${at(2000)}. À droite de la zone claire, les départs ont lieu après 2026 et dépendent du scénario. Chaque génération garde son histoire : la croissance des salaires et l'inflation de son époque (les Trente Glorieuses pour les aînés), les taux de cotisation de chaque année, ses règles de départ, et une durée de vie qui suit l'espérance de vie à 60 ans de son époque (décès à ${nf1.format(d.death[d.xs.indexOf(1950)])} ans pour une personne née en 1950, ${nf1.format(d.death[d.xs.indexOf(2000)])} ans en 2000, pour ${state.death} ans dans votre génération).`);
+  html($('gen-sub1'), `Pour ce profil, le rendement culmine pour les personnes nées vers <b>${d.xs[iMax]}</b> (${sgnPct(d.rep[iMax])}). Né·e en 1950 : ${at(1950)} ; en 2000 : ${at(2000)}. À droite de la zone claire, les départs ont lieu après 2026 et dépendent du scénario. Chaque génération garde son histoire : la croissance des salaires et l'inflation de son époque (les Trente Glorieuses pour les aînés), les taux de cotisation de chaque année, ses règles de départ, son âge moyen d'entrée dans la vie active (Drees : premier emploi à ${nf1.format(d.start[d.xs.indexOf(1950)])} ans pour une personne née en 1950, ${nf1.format(d.start[d.xs.indexOf(2000)])} ans en 2000, pour ${state.start} ans dans votre génération) et l'espérance de vie à 60 ans de son époque (Insee : décès à ${nf1.format(d.death[d.xs.indexOf(1950)])} ans en 1950, ${nf1.format(d.death[d.xs.indexOf(2000)])} ans en 2000, pour ${state.death} ans dans votre génération).`);
   const leG = (y, k) => (D.LIFE_EXP_60_HF.find(r => r[0] === y) || [y, 0, 0])[k];
   const cross = d.cross ? `Pour ce profil, la répartition rapporte plus qu'un placement prudent jusqu'aux personnes nées en ${d.cross - 1} ; à partir de ${d.cross}, c'est l'inverse. ` : '';
   html($('gen-callout'), `<b>Les « boomers » sont les grands gagnants.</b> ${cross}Leurs cotisations ont rapporté ${at(1950)} par an (personne née en 1950), contre ${at(1980)} pour une personne née en 1980 et ${at(2000)} pour une personne née en 2000. Ils ont donc tout intérêt au maintien de la répartition telle qu'elle est, et ils ont voté pour : une gérontocratie qui garde ses privilèges et les fait payer par ses enfants et petits-enfants, à qui la même répartition ne rendra jamais un tel rendement. Le coup d'envoi date de 1983 : la retraite à 60 ans au lieu de 65, cinq années de pension offertes sans épargne en face, pendant que l'espérance de vie à 60 ans gagnait encore ${nf1.format(leG(1995, 1) - leG(1981, 1))} ans (hommes) et ${nf1.format(leG(1995, 2) - leG(1981, 2))} ans (femmes) sur les deux septennats de François Mitterrand, puis ${nf1.format(leG(2025, 1) - leG(1983, 1))} et ${nf1.format(leG(2025, 2) - leG(1983, 2))} ans depuis 1983. Nous appelons cela un <b>hold-up social</b> : la cigale a fait payer la fourmi.`);
@@ -1035,7 +1046,9 @@ function viewMix() {
   viewMixCompare(mD);
   // un profil dans une autre génération : ses règles, et l'âge au décès décalé de l'espérance de vie de son époque par
   // rapport à votre génération (comme l'onglet Générations)
-  const ppFor = (id, sit) => Object.assign({}, X.profileParams(X.profileById(id), Object.assign({}, params(), {situation:sit})), {birth:SIM.b});
+  // (même ancrage que l'onglet Générations : âge au décès et début de carrière de votre génération)
+  const ppFor = (id, sit) => { const own = id === state.profile, pr = X.profileById(id);
+    return Object.assign({}, X.profileParams(pr, Object.assign({}, params(), {situation:sit})), {birth:SIM.b, death:own ? state.death : X.deathDefault(pr, SIM.b), start:own ? state.start : pr.start}); };
   const simFor = (id, sit) => { const pp = ppFor(id, sit); return X.forBirth(pp, X.birthForSituation(sit, {start:pp.start, regime:X.profileById(id).regime}, state.customBirth), ECON); };
   const lev = m.years.filter(r => r.t >= ms.start).reduce((a, r) => r.levyWagePt > a.levyWagePt ? r : a), yRef = yr(ref), wShare = ms.levyWage / 100, hShare = ms.levyHerit / 100;
   const wex = X.wageExcess(ms.levyThresh), kS = numFr(ms.levyThresh) + ' SMIC brut', gelWho = `les retraités de ${ms.gelAge} ans et plus`;

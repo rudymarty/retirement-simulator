@@ -225,6 +225,23 @@ jeunes nés après 2000 plus que les boomers ; la première version descendait, 
   comme dans la première version). Salaire médian né en 1977 : +0,9 %, 1,33 € pour 1 € ; né en 1995 : +1,0 % contre
   +1,7 % pour le cadre dirigeant né en 1947.
 
+**Demandes (17 novembre).** Revérifier complètement le graphique « Rendement réel selon l'année de naissance » ;
+appliquer les corrections ; montrer aussi les euros reçus pour 1 € cotisé ; expliquer pourquoi les jeunes ne sont plus
+« négatifs » ; pourquoi 33 % des intérêts retombent sur 10 % des salariés.
+
+- Vérification (VERIFICATION.md) : rendement recalculé hors du simulateur (identique), barème vieillesse identique à
+  celui de l'IPP, taux de remplacement conformes aux cas types du COR, même ordre de grandeur que l'Insee (Destinie,
+  2015 : 2,5 % pour 1950, 1,75 % à partir de 1970), sensibilités.
+- Corrections : décès selon l'espérance de vie de l'Insee (86 ans pour la génération qui a 60 ans en 2026, au lieu de
+  82) ; début de carrière selon l'âge moyen de la Drees pour chaque génération ; même ancrage dans les textes du
+  hold-up et du statu quo. Résultat : +5,3 % (1930), +2,9 % (1950), +1,5 % (1980), +1,6 % (2000), croisement en 1962.
+- Nouveau graphique « Pour 1 € cotisé, combien reçu » : 4,02 € (1930), 2,41 € (1950), 1,65 € (1977), 1,68 € (2000).
+- Système mixte avec la vraie durée de vie : +37 % net en 2070 (dont +16 % de la capitalisation seule), gagnants dès
+  2040, dette 131 % < épargne 167 % en 2052.
+- Les rendements des jeunes n'ont jamais été négatifs sur ce graphique (vérifié dans chaque version depuis le
+  12 novembre) ; les chiffres négatifs étaient des gains par rapport au statu quo, dans l'onglet Système mixte.
+- Présentation : diapositives 3, 11, 14 à 17 (la 16 refaite autour des euros reçus), 20, 24, 25, 31 à 46 et 54.
+
 ## Vérifications à chaque étape
 
 `npm test` (cohérence des données, moteur), `npm run check` (chaque onglet avec chaque indice dans Chromium sans

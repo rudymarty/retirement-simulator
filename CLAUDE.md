@@ -49,15 +49,25 @@ framing is the author's.
      shortfall never falls on wages; only the wage part enters what generations pay (cohort average); the « Pour vous »
      card counts nothing paid when the user's salary stays under the threshold. The author's argument: the market economy creates inflation, so its profits should pay the
      interest of the retirement capital;
-   - death at **82** for the median profile (`AGE_DECES_HYPOTHESE`, the author's hypothesis, more prudent than INSEE's
-     ~86; profiles keep their gaps, −3 years each), survivor pension 5 years (`survive`); the aggregate model's
-     retirement length is calibrated on the same death age plus future gains in life expectancy;
+   - death age = **INSEE life expectancy at 60** (average of sexes, measured the year one turns 60): 86 for the median
+     profile of the generation aged 60 in 2026 (`AGE_DECES_HYPOTHESE`, profiles keep their gaps; `deathDefault(p, b)`
+     gives the default for a birth year, and `setBirth()` in the page follows it unless the user moved the slider).
+     Until 2026-11-17 it was 82 (author's « prudent » hypothesis), dropped because it put the generations chart about
+     half a point under INSEE's own estimates (VERIFICATION.md). Survivor pension 5 years (`survive`); the aggregate
+     model's retirement length is calibrated on the same death age plus future gains in life expectancy;
    - **life expectancy per generation**: the chosen death age is the user's own generation's (`params.birth`);
      `forBirth()` shifts it for every other generation by the gap in life expectancy at 60 (`D.LIFE_EXP_60`, INSEE to
      2025 then the 2070 hypothesis) measured in the year each turns 60 (`deathFor()`), blending the two integer death
-     ages around a fractional one. Every cross-generation comparison goes through it (Générations tab, parents,
-     `simFor()` in the hold-up and status quo texts, anchored on `SIM.b`). With the default profile the crossing where
-     the same effort placed beats PAYG is the 1953 generation (computed, `genSweep().cross`, never hard-coded);
+     ages around a fractional one. The career start shifts the same way with the DREES average age of the first full
+     year validated by generation (`D.CAREER_START`, `careerStart`, `startFor`: 19.2 for 1946, 19.1 for 1950, 22.7 from
+     1976); `forBirth` blends up to four integer runs. Every cross-generation comparison goes through it (Générations
+     tab, parents, `simFor()`/`ppFor()` in the hold-up and status quo texts, anchored on `SIM.b` with the user's death
+     and start). With the default profile the crossing where the same effort placed beats PAYG is the 1962 generation
+     (computed, `genSweep().cross`, never hard-coded; it depends mostly on the placement return: 1953 at 4 %, none at
+     2 %). The tab also shows « Pour 1 € cotisé, combien reçu » (recv / paid in constant euros, `recvCap` for the
+     placement), the author's preferred way to show the hold-up (4.02 € for 1930, 1.65 € for 1977). The whole check of
+     this chart (data, independent IRR, COR replacement rates, INSEE Destinie comparison, sensitivity) is
+     [VERIFICATION.md](VERIFICATION.md): update it when the model changes;
    - 1983 (retraite à 60 ans, ordonnance du 26 mars 1982) is quoted as the start of the hold-up, with the life-expectancy
      gains at 60 from the data (2.4 / 2.6 years over 1981–1995; 6.3 / 5.4 since 1983);
    - shared effort: pensions **frozen 24 months** (slider 0–60 months) **only for retirees aged 70 and over** at the
