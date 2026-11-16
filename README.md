@@ -38,6 +38,11 @@ de chacun suit la part de sa carrière restée en répartition. Une « compensat
 verser aux générations futures pour qu'elles aient le rendement de leurs parents : elle ne sera jamais versée, et
 coûterait bien plus que toutes les autres solutions.
 
+## Les analyses
+
+[AMELIORATIONS.md](AMELIORATIONS.md) (ce qu'il faudrait améliorer, et l'état des suites) et [OPPOSANT.md](OPPOSANT.md)
+(dix-sept attaques d'un opposant, chacune avec sa réponse). Le journal du travail est dans [HISTORY.md](HISTORY.md).
+
 ## La présentation
 
 Le dossier [`presentation/`](presentation/README.md) contient l'exposé de 50 minutes qui accompagne le simulateur

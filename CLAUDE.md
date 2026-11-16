@@ -36,8 +36,19 @@ framing is the author's.
      the transition starts; new entrants take the youngest band's share. Never static age bands, never year-based;
    - default proposal: **7 bands of 6 years on a squared curve, 66 / 46 / 29 / 17 / 7 / 2 / 0 %**
      (`defaultBands(n)` = 66·((n−1−i)/(n−1))²); the linear 66→0 is kept as « En ligne droite »;
-   - savings **lent to the State** at the 10-year OAT rate (nominal, converted to real with the scenario's inflation;
-     the annuity uses the same rate) — « les Français ont confiance en leur propre économie »;
+   - savings **lent to the State at a guaranteed real rate** (`guar`, prix + 1.5 % by default, an indexed loan like
+     the OATi; the annuity and the transition debt use the same rate) — the State is the guarantor of the value of the
+     savings, « sinon chacun pour soi »; in « marchés » mode the OAT nominal rate minus inflation applies;
+   - the interest of all deficits is paid each year, **25 % by wages, 25 % by company profits, 50 % by the capped
+     inheritances** (`levyWage`, `levyProfit`, `heritCap` = 12 Md€/yr in 2026 euros, growing with g); the inheritance
+     share is bounded by what the cap yields, the shortfall falls back on wages and profits; only the wage part enters
+     what generations pay. The author's argument: the market economy creates inflation, so its profits should pay the
+     interest of the retirement capital;
+   - death at **82** for the median profile (`AGE_DECES_HYPOTHESE`, the author's hypothesis, more prudent than INSEE's
+     ~86; profiles keep their gaps, −3 years each), survivor pension 5 years (`survive`); the aggregate model's
+     retirement length is calibrated on the same death age plus future gains in life expectancy;
+   - 1983 (retraite à 60 ans, ordonnance du 26 mars 1982) is quoted as the start of the hold-up, with the life-expectancy
+     gains at 60 from the data (2.4 / 2.6 years over 1981–1995; 6.3 / 5.4 since 1983);
    - shared effort: current pensions **frozen 24 months** (slider 0–60 months) and a **transition contribution of
      +1.5 pt for 25 years**; the rest is borrowed. No effort applies in the status quo;
    - each retiree's PAYG pension follows the share of **their own** career left in PAYG (`fP(R)`); the transition gap is
@@ -54,8 +65,10 @@ framing is the author's.
      the facts next to them must stay sourced.
 5. **Propositions tab** (`#regles`): one single regime for all (special regimes too favoured, to disappear
    progressively, sliding bands, rights kept); contribution length set by the occupation's life expectancy (4 quarters
-   per year of life expectancy, same rule for women and men); early full-rate retirement for a serious illness that
-   shortens life, whatever its origin; the mixed system.
+   per year, capped at ±8, favourable direction first; the author also wants women — 4.1 more years at 60 — to get the
+   same rule, with the EU-law and couple-splitting conditions stated); early full-rate retirement for a serious illness
+   (ALD based); the mixed system; capping inheritances at 2–3 M€ per child (surplus to France in kind, Bpifrance; CAE
+   figures); limiting survivor pensions in favour of splitting rights.
 6. **One file to share**: `dist/` holds only `simulateur-retraite.html`, a complete HTML document.
 
 ## Layout
@@ -105,14 +118,14 @@ cover title on two lines (« Retraites ? » / « Le choix de la raison »), last
 
 ## Open issues (state on 2026-11-15, evening)
 
-Done from ROBUSTESSE.md: interest paid each year and net gains (F1), golden rule (F2), robustness table, protected
+Done (see AMELIORATIONS.md « État des suites »): interest paid each year and net gains (F1), golden rule (F2), robustness table, protected
 freeze (F6), relief at low wages (F4), between-generations wording (F5), capped life-expectancy rule, ALD, rights-
 constant conversion, shareable link, reset, « En bref », the deck's objections / existing schemes / calendar /
 guarantees / call-to-action slides. Not done: tab regrouping, civil-service cash cost (F3), newer INSEE life-
 expectancy data (F8), Monte-Carlo in the aggregate model, national-accounts treatment of the fund, the short deck.
 
-[AMELIORATIONS.md](AMELIORATIONS.md) (tool and deck), [OPPOSANT.md](OPPOSANT.md) (the opponent's sixteen attacks) and
-[ROBUSTESSE.md](ROBUSTESSE.md) (the answers, with priorities), 2026-11-15, list what to fix before any wide diffusion.
+[AMELIORATIONS.md](AMELIORATIONS.md) (tool and deck, with the state of what was done) and [OPPOSANT.md](OPPOSANT.md)
+(seventeen attacks, each with its answer and what remains) list what to fix before any wide diffusion.
 The first item changes every figure of the mixed system: the interest on the transition debt must be paid by
 someone in the model (today it compounds, so the generational gain grows with the debt rate: +44 % at an OAT of
 3.4 %, +104 % at 4.8 %). Read it before touching `mixCore`.
@@ -143,6 +156,11 @@ After work, remove what the work created: `build/`, `captures/`, `presentation/n
   (pensions − surcot − levy paid during the career) / (status quo pensions − its own levy) − 1; the page shows net
   gains everywhere (gross in tooltips). `o.gelExempt` (share of pension mass spared) and `o.gelCap` (max loss).
   Life sums run to death even past `o.end`.
+- Interest split: `o.levyWage`, `o.levyProfit`, `o.heritCap`; per year `levyWage`, `levyProfit`, `levyHerit`,
+  `heritCap` (Md€) and `levyWagePt` (points of wages); the status quo's own interest is split the same way
+  (`levySqWage`…). `EBE_SNF` grown at g gives the profits comparison.
+- Note severities use classes `n-info` / `n-warn`: `.info` alone is the help-button class (16 px) and once squeezed the
+  note under the tabs.
 - `S.allege` (page default true): employer pension contributions reduced for wages under 1.6 SMIC (general relief;
   1.33 SMIC and 60 % of the old-age part for 1996–2002; complementary since 2019). It raises the measured return of
   low and median wages (median born 1977: +1.7 % instead of +1.4 %); the deck says so in its footnotes.

@@ -1,45 +1,224 @@
-# Le plaidoyer de l'opposant
+# L'opposant et les réponses
 
-Fait par Rudy Marty, PhD, et Claude Opus 5.5 / Fable 5.1 (2026). Analyse rédigée avec Claude Fable 5.1, le 15 novembre 2026.
+Fait par Rudy Marty, PhD, et Claude Opus 5.5 / Fable 5.1 (2026). Analyse rédigée avec Claude Fable 5.1 ; état au 16
+novembre 2026.
 
-Ce que dirait quelqu'un qui veut démonter la proposition et l'outil, dans l'ordre où il le dirait. Chaque attaque a sa
-réponse dans [ROBUSTESSE.md](ROBUSTESSE.md) ; les faiblesses de l'outil qu'elles exploitent sont dans
-[AMELIORATIONS.md](AMELIORATIONS.md).
+Ce que dirait quelqu'un qui veut démonter la proposition et l'outil, dans l'ordre où il le dirait, et, pour chaque
+attaque, la réponse : ce que la proposition contient déjà (**fait**), et ce qui reste à faire (**reste**). Les
+faiblesses de l'outil qu'elles exploitent sont dans [AMELIORATIONS.md](AMELIORATIONS.md). Les chiffres sont ceux du
+simulateur avec ses réglages par défaut (scénario réaliste, décès à 82 ans, épargne garantie prix + 1,5 %, intérêts
+payés 25 % par les salaires, 25 % par les bénéfices, 50 % par le plafonnement des héritages).
 
-1. **« Votre gain est une illusion comptable. »** Les +44 % sont payés par une dette dont les intérêts ne sont
-   prélevés sur personne. Montez le taux à 4,8 % : le gain double et la dette atteint 744 % du PIB. Un système
-   dont le rendement augmente avec le taux d'endettement de l'État est une pyramide.
-2. **« Vous doublez la dette publique. »** La France est déjà autour de 115 % du PIB. Vous ajoutez 132 % en 2052.
-   Les agences de notation et les règles européennes ne distinguent pas « dette détenue par des Français » et
-   dette tout court. Les taux monteront, et avec eux votre coût.
-3. **« C'est un emprunt forcé. »** Vous obligez les salariés à prêter à l'État 66 % de leurs cotisations, à un
-   taux fixé par l'État, sans pouvoir en sortir. L'URSS appelait cela un emprunt d'État.
-4. **« Vous faites payer deux fois la génération de transition. »** Elle paie les pensions en cours par ses
-   cotisations restantes, sa propre épargne, et la cotisation de transition pendant 25 ans.
-5. **« Vous gelez les pensions des pauvres. »** Deux millions de retraités vivent sous le seuil de pauvreté ; 24
-   mois de gel, c'est 138 € par mois si l'inflation revient à 5 %.
-6. **« Vos chiffres sortent d'une intelligence artificielle, pas du COR. »** Modèle simplifié, carrière de 42 ans
-   pour tout le monde, pas de chômage, pas d'immigration, pas de réversion dans le modèle d'ensemble, hypothèses
-   démographiques maison.
-7. **« Votre propre outil contredit votre slogan. »** L'onglet Profils montre que le cadre dirigeant a le pire
-   rendement et le smicard un des meilleurs : la répartition redistribue, et vous voulez la réduire de deux tiers.
-8. **« Le smicard à +0,8 % est faux. »** Vous comptez des cotisations patronales que son employeur ne paie pas.
-9. **« Regardez la Suisse et le Chili. »** En Suisse, le deuxième pilier baisse ses taux de conversion et le
-   peuple a rejeté sa réforme en 2024. Au Chili, les comptes individuels ont produit des pensions de misère et des
-   émeutes. La capitalisation obligatoire a échoué partout où elle a été imposée.
-10. **« 2008. »** Et si les marchés s'effondrent l'année de votre départ ? Votre mode « marchés » n'a aucun aléa.
-11. **« La compensation d'équité est un épouvantail. »** Personne ne propose de verser 24 % du PIB ; vous
-    l'inventez pour faire paraître votre transition modeste.
-12. **« Les boomers ont payé aussi. »** Ils ont financé leurs parents avec moins de retraités, certes, mais ils ont
-    élevé les enfants qui cotisent aujourd'hui, reconstruit le pays, et touché des pensions souvent modestes.
-    Opposer les générations est un choix politique, pas une analyse.
-13. **« Les cadres jusqu'à 67 ans, les ouvriers à 60 : c'est une retraite par caste. »** Classer les gens par
-    métier pour fixer leur durée de cotisation est contraire à l'égalité devant la loi, impraticable (qui a été
-    ouvrier combien d'années ?), et pénalise les femmes cadres, qui vivent moins que les hommes cadres.
-14. **« La commission médicale décidera qui a le droit de mourir tôt. »** Le droit à la retraite anticipée pour
-    maladie grave créera une file d'attente d'expertises, des recours, des fraudes, et des drames.
-15. **« Fusionner les régimes, c'est baisser les pensions des fonctionnaires. »** Six derniers mois contre 25
-    meilleures années : vous ne le dites pas, mais c'est une baisse pour eux.
-16. **« L'État dépensera l'épargne. »** Le Fonds de réserve pour les retraites devait être sanctuarisé ; il a été
-    vidé en dix ans. Pourquoi vos comptes seraient-ils mieux protégés ?
+## 1. « Votre gain est une illusion comptable »
 
+**Attaque.** Les gains sont payés par une dette dont les intérêts ne sont prélevés sur personne. Montez le taux : le
+gain double et la dette explose. Un système dont le rendement augmente avec le taux d'endettement de l'État est une
+pyramide.
+
+**Réponse (fait).** Dans les deux mondes comparés, le déficit s'emprunte et ses intérêts sont payés chaque année, par
+un prélèvement affiché, jamais empruntés à leur tour. Le gain de chaque génération est **net** de ce qu'elle paie
+pendant sa carrière (cotisation de transition, part salariale des intérêts), face au statu quo net de son propre
+prélèvement. Le gain est décomposé : la part qui vient de la capitalisation seule (garantie égale à la croissance,
++27 % pour un départ en 2070) et la part qui dépend de la marge garantie. Le tableau de robustesse montre que quand la
+garantie monte, le gain et les intérêts montent ensemble.
+
+**Reste.** Le modèle d'ensemble reste déterministe ; faire valider la mécanique du prélèvement par un économiste des
+finances publiques.
+
+## 2. « Vous doublez la dette publique »
+
+**Attaque.** La France est déjà autour de 115 % du PIB. Vous ajoutez 113 % en 2052. Les agences et les règles
+européennes ne distinguent pas une dette détenue par des Français d'une dette tout court.
+
+**Réponse (fait).** Règle d'or inscrite dans la proposition et simulée : la dette de transition ne dépasse jamais
+l'épargne retraite ; en 2052, 113 % du PIB de dette face à 170 % d'épargne, et 100 % de cette dette détenue par les
+épargnants français. Les intérêts sont payés, donc la dette ne grossit que de l'emprunt de l'année et se rembourse
+d'elle-même quand les rentes prennent le relais.
+
+**Reste.** Un avis d'expert sur le traitement en comptabilité nationale (SEC 2010) : un fonds public qui détient des
+OAT se consolide-t-il dans la dette de Maastricht ? Présenter la dette nette à côté de la dette brute ; comparer aux
+fonds suédois (AP) et japonais (GPIF).
+
+## 3. « C'est un emprunt forcé »
+
+**Attaque.** Vous obligez les salariés à prêter à l'État 66 % de leurs cotisations, à un taux fixé par l'État, sans
+pouvoir en sortir.
+
+**Réponse (fait).** Ce n'est pas un taux fixé par l'État mais une garantie : un prêt indexé sur l'inflation (comme les
+OATi), prix + 1,5 % par an, l'État garant de la valeur de l'épargne. Un compte au nom de chacun, incessible,
+transmissible aux héritiers en cas de décès avant la retraite, converti en rente avec réversion par choix. L'URSS
+n'offrait ni compte individuel, ni transmission, ni rendement indexé.
+
+**Reste.** Écrire la loi organique (garanties, gouvernance du fonds, frais plafonnés, rapport au Parlement).
+
+## 4. « Vous faites payer deux fois la génération de transition »
+
+**Attaque.** Elle paie les pensions en cours par ses cotisations restantes, sa propre épargne, la cotisation de
+transition et une part des intérêts.
+
+**Réponse (fait).** C'est vrai, et c'est chiffré et assumé : les départs de 2027 à 2045 perdent au pire 3 % de pensions
+nettes ; les premiers gagnants nets partent en 2046 ; les intérêts ne pèsent sur les salaires que pour 25 %. Sans
+emprunt, il faudrait baisser toutes les pensions par répartition de 13 % dès 2027 : le double paiement serait bien
+plus lourd.
+
+**Reste.** Rien d'essentiel ; dire les 3 % partout, ne jamais les cacher.
+
+## 5. « Vous gelez les pensions des pauvres »
+
+**Attaque.** Deux millions de retraités vivent sous le seuil de pauvreté ; 24 mois de gel, c'est 138 € par mois si
+l'inflation revient à 5 %.
+
+**Réponse (fait).** Les 20 % de pensions les plus petites sont épargnées par le gel, et la perte est plafonnée à 4 %
+quelle que soit l'inflation. Pour une pension médiane de 1 486 €, le gel vaut 52 € par mois.
+
+**Reste.** Fixer le seuil d'exemption en euros (minimum vieillesse majoré, autour de 1 200 €) plutôt qu'en part de la
+masse des pensions, avec les données de la Drees.
+
+## 6. « Vos chiffres sortent d'une intelligence artificielle, pas du COR »
+
+**Attaque.** Modèle simplifié, carrière de 42 ans pour tout le monde, pas de chômage, pas d'immigration, hypothèses
+démographiques maison.
+
+**Réponse (fait).** Code et données ouverts, chaque chiffre sourcé (onglet Méthode), tests publics, tableau de
+robustesse dans l'onglet lui-même, limites écrites (modèle d'ensemble, carrière de 42 ans, fonction publique non
+chiffrée). Les hypothèses sont nommées comme telles (1,2 cotisant par retraité en 2070, décès à 82 ans). Et une
+demande explicite : que le COR refasse le calcul.
+
+**Reste.** Citer le ratio démographique du COR mot pour mot ; actualiser l'espérance de vie par catégorie (Insee
+récent) ; ajouter l'aléa de marché dans le modèle d'ensemble ; chiffrer le coût budgétaire des cotisations employeur de
+la fonction publique.
+
+## 7. « Votre propre outil contredit votre slogan »
+
+**Attaque.** L'onglet Profils montre que le cadre dirigeant a le pire rendement et le smicard un des meilleurs : la
+répartition redistribue, et vous voulez la réduire de deux tiers.
+
+**Réponse (fait).** L'outil le dit lui-même : à l'intérieur d'une génération, la répartition redistribue vers le bas ;
+l'injustice démontrée est **entre générations** (+5,6 % par an pour la génération de 1930, +2,5 % pour 1950, +1,5 %
+pour 2000). La répartition conservée (34 %) garde la solidarité : minimum, réversion, accidents de la vie.
+
+**Reste.** Rien.
+
+## 8. « Le smicard à +0,8 % est faux »
+
+**Attaque.** Vous comptez des cotisations patronales que son employeur ne paie pas.
+
+**Réponse (fait).** Les allègements généraux de charges sont comptés par défaut (dégressifs jusqu'à 1,6 SMIC) ; le
+chiffre du SMIC n'est plus en tête d'affiche, c'est le salaire médian ; la case « Allègements » permet de revenir au
+taux légal.
+
+**Reste.** Rien.
+
+## 9. « Regardez la Suisse et le Chili »
+
+**Attaque.** En Suisse, le deuxième pilier baisse ses taux de conversion et le peuple a rejeté sa réforme en 2024. Au
+Chili, les comptes individuels ont produit des pensions de misère.
+
+**Réponse (fait).** Répondu avant qu'on le cite, dans l'outil et la présentation : la Suisse souffre d'un taux de
+conversion garanti trop haut, défaut de conception évitable ; le Chili avait des gestionnaires privés, des frais élevés
+et pas de pilier de solidarité. Ici : prêt à l'État, fonds public, zéro frais, un tiers de répartition conservé.
+
+**Reste.** Rien.
+
+## 10. « 2008 »
+
+**Attaque.** Et si les marchés s'effondrent l'année de votre départ ?
+
+**Réponse (fait).** Prêtée à l'État, l'épargne ne dépend pas des marchés ; elle est garantie en valeur réelle. L'option
+« marchés » reste un réglage, pas la proposition.
+
+**Reste.** Si l'option marchés est un jour retenue : gestion publique indicielle, désensibilisation dans les dix
+dernières années, Monte-Carlo dans le modèle d'ensemble.
+
+## 11. « La compensation d'équité est un épouvantail »
+
+**Attaque.** Personne ne propose de verser 26 % du PIB ; vous l'inventez pour faire paraître votre transition modeste.
+
+**Réponse (fait).** L'outil et la présentation disent désormais : « ce chiffre mesure l'écart entre générations, pas
+une dépense ; personne ne propose de le verser ».
+
+**Reste.** Rien.
+
+## 12. « Les boomers ont payé aussi »
+
+**Attaque.** Ils ont financé leurs parents, élevé les enfants qui cotisent aujourd'hui, et touchent souvent des
+pensions modestes. Opposer les générations est un choix politique.
+
+**Réponse (choix de l'auteur).** Le ton reste offensif : « hold-up social », « la cigale et la fourmi », « boomers »,
+« gérontocratie », et le rappel de 1983 (retraite à 60 ans au lieu de 65, cinq années de pension offertes sans épargne,
+pendant que l'espérance de vie à 60 ans gagnait 2,4 et 2,6 ans sur les deux septennats, puis 6,3 et 5,4 ans depuis
+1983). Ces mots sont présentés comme la thèse de l'auteur ; les faits sourcés restent à côté. L'effort demandé aux
+retraités actuels est faible et partagé (52 € par mois, petites pensions épargnées).
+
+**Reste.** Assumer le choix ; prévoir une version du discours pour un public qu'il faut convaincre plutôt que
+mobiliser.
+
+## 13. « Les cadres jusqu'à 67 ans, les ouvriers à 60 : une retraite par caste »
+
+**Attaque.** Classer les gens par métier pour fixer leur durée de cotisation est contraire à l'égalité, impraticable,
+et pénalise les femmes cadres.
+
+**Réponse (fait).** La règle est plafonnée à huit trimestres dans chaque sens (cadres : deux ans de plus, ouvriers :
+deux ans de moins), appliquée au prorata des années déclarées dans chaque métier, et dans l'ordre : le sens favorable
+d'abord, financé par la caisse commune ; l'allongement après évaluation. Pour les femmes, qui vivent 4,1 ans de plus à
+60 ans, la même règle est proposée, à deux conditions explicites : passer l'examen du droit européen de l'égalité (on
+corrige une durée de retraite, pas un sexe) et la mettre en place avec le partage des droits dans le couple (leur
+pension est inférieure de 37,5 %).
+
+**Reste.** Une consultation juridique sur la directive 79/7 et la jurisprudence européenne ; des données par métier
+réel plutôt que par catégorie sociale.
+
+## 14. « La commission médicale décidera qui a le droit de mourir tôt »
+
+**Attaque.** File d'attente d'expertises, recours, fraudes, drames.
+
+**Réponse (fait).** Pas de commission nouvelle : le droit s'appuie sur les affections de longue durée déjà reconnues
+par l'Assurance maladie, sur critères publics, par décision motivée, avec recours ; droit acquis, jamais repris.
+
+**Reste.** Chiffrer le coût (effectifs en ALD par âge).
+
+## 15. « Fusionner les régimes, c'est baisser les pensions des fonctionnaires »
+
+**Attaque.** Six derniers mois contre 25 meilleures années : une baisse pour eux, que vous ne dites pas.
+
+**Réponse (fait).** La bascule se fait à droits constants : un coefficient de conversion laisse la pension inchangée le
+jour du changement de règle ; les écarts se résorbent ensuite, pour les nouveaux droits.
+
+**Reste.** Chiffrer le coût budgétaire des cotisations employeur de la fonction publique, aujourd'hui notionnelles
+(décaissements réels si 66 % sont placés), et montrer un fonctionnaire type avant et après.
+
+## 16. « L'État dépensera l'épargne »
+
+**Attaque.** Le Fonds de réserve pour les retraites devait être sanctuarisé ; il a été détourné dès 2010.
+
+**Réponse (fait).** La leçon est racontée à notre avantage (outil et présentation) : d'où un compte au nom de chacun,
+incessible, insaisissable, un fonds public gouverné paritairement, hors de portée du budget, la règle d'or, et une loi
+organique.
+
+**Reste.** Écrire cette loi organique.
+
+## 17. « Qui paie vraiment les intérêts ? » (attaque ajoutée le 16 novembre)
+
+**Attaque.** Vos 72 Md€ d'intérêts en 2052, c'est 4 points de cotisation en plus pour les salariés.
+
+**Réponse (fait).** Les intérêts sont payés 25 % par les salaires (1,6 point de salaire en 2052, 3,5 au plus en 2078),
+25 % par les bénéfices des entreprises (29 Md€ en 2052, 4,8 % d'un excédent brut d'exploitation de 596 Md€ cette
+année-là) et 50 % par le plafonnement des grands héritages (2 à 3 M€ par enfant sur la vie), dans la limite de ce qu'il
+rapporte (12 Md€ par an en 2026 d'après les moyennes du CAE, croissant avec l'économie) ; le manque retombe sur les
+salaires et les bénéfices. Le bloc « Qui paie les intérêts » montre, année par année jusqu'en 2100, les trois sources
+et la capacité du plafonnement. L'argument : l'inflation naît de l'économie de marché, il est logique que ses
+bénéfices paient les intérêts des capitaux de retraite.
+
+**Reste.** Mesurer la base réelle du plafonnement des héritages (données fiscales par montant transmis) ; la part
+« bénéfices » suppose une taxe affectée dont l'incidence (prix, salaires, investissement) n'est pas modélisée.
+
+## Ce qui reste, par ordre d'importance
+
+1. Le coût budgétaire des cotisations employeur de la fonction publique (attaques 6 et 15).
+2. L'avis d'expert sur le traitement comptable de la dette et du fonds (attaque 2).
+3. La base fiscale du plafonnement des héritages et l'incidence d'une taxe sur les bénéfices (attaque 17).
+4. La consultation juridique sur la règle par métier et par sexe (attaque 13).
+5. Les données Insee récentes d'espérance de vie par catégorie, le ratio du COR mot pour mot (attaque 6).
+6. L'aléa de marché dans le modèle d'ensemble, si l'option marchés est retenue (attaque 10).
+7. La loi organique : garanties, gouvernance, règle d'or (attaques 3 et 16).
+8. Le seuil d'exemption du gel en euros (attaque 5).

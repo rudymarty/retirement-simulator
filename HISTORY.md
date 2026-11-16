@@ -140,6 +140,35 @@ Fable 5.1 ».
   hypothèses changent ? », « Ce qui existe déjà en France », « Les objections, et les réponses », « Les garanties »,
   « Le calendrier », « Ce que nous vous demandons ».
 
+**Demandes.** L'État doit garantir la valeur de l'argent placé, avec une petite marge ; les bénéfices des entreprises et
+les grandes successions (héritages plafonnés à 2-3 M€ par enfant, le reste cédé en nature à la France) peuvent payer les
+intérêts ; un texte « Bas salaire » mal placé ; « prélèvement au plus » pas clair ; pourquoi l'optimiste gagne moins
+que le réaliste ; distinguer les sexes dans l'équité d'âge, limiter la réversion.
+
+- Épargne prêtée à l'État rémunérée à un taux réel garanti (prix + 1,5 %, prêt indexé), qui sert aussi à la dette de
+  transition ; part des intérêts payée par les salaires réglable (50 % par défaut), le reste par les bénéfices et les
+  grands héritages, hors du calcul des générations ; tableau de robustesse par garantie ; explication du scénario
+  optimiste (gain relatif au statu quo du même monde). Résultat : +33 % net en 2070, 2,0 points de salaire en 2052.
+- Bug : la note des points d'attention portait la classe `info`, celle du bouton d'aide (16 px) ; renommée `n-info`.
+- Propositions : les femmes (4,1 ans de plus à 60 ans, mêmes huit trimestres au plus, conditions), plafonner les grands
+  héritages (CAE 2021), repenser la réversion (Drees 2025) ; paramètres et sources ajoutés.
+- Présentation : 57 diapositives, deux nouvelles (héritages, réversion), chiffres à jour.
+
+**Demandes (suite).** Un bloc dédié à qui paie les intérêts (25 % salaires, 25 % bénéfices, 50 % héritages) avec un
+graphique jusqu'en 2100 ; citer les années Mitterrand (retraite à 60 ans) ; décès à 82 ans et réversion de cinq ans ;
+fusionner OPPOSANT.md et ROBUSTESSE.md en attaques et réponses ; mettre AMELIORATIONS.md à jour.
+
+- Moteur : intérêts répartis en trois sources, la part des héritages bornée par le produit du plafonnement (12 Md€ par
+  an, estimation CAE, croissant avec l'économie), le manque retombant sur les salaires et les bénéfices ; durée de
+  retraite calée sur un décès à 82 ans en 2026 ; profils : décès trois ans plus tôt, réversion cinq ans.
+- Onglet : carte « Qui paie les intérêts : salaires, bénéfices, héritages » (colonnes empilées en Md€ jusqu'en 2100,
+  trait de capacité des héritages, trait du statu quo), réglages des trois parts et du produit du plafonnement ;
+  1983 et les deux septennats dans l'encadré boomers et le hold-up. Résultat : +49 % net en 2070, 1,6 point de salaire
+  en 2052, 29 Md€ de bénéfices (4,8 % de l'EBE), 14 Md€ d'héritages.
+- OPPOSANT.md : dix-sept attaques, chacune avec sa réponse (fait / reste) ; ROBUSTESSE.md supprimé ; AMELIORATIONS.md
+  avec l'état des suites.
+- Présentation : chiffres à jour, 1983 dans le hold-up, le trio qui paie les intérêts.
+
 ## Vérifications à chaque étape
 
 `npm test` (cohérence des données, moteur), `npm run check` (chaque onglet avec chaque indice dans Chromium sans

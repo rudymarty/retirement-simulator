@@ -357,6 +357,9 @@ function simulate(S, E, opt = {}) {
    Financement (o.mode) : « dette » (l'État emprunte) ou « equilibre » (les pensions par répartition sont ajustées chaque
    année). o.service 'preleve' : les intérêts de la dette de transition sont payés chaque année par un prélèvement sur les
    salaires (sinon ils s'ajoutent à la dette) ; o.golden : la dette de transition ne dépasse jamais l'épargne.
+   o.levyWage, o.levyProfit : parts du prélèvement payées par les salaires et par les bénéfices des entreprises ; le reste par le
+   plafonnement des héritages, dans la limite de son produit o.heritCap (Md€ de 2026). Durée de retraite : décès à
+   P.AGE_DECES_HYPOTHESE en 2026, plus les gains d'espérance de vie.
    Leviers : effort des retraités actuels (o.gel en années, o.gelExempt, o.gelCap, o.cut), cotisation de transition.
    Par génération : life (pensions reçues, brut) et lifeNet (moins la cotisation de transition et le prélèvement payés). */
 const MIX_CAREER = 42, MIX_AGE = 64, MIX_AGE0 = MIX_AGE - MIX_CAREER;
@@ -380,7 +383,8 @@ function mixProfile() {
 function mixCore(o) {
   const tau = totalT1(Y0) / 100, g = o.g, pi = o.pi, Lc = MIX_CAREER, A0 = MIX_AGE0, {emp, rel, N} = mixProfile();
   const ratio = t => t <= Y0 ? X_RATIO0() : t >= 2070 ? o.demo2070 : X_RATIO0() + (o.demo2070 - X_RATIO0()) * (t - Y0) / (2070 - Y0);
-  const Lr = t => Math.round(interp(D.LIFE_EXP_60, t) - 4);
+  // durée de la retraite : décès à P.AGE_DECES_HYPOTHESE en 2026, puis les gains d'espérance de vie à 60 ans s'ajoutent
+  const le0 = interp(D.LIFE_EXP_60, Y0), Lr = t => Math.round(interp(D.LIFE_EXP_60, t) - le0 + (P.AGE_DECES_HYPOTHESE - MIX_AGE));
   const byYear = t => t < o.start ? 0 : t >= o.target ? o.x1 : o.x0 + (o.x1 - o.x0) * (t - o.start) / Math.max(1, o.target - o.start);
   const bands = o.bands || [0], nb = bands.length;
   const share = o.split === 'cohort'
@@ -434,7 +438,15 @@ function mixCore(o) {
   // o.service 'preleve' : les intérêts de la dette de transition sont payés chaque année par un prélèvement sur les
   // salaires (levy, Md€ ; levyPt en points de salaire) ; le principal (trans) ne porte pas d'intérêts composés.
   // o.golden : règle d'or, le principal ne dépasse jamais l'épargne retraite (l'excédent est remboursé par le prélèvement).
+  // qui paie les intérêts : salaires (o.levyWage), bénéfices des entreprises (o.levyProfit), plafonnement des héritages
+  // (le reste), dans la limite de ce que ce plafonnement rapporte (o.heritCap, Md€ de 2026, croissant avec l'économie) ;
+  // le manque éventuel des héritages retombe sur les salaires et les bénéfices au prorata de leurs parts
   const service = o.service === 'preleve', levyRate = {}, levyRateSq = {};
+  const shW = o.levyWage == null ? 1 : o.levyWage, shP = o.levyProfit || 0, shH = Math.max(0, 1 - shW - shP);
+  const split = (L, t) => {
+    const cap = (o.heritCap || 0) * Math.pow(1 + g, t - Y0), herit = Math.min(shH * L, cap), rest = L - herit, den = shW + shP;
+    return {wage:den > 0 ? rest * shW / den : rest, profit:den > 0 ? rest * shP / den : 0, herit, cap};
+  };
   const years = [], lamSq = {}, lamMix = {};
   let dSq = 0, dMix = 0, dEq = 0, trans = 0;
   for (let t = Y0; t <= o.end; t++) {
@@ -465,9 +477,11 @@ function mixCore(o) {
         levy = levySq + intTr + repay; dMix = dSq + trans;
       } else { dSq = (dSq + gapSq) * (1 + o.rDebt); dMix = (dMix + gapMix) * (1 + o.rDebt); trans = dMix - dSq; }
     }
-    levyRate[t] = levy / wb; levyRateSq[t] = levySq / wb;
+    const sp = split(levy, t), spSq = split(levySq, t);
+    levyRate[t] = sp.wage / wb; levyRateSq[t] = spSq.wage / wb;
     years.push({t, x:x(t), gapSq, gapMix, eq, gdp, debtSq:dSq / gdp * 100, debtMix:dMix / gdp * 100, debtEq:dEq / gdp * 100,
-      trans:trans / gdp * 100, assets:A / gdp * 100, levy, levyPt:levy / wb * 100, levySq, levySqPt:levySq / wb * 100,
+      trans:trans / gdp * 100, assets:A / gdp * 100, levy, levyPt:levy / wb * 100, levyWagePt:sp.wage / wb * 100, levyWage:sp.wage, levyProfit:sp.profit, levyHerit:sp.herit, heritCap:sp.cap,
+      levyOther:sp.profit + sp.herit, levySq, levySqPt:levySq / wb * 100, levySqWagePt:spSq.wage / wb * 100, levySqWage:spSq.wage, levySqProfit:spSq.profit, levySqHerit:spSq.herit,
       surcotMd:surc(t) * wb, golden:repay > 0, lamSq:lamSq[t], lamMix:lamMix[t]});
   }
   // générations : première pension (unités de salaire) et pensions reçues pendant toute la retraite, à partir de o.start

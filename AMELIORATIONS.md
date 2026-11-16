@@ -4,13 +4,43 @@ Fait par Rudy Marty, PhD, et Claude Opus 5.5 / Fable 5.1 (2026). Cette analyse c
 le 15 novembre 2026, après relecture complète de l'outil (les onze onglets, le moteur, les données) et des 48
 diapositives, et après des tests de résistance du modèle du système mixte.
 
-Ce document traite de l'outil et de la présentation (contenu, style, interface). Le plaidoyer d'un opposant politique
-est dans [OPPOSANT.md](OPPOSANT.md), et ce qui rendrait la proposition plus difficile à attaquer dans
-[ROBUSTESSE.md](ROBUSTESSE.md). Les chiffres cités viennent du simulateur dans son état du 15 novembre
+Ce document traite de l'outil et de la présentation (contenu, style, interface). Le plaidoyer d'un opposant politique,
+avec la réponse apportée à chaque attaque et ce qui reste à faire, est dans [OPPOSANT.md](OPPOSANT.md). Les chiffres cités viennent du simulateur dans son état du 15 novembre
 2026 (proposition par défaut : 7 tranches en courbe, épargne prêtée à l'État à 3,4 %, gel de 24 mois, +1,5 point
 pendant 25 ans, scénario réaliste).
 
-## 1. Tests de résistance : ce que le modèle montre quand on le pousse
+## État des suites (16 novembre 2026)
+
+Ce qui a été fait depuis l'analyse du 15 novembre, et ce qui reste. Les sections suivantes sont l'analyse d'origine,
+gardée telle quelle.
+
+**Fait, dans le modèle.** F1 : les intérêts de tous les déficits sont payés chaque année, dans les deux mondes, et le
+gain est net par génération. F2 : règle d'or. F4 : allègements de charges comptés sous 1,6 SMIC. F5 : « entre
+générations » partout, le SMIC retiré de la tête d'affiche. F6 : 20 % de pensions épargnées par le gel, perte
+plafonnée à 4 %. F10 et F11 : la compensation d'équité présentée comme une mesure de l'écart, personne ne propose de
+la verser. F12 : compte transmissible, rente réversible par choix. En plus : l'épargne prêtée à l'État est garantie en
+valeur réelle (prix + 1,5 %, prêt indexé) ; les intérêts sont payés 25 % par les salaires, 25 % par les bénéfices des
+entreprises, 50 % par le plafonnement des grands héritages, dans la limite de ce qu'il rapporte ; décès à 82 ans
+(hypothèse de l'auteur) et réversion de cinq ans ; tableau de robustesse (garanties, scénarios).
+
+**Fait, dans l'interface.** « En bref » en tête du Système mixte ; intitulés des indicateurs réécrits ; carte « Qui paie
+les intérêts » avec les trois sources jusqu'en 2100 ; « Rétablir la proposition » ; lien partageable ; la note des
+points d'attention ne s'écrase plus sous les onglets (collision de classe `info`) ; propositions 5 (héritages) et 6
+(réversion), et les femmes dans la règle 2.
+
+**Fait, dans la présentation.** 57 diapositives ; chiffres nets ; qui paie les intérêts, robustesse, ce qui existe déjà,
+objections, garanties, calendrier, appel à l'action, héritages, réversion ; cigale et fourmi, hold-up social, boomers,
+1983.
+
+**Décisions de l'auteur.** Le ton offensif est gardé (§ 2.2). Le décès est fixé à 82 ans, plus prudent que l'Insee. Les
+allègements sont comptés par défaut (le salaire médian né en 1977 passe à +1,3 % par an, celui né en 1995 à +1,4 %).
+
+**Reste.** F3 (coût budgétaire de la fonction publique), F7 (citer le ratio du COR mot pour mot), F8 (espérance de vie
+par catégorie récente), F9 (aléa de marché dans le modèle d'ensemble) ; le regroupement des onglets, le téléphone et
+l'accessibilité (§ 2.3) ; la version courte de la présentation ; la base fiscale du plafonnement des héritages et
+l'incidence d'une taxe sur les bénéfices (OPPOSANT.md, attaque 17).
+
+## 1. Tests de résistance : ce que le modèle montre quand on le pousse (15 novembre, avant les corrections)
 
 | Hypothèses | Dette de transition / épargne en 2052 | En 2100 | Épargne dépassée | Gain, départ 2070 |
 | --- | --- | --- | --- | --- |
@@ -34,7 +64,7 @@ Trois leçons, qui commandent le reste de l'analyse :
    de l'écart entre le taux de la dette et la croissance, c'est-à-dire d'un transfert des contribuables futurs vers
    les retraités futurs, qui sont les mêmes personnes.
 3. « L'épargne couvre la dette jusqu'en 2100 » **n'est pas robuste** : c'est faux dès que l'OAT dépasse ~4 %, et
-   même dans le scénario optimiste. Il ne faut plus en faire un argument, mais une règle à garantir (ROBUSTESSE.md).
+   même dans le scénario optimiste. Il ne faut plus en faire un argument, mais une règle à garantir (OPPOSANT.md, attaque 2).
 
 Le gel de 24 mois, présenté comme −3,5 % de pouvoir d'achat, dépend entièrement de l'inflation : −5,7 % à 3 %
 d'inflation, **−9,3 % à 5 %** (138 € par mois sur une pension de 1 486 €). L'épisode 2022-2023 a montré que cela
@@ -176,5 +206,4 @@ convaincre plutôt que mobiliser.
   - les notes tiennent 50 minutes à condition de ne pas lire : prévoir une version courte (25 minutes, 20
     diapositives) pour les formats contraints.
 
-La suite est dans deux fichiers : [OPPOSANT.md](OPPOSANT.md), le plaidoyer d'un opposant politique en seize attaques,
-et [ROBUSTESSE.md](ROBUSTESSE.md), ce qui rendrait la proposition plus solide, avec l'ordre des priorités.
+La suite est dans [OPPOSANT.md](OPPOSANT.md) : dix-sept attaques, chacune avec sa réponse et ce qui reste à faire.

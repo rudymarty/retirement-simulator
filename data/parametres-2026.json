@@ -371,6 +371,83 @@
       "statut": "officiel",
       "source": "code-travail-handicap"
     },
+    "FLUX_TRANSMISSIONS": {
+      "titre": "Flux annuel des transmissions (successions et donations)",
+      "valeur": 300,
+      "unite": "Md€/an",
+      "statut": "officiel",
+      "source": "cae-heritage-2021",
+      "note": "Plus de 15 % du PIB ; recettes des droits : environ 15 Md€"
+    },
+    "HERITAGE_TOP1": {
+      "titre": "Héritage moyen du top 1 % des héritiers d’une génération, net de droits, sur la vie",
+      "valeur": 4.2,
+      "unite": "M€",
+      "statut": "officiel",
+      "source": "cae-heritage-2021"
+    },
+    "HERITAGE_TOP01": {
+      "titre": "Héritage moyen du top 0,1 % des héritiers d’une génération, net de droits, sur la vie",
+      "valeur": 13,
+      "unite": "M€",
+      "statut": "officiel",
+      "source": "cae-heritage-2021"
+    },
+    "EBE_SNF": {
+      "titre": "Excédent brut d’exploitation des sociétés non financières en 2025",
+      "valeur": 497.5,
+      "unite": "Md€",
+      "statut": "officiel",
+      "source": "insee-ip2105",
+      "note": "Taux de marge 32,2 %"
+    },
+    "REVERSION_MD": {
+      "titre": "Pensions de réversion versées chaque année",
+      "valeur": 39,
+      "unite": "Md€/an",
+      "statut": "estimé",
+      "source": "drees-reversion-2025",
+      "note": "Près de 39 Md€ selon le COR, 9,9 % des dépenses de retraite ; 4,4 millions de bénéficiaires fin 2023, 87 % de femmes, 884 000 sans droit direct"
+    },
+    "ECART_PENSION_FH": {
+      "titre": "Écart de pension de droit direct entre les femmes et les hommes, 2023",
+      "valeur": 37.5,
+      "unite": "%",
+      "statut": "officiel",
+      "source": "drees-niveau-pensions-2025",
+      "note": "1 306 € brut par mois contre 2 089 € ; 25,4 % une fois la réversion comptée"
+    },
+    "AGE_DECES_HYPOTHESE": {
+      "titre": "Âge du décès retenu par le simulateur (profil médian ; écarts par profil conservés)",
+      "valeur": 82,
+      "unite": "ans",
+      "statut": "hypothèse",
+      "source": "auteur",
+      "note": "Plus prudent que l’espérance de vie à 60 ans de l’Insee (environ 86 ans en 2025) ; le modèle d’ensemble du système mixte s’y cale aussi"
+    },
+    "REVERSION_ANNEES": {
+      "titre": "Durée de la réversion retenue par défaut (écart d’espérance de vie entre femmes et hommes)",
+      "valeur": 5,
+      "unite": "ans",
+      "statut": "hypothèse",
+      "source": "auteur"
+    },
+    "HERITAGE_PLAFOND_PRODUIT": {
+      "titre": "Produit annuel d’un plafonnement des héritages à 2-3 M€ par enfant, affecté aux retraites",
+      "valeur": 12,
+      "unite": "Md€/an",
+      "statut": "estimé",
+      "source": "cae-heritage-2021",
+      "note": "De 10 à 15 Md€ d’après les moyennes du CAE (top 1 % : 4,2 M€, top 0,1 % : 13 M€, 750 000 naissances par an) ; base à mesurer"
+    },
+    "RETRAITE_60_ANS": {
+      "titre": "Année d’entrée en vigueur de la retraite à 60 ans (65 ans auparavant)",
+      "valeur": 1983,
+      "unite": "année",
+      "statut": "officiel",
+      "source": "legifrance-ordonnance-1982",
+      "note": "Ordonnance n° 82-270 du 26 mars 1982, en vigueur le 1er avril 1983"
+    },
     "YEARS_OF_INCOME_AT_1": {
       "titre": "Années de revenu d’un ménage pour un logement quand l’indice Friggit vaut 1",
       "valeur": 2.5,

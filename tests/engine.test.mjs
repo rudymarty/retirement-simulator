@@ -97,6 +97,13 @@ test('système mixte : statu quo calé sur le COR, double paiement, tranches gli
   assert.ok(y(pr, 2052).levy > 50 && y(pr, 2052).levyPt > 1 && y(pr, 2052).levySqPt > 0);
   assert.ok(pr.years.filter(r => r.t > 2027).every(r => r.trans <= r.assets + 1e-6));
   assert.ok(c(pr, 2070).lifeNet < c(pr, 2070).life && c(pr, 2070).lifeNet > 0.1 && c(pr, 2070).paid > 0);
+  // qui paie : moitié salaires, moitié bénéfices ; puis 25 / 25 / 50 avec un plafonnement des héritages qui rapporte 12 Md€ :
+  // la part des héritages est bornée par ce produit et le manque retombe sur les salaires et les bénéfices
+  const half = X.mixTransition({...o, split:'cohort', bands:[0.66, 0.46, 0.29, 0.17, 0.07, 0.02, 0], r:0.015, rd:0.015, rDebt:0.015, gel:2, surcot:0.015, service:'preleve', golden:true, levyWage:0.5, levyProfit:0.5});
+  assert.ok(Math.abs(y(half, 2052).levyWagePt - y(pr, 2052).levyPt / 2) < 1e-9 && c(half, 2070).lifeNet > c(pr, 2070).lifeNet);
+  const trio = X.mixTransition({...o, split:'cohort', bands:[0.66, 0.46, 0.29, 0.17, 0.07, 0.02, 0], r:0.015, rd:0.015, rDebt:0.015, gel:2, surcot:0.015, service:'preleve', golden:true, levyWage:0.25, levyProfit:0.25, heritCap:12});
+  const t52 = y(trio, 2052);
+  assert.ok(t52.levyHerit <= t52.heritCap + 1e-9 && Math.abs(t52.levyWage + t52.levyProfit + t52.levyHerit - t52.levy) < 1e-6 && Math.abs(t52.levyWage - t52.levyProfit) < 1e-6);
   const soft = X.mixTransition({...o, split:'cohort', bands:[0.66, 0.33, 0], gelExempt:0.2, gelCap:0.04}), hard = X.mixTransition({...o, split:'cohort', bands:[0.66, 0.33, 0]});
   assert.ok(y(soft, 2029).gapMix > y(hard, 2029).gapMix);                                  // moins d'effort des retraités : plus à financer
   const eq = X.mixTransition({...o, mode:'equilibre'});

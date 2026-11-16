@@ -48,5 +48,10 @@
   "an-etude-impact-2023": {"organisme": "Assemblée nationale", "titre": "Projet de loi de financement rectificative de la sécurité sociale pour 2023 : étude d’impact (fermeture des régimes spéciaux)", "url": "https://www.assemblee-nationale.fr/dyn/16/textes/l16b0760_etude-impact"},
   "carsat-c2p": {"organisme": "Carsat Bretagne", "titre": "Le compte professionnel de prévention (C2P)", "url": "https://www.carsat-bretagne.fr/home/Actif/votre-sante-au-travail/le-compte-professionnel-de-prevention-c2p.html"},
   "service-public-inaptitude": {"organisme": "Service Public", "titre": "Retraite complémentaire dans le privé : Agirc-Arrco (taux plein à 62 ans pour inaptitude au travail)", "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F15396"},
-  "code-travail-handicap": {"organisme": "Code du travail numérique", "titre": "Retraite du salarié handicapé", "url": "https://code.travail.gouv.fr/fiche-service-public/retraite-du-salarie-handicape"}
+  "code-travail-handicap": {"organisme": "Code du travail numérique", "titre": "Retraite du salarié handicapé", "url": "https://code.travail.gouv.fr/fiche-service-public/retraite-du-salarie-handicape"},
+  "cae-heritage-2021": {"organisme": "Conseil d’analyse économique", "titre": "Repenser l’héritage (note n° 69, décembre 2021)", "url": "https://cae-eco.fr/static/pdf/cae-note069.pdf"},
+  "insee-ip2105": {"organisme": "Insee", "titre": "Les comptes de la Nation en 2025 (Insee Première n° 2105)", "url": "https://www.insee.fr/fr/statistiques/8996855"},
+  "drees-reversion-2025": {"organisme": "Drees", "titre": "Les retraités et les retraites, édition 2025, fiche 03 : les effectifs de retraités de droit dérivé", "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2025-07/Fiche%2003%20-%20Les%20effectifs%20de%20retrait%C3%A9s%20de%20droit%20d%C3%A9riv%C3%A9.pdf"},
+  "drees-niveau-pensions-2025": {"organisme": "Drees", "titre": "Les retraités et les retraites, édition 2025, fiche 05 : le niveau des pensions", "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2025-07/Fiche%2005%20-%20Le%20niveau%20des%20pensions.pdf"},
+  "legifrance-ordonnance-1982": {"organisme": "Légifrance", "titre": "Ordonnance n° 82-270 du 26 mars 1982 relative à l’abaissement de l’âge de la retraite", "url": "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000888522/"}
 }
