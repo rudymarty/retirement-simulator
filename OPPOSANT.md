@@ -6,8 +6,10 @@ novembre 2026.
 Ce que dirait quelqu'un qui veut démonter la proposition et l'outil, dans l'ordre où il le dirait, et, pour chaque
 attaque, la réponse : ce que la proposition contient déjà (**fait**), et ce qui reste à faire (**reste**). Les
 faiblesses de l'outil qu'elles exploitent sont dans [AMELIORATIONS.md](AMELIORATIONS.md). Les chiffres sont ceux du
-simulateur avec ses réglages par défaut (scénario réaliste, décès à 82 ans, épargne garantie prix + 1,5 %, intérêts
-payés 25 % par les salaires, 25 % par les bénéfices, 50 % par le plafonnement des héritages).
+simulateur avec ses réglages par défaut (scénario réaliste, décès à 82 ans pour la génération de 1977 et selon
+l'espérance de vie de leur époque pour les autres, épargne garantie prix + 1,5 %, aucune cotisation de transition,
+intérêts payés 33 % par les salaires, 20 % demandés au plafonnement des grands héritages dans la limite de son produit,
+le reste par les bénéfices des entreprises).
 
 ## 1. « Votre gain est une illusion comptable »
 
@@ -17,9 +19,9 @@ pyramide.
 
 **Réponse (fait).** Dans les deux mondes comparés, le déficit s'emprunte et ses intérêts sont payés chaque année, par
 un prélèvement affiché, jamais empruntés à leur tour. Le gain de chaque génération est **net** de ce qu'elle paie
-pendant sa carrière (cotisation de transition, part salariale des intérêts), face au statu quo net de son propre
+pendant sa carrière (la part salariale des intérêts ; il n'y a plus de cotisation de transition), face au statu quo net de son propre
 prélèvement. Le gain est décomposé : la part qui vient de la capitalisation seule (garantie égale à la croissance,
-+27 % pour un départ en 2070) et la part qui dépend de la marge garantie. Le tableau de robustesse montre que quand la
++30 % pour un départ en 2070) et la part qui dépend de la marge garantie. Le tableau de robustesse montre que quand la
 garantie monte, le gain et les intérêts montent ensemble.
 
 **Reste.** Le modèle d'ensemble reste déterministe ; faire valider la mécanique du prélèvement par un économiste des
@@ -27,11 +29,11 @@ finances publiques.
 
 ## 2. « Vous doublez la dette publique »
 
-**Attaque.** La France est déjà autour de 115 % du PIB. Vous ajoutez 113 % en 2052. Les agences et les règles
+**Attaque.** La France est déjà autour de 115 % du PIB. Vous ajoutez 130 % en 2052. Les agences et les règles
 européennes ne distinguent pas une dette détenue par des Français d'une dette tout court.
 
 **Réponse (fait).** Règle d'or inscrite dans la proposition et simulée : la dette de transition ne dépasse jamais
-l'épargne retraite ; en 2052, 113 % du PIB de dette face à 170 % d'épargne, et 100 % de cette dette détenue par les
+l'épargne retraite ; en 2052, 130 % du PIB de dette face à 170 % d'épargne, et 100 % de cette dette détenue par les
 épargnants français. Les intérêts sont payés, donc la dette ne grossit que de l'emprunt de l'année et se rembourse
 d'elle-même quand les rentes prennent le relais.
 
@@ -53,15 +55,17 @@ n'offrait ni compte individuel, ni transmission, ni rendement indexé.
 
 ## 4. « Vous faites payer deux fois la génération de transition »
 
-**Attaque.** Elle paie les pensions en cours par ses cotisations restantes, sa propre épargne, la cotisation de
-transition et une part des intérêts.
+**Attaque.** Elle paie les pensions en cours par ses cotisations restantes, sa propre épargne et une part des
+intérêts.
 
-**Réponse (fait).** C'est vrai, et c'est chiffré et assumé : les départs de 2027 à 2045 perdent au pire 3 % de pensions
-nettes ; les premiers gagnants nets partent en 2046 ; les intérêts ne pèsent sur les salaires que pour 25 %. Sans
-emprunt, il faudrait baisser toutes les pensions par répartition de 13 % dès 2027 : le double paiement serait bien
-plus lourd.
+**Réponse (fait).** Plus maintenant. La cotisation de transition (+1,5 point pendant 25 ans) a été supprimée le 16
+novembre : elle faisait payer les actifs une seconde fois, en plus de leur part des intérêts. Sans elle, les départs de
+2027 à 2039 sont à l'équilibre (±0,1 % de pensions nettes), les premiers gagnants nets partent en 2040, et seuls les
+retraités actuels perdent, au pire 3 %, par le gel. Les intérêts ne pèsent sur les salaires que pour 33 % au plus. Sans
+emprunt, il faudrait baisser toutes les pensions par répartition de 19 % dès 2027 : le double paiement serait bien plus
+lourd.
 
-**Reste.** Rien d'essentiel ; dire les 3 % partout, ne jamais les cacher.
+**Reste.** Rien d'essentiel ; dire les 3 % du gel partout, ne jamais les cacher.
 
 ## 5. « Vous gelez les pensions des pauvres »
 
@@ -94,8 +98,8 @@ la fonction publique.
 répartition redistribue, et vous voulez la réduire de deux tiers.
 
 **Réponse (fait).** L'outil le dit lui-même : à l'intérieur d'une génération, la répartition redistribue vers le bas ;
-l'injustice démontrée est **entre générations** (+5,6 % par an pour la génération de 1930, +2,5 % pour 1950, +1,5 %
-pour 2000). La répartition conservée (34 %) garde la solidarité : minimum, réversion, accidents de la vie.
+l'injustice démontrée est **entre générations** (+5,1 % par an pour la génération de 1930, +2,2 % pour 1950, +1,7 %
+pour 2000, espérance de vie de chaque génération comprise). La répartition conservée (34 %) garde la solidarité : minimum, réversion, accidents de la vie.
 
 **Reste.** Rien.
 
@@ -199,18 +203,36 @@ organique.
 
 ## 17. « Qui paie vraiment les intérêts ? » (attaque ajoutée le 16 novembre)
 
-**Attaque.** Vos 72 Md€ d'intérêts en 2052, c'est 4 points de cotisation en plus pour les salariés.
+**Attaque.** Vos 81 Md€ d'intérêts en 2052, c'est 4 points de cotisation en plus pour les salariés.
 
-**Réponse (fait).** Les intérêts sont payés 25 % par les salaires (1,6 point de salaire en 2052, 3,5 au plus en 2078),
-25 % par les bénéfices des entreprises (29 Md€ en 2052, 4,8 % d'un excédent brut d'exploitation de 596 Md€ cette
-année-là) et 50 % par le plafonnement des grands héritages (2 à 3 M€ par enfant sur la vie), dans la limite de ce qu'il
-rapporte (12 Md€ par an en 2026 d'après les moyennes du CAE, croissant avec l'économie) ; le manque retombe sur les
-salaires et les bénéfices. Le bloc « Qui paie les intérêts » montre, année par année jusqu'en 2100, les trois sources
+**Réponse (fait).** Les salaires paient exactement 33 % des intérêts, jamais plus, et aucune cotisation de transition :
+27 Md€ en 2052, soit 1,5 point de salaire, 2,7 au plus en 2077 (dont 0,6 que le statu quo exige de toute façon). Le
+plafonnement des grands héritages (2 à 3 M€ par enfant sur la vie) paie la part demandée, 20 %, dans la limite de ce
+qu'il rapporte (12 Md€ par an en 2026 d'après les moyennes du CAE, croissant avec l'économie) : 14 Md€ en 2052, 18 %
+des intérêts. Les bénéfices des entreprises paient tout le reste : 40 Md€ en 2052, 6,7 % d'un excédent brut
+d'exploitation de 596 Md€ cette année-là ; quand les héritages ne suffisent pas, le manque va aux bénéfices, jamais aux
+salaires. Le bloc « Qui paie les intérêts » montre, année par année jusqu'en 2100, les trois sources
 et la capacité du plafonnement. L'argument : l'inflation naît de l'économie de marché, il est logique que ses
 bénéfices paient les intérêts des capitaux de retraite.
 
 **Reste.** Mesurer la base réelle du plafonnement des héritages (données fiscales par montant transmis) ; la part
 « bénéfices » suppose une taxe affectée dont l'incidence (prix, salaires, investissement) n'est pas modélisée.
+
+## 18. « Vos aînés vivaient moins longtemps : votre courbe est biaisée » (attaque ajoutée le 16 novembre)
+
+**Attaque.** Vous donnez à toutes les générations le même âge au décès : vous gonflez le rendement des boomers et vous
+écrasez celui des jeunes, qui vivront plus longtemps.
+
+**Réponse (fait).** Depuis le 16 novembre, chaque génération vit selon l'espérance de vie à 60 ans de son époque (Insee
+jusqu'en 2025, puis l'hypothèse de 2070), mesurée l'année de ses 60 ans : décès à 80 ans pour une personne née en 1950,
+82 ans en 1977, 84 ans en 2000, au salaire médian. Le calcul gardait déjà l'histoire de chaque génération : croissance
+des salaires et inflation de chaque année (les Trente Glorieuses pour les aînés), taux de cotisation, règles de départ.
+L'écart se resserre, sans disparaître : +2,2 % par an pour 1950, +1,4 % pour 1980, +1,7 % pour 2000 (avant : +2,5 %,
++1,3 %, +1,5 %) ; le même effort placé l'emporte dès les générations nées en 1953. La comparaison la plus touchée est
+celle du salaire médian né en 1995 (+1,6 %) et du cadre dirigeant né en 1947 (+1,7 %) : presque à égalité.
+
+**Reste.** Utiliser les tables de mortalité par génération de l'Insee (espérance de vie de génération, et non du moment)
+et les écarts par catégorie sociale de chaque époque.
 
 ## Ce qui reste, par ordre d'importance
 
@@ -222,3 +244,4 @@ bénéfices paient les intérêts des capitaux de retraite.
 6. L'aléa de marché dans le modèle d'ensemble, si l'option marchés est retenue (attaque 10).
 7. La loi organique : garanties, gouvernance, règle d'or (attaques 3 et 16).
 8. Le seuil d'exemption du gel en euros (attaque 5).
+9. Les tables de mortalité par génération (attaque 18).

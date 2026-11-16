@@ -99,13 +99,23 @@ test('système mixte : statu quo calé sur le COR, double paiement, tranches gli
   assert.ok(c(pr, 2070).lifeNet < c(pr, 2070).life && c(pr, 2070).lifeNet > 0.1 && c(pr, 2070).paid > 0);
   // qui paie : moitié salaires, moitié bénéfices ; puis 25 / 25 / 50 avec un plafonnement des héritages qui rapporte 12 Md€ :
   // la part des héritages est bornée par ce produit et le manque retombe sur les salaires et les bénéfices
-  const half = X.mixTransition({...o, split:'cohort', bands:[0.66, 0.46, 0.29, 0.17, 0.07, 0.02, 0], r:0.015, rd:0.015, rDebt:0.015, gel:2, surcot:0.015, service:'preleve', golden:true, levyWage:0.5, levyProfit:0.5});
+  const half = X.mixTransition({...o, split:'cohort', bands:[0.66, 0.46, 0.29, 0.17, 0.07, 0.02, 0], r:0.015, rd:0.015, rDebt:0.015, gel:2, surcot:0.015, service:'preleve', golden:true, levyWage:0.5});
   assert.ok(Math.abs(y(half, 2052).levyWagePt - y(pr, 2052).levyPt / 2) < 1e-9 && c(half, 2070).lifeNet > c(pr, 2070).lifeNet);
-  const trio = X.mixTransition({...o, split:'cohort', bands:[0.66, 0.46, 0.29, 0.17, 0.07, 0.02, 0], r:0.015, rd:0.015, rDebt:0.015, gel:2, surcot:0.015, service:'preleve', golden:true, levyWage:0.25, levyProfit:0.25, heritCap:12});
-  const t52 = y(trio, 2052);
-  assert.ok(t52.levyHerit <= t52.heritCap + 1e-9 && Math.abs(t52.levyWage + t52.levyProfit + t52.levyHerit - t52.levy) < 1e-6 && Math.abs(t52.levyWage - t52.levyProfit) < 1e-6);
+  const trio = X.mixTransition({...o, split:'cohort', bands:[0.66, 0.46, 0.29, 0.17, 0.07, 0.02, 0], r:0.015, rd:0.015, rDebt:0.015, gel:2, surcot:0.015, service:'preleve', golden:true, levyWage:0.33, levyHerit:0.5, heritCap:12});
+  const t52 = y(trio, 2052);   // salaires : exactement 33 % ; héritages : au plus leur produit ; bénéfices : le reste
+  assert.ok(Math.abs(t52.levyWage - 0.33 * t52.levy) < 1e-9 && t52.levyHerit <= t52.heritCap + 1e-9 && t52.levyHerit < 0.5 * t52.levy && Math.abs(t52.levyWage + t52.levyProfit + t52.levyHerit - t52.levy) < 1e-6);
   const soft = X.mixTransition({...o, split:'cohort', bands:[0.66, 0.33, 0], gelExempt:0.2, gelCap:0.04}), hard = X.mixTransition({...o, split:'cohort', bands:[0.66, 0.33, 0]});
   assert.ok(y(soft, 2029).gapMix > y(hard, 2029).gapMix);                                  // moins d'effort des retraités : plus à financer
   const eq = X.mixTransition({...o, mode:'equilibre'});
   assert.ok(Math.min(...eq.years.map(r => r.lamMix)) < 0.6 && Math.abs(y(eq, 2040).debtMix) < 1e-6);
+});
+
+test('espérance de vie par génération : âge au décès choisi pour sa génération, décalé pour les autres', () => {
+  const pp = X.profileParams(X.profileById('median'), Object.assign({}, base, {death:82}));
+  const same = X.forBirth(pp, pp.birth, E), old = X.forBirth(pp, 1950, E), young = X.forBirth(pp, 2000, E);
+  assert.equal(same.aD, 82);
+  assert.ok(old.death < 81 && old.death > 77, String(old.death));
+  assert.ok(young.death > 82.5 && young.death < 86, String(young.death));
+  // la génération de 1950 garde un meilleur rendement que celle de 1980, même en vivant moins longtemps
+  assert.ok(old.irrRep > X.forBirth(pp, 1980, E).irrRep);
 });

@@ -39,18 +39,26 @@ framing is the author's.
    - savings **lent to the State at a guaranteed real rate** (`guar`, prix + 1.5 % by default, an indexed loan like
      the OATi; the annuity and the transition debt use the same rate) — the State is the guarantor of the value of the
      savings, « sinon chacun pour soi »; in « marchés » mode the OAT nominal rate minus inflation applies;
-   - the interest of all deficits is paid each year, **25 % by wages, 25 % by company profits, 50 % by the capped
-     inheritances** (`levyWage`, `levyProfit`, `heritCap` = 12 Md€/yr in 2026 euros, growing with g); the inheritance
-     share is bounded by what the cap yields, the shortfall falls back on wages and profits; only the wage part enters
-     what generations pay. The author's argument: the market economy creates inflation, so its profits should pay the
+   - the interest of all deficits is paid each year: **wages pay exactly their share (`levyWage`, 33 % at most, the
+     slider is bounded), the capped inheritances pay what they can (`levyHerit` share asked, bounded by `heritCap` =
+     12 Md€/yr in 2026 euros growing with g), company profits pay all the rest**; the inheritance shortfall never falls
+     on wages; only the wage part enters what generations pay. The author's argument: the market economy creates inflation, so its profits should pay the
      interest of the retirement capital;
    - death at **82** for the median profile (`AGE_DECES_HYPOTHESE`, the author's hypothesis, more prudent than INSEE's
      ~86; profiles keep their gaps, −3 years each), survivor pension 5 years (`survive`); the aggregate model's
      retirement length is calibrated on the same death age plus future gains in life expectancy;
+   - **life expectancy per generation**: the chosen death age is the user's own generation's (`params.birth`);
+     `forBirth()` shifts it for every other generation by the gap in life expectancy at 60 (`D.LIFE_EXP_60`, INSEE to
+     2025 then the 2070 hypothesis) measured in the year each turns 60 (`deathFor()`), blending the two integer death
+     ages around a fractional one. Every cross-generation comparison goes through it (Générations tab, parents,
+     `simFor()` in the hold-up and status quo texts, anchored on `SIM.b`). With the default profile the crossing where
+     the same effort placed beats PAYG is the 1953 generation (computed, `genSweep().cross`, never hard-coded);
    - 1983 (retraite à 60 ans, ordonnance du 26 mars 1982) is quoted as the start of the hold-up, with the life-expectancy
      gains at 60 from the data (2.4 / 2.6 years over 1981–1995; 6.3 / 5.4 since 1983);
-   - shared effort: current pensions **frozen 24 months** (slider 0–60 months) and a **transition contribution of
-     +1.5 pt for 25 years**; the rest is borrowed. No effort applies in the status quo;
+   - shared effort: current pensions **frozen 24 months** (slider 0–60 months) and **no transition contribution**
+     (`MIX_PROP.surcot = 0`, decided on 2026-11-16: the workers already pay their share through the interest, a
+     contribution on top made them pay twice; the slider stays for testing); the rest is borrowed. No effort applies
+     in the status quo;
    - each retiree's PAYG pension follows the share of **their own** career left in PAYG (`fP(R)`); the transition gap is
      always borrowed, **never** cut from earned rights (the « pensions baissent » mode was removed on purpose; the
      cut it would need is only quoted as the reason to borrow);
@@ -164,6 +172,7 @@ After work, remove what the work created: `build/`, `captures/`, `presentation/n
 - `S.allege` (page default true): employer pension contributions reduced for wages under 1.6 SMIC (general relief;
   1.33 SMIC and 60 % of the old-age part for 1996–2002; complementary since 2019). It raises the measured return of
   low and median wages (median born 1977: +1.7 % instead of +1.4 %); the deck says so in its footnotes.
+- `pts(v)` writes « 1,5 point » / « 2,7 points » (plural from 2).
 
 ## Traps already met
 

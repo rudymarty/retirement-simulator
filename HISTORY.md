@@ -169,6 +169,35 @@ fusionner OPPOSANT.md et ROBUSTESSE.md en attaques et réponses ; mettre AMELIOR
   avec l'état des suites.
 - Présentation : chiffres à jour, 1983 dans le hold-up, le trio qui paie les intérêts.
 
+**Demandes.** Des parts réalistes pour les héritages, et jamais plus de 33 % pour les salaires ; une diapositive avec un
+bloc par pays : ce qu'ils ont fait, ce qui a coincé.
+
+- Moteur : les salaires paient exactement leur part (33 % au plus, réglage borné), le plafonnement des héritages ce qu'il
+  peut (20 % demandés, 14 Md€ en 2052), les bénéfices des entreprises tout le reste (34 Md€ en 2052, 5,6 % de l'EBE) ;
+  le manque des héritages ne retombe plus jamais sur les salaires. Gain net 2070 : +51 %.
+- Présentation : la diapositive « Ailleurs » devient dix blocs (Suisse, Suède, Pays-Bas, Canada, Singapour, Australie,
+  Royaume-Uni, Allemagne, Chili, Pologne et Hongrie), une phrase sur ce qui a été fait, une sur ce qui a coincé ; faits
+  vérifiés pour le Chili (loi 21.735 de 2025), la Pologne (51,5 % des actifs des OFE repris en 2014), la Hongrie (2010)
+  et la Suède (Falcon Funds, Allra, réforme de 2018) ; l'outil cite aussi la Pologne et la Hongrie.
+
+**Demandes.** Le croisement est vers 1955, pas 1960 : tous les facteurs sont-ils comptés (espérance de vie, fin des
+Trente Glorieuses) ? Pourquoi garder +1,5 point de cotisation pendant 25 ans, puisque les salaires paient déjà 33 % des
+intérêts ?
+
+- Générations : la croissance des salaires, l'inflation, les taux de cotisation et les règles de chaque génération
+  étaient déjà comptés ; l'espérance de vie ne l'était pas (même âge au décès pour tous). Désormais, l'âge au décès
+  choisi vaut pour votre génération, et chaque autre génération le décale de l'écart d'espérance de vie à 60 ans de son
+  époque (Insee, puis hypothèse 2070) : 80 ans pour 1950, 84 ans pour 2000. Résultat : +5,1 % (1930), +2,2 % (1950),
+  +1,4 % (1980), +1,7 % (2000) ; le croisement, calculé et non plus écrit, est la génération de 1953 ; le salaire médian
+  né en 1995 (+1,6 %) et le cadre dirigeant né en 1947 (+1,7 %) sont presque à égalité ; la compensation d'équité tombe
+  à 23 % du PIB.
+- Système mixte : plus de cotisation de transition par défaut (le réglage reste). Gain net 2070 : +54 %, gagnants dès
+  2040, départs de 2027 à 2039 à l'équilibre, seuls les retraités actuels perdent (−3 %, le gel) ; dette de transition
+  130 % du PIB en 2052 sous l'épargne (170 %), règle d'or jamais déclenchée ; 1,5 point de salaire en 2052, 2,7 au plus
+  en 2077.
+- Présentation : diapositive 36 refaite (24 mois de gel, 33 % des intérêts au plus par les salaires sans cotisation en
+  plus, 67 % au moins par les héritages et les bénéfices) ; chiffres à jour partout ; OPPOSANT.md, attaque 18.
+
 ## Vérifications à chaque étape
 
 `npm test` (cohérence des données, moteur), `npm run check` (chaque onglet avec chaque indice dans Chromium sans

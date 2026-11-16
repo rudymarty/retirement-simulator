@@ -357,8 +357,8 @@ function simulate(S, E, opt = {}) {
    Financement (o.mode) : « dette » (l'État emprunte) ou « equilibre » (les pensions par répartition sont ajustées chaque
    année). o.service 'preleve' : les intérêts de la dette de transition sont payés chaque année par un prélèvement sur les
    salaires (sinon ils s'ajoutent à la dette) ; o.golden : la dette de transition ne dépasse jamais l'épargne.
-   o.levyWage, o.levyProfit : parts du prélèvement payées par les salaires et par les bénéfices des entreprises ; le reste par le
-   plafonnement des héritages, dans la limite de son produit o.heritCap (Md€ de 2026). Durée de retraite : décès à
+   o.levyWage, o.levyHerit : parts du prélèvement payées par les salaires et par le plafonnement des héritages (celle-ci dans
+   la limite de son produit o.heritCap, Md€ de 2026) ; les bénéfices des entreprises paient le reste. Durée de retraite : décès à
    P.AGE_DECES_HYPOTHESE en 2026, plus les gains d'espérance de vie.
    Leviers : effort des retraités actuels (o.gel en années, o.gelExempt, o.gelCap, o.cut), cotisation de transition.
    Par génération : life (pensions reçues, brut) et lifeNet (moins la cotisation de transition et le prélèvement payés). */
@@ -438,14 +438,14 @@ function mixCore(o) {
   // o.service 'preleve' : les intérêts de la dette de transition sont payés chaque année par un prélèvement sur les
   // salaires (levy, Md€ ; levyPt en points de salaire) ; le principal (trans) ne porte pas d'intérêts composés.
   // o.golden : règle d'or, le principal ne dépasse jamais l'épargne retraite (l'excédent est remboursé par le prélèvement).
-  // qui paie les intérêts : salaires (o.levyWage), bénéfices des entreprises (o.levyProfit), plafonnement des héritages
-  // (le reste), dans la limite de ce que ce plafonnement rapporte (o.heritCap, Md€ de 2026, croissant avec l'économie) ;
-  // le manque éventuel des héritages retombe sur les salaires et les bénéfices au prorata de leurs parts
+  // qui paie les intérêts : les salaires paient exactement leur part (o.levyWage), le plafonnement des héritages la
+  // sienne (o.levyHerit) dans la limite de ce qu'il rapporte (o.heritCap, Md€ de 2026, croissant avec l'économie), et
+  // les bénéfices des entreprises tout le reste
   const service = o.service === 'preleve', levyRate = {}, levyRateSq = {};
-  const shW = o.levyWage == null ? 1 : o.levyWage, shP = o.levyProfit || 0, shH = Math.max(0, 1 - shW - shP);
+  const shW = o.levyWage == null ? 1 : o.levyWage, shH = o.levyHerit || 0;
   const split = (L, t) => {
-    const cap = (o.heritCap || 0) * Math.pow(1 + g, t - Y0), herit = Math.min(shH * L, cap), rest = L - herit, den = shW + shP;
-    return {wage:den > 0 ? rest * shW / den : rest, profit:den > 0 ? rest * shP / den : 0, herit, cap};
+    const cap = (o.heritCap || 0) * Math.pow(1 + g, t - Y0), wage = shW * L, herit = Math.min(shH * L, cap);
+    return {wage, profit:Math.max(0, L - wage - herit), herit, cap};
   };
   const years = [], lamSq = {}, lamMix = {};
   let dSq = 0, dMix = 0, dEq = 0, trans = 0;
@@ -550,11 +550,18 @@ function prepare(params, E) {
   S.brutRef = S.smic ? 0 : brutFromNet(S, S.net, E);
   return S;
 }
-// Même personne, autre génération : règles et âge de départ de cette génération
+// Même personne, autre génération : règles, âge de départ et espérance de vie de cette génération. L'âge au décès choisi
+// vaut pour l'année de naissance des paramètres ; les autres générations le décalent de l'écart d'espérance de vie à 60 ans
+// (Insee jusqu'en 2025, puis l'hypothèse de 2070), mesuré l'année de leurs 60 ans. Un âge non entier mêle les deux âges
+// entiers qui l'encadrent.
+const deathFor = (params, b) => params.death + interp(D.LIFE_EXP_60, b + 60) - interp(D.LIFE_EXP_60, (params.birth || b) + 60);
 function forBirth(params, b, E) {
   const regime = profileById(params.profile).regime, r = rulesFor(b, regime);
-  const S = prepare(Object.assign({}, params, {birth:b, legal:r.legal, q:r.q, best:r.best, taux:r.taux, dec:r.dec, annul:r.annul, retire:defaultRetire(params.start, r)}), E);
-  return simulate(S, E, {});
+  const run = death => simulate(prepare(Object.assign({}, params, {birth:b, death, legal:r.legal, q:r.q, best:r.best, taux:r.taux, dec:r.dec, annul:r.annul, retire:defaultRetire(params.start, r)}), E), E, {});
+  const d = deathFor(params, b), lo = Math.floor(d + 1e-9), f = d - lo, s0 = run(lo);
+  if (f < 1e-6) return s0;
+  const s1 = run(lo + 1), mix = k => s0[k] + f * (s1[k] - s0[k]);
+  return Object.assign({}, s0, {death:d, irrRep:mix('irrRep'), irrCap:mix('irrCap'), irrNom:mix('irrNom'), recv:mix('recv'), recvN:mix('recvN')});
 }
 // Paramètres d'un profil type, dans la situation et avec les hypothèses générales données
 function profileParams(p, params) {
