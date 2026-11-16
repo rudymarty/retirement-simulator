@@ -33,8 +33,9 @@ comparé au statu quo calé sur la projection du COR (déficit de 2,4 % du PIB e
 génération, en tranches glissantes : chaque génération garde toute sa carrière la part de sa tranche d'âge au départ, et
 les nouveaux entrants prennent celle des plus jeunes. La proposition par défaut compte 7 tranches de 6 ans en courbe au
 carré (66, 46, 29, 17, 7, 2 et 0 %), avec l'épargne prêtée à l'État, qui en garantit la valeur (prix + 1,5 % par an), un gel des pensions de
-24 mois et aucune cotisation en plus : le reste est emprunté, et les intérêts sont payés chaque année, 33 % au plus par
-les salaires, une part par le plafonnement des grands héritages, le reste par les bénéfices des entreprises. La pension par répartition
+24 mois pour les retraités de 70 ans et plus, et aucune cotisation en plus : le reste est emprunté, et les intérêts sont
+payés chaque année, 33 % au plus par les gros salaires (la part au-dessus de 3,3 SMIC brut), 25 % au plus par les
+revenus du fonds public des héritages plafonnés, le reste par les bénéfices des entreprises. La pension par répartition
 de chacun suit la part de sa carrière restée en répartition. Une « compensation d'équité » chiffre ce qu'il faudrait
 verser aux générations futures pour qu'elles aient le rendement de leurs parents : elle ne sera jamais versée, et
 coûterait bien plus que toutes les autres solutions.
@@ -42,7 +43,7 @@ coûterait bien plus que toutes les autres solutions.
 ## Les analyses
 
 [AMELIORATIONS.md](AMELIORATIONS.md) (ce qu'il faudrait améliorer, et l'état des suites) et [OPPOSANT.md](OPPOSANT.md)
-(dix-huit attaques d'un opposant, chacune avec sa réponse). Le journal du travail est dans [HISTORY.md](HISTORY.md).
+(dix-neuf attaques d'un opposant, chacune avec sa réponse). Le journal du travail est dans [HISTORY.md](HISTORY.md).
 
 ## La présentation
 

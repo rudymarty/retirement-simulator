@@ -43,7 +43,7 @@ const state = {
   legal:64, q:172, best:25, taux:50, dec:1.25, annul:67, indexW:false, under:0, primesInBase:false, realEmployer:false,
   death:82, couple:true, survive:5, rev:55,
   scen:'real', pi:1.8, g:0.7,
-  placement:'equil', r:3.0, fees:0.6, vol:9, rd:1.0, mix:0, incEmp:true, allege:true,
+  placement:'equil', r:3.0, fees:0.6, vol:9, rd:1.0, mix:0, incEmp:true, allege:false,
   taxMode:'bareme', parts:1, taxA:5, taxR:4, csgMode:'auto',
   defl:'ipc', unit:'real', tab:'cycle', owner:true, rent:700, demoRatio:1.7, demoRate:28, demoTarget:48,
 };
@@ -116,7 +116,7 @@ const FIELDS = {
     {key:'rd', label:'Rendement pendant la rente', min:0, max:4, step:0.1, fmt:v => pct(v), hint:"Taux technique de l'assureur qui convertit le capital en rente viagère."},
     {key:'mix', label:"Part de l'effort capitalisée", min:0, max:100, step:5, fmt:v => v ? pct(v, 0) : 'aucune', hint:'Système mixte : le reste des cotisations finance la répartition.'},
     {key:'incEmp', type:'check', label:"Compter la part employeur dans l'effort"},
-    {key:'allege', type:'check', label:'Allègements de charges sous 1,6 SMIC (employeur)'},
+    {key:'allege', type:'check', label:'Allègements de charges sous 1,6 SMIC (vue de l’employeur)'},
   ],
   tax:[
     {key:'taxMode', type:'seg', label:'Impôt sur le revenu', opts:[['bareme', 'Barème 2026'], ['fixe', 'Taux fixe']]},
@@ -321,7 +321,7 @@ function renderSummary() {
   if (s.decQ) add('warn', `Décote de ${s.decQ} trimestre${s.decQ > 1 ? 's' : ''} : pension de base réduite de ${pct((1 - s.decF) * 100, 1)} à vie.`);
   if (S.regime === 'sncf') add('warn', `Régime fermé depuis 2020 : 3,2 Md€ de subvention d'équilibre par an pour 2,0 Md€ de cotisations (COR). Les régimes spéciaux, trop favorisés, devraient disparaître progressivement : onglet Propositions.`);
   if (s.kind === 'prive' && s.lastB > D.P.PASS * ECON.W(s.L - 1)) add('info', `Au-dessus du plafond de la Sécurité sociale, seule Agirc-Arrco ouvre des droits.`);
-  if (s.kind === 'prive' && (S.smic || S.brutRef < 1.6 * D.P.SMIC_BRUT_M * 12)) add('info', S.allege ? `Salaire sous 1,6 SMIC : l'employeur bénéficie des allègements généraux de charges, compensés aux caisses par l'impôt ; ses cotisations retraite comptées ici sont réduites d'autant (case « Allègements » dans Carrière).` : `Salaire sous 1,6 SMIC : cotisations patronales comptées au taux légal ; en réalité l'employeur bénéficie d'allègements compensés par l'impôt.`);
+  if (s.kind === 'prive' && (S.smic || S.brutRef < 1.6 * D.P.SMIC_BRUT_M * 12)) add('info', S.allege ? `Salaire sous 1,6 SMIC : l'employeur bénéficie des allègements généraux de charges, compensés aux caisses par l'impôt ; ses cotisations retraite comptées ici sont réduites d'autant (case « Allègements » dans Carrière).` : `Salaire sous 1,6 SMIC : cotisations patronales comptées au taux légal. L'employeur bénéficie d'allègements, mais l'État les compense aux caisses avec une part de la TVA, payée surtout par les actifs : le coût de la retraite reste la cotisation légale (case « Allègements » dans Carrière pour la seule vue de l'employeur).`);
   if (s.mico0 > 0) add('info', `Minimum contributif appliqué à la pension de base.`);
   if (s.kind === 'fp') add('info', S.realEmployer ? `Taux employeur réel : il comble le déséquilibre du régime et fait baisser le rendement apparent.` : `Employeur public compté au taux du privé ; le taux réel 2026 est de ${S.regime === 'fpe' ? '82,28' : S.regime === 'cnracl' ? '37,65' : '37,51'} %.`);
   if (s.kind === 'msa' && s.floorOn) add('info', `Pension portée au minimum agricole (85 % du SMIC net, loi Chassaigne).`);
@@ -812,15 +812,16 @@ const MIX_PRESETS = [
   {id:'prudent', name:'Plus prudent', note:'7 tranches de 6 ans, de 33 à 0 % placés. À terme, 33 % pour tous.', bands:[33, 28, 22, 17, 11, 6, 0]},
   {id:'sq', name:'Statu quo', note:'Rien n’est placé. Les nouveaux retraités ne retrouveront jamais le capital de leurs cotisations, dont leurs aînés ont profité.', bands:[0]},
 ];
-// l'effort partagé de la proposition : gel des pensions (mois), petites pensions épargnées (% de la masse), perte maximale
-// du gel (%), cotisation de transition (points) ; les intérêts de la dette de transition sont payés chaque année
+// l'effort partagé de la proposition : gel des pensions (mois) des retraités qui ont au moins gelAge ans au début de la
+// transition, petites pensions épargnées (% de la masse), perte maximale du gel (%) ; aucune cotisation de transition :
+// les actifs paient leur part par les intérêts de la dette, payés chaque année
 // guar : garantie de l'État sur l'épargne qui lui est prêtée, en points au-dessus des prix (prêt indexé, comme les OATi) ;
-// levyWage : part des intérêts payée par les salaires, le reste par les bénéfices des entreprises et les grandes successions
-// levyWage : part des intérêts payée par les salaires (33 % au plus) ; levyHerit : part demandée au plafonnement des grands
-// héritages, dans la limite de son produit (heritCap, Md€ par an de 2026) ; les bénéfices des entreprises paient le reste
-const MIX_PROP = {gel:24, gelExempt:20, gelCap:4, surcot:0, guar:1.5, levyWage:33, levyHerit:20, heritCap:D.P.HERITAGE_PLAFOND_PRODUIT};
-const mixState = {start:2027, nBands:7, bands:[66, 46, 29, 17, 7, 2, 0], gel:MIX_PROP.gel, gelExempt:MIX_PROP.gelExempt, gelCap:MIX_PROP.gelCap, cut:0, surcot:MIX_PROP.surcot,
-  levyWage:MIX_PROP.levyWage, levyHerit:MIX_PROP.levyHerit, heritCap:MIX_PROP.heritCap, service:'preleve', golden:true, invest:'etat', guar:MIX_PROP.guar, r:null, debtNom:null};
+// levyWage : part des intérêts payée par les salaires (33 % au plus), seulement sur la tranche des salaires au-dessus de
+// levyThresh SMIC brut ; levyHerit : part demandée au plafonnement des grands héritages (25 % au plus), payée par les
+// revenus du fonds public qui garde le surplus (heritCap, Md€ par an de 2026) ; les bénéfices des entreprises paient le reste
+const MIX_PROP = {gel:24, gelAge:70, gelExempt:20, gelCap:4, guar:1.5, levyWage:33, levyThresh:3.3, levyHerit:25, heritCap:D.P.HERITAGE_PLAFOND_PRODUIT};
+const mixState = {start:2027, nBands:7, bands:[66, 46, 29, 17, 7, 2, 0], gel:MIX_PROP.gel, gelAge:MIX_PROP.gelAge, gelExempt:MIX_PROP.gelExempt, gelCap:MIX_PROP.gelCap, cut:0,
+  levyWage:MIX_PROP.levyWage, levyThresh:MIX_PROP.levyThresh, levyHerit:MIX_PROP.levyHerit, heritCap:MIX_PROP.heritCap, service:'preleve', golden:true, invest:'etat', guar:MIX_PROP.guar, r:null, debtNom:null};
 const MIX_DEFAULTS = JSON.parse(JSON.stringify(mixState));
 // tranche i de la carrière (22 à 63 ans) : âges [début, fin]
 const bandAges = (i, n) => [22 + Math.round(i * X.MIX_CAREER / n), 22 + Math.round((i + 1) * X.MIX_CAREER / n) - 1];
@@ -847,13 +848,14 @@ const MIX_FIELDS = [
   {grp:G_TR, key:'nBands', label:'Nombre de tranches de la carrière', min:1, max:MIX_MAX_BANDS, step:1, fmt:v => v + ' tranche' + (v > 1 ? 's' : '') + ' de ' + nf1.format(X.MIX_CAREER / v).replace(',0', '') + ' ans'},
   ...Array.from({length:MIX_MAX_BANDS}, (_, i) => ({grp:G_TR, key:'band' + i, band:i, label:'', min:0, max:100, step:1, fmt:v => pct(v, 0)})),
   {grp:G_PAY, key:'gel', label:'Pensions en cours gelées pendant', min:0, max:60, step:1, fmt:v => v ? v + ' mois' : 'pas de gel'},
+  {grp:G_PAY, key:'gelAge', label:'Gel seulement pour les retraités âgés d’au moins', min:60, max:85, step:1, fmt:v => v + ' ans'},
   {grp:G_PAY, key:'gelExempt', label:'Petites pensions épargnées par le gel', min:0, max:50, step:5, fmt:v => v ? pct(v, 0) + ' des pensions' : 'aucune'},
   {grp:G_PAY, key:'gelCap', label:'Perte maximale due au gel', min:0.5, max:10, step:0.5, fmt:v => pct(v)},
   {grp:G_PAY, key:'cut', label:'Baisse immédiate des pensions en cours', min:0, max:15, step:0.5, fmt:v => v ? '−' + pct(v) : 'aucune'},
-  {grp:G_PAY, key:'surcot', label:'Cotisation de transition, pendant 25 ans', min:0, max:5, step:0.25, fmt:v => v ? '+' + numFr(v) + ' pt' : 'aucune'},
-  {grp:G_PAY, key:'levyWage', label:'Intérêts payés par les salaires (33 % au plus)', min:0, max:33, step:1, fmt:v => `${v} %`},
-  {grp:G_PAY, key:'levyHerit', label:'Intérêts demandés au plafonnement des héritages', min:0, max:67, step:5, fmt:v => `${v} %`},
-  {grp:G_PAY, key:'heritCap', label:'Produit du plafonnement des héritages', min:0, max:40, step:1, fmt:v => `${v} Md€/an`, hint:'mix-levy-hint'},
+  {grp:G_PAY, key:'levyWage', label:'Intérêts payés par les gros salaires (33 % au plus)', min:0, max:33, step:1, fmt:v => `${v} %`},
+  {grp:G_PAY, key:'levyThresh', label:'Gros salaires : la part au-dessus de', min:1, max:6, step:0.1, fmt:v => numFr(v) + ' SMIC brut', hint:'mix-thresh-hint'},
+  {grp:G_PAY, key:'levyHerit', label:'Intérêts demandés au plafonnement des héritages (25 % au plus)', min:0, max:25, step:1, fmt:v => `${v} %`},
+  {grp:G_PAY, key:'heritCap', label:'Surplus des héritages reçu chaque année par le fonds public', min:0, max:40, step:1, fmt:v => `${v} Md€/an`, hint:'mix-levy-hint'},
   {grp:G_DEBT, key:'service', type:'seg', label:'Les intérêts de la dette de transition', opts:[['preleve', 'Payés chaque année'], ['emprunt', 'Empruntés aussi']]},
   {grp:G_DEBT, key:'golden', type:'check', label:'Règle d’or : la dette de transition ne dépasse jamais l’épargne'},
   {grp:G_DEBT, key:'invest', type:'seg', label:'Où va l’épargne placée', opts:[['etat', 'Prêtée à l’État'], ['marche', 'Marchés financiers']]},
@@ -862,7 +864,7 @@ const MIX_FIELDS = [
   {grp:G_DEBT, key:'r', label:'Rendement des marchés, au-dessus des prix', min:-1, max:6, step:0.1, fmt:v => sgnPct(v) + '/an', when:() => mixState.invest === 'marche'},
 ];
 // le scénario dans l'adresse de la page : #mix?s=2027&b=66,46,…  (lien partageable)
-const MIX_Q = {start:'s', gel:'gel', gelExempt:'ex', gelCap:'cap', cut:'cut', surcot:'sur', levyWage:'lw', levyHerit:'lh', heritCap:'hc', service:'svc', golden:'or', invest:'inv', guar:'g', debtNom:'oat', r:'r'};
+const MIX_Q = {start:'s', gel:'gel', gelAge:'ga', gelExempt:'ex', gelCap:'cap', cut:'cut', levyWage:'lw', levyThresh:'lt', levyHerit:'lh', heritCap:'hc', service:'svc', golden:'or', invest:'inv', guar:'g', debtNom:'oat', r:'r'};
 function mixQuery() {
   const q = new URLSearchParams(); q.set('b', mixState.bands.slice(0, mixState.nBands).join(','));
   for (const [k, n] of Object.entries(MIX_Q)) q.set(n, typeof mixState[k] === 'boolean' ? (mixState[k] ? 1 : 0) : mixState[k]);
@@ -943,7 +945,9 @@ function syncMix() {
   $('mix-hyp-hint').textContent = (mixState.invest === 'etat' ? 'Prêtée à l’État, l’épargne est convertie en rente au taux de la dette. ' : '') + 'Démographie, salaires, inflation' + (mixState.invest === 'etat' ? '' : ', taux de la rente') + ' : hypothèses de la colonne de gauche.';
   $('mix-debt-hint').textContent = `Soit ${sgnPct(realRate(mixState.debtNom, state.pi))} par an au-dessus des prix, avec l'inflation du scénario (${pct(state.pi)}). OAT à 10 ans : ${pct(D.P.OAT_10_ANS, 2)} en moyenne en 2025, ${pct(D.P.OAT_10_ANS_RECENT, 2)} en novembre 2026.`;
   $('mix-guar-hint').textContent = `Prêt indexé sur les prix (comme les OATi) : l'État garantit la valeur de l'épargne, plus cette marge, et emprunte le manque de la transition au même taux. Repère : l'OAT à 10 ans valait ${pct(D.P.OAT_10_ANS, 2)} en 2025, soit ${sgnPct(realRate(D.P.OAT_10_ANS, state.pi))} au-dessus des prix du scénario.`;
-  $('mix-levy-hint').textContent = `Les salaires paient exactement leur part ; le plafonnement des héritages la sienne, dans la limite de ce qu'il rapporte (${mixState.heritCap} Md€ par an en 2026, estimation d'après le CAE, croissant avec l'économie) ; les bénéfices des entreprises paient le reste, ${100 - mixState.levyWage - mixState.levyHerit} % au moins (${nf0.format(D.P.EBE_SNF)} Md€ d'excédent brut d'exploitation en 2025).`;
+  $('mix-levy-hint').textContent = `Le surplus des héritages au-delà du plafond (${mixState.heritCap} Md€ par an en 2026, estimation d'après le CAE, croissant avec l'économie) est gardé par un fonds public, sans vente forcée ; ses revenus (bénéfices des entreprises, dividendes, loyers : ${pct(D.P.FONDS_HERITAGES_RENDEMENT, 0)} de sa valeur par an, hypothèse) paient sa part. Les bénéfices des entreprises paient le reste, ${100 - mixState.levyWage - mixState.levyHerit} % au moins (${nf0.format(D.P.EBE_SNF)} Md€ d'excédent brut d'exploitation en 2025).`;
+  { const w = X.wageExcess(mixState.levyThresh);
+    $('mix-thresh-hint').textContent = `${pct(w.pop * 100, 0)} des salariés gagnent plus de ${numFr(mixState.levyThresh)} SMIC brut (${eur(mixState.levyThresh * ECON.smicM(Y0))} par mois en ${Y0}) ; la part de leurs salaires au-dessus de ce seuil fait ${pct(w.share * 100, 1)} de la masse salariale. Seule cette part paie, à un même taux pour tous ; en dessous, rien. Distribution des salaires du privé en 2023 (Insee).`; }
   const cur = JSON.stringify(mixState.bands.slice(0, mixState.nBands));
   [...$('mix-presets').children].forEach(b => b.setAttribute('aria-pressed', String(JSON.stringify(MIX_PRESETS.find(q => q.id === b.dataset.p).bands) === cur)));
   if (state.tab === 'mix') history.replaceState(null, '', '#mix?' + mixQuery());
@@ -956,7 +960,8 @@ function mixRun(over = {}) {
   return X.mixTransition({g:g / 100, pi:pi / 100, demo2070:sc.demo2070, start:ms.start, target:ms.start + 25, split:'cohort',
     bands:ms.bands.slice(0, ms.nBands).map(v => v / 100), rd:(etat ? rD : state.rd) / 100, r:rF / 100, rDebt:rD / 100,
     rParents:parentsReturn() / 100, gel:none ? 0 : ms.gel / 12, gelExempt:none ? 0 : ms.gelExempt / 100, gelCap:none ? 1 : ms.gelCap / 100,
-    cut:none ? 0 : ms.cut / 100, surcot:none ? 0 : ms.surcot / 100, levyWage:ms.levyWage / 100, levyHerit:ms.levyHerit / 100, heritCap:ms.heritCap, mode:ms.mode || 'dette', service:ms.service, golden:!!ms.golden});
+    cut:none ? 0 : ms.cut / 100, gelAge:ms.gelAge, surcot:0, levyWage:ms.levyWage / 100, levyHerit:ms.levyHerit / 100, heritCap:ms.heritCap,
+    heritYield:D.P.FONDS_HERITAGES_RENDEMENT / 100, richShare:X.wageExcess(ms.levyThresh).share, mode:ms.mode || 'dette', service:ms.service, golden:!!ms.golden});
 }
 // Résumé d'une option (les options fixes sont gardées en cache)
 const mixCache = {key:'', rows:{}};
@@ -967,10 +972,10 @@ function mixSummary(over, run) {
   const lev = after.reduce((a, r) => r.levyWagePt > a.levyWagePt ? r : a), golden = after.filter(r => r.golden).length;
   const ys = after, G = ys.reduce((a, r) => a + r.gdp, 0) / 100, avg = f => ys.reduce((a, r) => a + f(r), 0) / G;
   return {cap:md.years[md.years.length - 1].x, need:need / Math.max(1, n), debt:yd(ref).trans, assets:yd(ref).assets, gain45:cd(2045).lifeNet, gain70:cd(2070).lifeNet, gain70gross:cd(2070).life, first,
-    levyMax:lev.levyWagePt, levyMaxYear:lev.t, levyOtherMax:lev.levyOther, levyRef:yd(ref).levyWagePt, levyOtherRef:yd(ref).levyOther, golden, costSq:avg(r => r.gapSq), costMix:avg(r => r.gapMix), costEq:avg(r => r.eq)};
+    levyMax:lev.levyWagePt, levyMaxYear:lev.t, richMax:lev.levyRichRate || 0, levyOtherMax:lev.levyOther, levyRef:yd(ref).levyWagePt, levyOtherRef:yd(ref).levyOther, golden, costSq:avg(r => r.gapSq), costMix:avg(r => r.gapMix), costEq:avg(r => r.eq)};
 }
 function viewMixCompare(run) {
-  const hyp = JSON.stringify([mixState.start, mixState.r, mixState.debtNom, mixState.guar, mixState.levyWage, mixState.levyHerit, mixState.heritCap, mixState.gel, mixState.gelExempt, mixState.gelCap, mixState.cut, mixState.surcot, mixState.invest, mixState.service, mixState.golden, state.scen, state.g, state.pi, state.rd, parentsReturn()]);
+  const hyp = JSON.stringify([mixState.start, mixState.r, mixState.debtNom, mixState.guar, mixState.levyWage, mixState.levyThresh, mixState.levyHerit, mixState.heritCap, mixState.gel, mixState.gelAge, mixState.gelExempt, mixState.gelCap, mixState.cut, mixState.invest, mixState.service, mixState.golden, state.scen, state.g, state.pi, state.rd, parentsReturn()]);
   if (mixCache.key !== hyp) mixCache.key = hyp, mixCache.rows = {};
   const cur = JSON.stringify(mixState.bands.slice(0, mixState.nBands));
   const rows = MIX_PRESETS.map(p => ({id:p.id, name:`<b>${p.name}</b><br><span class="muted">${p.bands.length > 1 ? p.bands.join(', ') + ' %' : 'rien de placé'}</span>`, s:mixCache.rows[p.id] ||= mixSummary({nBands:p.bands.length, bands:p.bands}), cur:JSON.stringify(p.bands) === cur}));
@@ -980,14 +985,14 @@ function viewMixCompare(run) {
   const ref = mixRef(), tbl = $('mix-cmp'); tbl.replaceChildren();
   const h1 = el('tr', {}, el('thead', {}, tbl));
   el('th', {text:'Option', rowspan:'2'}, h1); el('th', {text:'Capitalisation à terme', rowspan:'2'}, h1); el('th', {text:`Besoin de financement en plus, ${mixState.start}–${ref}`, rowspan:'2'}, h1);
-  el('th', {text:`En ${ref}`, colspan:'2', class:'grp'}, h1); el('th', {text:'Intérêts à payer par les salaires', colspan:'1', class:'grp'}, h1); el('th', {text:'Pensions nettes, par rapport au statu quo', colspan:'2', class:'grp'}, h1);
-  const h2 = el('tr', {}, tbl.tHead); ['Dette de transition', 'Épargne des Français', 'Au plus, en points de salaire (et quand)', 'Départ en 2070', 'Gagnants à partir de'].forEach(t => el('th', {text:t}, h2));
+  el('th', {text:`En ${ref}`, colspan:'2', class:'grp'}, h1); el('th', {text:'Intérêts à payer par les gros salaires', colspan:'1', class:'grp'}, h1); el('th', {text:'Pensions nettes, par rapport au statu quo', colspan:'2', class:'grp'}, h1);
+  const h2 = el('tr', {}, tbl.tHead); ['Dette de transition', 'Épargne des Français', `Au plus, en % de la part au-dessus de ${numFr(mixState.levyThresh)} SMIC (et quand)`, 'Départ en 2070', 'Gagnants à partir de'].forEach(t => el('th', {text:t}, h2));
   const tb = el('tbody', {}, tbl);
   for (const r of rows) {
     const tr = el('tr', {class:r.cur ? 'sel' : ''}, tb), s2 = r.s, sq = r.id === 'sq';
     html(el('td', {style:'white-space:normal;min-width:180px;text-align:left'}, tr), r.name);
     [pct(s2.cap * 100, 0), sq ? '—' : nf0.format(s2.need) + ' Md€/an', sq ? '—' : pct(s2.debt, 0) + ' du PIB', sq ? '—' : pct(s2.assets, 0) + ' du PIB',
-      `${nf1.format(s2.levyMax)} pt en ${s2.levyMaxYear}`, sq ? '—' : sgnPct(s2.gain70 * 100, 0), sq || !s2.first ? '—' : 'départ ' + s2.first.R].forEach(v => el('td', {text:v}, tr));
+      `${pct(s2.richMax, 0)} en ${s2.levyMaxYear}`, sq ? '—' : sgnPct(s2.gain70 * 100, 0), sq || !s2.first ? '—' : 'départ ' + s2.first.R].forEach(v => el('td', {text:v}, tr));
   }
 }
 // robustesse : la proposition sous d'autres hypothèses (scénario, taux de la dette)
@@ -1007,12 +1012,12 @@ function viewMixRobust(isSq) {
     ...['pess', 'real', 'opt'].filter(k => k !== state.scen).map(k => ({l:`Scénario ${SC[k].name.toLowerCase()}, OAT à ${pct(mixState.debtNom)}`, o:{scen:k}})),
   ];
   const ref = mixRef(), hr = el('tr', {}, el('thead', {}, tbl));
-  ['Hypothèses', `Dette de transition et épargne en ${ref}`, 'Intérêts à payer par les salaires, au plus', 'Gain net, départ 2070', 'Règle d’or'].forEach(t => el('th', {text:t}, hr));
+  ['Hypothèses', `Dette de transition et épargne en ${ref}`, `Intérêts à payer par les gros salaires, au plus (% de la part au-dessus de ${numFr(mixState.levyThresh)} SMIC)`, 'Gain net, départ 2070', 'Règle d’or'].forEach(t => el('th', {text:t}, hr));
   const tb = el('tbody', {}, tbl); let worst = null;
   for (const c of cases) {
     const s = mixSummary(c.o), tr = el('tr', {class:Object.keys(c.o).length ? '' : 'sel'}, tb);
     el('td', {text:c.l, style:'white-space:normal;text-align:left;min-width:220px'}, tr);
-    [`${pct(s.debt, 0)} ${s.debt < s.assets ? '<' : '>'} ${pct(s.assets, 0)}`, `${nf1.format(s.levyMax)} pt en ${s.levyMaxYear}`, sgnPct(s.gain70 * 100, 0), s.golden ? `${s.golden} année${s.golden > 1 ? 's' : ''}` : 'jamais déclenchée'].forEach(v => el('td', {text:v}, tr));
+    [`${pct(s.debt, 0)} ${s.debt < s.assets ? '<' : '>'} ${pct(s.assets, 0)}`, `${pct(s.richMax, 0)} en ${s.levyMaxYear}`, sgnPct(s.gain70 * 100, 0), s.golden ? `${s.golden} année${s.golden > 1 ? 's' : ''}` : 'jamais déclenchée'].forEach(v => el('td', {text:v}, tr));
     if (!worst || s.gain70 < worst.gain70) worst = s;
   }
   $('mix-robust-sub').textContent = `La proposition sous d'autres hypothèses. Le gain net d'un départ en 2070 reste positif dans tous les cas (au pire ${sgnPct(worst.gain70 * 100, 0)}) ; quand la garantie monte, le gain monte, mais les intérêts à payer aussi : les deux vont ensemble. Le gain se mesure par rapport au statu quo du même scénario : dans un scénario optimiste, la répartition se porte mieux (croissance, cotisants par retraité), donc l'avantage relatif du système mixte est plus petit, alors que les pensions sont plus hautes dans les deux cas.`;
@@ -1033,14 +1038,15 @@ function viewMix() {
   const ppFor = (id, sit) => Object.assign({}, X.profileParams(X.profileById(id), Object.assign({}, params(), {situation:sit})), {birth:SIM.b});
   const simFor = (id, sit) => { const pp = ppFor(id, sit); return X.forBirth(pp, X.birthForSituation(sit, {start:pp.start, regime:X.profileById(id).regime}, state.customBirth), ECON); };
   const lev = m.years.filter(r => r.t >= ms.start).reduce((a, r) => r.levyWagePt > a.levyWagePt ? r : a), yRef = yr(ref), wShare = ms.levyWage / 100, hShare = ms.levyHerit / 100;
-  const whoPays = `${pct(ms.levyWage, 0)} par les salaires, ${pct(ms.levyHerit, 0)} par le plafonnement des grands héritages dans la limite de ce qu'il rapporte, et le reste, ${pct(100 - ms.levyWage - ms.levyHerit, 0)} au moins, par les bénéfices des entreprises`;
+  const wex = X.wageExcess(ms.levyThresh), kS = numFr(ms.levyThresh) + ' SMIC brut', gelWho = `les retraités de ${ms.gelAge} ans et plus`;
+  const whoPays = `${pct(ms.levyWage, 0)} par les gros salaires (la part de chaque salaire au-dessus de ${kS}), ${pct(ms.levyHerit, 0)} par les revenus du fonds public qui garde le surplus des grands héritages, dans la limite de ces revenus, et le reste, ${pct(100 - ms.levyWage - ms.levyHerit, 0)} au moins, par les bénéfices des entreprises`;
   const gc = m.cohorts.filter(c => c.R >= 2005 && c.R <= 2085 && c.lifeNet != null);
   const losers = gc.filter(c => c.lifeNet < -0.005), winners = gc.filter(c => c.R > ms.start && c.lifeNet > 0.005), worst = gc.reduce((a, c) => c.lifeNet < a.lifeNet ? c : a), best = gc.reduce((a, c) => c.lifeNet > a.lifeNet ? c : a);
   const c70 = co(2070);
 
   // en bref
   html($('mix-brief'), isSq ? `<b>En bref.</b> Rien ne change : le déficit du statu quo s'emprunte, ses intérêts sont payés par les actifs, et l'écart entre générations demeure.` :
-    `<b>En bref.</b> Les retraités actuels perdent ${pct(effort * 100, 1)} de pouvoir d'achat${ms.gelExempt ? ` (les ${pct(ms.gelExempt, 0)} de pensions les plus petites sont épargnées)` : ''}. Les actifs paient ${ms.surcot ? `${numFr(ms.surcot)} point de cotisation pendant 25 ans, puis ` : ''}leur part des intérêts de la dette : ${pts(yRef.levyWagePt)} de salaire en ${ref}, ${nf1.format(lev.levyWagePt)} au plus en ${lev.t}${wShare < 1 ? ` ; les bénéfices des entreprises (${nf0.format(yRef.levyProfit)} Md€ en ${ref}) et le plafonnement des grands héritages (${nf0.format(yRef.levyHerit)} Md€) paient le reste` : ''}. En échange, les départs à partir de <b>${winners.length ? winners[0].R : '—'}</b> gagnent, net de ce qu'ils ont payé : <b>${sgnPct(c70.lifeNet * 100, 0)}</b> de pensions pour un départ en 2070.`);
+    `<b>En bref.</b> ${effort ? `${gelWho[0].toUpperCase() + gelWho.slice(1)} perdent ${pct(effort * 100, 1)} de pouvoir d'achat${ms.gelExempt ? ` (les ${pct(ms.gelExempt, 0)} de pensions les plus petites sont épargnées)` : ''} ; les retraités plus jeunes, qui ont moins profité du système, ne sont pas touchés. ` : ''}Aucune cotisation en plus : la part des actifs dans les intérêts de la dette est payée par les gros salaires, sur la part au-dessus de ${kS} (${pct(wex.pop * 100, 0)} des salariés) : ${pct(yRef.levyRichRate || 0, 0)} de cette part en ${ref}, ${pct(lev.levyRichRate || 0, 0)} au plus en ${lev.t}. Les bénéfices des entreprises (${nf0.format(yRef.levyProfit)} Md€ en ${ref}) et le fonds des héritages (${nf0.format(yRef.levyHerit)} Md€) paient le reste. En échange, les départs à partir de <b>${winners.length ? winners[0].R : '—'}</b> gagnent, net de ce qu'ils ont payé : <b>${sgnPct(c70.lifeNet * 100, 0)}</b> de pensions pour un départ en 2070.`);
 
   // description du scénario, en liste ; exemple : départ 18 ans après le début de la transition
   const exR = ms.start + 18, exBand = Math.min(ms.nBands - 1, Math.floor((X.MIX_AGE - 18 - 22) * ms.nBands / X.MIX_CAREER));
@@ -1049,7 +1055,7 @@ function viewMix() {
     `<b>Le principe : la cigale et la fourmi.</b> La fourmi met de côté : une part des cotisations retraite est placée sur un compte de retraite au nom de chaque salarié (capitalisation). La cigale paie au jour le jour : le reste paie les pensions comme aujourd'hui (répartition). Aujourd'hui, tout est cigale.`,
     `<b>Des tranches glissantes.</b> Chaque génération garde toute sa carrière la part de la tranche d'âge où elle se trouvait en ${ms.start} : ${bandList}. Les nouveaux entrants prennent la part des plus jeunes${ms.nBands > 1 ? `, si bien qu'à partir de ${allAt0} tous les actifs placent ${pct(bands[0], 0)}` : ''}.`,
     `<b>Le rythme.</b> La part placée de l'ensemble des cotisations passe de ${pct(m.x(ms.start) * 100, 0)} en ${ms.start} à ${pct(m.x(ref) * 100, 0)} en ${ref}, puis ${pct(finalCap * 100, 0)}. Les jeunes pèsent moins : ils sont moins nombreux et moins payés.`,
-    `<b>Qui paie la transition.</b> ${effort ? `Les retraités actuels : pensions gelées ${ms.gel} mois${ms.cut ? ` et baissées de ${pct(ms.cut)}` : ''}, soit ${pct(effort * 100, 1)} de pouvoir d'achat en moins, perte plafonnée à ${pct(ms.gelCap)}${ms.gelExempt ? ` ; les ${pct(ms.gelExempt, 0)} de pensions les plus petites ne sont pas touchées` : ''}.` : 'Aucun effort des retraités actuels.'}${ms.surcot ? ` Les actifs et leurs employeurs : ${numFr(ms.surcot)} point de cotisation en plus pendant 25 ans.` : ''} Le manque restant est emprunté par l'État${ms.invest === 'etat' ? ', auprès des épargnants eux-mêmes' : ''}${ms.service === 'preleve' ? ` ; les intérêts de cet emprunt sont payés chaque année, jamais empruntés à leur tour : ${whoPays}` : ' ; ses intérêts s’ajoutent à la dette'}.`,
+    `<b>Qui paie la transition.</b> ${effort ? `Les retraités qui ont au moins ${ms.gelAge} ans en ${ms.start} : pensions gelées ${ms.gel} mois${ms.cut ? ` et baissées de ${pct(ms.cut)}` : ''}, soit ${pct(effort * 100, 1)} de pouvoir d'achat en moins, perte plafonnée à ${pct(ms.gelCap)}${ms.gelExempt ? ` ; les ${pct(ms.gelExempt, 0)} de pensions les plus petites ne sont pas touchées` : ''}. Les retraités plus jeunes, qui ont moins profité du système, ne sont pas gelés.` : 'Aucun effort des retraités actuels.'} Aucune cotisation en plus pour les actifs. Le manque restant est emprunté par l'État${ms.invest === 'etat' ? ', auprès des épargnants eux-mêmes' : ''}${ms.service === 'preleve' ? ` ; les intérêts de cet emprunt sont payés chaque année, jamais empruntés à leur tour : ${whoPays}` : ' ; ses intérêts s’ajoutent à la dette'}.`,
     `<b>Des droits respectés.</b> La pension par répartition de chacun suit la part de sa carrière restée en répartition. Départ en ${ms.start} : rien n'a été placé, la pension par répartition reste entière. Départ en ${exR} : ${pct(bands[exBand], 0)} placés pendant ${exR - ms.start} ans, donc ${pct(m.fP(exR) * 100, 0)} de la pension par répartition, plus la rente de l'épargne. Le manque de cotisations pendant la transition est emprunté, jamais retiré de ces droits.`,
     ms.invest === 'etat'
       ? `<b>Où va l'épargne.</b> Elle est prêtée à l'État, qui en garantit la valeur : prix + ${pct(ms.guar)} par an, par un prêt indexé sur l'inflation (comme les OATi). Ni risque de marché, ni risque d'inflation : l'État est le garant du mécanisme.${ms.golden ? ' Règle d’or : la dette de transition ne dépasse jamais cette épargne ; si elle s’en approche, le prélèvement rembourse l’excédent.' : ''}`
@@ -1071,11 +1077,18 @@ function viewMix() {
   // indicateurs
   const k = $('mix-kpis'); k.replaceChildren();
   const card = (c, label, value, unit, sub) => { const e = el('div', {class:'kpi'}, k), l = el('div', {class:'kpi-l'}, e); el('i', {class:'dot', style:`--c:${c}`}, l); l.append(label); const v = el('div', {class:'kpi-v', text:value}, e); if (unit) el('span', {class:'u', text:unit}, v); html(el('div', {class:'kpi-s'}, e), sub); };
-  const you = co(Math.min(Math.max(SIM.L, 1990), 2090)), youNet = you ? you.lifeNet : null;
-  card('var(--cap)', `Pour vous (départ en ${SIM.L})`, youNet == null ? '—' : sgnPct(youNet * 100, 0), 'de pensions', SIM.L <= ms.start ? 'Pensions restant à recevoir, par rapport au système actuel : vous êtes déjà à la retraite (c’est le gel).' : `Sur toute votre retraite, par rapport au système actuel, net de ce que vous payez pendant votre carrière (${ms.surcot ? 'cotisation de transition, intérêts' : 'votre part des intérêts'})${you && you.life != null ? ` ; ${sgnPct(you.life * 100, 0)} avant ces paiements` : ''}.`);
+  // vous : déjà retraité, la génération de votre naissance (le gel dépend de l'âge) ; sinon celle de votre départ. Sous le
+  // seuil des gros salaires toute la carrière, vous ne payez rien : le gain net est le gain brut
+  const retired = SIM.L <= ms.start, ageStart = ms.start - SIM.b, you = co(retired ? Math.max(1990, Math.min(SIM.b + X.MIX_AGE, ms.start - 1)) : Math.min(SIM.L, 2090));
+  const multMax = SIM.work.reduce((a, w) => Math.max(a, w.B / (12 * ECON.smicM(w.y))), 0), below = multMax <= ms.levyThresh;
+  const youNet = you ? (below ? you.life : you.lifeNet) : null;
+  card('var(--cap)', `Pour vous (départ en ${SIM.L})`, youNet == null ? '—' : sgnPct(youNet * 100, 0), 'de pensions', retired
+    ? `Pensions restant à recevoir, par rapport au système actuel : vous avez ${ageStart} ans en ${ms.start}, ${ageStart >= ms.gelAge ? `vos pensions sont gelées ${ms.gel} mois` : `moins de ${ms.gelAge} ans : vos pensions ne sont pas gelées`}.`
+    : below ? `Sur toute votre retraite, par rapport au système actuel. Votre salaire reste sous ${kS} : vous ne payez rien pour les intérêts.`
+    : `Sur toute votre retraite, par rapport au système actuel, net de la part des intérêts payée par les gros salaires de votre génération${you && you.life != null ? ` ; ${sgnPct(you.life * 100, 0)} avant ces paiements` : ''}.`);
   const c60 = co(2060), p60 = eurM(c60.paygNew + c60.fundNew, 2060), s60 = eurM(c60.newSq, 2060);
   card('var(--cap)', 'Nouveau retraité en 2060', eur(p60), '/mois', `Première pension brute, salaire moyen, contre ${eur(s60)} dans le statu quo : <b>${sgnPct((p60 / s60 - 1) * 100, 0)}</b>.`);
-  card('var(--rep)', 'Effort des retraités actuels', effort ? '−' + pct(effort * 100, 1) : '0 %', '', effort ? `De pouvoir d’achat, à vie${ms.gelExempt ? ` ; les ${pct(ms.gelExempt, 0)} de pensions les plus petites sont épargnées, soit −${pct(effortAvg * 100, 1)} en moyenne` : ''}.` : 'Aucun gel dans ce scénario.');
+  card('var(--rep)', `Effort des retraités de ${ms.gelAge} ans et plus`, effort ? '−' + pct(effort * 100, 1) : '0 %', '', effort ? `De pouvoir d’achat, à vie${ms.gelExempt ? ` ; les ${pct(ms.gelExempt, 0)} de pensions les plus petites sont épargnées, soit −${pct(effortAvg * 100, 1)} en moyenne` : ''}.` : 'Aucun gel dans ce scénario.');
   { const d = Math.round(yRef.trans), a = Math.round(yRef.assets), sg = d < a ? '<' : d > a ? '>' : '=';
     card('var(--c4)', `Dette de transition et épargne en ${ref}`, isSq ? '—' : `${pct(d, 0)} ${sg} ${pct(a, 0)}`, isSq ? '' : 'du PIB',
       isSq ? 'Pas de transition, donc ni dette de transition ni épargne.' : `L'épargne des Français (${pct(a, 0)} du PIB) ${d < a ? 'dépasse' : 'ne couvre pas'} la dette de transition (${pct(d, 0)})${ms.golden ? ' ; la règle d’or l’impose' : ''}.`); }
@@ -1112,7 +1125,7 @@ function viewMix() {
     xTick:v => [String(v), 'né ' + (v - X.MIX_AGE)], xLabels:['départ', 'naissance'], markers:[{x:ms.start, label:'début'}],
     tip:i => ({head:`Départ en ${gc[i].R} · né·e en ${gc[i].birth}`, rows:[{color:gc[i].lifeNet >= 0 ? 'var(--c1)' : 'var(--c4)', box:true, value:sgnPct(gc[i].lifeNet * 100, 1), label:'pensions nettes de ce qui est payé pendant la carrière, par rapport au statu quo'}, {value:sgnPct(gc[i].life * 100, 1), label:'pensions seules, avant ces paiements'}]}), aria:'Gains et pertes nets selon la génération'});
   legend($('mix-gen-legend'), [{c:'var(--c1)', t:'Gagne'}, {c:'var(--c4)', t:'Perd'}]);
-  html($('mix-gen-sub'), `Pensions reçues de ${ms.start} jusqu'au décès, moins ce que la génération paie pendant sa carrière (${ms.surcot ? 'cotisation de transition, intérêts de la dette' : 'sa part des intérêts de la dette'}), par rapport au statu quo traité de la même façon. ${isSq ? '' : `${losers.length ? `Perdent : les départs de ${losers[0].R} à ${losers[losers.length - 1].R} (jusqu'à ${sgnPct(worst.lifeNet * 100, 0)}) : ${losers.some(c => c.R > ms.start) ? 'les retraités actuels par le gel, les départs de la transition parce qu’ils paient sans beaucoup placer' : 'les retraités actuels, par le gel'}. ` : ''}${winners.length ? `Gagnent : les départs à partir de ${winners[0].R} (jusqu'à <b>${sgnPct(best.lifeNet * 100, 0)}</b>).` : ''}`}`);
+  html($('mix-gen-sub'), `Pensions reçues de ${ms.start} jusqu'au décès, moins ce que la génération paie pendant sa carrière (sa part des intérêts de la dette, payée par ses gros salaires), par rapport au statu quo traité de la même façon. ${isSq ? '' : `${losers.length ? `Perdent : les départs de ${losers[0].R} à ${losers[losers.length - 1].R} (jusqu'à ${sgnPct(worst.lifeNet * 100, 0)}) : ${losers.some(c => c.R > ms.start) ? `${gelWho} par le gel, les départs de la transition parce qu’ils paient sans beaucoup placer` : `${gelWho}, par le gel`}. ` : ''}${winners.length ? `Gagnent : les départs à partir de ${winners[0].R} (jusqu'à <b>${sgnPct(best.lifeNet * 100, 0)}</b>).` : ''}`}`);
 
   // part placée et financement
   const yrsS = m.years.filter(r => r.t <= Math.max(allAt0 + 4, 2060));
@@ -1132,17 +1145,17 @@ function viewMix() {
   C.columns($('plot-mix-levy'), {rows:rowsL, stacks:[{key:'wage', color:'var(--rep)'}, {key:'profit', color:'var(--c1)'}, {key:'herit', color:'var(--c3)'}], value:(r, key) => r[key],
     lines:[{color:'var(--text)', value:r => r.cap}, {color:'var(--text-3)', value:r => r.sq}], yFmt:v => nf0.format(v), yUnit:'Md€', xTick:r => [String(r.x)], xLabels:['année', ''],
     markers:[{x:ref, label:String(ref)}], aria:'Qui paie les intérêts, en milliards d’euros par an',
-    tip:r => ({head:`${r.x} · Md€ de 2026`, rows:[{color:'var(--rep)', box:true, value:nf0.format(r.wage), label:'salaires'}, {color:'var(--c1)', box:true, value:nf0.format(r.profit), label:'bénéfices des entreprises'}, {color:'var(--c3)', box:true, value:nf0.format(r.herit), label:'plafonnement des héritages'}, {sep:true}, {color:'var(--text)', value:nf0.format(r.cap), label:'ce que rapporte le plafonnement'}, {color:'var(--text-3)', value:nf0.format(r.sq), label:'statu quo : intérêts de son propre déficit'}]})});
-  legend($('mix-levy-legend'), [{c:'var(--rep)', t:'Salaires (actifs et employeurs)'}, {c:'var(--c1)', t:'Bénéfices des entreprises'}, {c:'var(--c3)', t:'Plafonnement des grands héritages'}, {c:'var(--text)', t:'Ce que rapporte le plafonnement', line:true}, {c:'var(--text-3)', t:'Statu quo : intérêts de son déficit', line:true}]);
+    tip:r => ({head:`${r.x} · Md€ de 2026`, rows:[{color:'var(--rep)', box:true, value:nf0.format(r.wage), label:'gros salaires'}, {color:'var(--c1)', box:true, value:nf0.format(r.profit), label:'bénéfices des entreprises'}, {color:'var(--c3)', box:true, value:nf0.format(r.herit), label:'fonds des héritages'}, {sep:true}, {color:'var(--text)', value:nf0.format(r.cap), label:'revenus du fonds des héritages'}, {color:'var(--text-3)', value:nf0.format(r.sq), label:'statu quo : intérêts de son propre déficit'}]})});
+  legend($('mix-levy-legend'), [{c:'var(--rep)', t:`Gros salaires (au-dessus de ${kS})`}, {c:'var(--c1)', t:'Bénéfices des entreprises'}, {c:'var(--c3)', t:'Fonds des héritages plafonnés'}, {c:'var(--text)', t:'Revenus du fonds des héritages', line:true}, {c:'var(--text-3)', t:'Statu quo : intérêts de son déficit', line:true}]);
   const ebeRef = D.P.EBE_SNF * Math.pow(1 + state.g / 100, ref - Y0), lf = $('mix-levy-facts'); lf.replaceChildren();
   const lfact = (v, l) => { const d = el('div', {class:'fact'}, lf); el('span', {class:'fv', text:v}, d); el('span', {class:'fl', text:l}, d); };
   if (!isSq) {
-    lfact(`${nf0.format(yRef.levyWage)} Md€`, `par les salaires en ${ref} : ${pts(yRef.levyWagePt)} de salaire brut, ${nf1.format(lev.levyWagePt)} au plus en ${lev.t}.`);
+    lfact(`${nf0.format(yRef.levyWage)} Md€`, `par les gros salaires en ${ref} : ${pct(yRef.levyRichRate || 0, 1)} de la part des salaires au-dessus de ${kS} (${pct(wex.pop * 100, 0)} des salariés), ${pct(lev.levyRichRate || 0, 1)} au plus en ${lev.t} ; en dessous, rien. Soit ${pts(yRef.levyWagePt)} de la masse salariale.`);
     lfact(`${nf0.format(yRef.levyProfit)} Md€`, `par les bénéfices des entreprises en ${ref} : ${pct(yRef.levyProfit / ebeRef * 100, 1)} d'un excédent brut d'exploitation qui atteindrait ${nf0.format(ebeRef)} Md€ au rythme de la croissance (${nf0.format(D.P.EBE_SNF)} en 2025).`);
-    lfact(`${nf0.format(yRef.levyHerit)} Md€`, `par le plafonnement des grands héritages en ${ref} : ${pct(yRef.levyHerit / Math.max(1e-9, yRef.levy) * 100, 0)} des intérêts, sur ${nf0.format(yRef.heritCap)} Md€ qu'il rapporterait (${pct(Math.min(1, yRef.levyHerit / Math.max(1e-9, yRef.heritCap)) * 100, 0)} de son produit)${yRef.levyHerit < hShare * yRef.levy - 0.5 ? ` ; sa part demandée est de ${pct(hShare * 100, 0)}, le manque va aux bénéfices` : ''}.`);
+    lfact(`${nf0.format(yRef.levyHerit)} Md€`, `par le fonds public des héritages plafonnés en ${ref} : ${pct(yRef.levyHerit / Math.max(1e-9, yRef.levy) * 100, 0)} des intérêts, payés par ses revenus (bénéfices des entreprises, dividendes, loyers : ${nf0.format(yRef.heritCap)} Md€, ${pct(D.P.FONDS_HERITAGES_RENDEMENT, 0)} d'un fonds qui vaudrait ${nf0.format(yRef.heritFund)} Md€, reçus depuis ${ms.start})${yRef.levyHerit < hShare * yRef.levy - 0.5 ? ` ; sa part demandée est de ${pct(hShare * 100, 0)}, le manque va aux bénéfices` : ''}.`);
   }
   html($('mix-levy-sub'), isSq ? `Dans le statu quo, le déficit projeté par le COR s'emprunte ; ses intérêts coûtent ${nf0.format(yRef.levySq)} Md€ en ${ref} et ${nf0.format(yr(2100).levySq)} Md€ en 2100, répartis de la même façon.` :
-    `Intérêts de la dette (transition et déficit), en milliards d'euros de 2026 par an, et qui les paie : ${whoPays}. <b>${nf0.format(yRef.levy)} Md€ en ${ref}</b>, dont ${nf0.format(yRef.levySq)} que le statu quo exige de toute façon pour son propre déficit (trait gris). Le trait noir est ce que rapporterait le plafonnement des héritages : au-delà, sa part va aux bénéfices, jamais aux salaires. C'est le vrai prix de la transition : affiché, payé, et il baisse quand la dette se rembourse.`);
+    `Intérêts de la dette (transition et déficit), en milliards d'euros de 2026 par an, et qui les paie : ${whoPays}. <b>${nf0.format(yRef.levy)} Md€ en ${ref}</b>, dont ${nf0.format(yRef.levySq)} que le statu quo exige de toute façon pour son propre déficit (trait gris). Le trait noir est ce que rapporte le fonds des héritages, ses revenus, qui grandissent à mesure qu'il reçoit : au-delà, sa part va aux bénéfices, jamais aux salaires. C'est le vrai prix de la transition : affiché, payé, et il baisse quand la dette se rembourse.`);
 
   // ce que coûterait la justice : la compensation d'équité, jamais versée, comparée aux autres solutions
   const rowsC = mixCache.last, sqRow = rowsC.find(r => r.id === 'sq').s, propRow = rowsC.find(r => r.id === 'p7').s;
@@ -1174,15 +1187,15 @@ function viewMix() {
   viewMixRobust(isSq);
 
   // lecture et conditions, en listes
-  const y70 = yr(2070), noGel = mixRun({gel:0, cut:0}), noAll = mixRun({gel:0, cut:0, surcot:0});
-  let savedR = 0, savedA = 0, need15 = 0;
-  for (let t = ms.start; t <= ms.start + 14; t++) { const a = yr(t), b = noGel.years.find(r => r.t === t), c = noAll.years.find(r => r.t === t); savedR += b.gapMix - a.gapMix; savedA += c.gapMix - b.gapMix; need15 += c.gapMix - c.gapSq; }
+  const y70 = yr(2070), noGel = mixRun({gel:0, cut:0});
+  let savedR = 0, need15 = 0;
+  for (let t = ms.start; t <= ms.start + 14; t++) { const a = yr(t), b = noGel.years.find(r => r.t === t); savedR += b.gapMix - a.gapMix; need15 += b.gapMix - b.gapSq; }
   const lamS = mE.years.find(r => r.t === ms.start).lamMix, lamW = mE.years.filter(r => r.t >= ms.start).reduce((a, r) => r.lamMix < a.lamMix ? r : a);
   const t1 = $('mix-text-list'); t1.replaceChildren();
-  [`<b>Le statu quo n'est pas financé.</b> Il manque ${nf0.format(y70.gapSq)} Md€ en 2070 (${pct(y70.gapSq / y70.gdp * 100, 1)} du PIB, projection du COR), et ses intérêts coûtent déjà ${pts(y70.levySqPt)} de salaire cette année-là.`,
+  [`<b>Le statu quo n'est pas financé.</b> Il manque ${nf0.format(y70.gapSq)} Md€ en 2070 (${pct(y70.gapSq / y70.gdp * 100, 1)} du PIB, projection du COR), et ses intérêts coûtent déjà ${nf0.format(y70.levySq)} Md€ cette année-là.`,
    `<b>La transition coûte d'abord, mais ce coût existe déjà.</b> ${nf0.format(yr(ms.start + 3).gapMix - yr(ms.start + 3).gapSq)} Md€ de plus que le statu quo en ${ms.start + 3}, ${nf0.format(yRef.gapMix - yRef.gapSq)} Md€ en ${ref}. Ce n'est pas une dépense nouvelle : ce sont les pensions promises par les choix passés, sans épargne en face. Le statu quo ne les paie pas, il les cache : il manque déjà de l'argent, et les jeunes le paient par un rendement plus faible que leurs aînés. Cette dette des choix passés, retraités comme actifs, nous devons l'absorber tous ensemble.`,
    `<b>Puis elle rapporte.</b> À terme, la répartition ne paie plus que ${pct((1 - finalCap) * 100, 0)} des pensions ; les rentes de l'épargne prennent le relais${winners.length ? `, et les départs à partir de ${winners[0].R} gagnent, net de ce qu'ils ont payé` : ''}.`,
-   isSq ? `<b>Aucun effort partagé.</b> Sans transition, rien n'est demandé, et rien n'est réparé.` : `<b>Un effort partagé.</b> Retraités : ${savedR > 0.5 ? `${nf0.format(savedR)} Md€ sur quinze ans par le gel des pensions` : 'aucun effort'}. Actifs : ${savedA > 0.5 ? `${nf0.format(savedA)} Md€ par la cotisation de transition, puis ` : ''}leur part des intérêts de la dette (${pct(ms.levyWage, 0)} au plus), ${pts(lev.levyWagePt)} de salaire au plus en ${lev.t}${savedA > 0.5 ? '' : ', sans cotisation en plus'} ; les intérêts sont payés ${whoPays}. ${savedA > 0.5 ? 'Ensemble, ils couvrent' : 'Le gel couvre'} ${pct((savedR + savedA) / Math.max(1, need15) * 100, 0)} du besoin de financement des quinze premières années ; l'emprunt fait le reste.`,
+   isSq ? `<b>Aucun effort partagé.</b> Sans transition, rien n'est demandé, et rien n'est réparé.` : `<b>Un effort partagé.</b> ${gelWho[0].toUpperCase() + gelWho.slice(1)} : ${savedR > 0.5 ? `${nf0.format(savedR)} Md€ sur quinze ans par le gel des pensions` : 'aucun effort'} ; les retraités plus jeunes ne sont pas touchés. Actifs : aucune cotisation en plus ; seuls les gros salaires, sur leur part au-dessus de ${kS}, paient la part des actifs dans les intérêts de la dette (${pct(ms.levyWage, 0)} au plus), ${pct(lev.levyRichRate || 0, 0)} de cette part au plus en ${lev.t}. Les intérêts sont payés ${whoPays}. Le gel couvre ${pct(savedR / Math.max(1, need15) * 100, 0)} du besoin de financement des quinze premières années ; l'emprunt fait le reste.`,
    isSq ? `<b>Sans placement, rien ne change.</b> La répartition reste seule, avec le déficit projeté par le COR.` : `<b>Pourquoi l'État doit emprunter.</b> Sans emprunt, le régime devrait baisser toutes les pensions par répartition de ${pct((1 - lamS) * 100, 0)} dès ${ms.start}, et jusqu'à ${pct((1 - lamW.lamMix) * 100, 0)} en ${lamW.t}, y compris celles des retraités qui n'ont rien placé. Ce serait leur faire payer deux fois. L'emprunt${ms.invest === 'etat' ? ' auprès des épargnants' : ''} respecte les droits de chacun, et ses intérêts sont payés au grand jour.`].forEach(t => html(el('li', {}, t1), t));
   const t2 = $('mix-risks-list'); t2.replaceChildren();
   [ms.invest === 'etat' ? `<b>La garantie de l'État.</b> Prix + ${pct(ms.guar)} par an sur l'épargne prêtée, par un prêt indexé : sans cette garantie de la valeur de l'argent placé, aucun mécanisme de retraite par capitalisation ne tient face à une inflation comme celle de 1974-1984. Plus la marge dépasse la croissance (${sgnPct(state.g)}), plus les intérêts coûtent, et plus ils rapportent aux épargnants : le tableau de robustesse le montre.` : `<b>Le taux de la dette.</b> ${pct(ms.debtNom)} par an, soit ${sgnPct(rD)} au-dessus des prix avec l'inflation du scénario. Plus il dépasse la croissance (${sgnPct(state.g)}), plus la transition coûte : le tableau de robustesse le montre.`,
@@ -1262,7 +1275,7 @@ function viewRegles() {
   list('prop4-rule', [
     `<b>Une part des cotisations placée</b> sur un compte au nom de chacun, par tranches d'âge glissantes, en courbe : ${pr.bands.join(', ')} %, des plus jeunes aux plus proches de la retraite. À terme, ${pr.bands[0]} % pour tous.`,
     `<b>L'épargne prêtée à l'État</b>, au taux de sa dette : les Français financent eux-mêmes la transition, et touchent les intérêts.`,
-    `<b>Un effort partagé.</b> Pensions en cours gelées ${MIX_PROP.gel} mois (les plus petites épargnées, perte plafonnée à ${pct(MIX_PROP.gelCap, 0)}), sans cotisation en plus pour les actifs ; le reste est emprunté auprès des épargnants, et les intérêts sont payés chaque année : ${pct(MIX_PROP.levyWage, 0)} au plus par les salaires, ${pct(MIX_PROP.levyHerit, 0)} demandés au plafonnement des grands héritages dans la limite de son produit, le reste par les bénéfices des entreprises.`,
+    `<b>Un effort partagé.</b> Pensions gelées ${MIX_PROP.gel} mois pour les retraités de ${MIX_PROP.gelAge} ans et plus (les plus petites épargnées, perte plafonnée à ${pct(MIX_PROP.gelCap, 0)}), aucune cotisation en plus pour les actifs ; le reste est emprunté auprès des épargnants, et les intérêts sont payés chaque année : ${pct(MIX_PROP.levyWage, 0)} au plus par les gros salaires (la part au-dessus de ${numFr(MIX_PROP.levyThresh)} SMIC brut), ${pct(MIX_PROP.levyHerit, 0)} au plus par les revenus du fonds public qui garde le surplus des grands héritages, le reste par les bénéfices des entreprises.`,
     `<b>L'État garant.</b> L'épargne prêtée à l'État est indexée sur les prix, plus ${pct(MIX_PROP.guar)} par an : la valeur de l'argent placé est garantie, sans quoi aucun mécanisme de retraite ne tient.`,
     `<b>Des droits respectés.</b> La pension par répartition de chacun suit la part de sa carrière restée en répartition.`,
   ]);
@@ -1278,7 +1291,7 @@ function viewRegles() {
   list('prop5-rule', [
     `<b>Un plafond par enfant sur la vie.</b> Ce qu'une personne peut recevoir par donations et successions cumulées est plafonné entre 2 et 3 M€ ; au-delà, le surplus revient à la France.`,
     `<b>En nature, pas en liquidant.</b> Immeubles, titres et parts d'entreprise sont cédés à un fonds public (Bpifrance, Fonds des retraites), qui les garde en gestion patiente : aucune entreprise n'est démembrée, aucune vente forcée.`,
-    `<b>Affecté aux retraites.</b> Le produit paie une part des intérêts des comptes de retraite : de l'ordre de ${nf0.format(Math.round(capEst(3) / 5) * 5)} à ${nf0.format(Math.round(capEst(2) / 5) * 5)} Md€ par an avec un plafond de 3 à 2 M€ (estimation d'après les moyennes du CAE : la base reste à mesurer), le reste venant des bénéfices des entreprises.`,
+    `<b>Affecté aux retraites.</b> Le fonds reçoit de l'ordre de ${nf0.format(Math.round(capEst(3) / 5) * 5)} à ${nf0.format(Math.round(capEst(2) / 5) * 5)} Md€ par an avec un plafond de 3 à 2 M€ (estimation d'après les moyennes du CAE : la base reste à mesurer). Ses revenus, les bénéfices des entreprises qu'il détient, les dividendes et les loyers, paient jusqu'à ${pct(MIX_PROP.levyHerit, 0)} des intérêts des comptes de retraite ; ils grandissent à mesure que le fonds reçoit, et les bénéfices des autres entreprises paient le reste.`,
     `<b>Une loi, et sans doute une révision constitutionnelle</b> : la réserve héréditaire et le droit de propriété sont protégés ; le plafond s'applique aux transmissions futures, jamais au patrimoine déjà reçu.`,
   ]);
   // 6. la réversion

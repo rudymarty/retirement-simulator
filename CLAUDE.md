@@ -40,9 +40,14 @@ framing is the author's.
      the OATi; the annuity and the transition debt use the same rate) — the State is the guarantor of the value of the
      savings, « sinon chacun pour soi »; in « marchés » mode the OAT nominal rate minus inflation applies;
    - the interest of all deficits is paid each year: **wages pay exactly their share (`levyWage`, 33 % at most, the
-     slider is bounded), the capped inheritances pay what they can (`levyHerit` share asked, bounded by `heritCap` =
-     12 Md€/yr in 2026 euros growing with g), company profits pay all the rest**; the inheritance shortfall never falls
-     on wages; only the wage part enters what generations pay. The author's argument: the market economy creates inflation, so its profits should pay the
+     slider is bounded) but only HIGH wages, on the part of each salary above `levyThresh` × SMIC brut (3.3 by default,
+     ~10 % of employees; `wageExcess(k)` in the engine from the INSEE 2023 private-sector distribution, Pareto tail
+     above P99, gives the share of the wage bill above the threshold, hence `levyRichRate`); the capped inheritances
+     pay at most 25 % (`levyHerit`, slider bounded) out of the INCOME of the public fund that keeps the surplus
+     (`heritCap` = 12 Md€/yr transferred from the start, growing with g; payout `FONDS_HERITAGES_RENDEMENT` 3 %/yr,
+     `heritYield`; `heritFund` per year), company profits pay all the rest (the biggest part)**; the inheritance
+     shortfall never falls on wages; only the wage part enters what generations pay (cohort average); the « Pour vous »
+     card counts nothing paid when the user's salary stays under the threshold. The author's argument: the market economy creates inflation, so its profits should pay the
      interest of the retirement capital;
    - death at **82** for the median profile (`AGE_DECES_HYPOTHESE`, the author's hypothesis, more prudent than INSEE's
      ~86; profiles keep their gaps, −3 years each), survivor pension 5 years (`survive`); the aggregate model's
@@ -55,10 +60,10 @@ framing is the author's.
      the same effort placed beats PAYG is the 1953 generation (computed, `genSweep().cross`, never hard-coded);
    - 1983 (retraite à 60 ans, ordonnance du 26 mars 1982) is quoted as the start of the hold-up, with the life-expectancy
      gains at 60 from the data (2.4 / 2.6 years over 1981–1995; 6.3 / 5.4 since 1983);
-   - shared effort: current pensions **frozen 24 months** (slider 0–60 months) and **no transition contribution**
-     (`MIX_PROP.surcot = 0`, decided on 2026-11-16: the workers already pay their share through the interest, a
-     contribution on top made them pay twice; the slider stays for testing); the rest is borrowed. No effort applies
-     in the status quo;
+   - shared effort: pensions **frozen 24 months** (slider 0–60 months) **only for retirees aged 70 and over** at the
+     start (`gelAge`, slider; younger retirees benefited less from the system) and **no transition contribution** (the
+     slider was removed on 2026-11-16: the workers already pay their share through the interest; the engine keeps
+     `o.surcot`, the page always passes 0); the rest is borrowed. No effort applies in the status quo;
    - each retiree's PAYG pension follows the share of **their own** career left in PAYG (`fP(R)`); the transition gap is
      always borrowed, **never** cut from earned rights (the « pensions baissent » mode was removed on purpose; the
      cut it would need is only quoted as the reason to borrow);
@@ -169,9 +174,11 @@ After work, remove what the work created: `build/`, `captures/`, `presentation/n
   (`levySqWage`…). `EBE_SNF` grown at g gives the profits comparison.
 - Note severities use classes `n-info` / `n-warn`: `.info` alone is the help-button class (16 px) and once squeezed the
   note under the tabs.
-- `S.allege` (page default true): employer pension contributions reduced for wages under 1.6 SMIC (general relief;
-  1.33 SMIC and 60 % of the old-age part for 1996–2002; complementary since 2019). It raises the measured return of
-  low and median wages (median born 1977: +1.7 % instead of +1.4 %); the deck says so in its footnotes.
+- `S.allege` (page default **false** since 2026-11-17): employer pension contributions reduced for wages under 1.6 SMIC
+  (general relief; 1.33 SMIC and 60 % of the old-age part for 1996–2002; complementary since 2019). Off by default
+  because the State compensates the relief to the funds with VAT (fully for Agirc-Arrco): the cost of a pension is
+  the legal contribution. Counting it made only recent generations look better and bent the generations curve upward
+  after 1970 (the user spotted it). The checkbox stays as the employer's view.
 - `pts(v)` writes « 1,5 point » / « 2,7 points » (plural from 2).
 
 ## Traps already met

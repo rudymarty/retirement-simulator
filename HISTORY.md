@@ -198,6 +198,33 @@ intérêts ?
 - Présentation : diapositive 36 refaite (24 mois de gel, 33 % des intérêts au plus par les salaires sans cotisation en
   plus, 67 % au moins par les héritages et les bénéfices) ; chiffres à jour partout ; OPPOSANT.md, attaque 18.
 
+**Demandes.** Ne geler les pensions qu'à partir de 70 ans (réglable) ; retirer la cotisation de 1,5 point ; faire payer la
+part des salaires par les seuls gros salaires (au-dessus de 3,3 SMIC brut, réglable), le reste surtout par les
+entreprises ; 25 % au plus pour les héritages, en comptant les bénéfices des entreprises reçues par l'État.
+
+- Gel : seulement les retraités qui ont au moins 70 ans au début de la transition (`gelAge`) ; 48 Md€ sur quinze ans.
+- Cotisation de transition : le réglage disparaît de la page.
+- Gros salaires : distribution des salaires du privé de l'Insee (2023), prolongée par une loi de Pareto ; 3,3 SMIC brut =
+  10 % des salariés, 10,6 % de la masse salariale au-dessus du seuil ; taux sur cette part : 14 % en 2052, 26 % au plus
+  en 2077. Le salaire médian ne paie rien.
+- Héritages : le surplus va à un fonds public qui le garde ; ses revenus (3 % par an, hypothèse) paient 25 % au plus :
+  11 Md€ en 2052 (13 %), 23 % en 2100. Les bénéfices des entreprises : 44 Md€ en 2052, 54 % des intérêts.
+- Résultats : +54 % net en 2070, gagnants dès 2040 ; dette 131 % < épargne 170 % en 2052.
+- Présentation (diapositives 31 à 54), OPPOSANT.md (attaque 19, « vous matraquez les cadres »), AMELIORATIONS.md,
+  CLAUDE.md.
+
+**Remarque de l'auteur (17 novembre).** La courbe « Rendement réel selon l'année de naissance » faisait gagner les
+jeunes nés après 2000 plus que les boomers ; la première version descendait, avec un croisement vers 1960.
+
+- Cause : les allègements de charges, comptés par défaut depuis le 15 novembre comme des cotisations non payées. Seules
+  les carrières d'après 1996-2003 en bénéficient, d'où la remontée. Or l'État les compense aux caisses par une part de
+  la TVA (intégralement pour l'Agirc-Arrco) : le coût de la retraite reste la cotisation légale. Par défaut, les
+  cotisations sont de nouveau comptées au taux légal ; la case « Allègements » donne la vue de l'employeur.
+- Résultat : +5,1 % (1930), +2,2 % (1950), +0,9 % (1980), +1,0 % (2000) ; la petite remontée après 1980 (un dixième de
+  point) vient des vies plus longues ; croisement à la génération de 1953 (vers 1960 avec un décès à 85 ans pour tous,
+  comme dans la première version). Salaire médian né en 1977 : +0,9 %, 1,33 € pour 1 € ; né en 1995 : +1,0 % contre
+  +1,7 % pour le cadre dirigeant né en 1947.
+
 ## Vérifications à chaque étape
 
 `npm test` (cohérence des données, moteur), `npm run check` (chaque onglet avec chaque indice dans Chromium sans

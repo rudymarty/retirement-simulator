@@ -71,11 +71,12 @@ revoir si la page change de mise en page.
 ## Sources des chiffres
 
 Tous les chiffres viennent du simulateur (`../dist/simulateur-retraite.html`, scénario réaliste, indice des prix de
-l'Insee, profil « salaire médian », allègements de charges comptés, réglages par défaut du système mixte : proposition
-en courbe, épargne prêtée à l'État garantie prix + 1,5 %, intérêts payés chaque année 33 % par les salaires, 20 % demandés au
-plafonnement des héritages dans la limite de son produit (12 Md€ par an), le reste par les bénéfices des entreprises, décès à 82 ans
+l'Insee, profil « salaire médian », cotisations au taux légal (les allègements sont compensés aux caisses par la TVA), réglages par défaut du système mixte : proposition
+en courbe, épargne prêtée à l'État garantie prix + 1,5 %, intérêts payés chaque année 33 % au plus par les gros salaires (la part
+au-dessus de 3,3 SMIC brut), 25 % au plus par les revenus du fonds public des héritages plafonnés (12 Md€ reçus par an,
+3 % de revenus), le reste par les bénéfices des entreprises, décès à 82 ans
 pour la génération de 1977 et selon l'espérance de vie à 60 ans de leur époque pour les autres, réversion de cinq ans,
-règle d'or, gel de 24 mois avec 20 % de pensions épargnées et perte plafonnée à 4 %, aucune cotisation de transition), lui-même fondé sur les sources de
+règle d'or, gel de 24 mois pour les retraités de 70 ans et plus, avec 20 % de pensions épargnées et perte plafonnée à 4 %, aucune cotisation de transition), lui-même fondé sur les sources de
 `../data/sources.json`.
 
 | Diapositive | Chiffre | Source |
@@ -86,35 +87,35 @@ règle d'or, gel de 24 mois avec 20 % de pensions épargnées et perte plafonné
 | 6 | 422 Md€, 14,1 % du PIB ; déficit 2,4 % du PIB en 2070 | COR, rapport annuel 2026 |
 | 8 | 42 séries, 50 paramètres, 50 sources | `npm run build` du simulateur |
 | 10 | +4,1 % par an depuis 1950 ; logement 18 % | Insee (IPC) ; Banque de France |
-| 11 | +1,3 % ; +2,0 % ; 1,48 € (317 k€ → 468 k€) ; 1,97 € | indicateurs du simulateur et « Au même âge », né·e en 1977, décès à 82 ans |
-| 14, 15 | +5,1 % (vers 1930), +2,2 % (1950), +1,4 % (1980), +1,7 % (2000) ; décès à 80, 82, 84 ans ; croisement : génération de 1953 | onglet Générations (encadré et texte du graphique) |
-| 16 | 1,84 € (1949), 1,48 € (1977), 1,60 € (1995) | onglet Générations, cartes |
-| 17 | 15,5 % / 26,2 % ; 2,6 / 4,3 années ; 2,7 / 1,9 ; 61 ans en 2008 / 64 ans en 2041 ; +2,6 % / +1,3 % | onglet Générations, « Au même âge, vous et vos aînés » |
+| 11 | +0,9 % ; +2,0 % ; 1,33 € (353 k€ → 468 k€) ; 1,97 € | indicateurs du simulateur et « Au même âge », né·e en 1977, décès à 82 ans |
+| 14, 15 | +5,1 % (vers 1930), +2,2 % (1950), +0,9 % (1980), +1,0 % (2000) ; décès à 80, 82, 84 ans ; croisement : génération de 1953 | onglet Générations (encadré et texte du graphique) |
+| 16 | 1,82 € (1949), 1,33 € (1977), 1,36 € (1995) | onglet Générations, cartes |
+| 17 | 15,5 % / 26,2 % ; 2,6 / 4,3 années ; 2,7 / 1,9 ; 61 ans en 2008 / 64 ans en 2041 ; +2,6 % / +0,9 % | onglet Générations, « Au même âge, vous et vos aînés » |
 | 18 | espérance de vie à 60 ans 15,4 / 18,4 ans (1950), 23,9 / 28,0 (2025) | Insee |
 | 19 | 100,2 % en 2023 | COR, rapport annuel 2026 |
-| 20 | +1,6 % (salaire médian, né en 1995), +1,7 % (cadre dirigeant, né en 1947) | onglet Système mixte, encadré « Un hold-up social » |
+| 20 | +1,0 % (salaire médian, né en 1995), +1,7 % (cadre dirigeant, né en 1947) | onglet Système mixte, encadré « Un hold-up social » |
 | 21 | 56,2 à 59,8 ans ; 63,5 ans | Drees, Les retraités et les retraites, édition 2025, fiche 15 |
 | 21 | 3,2 Md€ de subvention pour 2,0 Md€ de cotisations | COR, fiche régime de la SNCF |
 | 22 | 6,4 et 3,2 ans ; 13 ans | Insee Première n° 1584 (2016) et n° 1687 (2018) |
 | 23 | 98 Md€ en 2070 | modèle du simulateur calé sur le COR (2,4 % du PIB) |
-| 24 | 543 k€, 542 k€ ; +1,6 % / +1,9 % ; +2,2 % (1950) | onglet Système mixte, scénario « Statu quo » |
-| 25 | 1,5 %, 4,3 %, 23,3 % du PIB par an | onglet Système mixte, « Ce que coûterait la justice » |
+| 24 | 543 k€, 663 k€ ; +1,0 % / +2,0 % ; +2,2 % (1950) | onglet Système mixte, scénario « Statu quo » |
+| 25 | 1,5 %, 4,3 %, 23,2 % du PIB par an | onglet Système mixte, « Ce que coûterait la justice » |
 | 26 | 1983 (65 → 60 ans) ; +2,4 / +2,6 ans à 60 ans de 1981 à 1995 ; +6,3 / +5,4 depuis 1983 | Légifrance, ordonnance n° 82-270 ; Insee, espérance de vie à 60 ans |
 | 30 | 19, 29, 40, 49, 58, 63, 66 % | modèle du simulateur (`mixTransition`), proposition |
-| 31 | 19 % / 30 % ; 95 / 141 Md€ ; gagnants nets dès 2040 / 2034 | onglet Système mixte, les deux découpages |
+| 31 | 19 % / 30 % ; 99 / 145 Md€ ; gagnants nets dès 2040 / 2034 | onglet Système mixte, les deux découpages |
 | 32 | 100 % ; 97 % ; −19 % sans emprunt | onglet Système mixte, description et « Ce qu'il faut retenir » |
 | 33 | garantie prix + 1,5 % ; repère OAT 3,37 % en 2025, +1,6 % réel | réglage de la proposition ; oblig.fr |
-| 34 | 130 % < 170 % du PIB ; 70 Md€ | onglet Système mixte |
-| 35 | 81 Md€ ; 1,5 pt en 2052, 2,7 pt en 2077 dont 0,6 statu quo ; 40 Md€ (6,7 % de l'EBE) ; 14 Md€ d'héritages (18 %) ; +54 % net, +59 % brut, +30 % à garantie = croissance | onglet Système mixte, « Qui paie les intérêts » ; EBE : Insee Première n° 2105 ; héritages : CAE 2021 |
-| 36 | 24 mois, −3,5 %, 52 €/mois, 98 Md€ ; 33 %, 1,5 point en 2052, 37 €/mois, 2,7 points en 2077 ; 67 %, 14 et 40 Md€ | onglet Système mixte, « Un effort partagé » ; brut médian 2 527 € |
-| 37 | 95 Md€ (2030), 269 Md€ (2052) | onglet Système mixte, « Ce qu'il faut retenir » |
+| 34 | 131 % < 170 % du PIB ; 71 Md€ | onglet Système mixte |
+| 35 | 82 Md€ ; 44 Md€ de bénéfices (54 %, 7,4 % de l'EBE) ; gros salaires : 3,3 SMIC brut, un salarié sur dix, 14 % de leur part au-dessus du seuil en 2052, 26 % en 2077 dont 6 statu quo ; fonds des héritages 11 Md€ (13 %), 23 % en 2100 ; +54 % net, +30 % à garantie = croissance | onglet Système mixte, « Qui paie les intérêts » ; distribution des salaires : Insee Première n° 2020 ; EBE : Insee Première n° 2105 ; héritages : CAE 2021 |
+| 36 | 70 ans, 24 mois, −3,5 %, 52 €/mois, 48 Md€ ; 3,3 SMIC, 141 € pour 1 000 € au-dessus du seuil (2052) ; 67 %, 44 et 11 Md€ | onglet Système mixte, « Un effort partagé » ; brut médian 2 527 € |
+| 37 | 99 Md€ (2030), 269 Md€ (2052) | onglet Système mixte, « Ce qu'il faut retenir » |
 | 38, 39 | −3 % ; ±0,1 % (2027 à 2039) ; +54 % dès 2040 ; 2 533 € / 1 928 € (+31 %) | onglet Système mixte, graphiques |
 | 43 | dix pays | Suisse : LPP 1985, votation du 22 septembre 2024 ; Suède : Pensionsmyndigheten, affaires Falcon Funds et Allra, réforme de 2018 ; Pays-Bas : Wtp 2023 ; Canada : réforme du RPC de 1997 ; Singapour : CPF ; Australie : Superannuation Guarantee 1992, 12 % en 2025 ; Royaume-Uni : auto-enrolment 2012 ; Allemagne : Riester 2001 ; Chili : décret-loi 3500 de 1981, loi 21.735 de 2025 ; Pologne : loi du 6 décembre 2013 (51,5 % des actifs des OFE à la ZUS en 2014) ; Hongrie : loi de décembre 2010 |
 | 40 | tableau des scénarios | onglet Système mixte, « Comparer les scénarios » |
 | 41 | tableau de robustesse (garanties, scénarios) | onglet Système mixte, « Robustesse » |
 | 42 | RAFP 2005 ; 85,6 Md€ ; FRR 1999 | ERAFP ; Agirc-Arrco, communiqué du 27 mars 2025 ; LFSS 1999 et réforme de 2010 |
 | 49, 50, 51 | 164 à 180 trimestres ; 4,1 ans, 37,5 % ; 62 ans, 55 ans, 50 % | onglet Propositions (Insee, Drees fiche 05, Service Public, Code du travail numérique) |
-| 52 | 300 Md€, 15 Md€, 4,2 M€, 13 M€, 70 000 € ; 10 à 15 Md€ | CAE note n° 69 (2021) ; estimation du simulateur |
+| 52 | 300 Md€, 15 Md€, 4,2 M€, 13 M€, 70 000 € ; 10 à 15 Md€ reçus par an, 25 % des intérêts au plus, 11 Md€ en 2052 | CAE note n° 69 (2021) ; estimation du simulateur |
 | 53 | 39 Md€, 4,4 millions, 87 %, 884 000 | Drees 2025 fiche 03 ; COR |
 
 ## Crédits

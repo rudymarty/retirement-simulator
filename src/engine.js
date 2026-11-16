@@ -360,7 +360,11 @@ function simulate(S, E, opt = {}) {
    o.levyWage, o.levyHerit : parts du prélèvement payées par les salaires et par le plafonnement des héritages (celle-ci dans
    la limite de son produit o.heritCap, Md€ de 2026) ; les bénéfices des entreprises paient le reste. Durée de retraite : décès à
    P.AGE_DECES_HYPOTHESE en 2026, plus les gains d'espérance de vie.
-   Leviers : effort des retraités actuels (o.gel en années, o.gelExempt, o.gelCap, o.cut), cotisation de transition.
+   Leviers : effort des retraités actuels (o.gel en années, o.gelExempt, o.gelCap, o.cut, seulement à partir de l'âge
+   o.gelAge au début de la transition), cotisation de transition (o.surcot, 0 sur la page).
+   o.richShare : part de la masse salariale au-dessus du seuil des « gros salaires » (wageExcess) ; la part des salaires
+   n'est payée que sur cette tranche, d'où son taux levyRichRate. o.heritYield : le surplus des héritages plafonnés
+   (o.heritCap par an) est gardé par un fonds public, dont les revenus (taux o.heritYield) paient la part des héritages.
    Par génération : life (pensions reçues, brut) et lifeNet (moins la cotisation de transition et le prélèvement payés). */
 const MIX_CAREER = 42, MIX_AGE = 64, MIX_AGE0 = MIX_AGE - MIX_CAREER;
 let MIX_PROFILE = null;
@@ -412,7 +416,9 @@ function mixCore(o) {
   // effort des retraités déjà partis au début de la transition : baisse o.cut, puis pensions gelées o.gel années (fraction possible)
   // o.gelExempt : part de la masse des pensions épargnée par le gel (les plus petites) ; o.gelCap : perte maximale du gel
   const gelEx = o.gelExempt || 0, gelCap = o.gelCap == null ? 1 : o.gelCap;
-  const eff = (R, t) => R >= o.start || t < o.start ? 1 : gelEx + (1 - gelEx) * (1 - o.cut) * Math.max(1 - gelCap, Math.pow(1 + pi, -Math.min(t - o.start + 1, o.gel)));
+  // o.gelAge : seuls les retraités qui ont au moins cet âge au début de la transition sont gelés (départ à MIX_AGE en R)
+  const gelOn = R => !o.gelAge || MIX_AGE + (o.start - R) >= o.gelAge;
+  const eff = (R, t) => R >= o.start || t < o.start || !gelOn(R) ? 1 : gelEx + (1 - gelEx) * (1 - o.cut) * Math.max(1 - gelCap, Math.pow(1 + pi, -Math.min(t - o.start + 1, o.gel)));
   const surcEnd = o.split === 'cohort' ? o.start + 25 : o.target;
   const surc = t => t >= o.start && t < surcEnd ? o.surcot : 0;
   const WB0 = P.DEPENSES_RETRAITE / tau, GDP0 = P.DEPENSES_RETRAITE / (P.DEPENSES_RETRAITE_PIB / 100);
@@ -439,14 +445,13 @@ function mixCore(o) {
   // salaires (levy, Md€ ; levyPt en points de salaire) ; le principal (trans) ne porte pas d'intérêts composés.
   // o.golden : règle d'or, le principal ne dépasse jamais l'épargne retraite (l'excédent est remboursé par le prélèvement).
   // qui paie les intérêts : les salaires paient exactement leur part (o.levyWage), le plafonnement des héritages la
-  // sienne (o.levyHerit) dans la limite de ce qu'il rapporte (o.heritCap, Md€ de 2026, croissant avec l'économie), et
-  // les bénéfices des entreprises tout le reste
+  // sienne (o.levyHerit) dans la limite de ce qu'il rapporte, et les bénéfices des entreprises tout le reste. Ce que
+  // rapporte le plafonnement : sans o.heritYield, le surplus de l'année (o.heritCap, Md€ de 2026, croissant avec
+  // l'économie) ; avec o.heritYield, les revenus du fonds public qui garde ce surplus depuis o.start (heritFund, Md€)
   const service = o.service === 'preleve', levyRate = {}, levyRateSq = {};
-  const shW = o.levyWage == null ? 1 : o.levyWage, shH = o.levyHerit || 0;
-  const split = (L, t) => {
-    const cap = (o.heritCap || 0) * Math.pow(1 + g, t - Y0), wage = shW * L, herit = Math.min(shH * L, cap);
-    return {wage, profit:Math.max(0, L - wage - herit), herit, cap};
-  };
+  const shW = o.levyWage == null ? 1 : o.levyWage, shH = o.levyHerit || 0, fundMode = o.heritYield != null;
+  const split = (L, cap) => { const wage = shW * L, herit = Math.min(shH * L, cap); return {wage, profit:Math.max(0, L - wage - herit), herit, cap}; };
+  let heritFund = 0;
   const years = [], lamSq = {}, lamMix = {};
   let dSq = 0, dMix = 0, dEq = 0, trans = 0;
   for (let t = Y0; t <= o.end; t++) {
@@ -477,10 +482,14 @@ function mixCore(o) {
         levy = levySq + intTr + repay; dMix = dSq + trans;
       } else { dSq = (dSq + gapSq) * (1 + o.rDebt); dMix = (dMix + gapMix) * (1 + o.rDebt); trans = dMix - dSq; }
     }
-    const sp = split(levy, t), spSq = split(levySq, t);
+    const surplus = (o.heritCap || 0) * Math.pow(1 + g, t - Y0), capH = fundMode ? heritFund * o.heritYield : surplus;
+    const sp = split(levy, capH), spSq = split(levySq, capH);
     levyRate[t] = sp.wage / wb; levyRateSq[t] = spSq.wage / wb;
+    const fundNow = heritFund;
+    if (fundMode) heritFund = heritFund * (1 + g) + (t >= o.start ? surplus : 0);
     years.push({t, x:x(t), gapSq, gapMix, eq, gdp, debtSq:dSq / gdp * 100, debtMix:dMix / gdp * 100, debtEq:dEq / gdp * 100,
       trans:trans / gdp * 100, assets:A / gdp * 100, levy, levyPt:levy / wb * 100, levyWagePt:sp.wage / wb * 100, levyWage:sp.wage, levyProfit:sp.profit, levyHerit:sp.herit, heritCap:sp.cap,
+      heritFund:fundNow, levyRichRate:o.richShare ? sp.wage / (o.richShare * wb) * 100 : null,
       levyOther:sp.profit + sp.herit, levySq, levySqPt:levySq / wb * 100, levySqWagePt:spSq.wage / wb * 100, levySqWage:spSq.wage, levySqProfit:spSq.profit, levySqHerit:spSq.herit,
       surcotMd:surc(t) * wb, golden:repay > 0, lamSq:lamSq[t], lamMix:lamMix[t]});
   }
@@ -541,6 +550,33 @@ function monthlyRows(sim) {
   return rows;
 }
 
+/* ---------- les gros salaires : part de la masse salariale au-dessus d'un seuil ---------- */
+// Distribution du salaire net en EQTP (Insee, privé, 2023), passée en brut avec le rapport des moyennes brute et nette,
+// en multiples du SMIC brut de 2023 ; linéaire entre les quantiles publiés, loi de Pareto au-delà du 99e centile.
+// wageExcess(k) : part des salariés au-dessus de k SMIC brut (pop), et part de la masse salariale située au-dessus de
+// ce seuil (share : la tranche de chaque salaire qui dépasse k SMIC). Distribution supposée stable dans le temps.
+let WAGE_Q = null;
+function wageQuantiles() {
+  if (WAGE_Q) return WAGE_Q;
+  const smic = D.SMIC_H[2023] * stepVal(D.SMIC_HOURS, 2023), nb = P.SALAIRE_MOYEN_PRIVE_2023_BRUT / P.SALAIRE_MOYEN_PRIVE_2023_NET;
+  const pts = [[0, D.WAGE_DIST[0][1] * 0.85]].concat(D.WAGE_DIST).map(([p, q]) => [p, q * nb / smic]);
+  const [p95, q95] = pts[pts.length - 2], [p99, q99] = pts[pts.length - 1], alpha = Math.log((1 - p95) / (1 - p99)) / Math.log(q99 / q95);
+  return (WAGE_Q = {pts, alpha});
+}
+function wageExcess(k) {
+  const {pts, alpha} = wageQuantiles(), last = pts[pts.length - 1], tail = 1 - last[0], qT = last[1];
+  let mean = tail * qT * alpha / (alpha - 1), ex = 0, pop = 0;
+  for (let i = 0; i + 1 < pts.length; i++) {
+    const [pa, qa] = pts[i], [pb, qb] = pts[i + 1], dp = pb - pa;
+    mean += dp * (qa + qb) / 2;
+    if (qa >= k) { ex += dp * ((qa + qb) / 2 - k); pop += dp; }
+    else if (qb > k) { const f = (qb - k) / (qb - qa); ex += dp * f * (qb - k) / 2; pop += dp * f; }
+  }
+  if (k <= qT) { ex += tail * (qT * alpha / (alpha - 1) - k); pop += tail; }
+  else { const s = Math.pow(qT / k, alpha); ex += tail * s * k / (alpha - 1); pop += tail * s; }
+  return {share:ex / mean, pop, mean, alpha};
+}
+
 /* ---------- préparation des paramètres ---------- */
 const profileById = id => D.PROFILES.find(p => p.id === id);
 // Complète les paramètres de l'interface : régime du profil et salaire brut de référence
@@ -571,7 +607,7 @@ function profileParams(p, params) {
 }
 
 const ENGINE = {DATA:D, DEFLATORS, MIX_AGE, MIX_CAREER, mixTransition, clamp, interp, econ, rulesFor, defaultRetire, birthForSituation, privRates, totalT1, employeeT1, employerT1, salRates, otherEmployeeRate,
-  yearCalc, brutFromNet, irBareme, netPension, mixNet, simulate, monthlyRows, prepare, forBirth, profileParams, profileById};
+  yearCalc, brutFromNet, irBareme, netPension, mixNet, simulate, monthlyRows, prepare, forBirth, profileParams, profileById, wageExcess};
 if (typeof module !== 'undefined' && module.exports) module.exports = ENGINE;
 else root.RETRAITE_ENGINE = ENGINE;
 })(typeof self !== 'undefined' ? self : this);

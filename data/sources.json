@@ -53,5 +53,6 @@
   "insee-ip2105": {"organisme": "Insee", "titre": "Les comptes de la Nation en 2025 (Insee Première n° 2105)", "url": "https://www.insee.fr/fr/statistiques/8996855"},
   "drees-reversion-2025": {"organisme": "Drees", "titre": "Les retraités et les retraites, édition 2025, fiche 03 : les effectifs de retraités de droit dérivé", "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2025-07/Fiche%2003%20-%20Les%20effectifs%20de%20retrait%C3%A9s%20de%20droit%20d%C3%A9riv%C3%A9.pdf"},
   "drees-niveau-pensions-2025": {"organisme": "Drees", "titre": "Les retraités et les retraites, édition 2025, fiche 05 : le niveau des pensions", "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2025-07/Fiche%2005%20-%20Le%20niveau%20des%20pensions.pdf"},
+  "insee-ip2020": {"organisme": "Insee", "titre": "Les salaires dans le secteur privé en 2023 (Insee Première n° 2020, octobre 2024)", "url": "https://www.insee.fr/fr/statistiques/8270416"},
   "legifrance-ordonnance-1982": {"organisme": "Légifrance", "titre": "Ordonnance n° 82-270 du 26 mars 1982 relative à l’abaissement de l’âge de la retraite", "url": "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000888522/"}
 }

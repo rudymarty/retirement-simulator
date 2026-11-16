@@ -15,13 +15,16 @@ Ce qui a été fait depuis l'analyse du 15 novembre, et ce qui reste. Les sectio
 gardée telle quelle.
 
 **Fait, dans le modèle.** F1 : les intérêts de tous les déficits sont payés chaque année, dans les deux mondes, et le
-gain est net par génération. F2 : règle d'or. F4 : allègements de charges comptés sous 1,6 SMIC. F5 : « entre
+gain est net par génération. F2 : règle d'or. F4 : revu le 17 novembre, les cotisations sont comptées au taux légal (les allègements sont compensés aux caisses par la TVA), la case « Allègements » donne la vue de l'employeur. F5 : « entre
 générations » partout, le SMIC retiré de la tête d'affiche. F6 : 20 % de pensions épargnées par le gel, perte
 plafonnée à 4 %. F10 et F11 : la compensation d'équité présentée comme une mesure de l'écart, personne ne propose de
 la verser. F12 : compte transmissible, rente réversible par choix. En plus : l'épargne prêtée à l'État est garantie en
 valeur réelle (prix + 1,5 %, prêt indexé) ; les intérêts sont payés 33 % au plus par les salaires, par le plafonnement des grands héritages dans la limite
 de ce qu'il rapporte (14 Md€ en 2052), et par les bénéfices des entreprises pour tout le reste ; la cotisation de
-transition est supprimée (elle faisait payer les actifs deux fois, avec leur part des intérêts) : gain net de +54 %
+transition est supprimée (elle faisait payer les actifs deux fois, avec leur part des intérêts) ; le gel ne touche que
+les retraités de 70 ans et plus ; la part des salaires n'est payée que par les gros salaires, sur leur part au-dessus de
+3,3 SMIC brut (distribution Insee 2023) ; la part des héritages vient des revenus du fonds public qui garde le surplus
+(25 % au plus) ; les bénéfices des entreprises paient la plus grosse part : gain net de +54 %
 pour un départ en 2070, gagnants dès 2040, plus aucun perdant parmi les départs après 2027 ; décès à 82 ans
 (hypothèse de l'auteur) et réversion de cinq ans ; chaque génération vit selon l'espérance de vie à 60 ans de son
 époque (onglet Générations et comparaisons entre générations ; le croisement passe à la génération de 1953) ; tableau
@@ -37,14 +40,16 @@ objections, garanties, calendrier, appel à l'action, héritages, réversion ; c
 1983.
 
 **Décisions de l'auteur.** Le ton offensif est gardé (§ 2.2). Le décès est fixé à 82 ans, plus prudent que l'Insee. Les
-allègements sont comptés par défaut (le salaire médian né en 1977 passe à +1,3 % par an, celui né en 1995 à +1,6 % avec
-l'espérance de vie de sa génération). Pas de cotisation de transition : les actifs paient leur part par les intérêts.
+allègements, d'abord comptés par défaut, ne le sont plus depuis le 17 novembre : compensés aux caisses par la TVA, ils
+ne réduisent pas le coût de la retraite, et les compter faisait remonter la courbe des jeunes (salaire médian né en
+1977 : +0,9 % par an ; né en 1995 : +1,0 %, espérance de vie de sa génération comprise). Pas de cotisation de transition : les actifs paient leur part par les intérêts.
 
 **Reste.** F3 (coût budgétaire de la fonction publique), F7 (citer le ratio du COR mot pour mot), F8 (espérance de vie
 par catégorie récente), F9 (aléa de marché dans le modèle d'ensemble) ; le regroupement des onglets, le téléphone et
 l'accessibilité (§ 2.3) ; la version courte de la présentation ; la base fiscale du plafonnement des héritages et
 l'incidence d'une taxe sur les bénéfices (OPPOSANT.md, attaque 17) ; les tables de mortalité par génération de l'Insee
-au lieu de l'espérance de vie du moment (OPPOSANT.md, attaque 18).
+au lieu de l'espérance de vie du moment (OPPOSANT.md, attaque 18) ; le couple seuil et part des gros salaires, dont le
+taux atteint 26 % de leur part au-dessus du seuil en 2077 (attaque 19).
 
 ## 1. Tests de résistance : ce que le modèle montre quand on le pousse (15 novembre, avant les corrections)
 
@@ -212,4 +217,4 @@ convaincre plutôt que mobiliser.
   - les notes tiennent 50 minutes à condition de ne pas lire : prévoir une version courte (25 minutes, 20
     diapositives) pour les formats contraints.
 
-La suite est dans [OPPOSANT.md](OPPOSANT.md) : dix-huit attaques, chacune avec sa réponse et ce qui reste à faire.
+La suite est dans [OPPOSANT.md](OPPOSANT.md) : dix-neuf attaques, chacune avec sa réponse et ce qui reste à faire.

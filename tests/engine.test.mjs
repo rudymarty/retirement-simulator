@@ -119,3 +119,23 @@ test('espérance de vie par génération : âge au décès choisi pour sa géné
   // la génération de 1950 garde un meilleur rendement que celle de 1980, même en vivant moins longtemps
   assert.ok(old.irrRep > X.forBirth(pp, 1980, E).irrRep);
 });
+
+test('qui paie : gel à partir de 70 ans, gros salaires au-dessus d’un seuil, fonds des héritages', () => {
+  // 3,3 SMIC brut : environ un salarié sur dix, et un peu plus de 10 % de la masse salariale au-dessus du seuil
+  const w = X.wageExcess(3.3);
+  assert.ok(w.pop > 0.08 && w.pop < 0.12 && w.share > 0.08 && w.share < 0.13, JSON.stringify(w));
+  assert.ok(X.wageExcess(2).share > w.share && X.wageExcess(5).share < w.share);
+  const sc = D.SCENARIOS.real;
+  const o = {g:sc.g / 100, pi:sc.pi / 100, demo2070:sc.demo2070, start:2027, target:2052, split:'cohort', bands:[0.66, 0.46, 0.29, 0.17, 0.07, 0.02, 0],
+    rd:0.015, r:0.015, rDebt:0.015, gel:2, gelExempt:0.2, gelCap:0.04, cut:0, surcot:0, levyWage:0.33, levyHerit:0.25, heritCap:12, heritYield:0.03,
+    richShare:w.share, mode:'dette', service:'preleve', golden:true};
+  const all = X.mixTransition({...o, gelAge:0}), from70 = X.mixTransition({...o, gelAge:70}), co = (m, R) => m.cohorts.find(c => c.R === R);
+  assert.ok(co(all, 2024).lifeNet < -0.01);                       // 67 ans en 2027 : gelé sans seuil d'âge
+  assert.ok(Math.abs(co(from70, 2024).lifeNet) < 0.002);          // épargné à partir de 70 ans
+  assert.ok(co(from70, 2015).lifeNet < -0.01);                    // 76 ans : gelé
+  const y = t => from70.years.find(r => r.t === t), y52 = y(2052);
+  assert.ok(Math.abs(y52.levyRichRate - y52.levyWage / (w.share * y52.levyWage / (y52.levyWagePt / 100)) * 100) < 1e-6);
+  // le fonds des héritages part de zéro et grandit ; sa part reste sous 25 % ; les bénéfices paient le reste
+  assert.ok(y(2030).heritCap < y(2052).heritCap && y(2052).heritCap < y(2090).heritCap);
+  for (const r of from70.years.filter(r => r.t > 2027)) assert.ok(r.levyHerit <= 0.25 * r.levy + 1e-9 && r.levyProfit >= 0.42 * r.levy - 1e-9);
+});

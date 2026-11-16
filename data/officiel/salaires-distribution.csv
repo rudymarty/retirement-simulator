@@ -1,0 +1,18 @@
+# titre: Distribution du salaire mensuel net en équivalent temps plein, secteur privé, 2023
+# unite: € courants par mois (quantile : part des salariés gagnant moins)
+# statut: officiel
+# source: insee-ip2020
+# note: Insee Première n° 2020, figure 3, ensemble des salariés du privé ; sert à calculer la part de la masse salariale au-dessus d'un seuil en SMIC, avec une loi de Pareto au-delà du 99e centile
+# consulte: 2026-11-16
+quantile,salaire_net
+0.1,1512
+0.2,1671
+0.3,1821
+0.4,1988
+0.5,2183
+0.6,2432
+0.7,2769
+0.8,3281
+0.9,4302
+0.95,5562
+0.99,10222

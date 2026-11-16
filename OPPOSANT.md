@@ -7,9 +7,10 @@ Ce que dirait quelqu'un qui veut démonter la proposition et l'outil, dans l'ord
 attaque, la réponse : ce que la proposition contient déjà (**fait**), et ce qui reste à faire (**reste**). Les
 faiblesses de l'outil qu'elles exploitent sont dans [AMELIORATIONS.md](AMELIORATIONS.md). Les chiffres sont ceux du
 simulateur avec ses réglages par défaut (scénario réaliste, décès à 82 ans pour la génération de 1977 et selon
-l'espérance de vie de leur époque pour les autres, épargne garantie prix + 1,5 %, aucune cotisation de transition,
-intérêts payés 33 % par les salaires, 20 % demandés au plafonnement des grands héritages dans la limite de son produit,
-le reste par les bénéfices des entreprises).
+l'espérance de vie de leur époque pour les autres, épargne garantie prix + 1,5 %, aucune cotisation de transition, gel
+de 24 mois pour les retraités de 70 ans et plus, intérêts payés 33 % au plus par les gros salaires sur leur part
+au-dessus de 3,3 SMIC brut, 25 % au plus par les revenus du fonds public des héritages plafonnés, le reste par les
+bénéfices des entreprises).
 
 ## 1. « Votre gain est une illusion comptable »
 
@@ -72,8 +73,10 @@ lourd.
 **Attaque.** Deux millions de retraités vivent sous le seuil de pauvreté ; 24 mois de gel, c'est 138 € par mois si
 l'inflation revient à 5 %.
 
-**Réponse (fait).** Les 20 % de pensions les plus petites sont épargnées par le gel, et la perte est plafonnée à 4 %
-quelle que soit l'inflation. Pour une pension médiane de 1 486 €, le gel vaut 52 € par mois.
+**Réponse (fait).** Le gel ne touche que les retraités de 70 ans et plus au début de la transition : les plus jeunes,
+partis récemment, ont moins profité du système. Les 20 % de pensions les plus petites sont épargnées, et la perte est
+plafonnée à 4 % quelle que soit l'inflation. Pour une pension de 1 486 €, le gel vaut 52 € par mois. Il rapporte
+48 Md€ sur quinze ans, 2 % du besoin : son poids est symbolique autant que financier.
 
 **Reste.** Fixer le seuil d'exemption en euros (minimum vieillesse majoré, autour de 1 200 €) plutôt qu'en part de la
 masse des pensions, avec les données de la Drees.
@@ -98,7 +101,7 @@ la fonction publique.
 répartition redistribue, et vous voulez la réduire de deux tiers.
 
 **Réponse (fait).** L'outil le dit lui-même : à l'intérieur d'une génération, la répartition redistribue vers le bas ;
-l'injustice démontrée est **entre générations** (+5,1 % par an pour la génération de 1930, +2,2 % pour 1950, +1,7 %
+l'injustice démontrée est **entre générations** (+5,1 % par an pour la génération de 1930, +2,2 % pour 1950, +1,0 %
 pour 2000, espérance de vie de chaque génération comprise). La répartition conservée (34 %) garde la solidarité : minimum, réversion, accidents de la vie.
 
 **Reste.** Rien.
@@ -107,9 +110,12 @@ pour 2000, espérance de vie de chaque génération comprise). La répartition c
 
 **Attaque.** Vous comptez des cotisations patronales que son employeur ne paie pas.
 
-**Réponse (fait).** Les allègements généraux de charges sont comptés par défaut (dégressifs jusqu'à 1,6 SMIC) ; le
-chiffre du SMIC n'est plus en tête d'affiche, c'est le salaire médian ; la case « Allègements » permet de revenir au
-taux légal.
+**Réponse (fait).** Les caisses reçoivent bien ces cotisations : l'État compense les allègements généraux par une part
+de la TVA, intégralement pour l'Agirc-Arrco, « pour solde de tout compte » pour la Sécurité sociale (Cour des comptes,
+rapport sur la sécurité sociale 2025 ; Sénat). Le coût de la retraite reste donc la cotisation légale, payée en partie
+par l'impôt des mêmes actifs. Les compter comme non payés (le choix du 15 novembre, abandonné le 17) flattait le
+rendement des générations récentes, les seules à en bénéficier, et faisait remonter la courbe par génération après 1970.
+La case « Allègements » garde la vue de l'employeur ; le chiffre du SMIC n'est plus en tête d'affiche.
 
 **Reste.** Rien.
 
@@ -203,14 +209,15 @@ organique.
 
 ## 17. « Qui paie vraiment les intérêts ? » (attaque ajoutée le 16 novembre)
 
-**Attaque.** Vos 81 Md€ d'intérêts en 2052, c'est 4 points de cotisation en plus pour les salariés.
+**Attaque.** Vos 82 Md€ d'intérêts en 2052, c'est 4 points de cotisation en plus pour les salariés.
 
-**Réponse (fait).** Les salaires paient exactement 33 % des intérêts, jamais plus, et aucune cotisation de transition :
-27 Md€ en 2052, soit 1,5 point de salaire, 2,7 au plus en 2077 (dont 0,6 que le statu quo exige de toute façon). Le
-plafonnement des grands héritages (2 à 3 M€ par enfant sur la vie) paie la part demandée, 20 %, dans la limite de ce
-qu'il rapporte (12 Md€ par an en 2026 d'après les moyennes du CAE, croissant avec l'économie) : 14 Md€ en 2052, 18 %
-des intérêts. Les bénéfices des entreprises paient tout le reste : 40 Md€ en 2052, 6,7 % d'un excédent brut
-d'exploitation de 596 Md€ cette année-là ; quand les héritages ne suffisent pas, le manque va aux bénéfices, jamais aux
+**Réponse (fait).** Aucune cotisation en plus, et le salaire médian ne paie rien. Les bénéfices des entreprises paient
+la plus grosse part : 44 Md€ en 2052, 54 % des intérêts, 7,4 % d'un excédent brut d'exploitation de 596 Md€ cette
+année-là. Les gros salaires paient 33 % au plus, sur la seule part de chaque salaire au-dessus de 3,3 SMIC brut (un
+salarié sur dix ; 10,6 % de la masse salariale, d'après la distribution Insee de 2023) : 27 Md€ en 2052, 14 % de cette
+part. Le surplus des héritages plafonnés (2 à 3 M€ par enfant) va à un fonds public qui le garde, sans vente forcée ; ses
+revenus (bénéfices des entreprises détenues, dividendes, loyers, 3 % de sa valeur par an, hypothèse) paient 25 % au
+plus : 11 Md€ en 2052 (13 %), 23 % en 2100. Quand le fonds ne suffit pas, le manque va aux bénéfices, jamais aux
 salaires. Le bloc « Qui paie les intérêts » montre, année par année jusqu'en 2100, les trois sources
 et la capacité du plafonnement. L'argument : l'inflation naît de l'économie de marché, il est logique que ses
 bénéfices paient les intérêts des capitaux de retraite.
@@ -227,12 +234,27 @@ bénéfices paient les intérêts des capitaux de retraite.
 jusqu'en 2025, puis l'hypothèse de 2070), mesurée l'année de ses 60 ans : décès à 80 ans pour une personne née en 1950,
 82 ans en 1977, 84 ans en 2000, au salaire médian. Le calcul gardait déjà l'histoire de chaque génération : croissance
 des salaires et inflation de chaque année (les Trente Glorieuses pour les aînés), taux de cotisation, règles de départ.
-L'écart se resserre, sans disparaître : +2,2 % par an pour 1950, +1,4 % pour 1980, +1,7 % pour 2000 (avant : +2,5 %,
-+1,3 %, +1,5 %) ; le même effort placé l'emporte dès les générations nées en 1953. La comparaison la plus touchée est
-celle du salaire médian né en 1995 (+1,6 %) et du cadre dirigeant né en 1947 (+1,7 %) : presque à égalité.
+Avec les cotisations au taux légal (attaque 8) : +2,2 % par an pour 1950, +0,9 % pour 1980, +1,0 % pour 2000 ; la
+courbe descend jusqu'en 1980, puis ne remonte que d'un dixième de point, l'effet des vies plus longues ; le même effort
+placé l'emporte dès les générations nées en 1953 (vers 1960 avec un décès à 85 ans pour tous). Le salaire médian né en
+1995 obtient +1,0 %, le cadre dirigeant né en 1947 +1,7 %.
 
 **Reste.** Utiliser les tables de mortalité par génération de l'Insee (espérance de vie de génération, et non du moment)
 et les écarts par catégorie sociale de chaque époque.
+
+## 19. « Vous matraquez les cadres » (attaque ajoutée le 16 novembre)
+
+**Attaque.** Un prélèvement de 26 % sur la part des salaires au-dessus de 6 100 € par mois, en plus de l'impôt sur le
+revenu : les cadres partiront, ou seront payés autrement.
+
+**Réponse (fait).** Le chiffre est affiché, pas caché : 14 % de la part au-dessus du seuil en 2052, 26 % au plus en 2077
+(dont 6 points pour les intérêts du déficit du statu quo, dus de toute façon), puis il baisse quand la dette se
+rembourse ; 141 € par mois pour chaque tranche de 1 000 € au-dessus du seuil en 2052. En dessous de 3,3 SMIC brut, rien.
+Le seuil et la part des salaires sont réglables : à 15 % des intérêts au lieu de 33 %, le taux maximal tombe autour de
+12 %.
+
+**Reste.** Choisir le couple seuil et part ; chiffrer l'effet sur la fuite des hauts revenus et l'optimisation
+(dividendes au lieu de salaires), à rapprocher de la part « bénéfices ».
 
 ## Ce qui reste, par ordre d'importance
 
@@ -245,3 +267,4 @@ et les écarts par catégorie sociale de chaque époque.
 7. La loi organique : garanties, gouvernance, règle d'or (attaques 3 et 16).
 8. Le seuil d'exemption du gel en euros (attaque 5).
 9. Les tables de mortalité par génération (attaque 18).
+10. Le seuil et la part des gros salaires, et l'effet sur les hauts revenus (attaque 19).

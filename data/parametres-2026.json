@@ -433,12 +433,36 @@
       "source": "auteur"
     },
     "HERITAGE_PLAFOND_PRODUIT": {
-      "titre": "Produit annuel d’un plafonnement des héritages à 2-3 M€ par enfant, affecté aux retraites",
+      "titre": "Surplus transmis chaque année au fonds public par un plafonnement des héritages à 2-3 M€ par enfant",
       "valeur": 12,
       "unite": "Md€/an",
       "statut": "estimé",
       "source": "cae-heritage-2021",
       "note": "De 10 à 15 Md€ d’après les moyennes du CAE (top 1 % : 4,2 M€, top 0,1 % : 13 M€, 750 000 naissances par an) ; base à mesurer"
+    },
+    "SALAIRE_MOYEN_PRIVE_2023_NET": {
+      "titre": "Salaire mensuel net moyen en équivalent temps plein, secteur privé, 2023",
+      "valeur": 2735,
+      "unite": "€ par mois",
+      "statut": "officiel",
+      "source": "insee-ip2020",
+      "note": "Avec le brut moyen, donne le passage du net au brut de la distribution des salaires"
+    },
+    "SALAIRE_MOYEN_PRIVE_2023_BRUT": {
+      "titre": "Salaire mensuel brut moyen en équivalent temps plein, secteur privé, 2023",
+      "valeur": 3613,
+      "unite": "€ par mois",
+      "statut": "officiel",
+      "source": "insee-ip2020",
+      "note": "Insee Première n° 2020"
+    },
+    "FONDS_HERITAGES_RENDEMENT": {
+      "titre": "Revenus distribués chaque année par le fonds public qui reçoit le surplus des héritages plafonnés (bénéfices des entreprises, dividendes, loyers)",
+      "valeur": 3,
+      "unite": "% de la valeur du fonds par an, au-dessus des prix",
+      "statut": "hypothèse",
+      "source": "auteur",
+      "note": "Gestion patiente, aucune vente forcée : le fonds garde les entreprises, titres et immeubles reçus, et paie les intérêts avec leurs revenus ; sa valeur suit la croissance. Ordre de grandeur des dividendes des grandes entreprises et des loyers nets"
     },
     "RETRAITE_60_ANS": {
       "titre": "Année d’entrée en vigueur de la retraite à 60 ans (65 ans auparavant)",
