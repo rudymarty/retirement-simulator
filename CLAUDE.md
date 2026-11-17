@@ -77,9 +77,10 @@ framing is the author's.
      1960-1975 generations really lived (end of the Trente Glorieuses for jobs and raises, then the post-2002 housing
      boom that raised their wealth). Keep the chart to two lines (charts.js keeps `series.dash`). `viewWealth()` adds
      the households' mean gross wealth by age (INSEE Focus 371: 2015, 2021, 2024, 2024 euros; no age tables are published
-     before) and the long series since 1998 chained at the 2010 method break (`D.WEALTH_AGE`, `D.WEALTH_SERIES`); the
-     author wanted 1950-2008 by age class: only Garbinti, Goupille-Lebret and Piketty (WID) go back to 1970, not done
-     yet. The whole check of
+     before) and the mean wealth of the 30-34, 45-49 and 60-64 age bands from 1950 to 2024 (`D.WEALTH_BANDS`: INSEE surveys
+     1998, 2004, 2010, 2018, 2021, 2024, interpolated; before 1998 an estimate: each band follows the WID mean net wealth
+     per adult, `D.WEALTH_ADULT` from Garbinti, Goupille-Lebret and Piketty, with the 1998 age profile; the WID has no
+     age split for France and the GGP Excel appendix with its age table B21 is no longer online). The whole check of
      this chart (data, independent IRR, COR replacement rates, INSEE Destinie comparison, sensitivity) is
      [VERIFICATION.md](VERIFICATION.md): update it when the model changes;
    - 1983 (retraite à 60 ans, ordonnance du 26 mars 1982) is quoted as the start of the hold-up, with the life-expectancy

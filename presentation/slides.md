@@ -274,7 +274,7 @@ glowSeed: 35
 
 <div class="grid grid-cols-3 gap-6 mt-12 text-center">
   <div class="card !py-7">
-    <div class="text-6xl font-bold text-sky-300"><CountUp :value="46" /></div>
+    <div class="text-6xl font-bold text-sky-300"><CountUp :value="47" /></div>
     <div class="mt-2 text-white/60">séries de données</div>
   </div>
   <div class="card !py-7">
@@ -282,7 +282,7 @@ glowSeed: 35
     <div class="mt-2 text-white/60">paramètres de la loi et de l'économie</div>
   </div>
   <div class="card !py-7">
-    <div class="text-6xl font-bold text-amber-300"><CountUp :value="59" /></div>
+    <div class="text-6xl font-bold text-amber-300"><CountUp :value="62" /></div>
     <div class="mt-2 text-white/60">sources citées, une par chiffre</div>
   </div>
 </div>
@@ -294,7 +294,7 @@ glowSeed: 35
 <!--
 Tout repose sur des données officielles. Avant 2026, ce sont les vrais chiffres : l'inflation, le SMIC depuis 1951 converti des francs en euros, les taux de cotisation complets, part patronale comprise, la population, l'espérance de vie.
 
-46 séries de données, 63 paramètres, et 59 sources : chaque chiffre a la sienne, et l'onglet Méthode les donne toutes.
+47 séries de données, 63 paramètres, et 62 sources : chaque chiffre a la sienne, et l'onglet Méthode les donne toutes.
 
 [click] Les séries viennent directement de l'Insee et d'Eurostat, par leurs services en ligne ; les projections, du Conseil d'orientation des retraites ; les règles, des textes de loi.
 

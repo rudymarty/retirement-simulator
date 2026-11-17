@@ -85,7 +85,7 @@ règle d'or, gel de 24 mois pour les retraités de 70 ans et plus, avec 20 % de 
 | 5 | 4,0 cotisants par retraité en 1960, 1,7 en 2026 | COR, rapport annuel 2026 (ordres de grandeur) |
 | 5 | 1,2 en 2070 | hypothèse « réaliste » du simulateur (`data/hypotheses/scenarios.json`) |
 | 6 | 422 Md€, 14,1 % du PIB ; déficit 2,4 % du PIB en 2070 | COR, rapport annuel 2026 |
-| 8 | 46 séries, 63 paramètres, 59 sources | `npm run build` du simulateur |
+| 8 | 47 séries, 63 paramètres, 62 sources | `npm run build` du simulateur |
 | 10 | +4,1 % par an depuis 1950 ; logement 18 % | Insee (IPC) ; Banque de France |
 | 11 | +1,5 % ; +1,9 % ; 1,65 € (353 k€ → 581 k€) ; 2,55 € ; décès à 87 ans | indicateurs du simulateur et « Au même âge », né·e en 1977 |
 | 14, 15 | +5,3 % (vers 1930), +2,9 % (1950), +1,5 % (1980), +1,6 % (2000) ; premier emploi à 17 et 21 ans (Drees) ; décès à 85, 87, 89 ans (Insee) ; croisement : génération de 1962 | onglet Générations (encadré et texte du graphique) |

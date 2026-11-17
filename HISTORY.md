@@ -246,8 +246,12 @@ appliquer les corrections ; montrer aussi les euros reçus pour 1 € cotisé ; 
   toute une vie lissait les chocs de 1973 et de 2003-2008.
 - Le patrimoine dans l'onglet Générations : patrimoine brut moyen selon l'âge en 2015, 2021 et 2024 (Insee Focus n° 371 :
   211 k€ à 30 ans, 379 k€ à 45 ans, 469 k€ à 60 ans début 2024) et sa hausse depuis 1998 (séries longues de l'Insee, ×1,8,
-  l'immobilier ×2,1, surtout de 1998 à 2010). Les tableaux par âge n'existent pas avant 2015 ; remonter à 1970 demanderait
-  les séries de Garbinti, Goupille-Lebret et Piketty.
+  l'immobilier ×2,1, surtout de 1998 à 2010).
+- Patrimoine moyen des 30-34, 45-49 et 60-64 ans de 1950 à 2024 : enquêtes de l'Insee de 1998 à 2024 (tranches d'âge
+  publiées pour 1998, 2004, 2010 et 2018 ; âge par âge pour 2021 et 2024) ; avant 1998, estimation par le patrimoine
+  moyen par adulte de la base WID (Garbinti, Goupille-Lebret et Piketty), à profil d'âge de 1998 (la WID n'a pas de
+  découpage par âge pour la France, et la table B21 de leur annexe n'est plus en ligne). À 60-64 ans : 179 k€ en 1980,
+  244 k€ en 1998, 468 k€ en 2010 (euros 2026) ; à 30-34 ans : 78 k€ en 1980, 199 k€ en 2010.
 - Scénario « Statu quo financé » (onglet Système mixte, préréglage et tableau de comparaison, diapositive 40) : le
   déficit payé chaque année par le fonds des héritages et les entreprises, sans dette ; 53 Md€ en 2052, 98 Md€ en 2070
   (77 par les entreprises, 11 % de leur excédent brut) ; +0,8 % pour un départ en 2070 ; les règles ne changent pas.

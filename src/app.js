@@ -525,15 +525,19 @@ function viewWealth() {
   mini('Patrimoine moyen selon l’âge', `Patrimoine brut moyen des ménages selon l'âge de la personne de référence, en euros 2024 (Insee). Début 2024 : ${keur(at(30, 3))} à 30 ans, ${keur(at(45, 3))} à 45 ans, ${keur(at(60, 3))} à 60 ans, jusqu'à ${keur(col(3)[iTop])} à ${ages[iTop]} ans : les ménages nés entre 1950 et 1965 détiennent les patrimoines les plus élevés. De 2015 à 2024, en euros constants : ${grow(30, 1, 3)} à 30 ans, ${grow(45, 1, 3)} à 45 ans, ${grow(60, 1, 3)} à 60 ans.`,
     ages, [{label:'2015', color:'var(--text-3)', values:col(1)}, {label:'2021', color:'var(--rep)', values:col(2)}, {label:'2024', color:'var(--cap)', values:col(3)}],
     {yMin:0, tickEvery:10, tickFrom:30, yFmt:v => nf0.format(v / 1000) + ' k€', tipHead:i => `${ages[i]} ans`, tipFmt:v => eur(v)});
-  // séries longues : les années d'avant 2010 sont ramenées à la nouvelle méthode par le rapport des deux mesures de 2010
-  const S = D.WEALTH_SERIES, o10 = S.find(r => r[0] === 2010 && r[3] === 'ancienne'), n10 = S.find(r => r[0] === 2010 && r[3] === 'nouvelle');
-  const pts = S.filter(r => !(r[0] === 2010 && r[3] === 'ancienne')).map(r => r[3] === 'ancienne' ? [r[0], r[1] * n10[1] / o10[1], r[2] * n10[2] / o10[2]] : [r[0], r[1], r[2]]);
-  const ys = []; for (let y = pts[0][0]; y <= pts[pts.length - 1][0]; y++) ys.push(y);
-  const lin = k => ys.map(y => X.interp(pts.map(p => [p[0], p[k]]), y)), first = pts[0], last = pts[pts.length - 1], p10 = pts.find(p => p[0] === 2010);
-  mini('Le patrimoine moyen depuis 1998', `Patrimoine brut moyen des ménages (immobilier, financier, professionnel), en euros 2024, séries longues de l'Insee chaînées en 2010. De ${first[0]} à ${last[0]} : ×${nf1.format(last[1] / first[1])}, dont l'immobilier ×${nf1.format(last[2] / first[2])}. L'essentiel de la hausse a lieu de ${first[0]} à 2010 (${sgnPct((p10[1] / first[1] - 1) * 100, 0)}), portée par les prix des logements : elle a enrichi ceux qui étaient déjà propriétaires vers 2000, les générations nées avant 1975.`,
-    ys, [{label:'patrimoine brut', color:'var(--rep)', values:lin(1)}, {label:'dont immobilier', color:'var(--cap)', values:lin(2)}],
-    {yMin:0, tickEvery:5, tickFrom:2000, yFmt:v => nf0.format(v / 1000) + ' k€', tipHead:i => String(ys[i]), tipFmt:v => eur(v), dots:pts.map(p => ({x:p[0], y:p[1]}))});
-  html($('gen-wealth-sub'), `Les enquêtes Patrimoine de l'Insee mesurent la richesse des ménages depuis 1986, mais les tableaux par âge ne sont publiés que pour 2015, 2021 et 2024 ; avant, les séries longues donnent la moyenne de tous les ménages depuis 1998. Elles montrent l'autre gain des aînés : la flambée de l'immobilier après 2000 a valorisé le patrimoine de ceux qui possédaient déjà leur logement.`);
+  // patrimoine par tranche d'âge de 1950 à 2024, en euros constants : enquêtes de l'Insee de 1998 à 2024 (interpolées
+  // entre deux enquêtes) ; avant 1998, estimation : chaque tranche suit le patrimoine moyen par adulte de la WID
+  // (Garbinti, Goupille-Lebret et Piketty), le profil d'âge de 1998 restant inchangé
+  const B = D.WEALTH_BANDS, A = D.WEALTH_ADULT, y0 = B[0][0], real = (v, y) => v / ECON.P(y) * ECON.k(y);
+  const ys = []; for (let y = 1950; y <= B[B.length - 1][0]; y++) ys.push(y);
+  const band = k => { const pts = B.map(r => [r[0], real(r[k], r[0])]), v0 = pts[0][1];
+    return ys.map(y => y >= y0 ? X.interp(pts, y) : v0 * X.interp(A, y) / X.interp(A, y0)); };
+  const b30 = band(1), b45 = band(2), b60 = band(3), vAt = (arr, y) => arr[ys.indexOf(y)];
+  mini('Patrimoine moyen par âge, de 1950 à 2024', `Patrimoine brut moyen des ménages (immobilier, financier, professionnel) selon l'âge de la personne de référence, en euros constants ${Y0}. Enquêtes de l'Insee de ${y0} à 2024 (points) ; avant ${y0}, estimation (zone claire) : chaque âge suit la hausse du patrimoine moyen par adulte mesurée par Garbinti, Goupille-Lebret et Piketty (base WID), avec le profil d'âge de ${y0}. À 30-34 ans : ${keur(vAt(b30, 1980))} en 1980 (génération 1948), ${keur(vAt(b30, 2010))} en 2010 (génération 1978), ${keur(vAt(b30, 2024))} en 2024. À 60-64 ans : ${keur(vAt(b60, 1980))} en 1980, ${keur(vAt(b60, y0))} en ${y0}, ${keur(vAt(b60, 2010))} en 2010 (génération 1948) : la flambée de l'immobilier après 2000 a surtout enrichi ceux qui possédaient déjà.`,
+    ys, [{label:'30-34 ans', color:'var(--rep)', values:b30}, {label:'45-49 ans', color:'var(--c3)', values:b45}, {label:'60-64 ans', color:'var(--cap)', values:b60}],
+    {yMin:0, tickEvery:10, tickFrom:1950, yFmt:v => nf0.format(v / 1000) + ' k€', tipHead:i => `${ys[i]}${ys[i] < y0 ? ' (estimation)' : ''} · nés vers ${ys[i] - 32}, ${ys[i] - 47}, ${ys[i] - 62}`, tipFmt:v => eur(v),
+      bands:[{x0:1950, x1:y0, color:'var(--proj)', opacity:0.5, label:'estimation'}], dots:B.flatMap(r => [[1, 'var(--rep)'], [2, 'var(--c3)'], [3, 'var(--cap)']].map(([k, c]) => ({x:r[0], y:real(r[k], r[0]), color:c, r:3.5})))});
+  html($('gen-wealth-sub'), `L'autre gain des aînés : le patrimoine. Les enquêtes de l'Insee le mesurent par âge depuis 1998 ; avant, il est estimé à partir des comptes nationaux distribués de Garbinti, Goupille-Lebret et Piketty, qui remontent au-delà de 1950. La flambée de l'immobilier après 2000 a valorisé le patrimoine de ceux qui possédaient déjà leur logement : les générations nées avant 1975.`);
   requestAnimationFrame(() => draws.forEach(f => f()));
 }
 // À 30 ans : l'inflation, le prix d'un logement et le pouvoir d'achat du salaire, selon l'année de naissance. Les chocs de

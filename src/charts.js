@@ -214,8 +214,8 @@ function lines(host, cfg) {
   markerLines(svg, x, cfg.markers, m, H, W);
   for (const dt of cfg.dots || []) {
     const px = x(dt.x), py = Y(dt.y);
-    sv('circle', {cx:px, cy:py, r:5, fill:dt.color, stroke:'var(--surface)', 'stroke-width':2}, svg);
-    const right = px + 170 < W; text(svg, right ? px + 10 : px - 10, py - 10, dt.label, 'note-t strong', right ? 'start' : 'end');
+    sv('circle', {cx:px, cy:py, r:dt.r || 5, fill:dt.color, stroke:'var(--surface)', 'stroke-width':2}, svg);
+    if (dt.label) { const right = px + 170 < W; text(svg, right ? px + 10 : px - 10, py - 10, dt.label, 'note-t strong', right ? 'start' : 'end'); }
   }
   // axe horizontal
   const ax = sv('g', {class:'ax'}, svg), span = dom[1] - dom[0];

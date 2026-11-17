@@ -1,0 +1,13 @@
+# titre: Patrimoine brut moyen des ménages hors reste, selon l'âge de la personne de référence
+# unite: € courants (patrimoine immobilier, financier et professionnel)
+# statut: officiel
+# source: insee-rpm2021; insee-rpm2024; insee-if371
+# note: Enquêtes Patrimoine et Histoire de vie et Patrimoine. 1998 à 2018 : Revenus et patrimoine des ménages 2021, figure 5 (tranches d'âge, France métropolitaine). 2021 : édition 2024, figure 6, moyenne des âges de la tranche. 2024 : Insee Focus n° 371, figure 2a, immobilier + financier + professionnel, moyenne des âges de la tranche (France hors Mayotte)
+# consulte: 2026-11-17
+annee,age_30_34,age_45_49,age_60_64
+1998,66600,159400,154100
+2004,105000,193700,224900
+2010,152200,284200,358600
+2018,142900,278300,295700
+2021,174900,334100,360140
+2024,213280,374340,442380
