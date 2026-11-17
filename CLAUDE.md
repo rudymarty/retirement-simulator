@@ -104,7 +104,11 @@ framing is the author's.
    - « Dette et épargne » KPI shows the sign (`112 % < 168 %`);
    - wording the author insists on (2026-11-15): « hold-up social », « la cigale et la fourmi », « boomers », and
      the thesis that the current gérontocratie voted to keep its privileges and make its children pay. Keep them;
-     the facts next to them must stay sourced.
+     the facts next to them must stay sourced. Since 2026-11-17, with precise meanings: the **hold-up social** is that
+     of the generations born before 1960 (the boomers) only, never « génération après génération »; **« la cigale et la
+     fourmi »** names the mixed system itself (répartition and capitalisation together), the only alternative to get
+     back a profitable pension in the long run, for all. Never « tout est cigale » for the status quo, never « la cigale
+     a fait payer la fourmi ».
 5. **Propositions tab** (`#regles`): one single regime for all (special regimes too favoured, to disappear
    progressively, sliding bands, rights kept); contribution length set by the occupation's life expectancy (4 quarters
    per year, capped at ±8, favourable direction first; the author also wants women — 4.1 more years at 60 — to get the

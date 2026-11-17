@@ -15,9 +15,9 @@ sans serveur ni connexion.
 
 | Partie | Diapositives | Halo | Contenu |
 | --- | --- | --- | --- |
-| Introduction | 1 à 6 | bleu | la question, le plan, la cigale et la fourmi, cotisants par retraité, poids des retraites |
+| Introduction | 1 à 6 | bleu | la question, le plan, les deux façons de payer (la cigale, la fourmi), cotisants par retraité, poids des retraites |
 | L'outil | 7 à 12 | bleu-vert | le simulateur, les données, les profils, les euros constants, un exemple, les limites |
-| Les injustices | 13 à 26 | ambre | rendement par génération (les boomers), parents et enfants, démographie, niveau de vie, entre générations, régimes spéciaux, espérance de vie, statu quo (tout est cigale), coût de la justice, le hold-up social |
+| Les injustices | 13 à 26 | ambre | rendement par génération (les boomers), parents et enfants, démographie, niveau de vie, entre générations, régimes spéciaux, espérance de vie, statu quo (rien n'est épargné), coût de la justice, le hold-up social des générations nées avant 1960 |
 | La solution | 27 à 47 | vert | principe, tranches glissantes en courbe, droits respectés, épargne prêtée à l'État, qui paie les intérêts, effort partagé, dette des choix passés, gagnants nets, première pension, scénarios, robustesse, ce qui existe déjà, dix pays (un bloc chacun), objections, garanties, calendrier, conditions |
 | Des règles justes | 48 à 53 | violet | un seul régime, espérance de vie du métier (plafond de huit trimestres, les femmes), maladie grave, les grands héritages, la réversion |
 | Conclusion | 54 à 57 | bleu | ce qu'il faut retenir, vérifier soi-même, ce que nous demandons, questions |

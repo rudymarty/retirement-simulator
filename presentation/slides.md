@@ -137,7 +137,7 @@ glow: top-right
 glowSeed: 19
 ---
 
-# La cigale et la fourmi : deux façons de payer les retraites
+# Deux façons de payer les retraites
 
 <div class="grid grid-cols-2 gap-8 mt-12">
   <div v-click class="card !p-7" style="border-color: rgb(107 138 242 / 55%)">
@@ -152,14 +152,16 @@ glowSeed: 19
   </div>
 </div>
 
+<div v-click class="mt-8 text-center text-xl text-white/80">La proposition les réunit : <b class="text-white">la cigale et la fourmi</b>, un système mixte.</div>
+
 <!--
-Il existe deux grandes façons de financer les retraites. La fable de La Fontaine les résume : la cigale dépense au jour le jour, la fourmi met de côté.
+Il existe deux grandes façons de financer les retraites. La fable de La Fontaine les illustre : la cigale dépense au jour le jour, la fourmi met de côté.
 
 [click] La répartition, notre système, c'est la cigale : les cotisations payées ce mois-ci par les actifs servent à payer, ce même mois, les pensions des retraités. Rien n'est mis de côté. La solidité du système dépend donc d'une chose : combien de cotisants pour chaque retraité.
 
 [click] La capitalisation, c'est la fourmi : chacun place ses cotisations sur un compte à son nom. Au moment de la retraite, cette épargne est transformée en rente. Elle ne dépend plus du nombre de cotisants, mais du rendement du placement.
 
-Aucune des deux n'est parfaite. Toute la question est de savoir dans quelle proportion les combiner, et comment passer de l'une à l'autre sans léser personne.
+[click] Aucune des deux n'est parfaite. Notre proposition ne choisit pas l'une contre l'autre : elle les réunit, la cigale et la fourmi, dans un système mixte. Toute la question est de savoir dans quelle proportion les combiner, et comment y aller sans léser personne.
 -->
 
 ---
@@ -539,7 +541,7 @@ Voici la courbe complète, telle que la montre le simulateur.
 
 [click] Les deux courbes se croisent pour les générations nées au début des années 1960, à la fin du baby-boom. Avant, la répartition était une affaire en or. Après, elle rapporte moins qu'un placement prudent. Ce croisement tient compte de tout : la croissance des Trente Glorieuses, dont les aînés ont profité pendant leur carrière, l'inflation, les taux de cotisation et les règles de chaque génération, l'âge d'entrée dans la vie active, et l'espérance de vie de chaque génération.
 
-Les générations nées avant 1960 ont donc tout intérêt au maintien du système tel qu'il est, et elles ont voté pour : les boomers sont nombreux, ils votent plus que les jeunes, et chaque réforme a protégé leurs règles. C'est une gérontocratie, qui garde ses privilèges et les fait payer par ses enfants et petits-enfants. Les plus jeunes, qui financent le système, n'en retireront jamais un tel rendement. La cigale a fait payer la fourmi.
+Les générations nées avant 1960 ont donc tout intérêt au maintien du système tel qu'il est, et elles ont voté pour : les boomers sont nombreux, ils votent plus que les jeunes, et chaque réforme a protégé leurs règles. C'est une gérontocratie, qui garde ses privilèges et les fait payer par ses enfants et petits-enfants. Les plus jeunes, qui financent le système, n'en retireront jamais un tel rendement. C'est le hold-up social : celui des générations nées avant 1960.
 -->
 
 ---
@@ -583,7 +585,7 @@ Pour le salaire médian né en 1930 : 4 euros pour un euro versé.
 
 [click] Né en 2000 : 1,68 euro. Les plus jeunes vivront plus longtemps, ils récupèrent un peu plus que leur mise, mais pas davantage que la génération de 1977.
 
-[click] Même métier, même effort : pour chaque euro versé, la génération de 1930 a reçu 2,4 fois plus que celle de 1977, celle de 1950 une fois et demie plus. C'est cela, le hold-up social, en euros.
+[click] Même métier, même effort : pour chaque euro versé, la génération de 1930 a reçu 2,4 fois plus que celle de 1977, celle de 1950 une fois et demie plus. C'est cela, le hold-up social des générations nées avant 1960, en euros.
 -->
 
 ---
@@ -703,7 +705,7 @@ Un salarié au salaire médian, né en 1995, qui commence sa carrière : ses cot
 
 [click] Un cadre dirigeant né en 1947, parti à la retraite en 2007 : ses cotisations lui ont rapporté 2,9 % par an. Bien plus que le jeune salarié médian, pour un revenu trois fois et demi supérieur.
 
-[click] En répartition, ce sont les cotisations de tous les actifs, y compris les plus modestes, qui paient toutes les pensions en cours, y compris les plus élevées. On demande donc aux plus modestes des futurs retraités de payer pour les plus aisés des retraités actuels. Précision importante : à l'intérieur d'une même génération, la répartition redistribue vers le bas, le cadre dirigeant d'aujourd'hui a le plus faible rendement de tous les profils. L'injustice est entre générations, pas entre riches et pauvres du même âge. Ce n'est pas une dette abstraite : c'est un hold-up social.
+[click] En répartition, ce sont les cotisations de tous les actifs, y compris les plus modestes, qui paient toutes les pensions en cours, y compris les plus élevées. On demande donc aux plus modestes des futurs retraités de payer pour les plus aisés des retraités actuels. Précision importante : à l'intérieur d'une même génération, la répartition redistribue vers le bas, le cadre dirigeant d'aujourd'hui a le plus faible rendement de tous les profils. L'injustice est entre générations, pas entre riches et pauvres du même âge. Ce n'est pas une dette abstraite : c'est le hold-up social des boomers.
 -->
 
 ---
@@ -813,7 +815,7 @@ glow: right
 glowSeed: 99
 ---
 
-# Le statu quo : tout est cigale, rien n'est transmis
+# Le statu quo : rien n'est épargné, rien n'est transmis
 
 <div class="text-white/55 text-lg">Salaire médian, né·e en 1995, qui commence sa carrière, si rien ne change.</div>
 
@@ -832,7 +834,7 @@ glowSeed: 99
   </div>
 </div>
 
-<div v-click class="mt-8 text-center text-lg text-white/80">Pas de réserve, pas de capital, un déficit non financé : la cigale, génération après génération.</div>
+<div v-click class="mt-8 text-center text-lg text-white/80">Pas de réserve, pas de capital, un déficit non financé : la répartition seule ne rendra plus jamais une retraite rentable.</div>
 
 <div class="footnote mt-4">Euros constants 2026, cotisations au taux légal, espérance de vie de chaque génération. Rendement : +1,5 % par an en répartition, +1,9 % placé.</div>
 
@@ -843,7 +845,7 @@ Prenons maintenant un jeune, salaire médian, né en 1995, qui commence sa carri
 
 [click] Et ses aînés nés en 1950 ont obtenu 2,9 % par an, plus qu'un placement, payés par ses cotisations.
 
-[click] Pas de réserve, pas de capital, un déficit que personne ne finance : c'est la cigale, génération après génération.
+[click] Pas de réserve, pas de capital, un déficit que personne ne finance : la répartition seule ne rendra plus jamais aux jeunes une retraite rentable.
 -->
 
 ---
@@ -878,28 +880,28 @@ glow: left
 glowSeed: 107
 ---
 
-# Un hold-up social, pas seulement une dette
+# Un hold-up social : les générations nées avant 1960
 
-<div class="mt-6 flex flex-col gap-3 text-lg">
-  <div v-click class="card"><span class="i-ph-scales-duotone text-amber-300 mr-3" />On a donné trop à certaines générations, et pas assez à d'autres.</div>
+<div class="mt-4 flex flex-col gap-2 text-lg">
+  <div v-click class="card"><span class="i-ph-scales-duotone text-amber-300 mr-3" />On a donné trop aux générations nées avant 1960, et pas assez aux suivantes.</div>
   <div v-click class="card"><span class="i-ph-hand-coins-duotone text-amber-300 mr-3" />On demande encore aux plus modestes des futurs retraités de payer pour les plus aisés des retraités actuels.</div>
   <div v-click class="card"><span class="i-ph-calendar-x-duotone text-amber-300 mr-3" />1983 : la retraite à 60 ans au lieu de 65, cinq années de pension offertes sans épargne, pendant que l'espérance de vie à 60 ans gagnait encore 2,4 et 2,6 ans sur les deux septennats de François Mitterrand, puis 6,3 et 5,4 ans depuis.</div>
   <div v-click class="card"><span class="i-ph-users-three-duotone text-amber-300 mr-3" />Les boomers ont voté pour garder leurs règles : une gérontocratie qui fait payer ses enfants et petits-enfants.</div>
-  <div v-click class="card"><span class="i-ph-hourglass-medium-duotone text-amber-300 mr-3" />Chaque année d'attente alourdit la facture des plus jeunes.</div>
+  <div v-click class="card"><span class="i-ph-hourglass-medium-duotone text-amber-300 mr-3" />Le hold-up est derrière nous : place à la cigale et la fourmi.</div>
 </div>
 
 <!--
 Je résume cette partie, et je pèse mes mots.
 
-[click] On a donné trop à certaines générations, et pas assez à d'autres.
+[click] On a donné trop aux générations nées avant 1960, les boomers, et pas assez à celles qui ont suivi.
 
-[click] Et on demande encore aux plus modestes des futurs retraités de payer pour les plus aisés des retraités actuels. Ce n'est pas une dette implicite que personne ne serait tenu de payer : c'est un hold-up social, et ce sont les jeunes qui le paient, chaque mois.
+[click] Et on demande encore aux plus modestes des futurs retraités de payer pour les plus aisés des retraités actuels. Ce n'est pas une dette implicite que personne ne serait tenu de payer : c'est un hold-up social, celui des boomers, et ce sont les jeunes qui le paient, chaque mois.
 
 [click] Le coup d'envoi date de 1983. L'ordonnance du 26 mars 1982 abaisse l'âge de la retraite de 65 à 60 ans : cinq années de pension offertes d'un coup, sans épargne en face. Et pendant les deux septennats de François Mitterrand, de 1981 à 1995, l'espérance de vie à 60 ans gagne encore 2,4 ans pour les hommes et 2,6 ans pour les femmes ; depuis 1983, 6,3 et 5,4 ans. Chaque année gagnée est une année de pension en plus, jamais financée.
 
 [click] Les boomers, nombreux et organisés, ont voté pour garder leurs règles, réforme après réforme. C'est une gérontocratie : elle garde ses privilèges et les fait payer par ses enfants et petits-enfants. Le mot a fait le buzz ; les chiffres que vous venez de voir le fondent.
 
-[click] Chaque année d'attente alourdit la facture des plus jeunes. Il faut donc agir maintenant. Voici comment.
+[click] Le hold-up est derrière nous : on ne le réparera pas en reprenant aux aînés leurs droits, qui seront respectés. Mais pour toutes les générations nées après 1960, la répartition seule ne rendra plus jamais une retraite rentable. La seule alternative : la cigale et la fourmi, ensemble. Et chaque année d'attente alourdit la facture des plus jeunes. Voici comment.
 -->
 
 ---
@@ -912,11 +914,11 @@ glowSeed: 111
 <div class="flex flex-col items-center text-center">
   <div class="kicker">Quatrième partie · la solution</div>
   <h1 class="font-cover !text-5xl !mt-3">Basculer vers un système mixte</h1>
-  <div class="mt-4 text-xl text-white/70">Génération par génération, sans léser personne</div>
+  <div class="mt-4 text-xl text-white/70">La cigale et la fourmi, génération par génération, sans léser personne</div>
 </div>
 
 <!--
-Quatrième partie, la plus importante : la solution. Basculer vers un système mixte, mi-répartition, mi-capitalisation, génération par génération, sans retirer à personne les droits qu'il a acquis.
+Quatrième partie, la plus importante : la solution. Basculer vers un système mixte, la cigale et la fourmi ensemble, répartition et capitalisation, génération par génération, sans retirer à personne les droits qu'il a acquis. C'est la seule alternative pour retrouver, à terme, une retraite rentable pour tous.
 -->
 
 ---
@@ -924,7 +926,7 @@ glow: right
 glowSeed: 115
 ---
 
-# Le principe
+# Le principe : la cigale et la fourmi
 
 <div class="mt-10 card !p-6">
   <div class="flex h-14 rounded-xl overflow-hidden text-lg font-bold">
@@ -935,8 +937,8 @@ glowSeed: 115
 </div>
 
 <div class="grid grid-cols-2 gap-6 mt-8">
-  <div v-click class="card"><b>La capitalisation</b> ne dépend pas du nombre de cotisants : elle protège les générations futures.</div>
-  <div v-click class="card"><b>La répartition</b> garde la solidarité entre générations : pensions minimales, réversion, accidents de la vie.</div>
+  <div v-click class="card"><b>La fourmi, la capitalisation,</b> ne dépend pas du nombre de cotisants : elle rend la retraite à nouveau rentable.</div>
+  <div v-click class="card"><b>La cigale, la répartition,</b> garde la solidarité entre générations : pensions minimales, réversion, accidents de la vie.</div>
 </div>
 
 <!--
@@ -944,9 +946,9 @@ Le principe est simple. À terme, la cotisation retraite de chaque actif est par
 
 C'est l'équilibre que la Suisse a choisi depuis 1985.
 
-[click] La part capitalisée ne dépend plus du nombre de cotisants par retraité : elle protège les générations futures du choc démographique.
+[click] La fourmi, la part capitalisée, ne dépend plus du nombre de cotisants par retraité : elle protège les générations futures du choc démographique, et rend la retraite à nouveau rentable.
 
-[click] La part en répartition garde ce que la répartition fait de mieux : la solidarité. Les pensions minimales, la réversion, les accidents de la vie.
+[click] La cigale, la part en répartition, garde ce que la répartition fait de mieux : la solidarité. Les pensions minimales, la réversion, les accidents de la vie.
 
 Toute la difficulté est la transition : comment y aller sans faire payer deux fois une génération.
 -->
@@ -1757,9 +1759,9 @@ glowSeed: 187
 # Ce qu'il faut retenir
 
 <div class="mt-8 flex flex-col gap-3 text-lg">
-  <div v-click class="layer !grid-cols-[2rem_16rem_1fr]"><span class="i-ph-warning-duotone text-amber-300" /><b>Un hold-up social</b><span>4,02 € reçus pour 1 € cotisé par la génération de 1930, 2,41 € par les boomers, 1,65 € par leurs enfants ; 1983, la retraite à 60 ans</span></div>
+  <div v-click class="layer !grid-cols-[2rem_16rem_1fr]"><span class="i-ph-warning-duotone text-amber-300" /><b>Un hold-up social, avant 1960</b><span>4,02 € reçus pour 1 € cotisé par la génération de 1930, 2,41 € par les boomers, 1,65 € par leurs enfants ; 1983, la retraite à 60 ans</span></div>
   <div v-click class="layer !grid-cols-[2rem_16rem_1fr]"><span class="i-ph-coins-duotone text-amber-300" /><b>Et il n'est pas financé</b><span>98 Md€ de déficit en 2070 ; la justice coûterait 24 % du PIB par an</span></div>
-  <div v-click class="layer !grid-cols-[2rem_16rem_1fr]"><span class="i-ph-plant-duotone text-emerald-300" /><b>La fourmi : le système mixte</b><span>7 tranches glissantes en courbe, 66 % placés à terme, droits respectés</span></div>
+  <div v-click class="layer !grid-cols-[2rem_16rem_1fr]"><span class="i-ph-plant-duotone text-emerald-300" /><b>La cigale et la fourmi</b><span>le système mixte, seule alternative pour une retraite rentable à terme, pour tous : 7 tranches glissantes en courbe, 66 % placés, droits respectés</span></div>
   <div v-click class="layer !grid-cols-[2rem_16rem_1fr]"><span class="i-ph-bank-duotone text-emerald-300" /><b>Financé par les Français</b><span>épargne prêtée à l'État, garantie prix + 1,5 % ; 131 % de dette &lt; 167 % d'épargne en 2052 ; intérêts payés surtout par les bénéfices, un tiers au plus par les gros salaires, un quart au plus par les héritages</span></div>
   <div v-click class="layer !grid-cols-[2rem_16rem_1fr]"><span class="i-ph-users-three-duotone text-violet-300" /><b>Un effort partagé</b><span>24 mois de gel à partir de 70 ans (petites pensions épargnées), aucune cotisation en plus ; +37 % net pour les générations futures</span></div>
 </div>
@@ -1767,11 +1769,11 @@ glowSeed: 187
 <!--
 Je conclus.
 
-[click] Le statu quo est un hold-up social : pour un euro cotisé, la génération de 1930 a reçu 4 euros, les boomers 2,41 euros, leurs enfants 1,65 euro, soit 5,3 %, 2,9 % et 1,5 % par an, même métier, même effort ; et 1983, la retraite à 60 ans, cinq années de pension offertes sans épargne.
+[click] Le hold-up social est celui des générations nées avant 1960 : pour un euro cotisé, la génération de 1930 a reçu 4 euros, les boomers 2,41 euros, leurs enfants 1,65 euro, soit 5,3 %, 2,9 % et 1,5 % par an, même métier, même effort ; et 1983, la retraite à 60 ans, cinq années de pension offertes sans épargne.
 
 [click] Et il n'est pas financé : 98 milliards de déficit en 2070. Rendre justice coûterait 24 % du PIB chaque année : personne ne le paiera.
 
-[click] La solution, c'est la fourmi : un système mixte, avec sept tranches glissantes en courbe, 66 % placés à terme, et les droits de chacun respectés.
+[click] La solution, c'est la cigale et la fourmi ensemble : un système mixte, la seule alternative pour retrouver, à terme, une retraite rentable pour tous, avec sept tranches glissantes en courbe, 66 % placés à terme, et les droits de chacun respectés.
 
 [click] Financé par les Français eux-mêmes : l'épargne est prêtée à l'État, qui en garantit la valeur, prix plus 1,5 % ; les intérêts sont payés chaque année, surtout par les bénéfices des entreprises, un tiers au plus par les gros salaires, un quart au plus par les revenus du fonds des héritages ; et la règle d'or garantit qu'en 2052 comme après, la dette de transition reste sous l'épargne : 131 % contre 167 % du PIB.
 

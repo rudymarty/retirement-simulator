@@ -266,6 +266,16 @@ appliquer les corrections ; montrer aussi les euros reçus pour 1 € cotisé ; 
   12 novembre) ; les chiffres négatifs étaient des gains par rapport au statu quo, dans l'onglet Système mixte.
 - Présentation : diapositives 3, 11, 14 à 17 (la 16 refaite autour des euros reçus), 20, 24, 25, 31 à 46 et 54.
 
+**Demande (17 novembre).** Ne plus parler de hold-up social après 1960, ni de la cigale et de la fourmi pour le statu
+quo : le hold-up est celui des boomers, nés avant 1960 ; « la cigale et la fourmi », c'est le système mixte, seule
+alternative pour retrouver à terme une retraite rentable pour tous.
+
+- Outil : encadré des boomers, principe du système mixte, statu quo (« la répartition seule »), encadré « Un hold-up
+  social : les générations nées avant 1960 » (avec « Le hold-up est derrière nous »), statu quo financé, proposition 4.
+- Présentation : diapositives 4 (« Deux façons de payer les retraites », la proposition les réunit), 15, 16, 20, 24
+  (« Le statu quo : rien n'est épargné, rien n'est transmis »), 26, 27, 28 (« Le principe : la cigale et la fourmi »),
+  54 ; CLAUDE.md et OPPOSANT.md (attaque 12) précisent le sens des mots.
+
 ## Vérifications à chaque étape
 
 `npm test` (cohérence des données, moteur), `npm run check` (chaque onglet avec chaque indice dans Chromium sans

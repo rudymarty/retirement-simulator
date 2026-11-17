@@ -154,8 +154,9 @@ une dépense ; personne ne propose de le verser ».
 **Attaque.** Ils ont financé leurs parents, élevé les enfants qui cotisent aujourd'hui, et touchent souvent des
 pensions modestes. Opposer les générations est un choix politique.
 
-**Réponse (choix de l'auteur).** Le ton reste offensif : « hold-up social », « la cigale et la fourmi », « boomers »,
-« gérontocratie », et le rappel de 1983 (retraite à 60 ans au lieu de 65, cinq années de pension offertes sans épargne,
+**Réponse (choix de l'auteur).** Le ton reste offensif, avec des mots précis : le « hold-up social » est
+celui des générations nées avant 1960, les « boomers » ; « la cigale et la fourmi » désigne le système mixte, les deux
+ensemble, seule alternative pour retrouver à terme une retraite rentable pour tous ; « gérontocratie », et le rappel de 1983 (retraite à 60 ans au lieu de 65, cinq années de pension offertes sans épargne,
 pendant que l'espérance de vie à 60 ans gagnait 2,4 et 2,6 ans sur les deux septennats, puis 6,3 et 5,4 ans depuis
 1983). Ces mots sont présentés comme la thèse de l'auteur ; les faits sourcés restent à côté. L'effort demandé aux
 retraités actuels est faible et partagé (52 € par mois, petites pensions épargnées).
