@@ -276,6 +276,32 @@ alternative pour retrouver à terme une retraite rentable pour tous.
   (« Le statu quo : rien n'est épargné, rien n'est transmis »), 26, 27, 28 (« Le principe : la cigale et la fourmi »),
   54 ; CLAUDE.md et OPPOSANT.md (attaque 12) précisent le sens des mots.
 
+**Demande (17 novembre).** Le décès : en répartition, on ne touche rien après (seule une réversion limitée et
+temporaire) ; en capitalisation, le reste du capital revient à la famille, et s'il manque, il faut ajuster les
+mensualités (l'État peut proposer des plans de lissage) ; à compter dans les chiffres et à dire. Les deux formules :
+« La répartition, c'est un héritage intergénérationnel à l'envers » ; « La capitalisation, c'est un auto-héritage : de
+son soi actuel à son soi futur ». En fin de présentation, les programmes retraite des six principaux candidats à la
+présidentielle de 2027 : les résumer, dire ce qui rejoint la proposition, dénoncer ce qui est mauvais ou intenable
+pour le budget, et montrer que le système mixte est de loin le plus intéressant.
+
+- Outil : carte « Les deux systèmes, et leurs risques » (onglet Rendement) avec les deux formules et ce qui se passe
+  au décès ; principe du système mixte et « Où va l'épargne » (le versement de l'épargne, le reste à la famille, les
+  plans de lissage). Note chiffrée sous les résultats, pour le profil choisi : au décès, en répartition, la pension
+  s'arrête (réversion de 55 % pendant 5 ans) ; en capitalisation, 191 k€ reviennent à la famille pour un salaire médian
+  né en 1977 qui décède à 82 ans au lieu de 87 ; s'il vit jusqu'à 92 ans, une mensualité plus basse de 14 % dès le
+  départ tient cinq ans de plus (plan de lissage), ou une rente viagère mutualise ce risque.
+- Présentation (62 diapositives) : diapositive 3 (sixième partie), 4 (les deux formules, le décès ; notes avec
+  191 000 € et 14 %), 45 (« Un compte à son nom » : le reste revient à la famille ; plans de lissage). Nouvelle partie
+  « Et les candidats de 2027 ? » (diapositives 54 à 58, rose) : les six premiers des sondages (Le Pen, Mélenchon,
+  Philippe, Glucksmann, Lisnard, Retailleau) ; « Six programmes en un coup d'œil » (âge, capitalisation, financement et
+  coût) ; « Ce qui rejoint notre proposition » (quatre candidats sur six veulent déjà une part de capitalisation) ;
+  « Ce qui ne tient pas » (coûts non financés ou sous-estimés, capitalisation sans garantie, efforts portés par les
+  jeunes) ; « La cigale et la fourmi, la seule qui coche tout » (grille de cinq critères, lecture de l'auteur).
+  Programmes et déclarations au 17 novembre 2026 (Public Sénat, LCP, sites des candidats, presse ; chiffrages de
+  l'Institut Montaigne et de la Cour des comptes) : à revoir quand les programmes changeront et quand les chiffrages
+  indépendants paraîtront, début 2027. Captures site et site-mix refaites (la note du décès décale les onglets) et
+  repères des diapositives 7 et 60 déplacés.
+
 ## Vérifications à chaque étape
 
 `npm test` (cohérence des données, moteur), `npm run check` (chaque onglet avec chaque indice dans Chromium sans

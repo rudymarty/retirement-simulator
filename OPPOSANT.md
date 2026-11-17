@@ -291,6 +291,40 @@ départ en 2070, parce que les actifs ne paient plus les intérêts du déficit.
 **Reste.** Le dire ainsi : financer le statu quo est la première marche, possible tout de suite ; le système mixte est la
 réforme de structure, pour un gain propre modeste mais durable et un capital à soi.
 
+## 21. « L'auto-héritage abandonne ceux qui vivent longtemps » (attaque ajoutée le 17 novembre)
+
+**Attaque.** En répartition, la pension est versée jusqu'au dernier jour. Un capital que l'on se verse soi-même
+s'épuise : la moitié des gens vivent plus longtemps que l'espérance de vie, et ceux-là finissent sans rien.
+
+**Réponse (fait, chiffres du simulateur).** C'est le revers de l'auto-héritage, et le simulateur le dit sous les
+résultats. Pour un salaire médian né en 1977 dont tout serait capitalisé, l'épargne versée chaque mois jusqu'à 87 ans
+(l'espérance de vie de sa génération) donne 1 909 € ; s'il décède à 82 ans, 191 000 € reviennent à sa famille, alors
+qu'en répartition la pension s'arrête et seule une réversion limitée (55 % pendant 5 ans) revient au conjoint. S'il vit
+jusqu'à 92 ans, trois réponses : un plan de lissage proposé par l'État, avec une mensualité plus basse de 14 % dès le
+départ (environ 1 640 €, moins que les 1 706 € de la répartition, mais un capital reste à transmettre) ; une rente
+viagère, qui mutualise ce risque et verse à peu près la mensualité calculée sur l'espérance de vie, sans rien
+transmettre ; ou ajuster en route, l'État recalculant la mensualité chaque année. Dans le système mixte, la part par
+répartition reste versée à vie : elle est le socle contre ce risque.
+
+**Reste.** Choisir l'option par défaut (plan de lissage ou rente à partir d'un âge, par exemple 85 ans) ; chiffrer le
+coût d'une rente garantie par l'État (tables de mortalité par génération, attaque 18).
+
+## 22. « Votre comparaison des candidats est partisane » (attaque ajoutée le 17 novembre)
+
+**Attaque.** La grille des diapositives 54 à 58 est faite par l'auteur de la proposition, sur ses propres critères :
+elle gagne forcément.
+
+**Réponse (en partie).** C'est vrai pour la grille, et elle le dit (« lecture de l'auteur »). Le reste est vérifiable :
+chaque programme est résumé d'après ses sources au 17 novembre 2026 (Public Sénat, LCP, sites des candidats, presse),
+le chiffre de chaque camp, quand il en donne un, est cité à côté du chiffrage indépendant quand il existe (Institut
+Montaigne, Cour des comptes), et ce qui
+rejoint la proposition est dit pour chacun : le compte individuel de David Lisnard, le pilier de capitalisation de
+Marine Le Pen, la capitalisation collective d'Édouard Philippe, la part pour les jeunes de Bruno Retailleau, la
+fiscalité du capital et de l'héritage de Raphaël Glucksmann, l'égalité salariale de Jean-Luc Mélenchon.
+
+**Reste.** La proposition elle-même n'a pas de chiffrage indépendant : ses chiffres viennent du simulateur. Mettre à
+jour ces diapositives à chaque nouveau programme et quand les chiffrages indépendants paraîtront, début 2027.
+
 ## Ce qui reste, par ordre d'importance
 
 1. Le coût budgétaire des cotisations employeur de la fonction publique (attaques 6 et 15).
@@ -303,3 +337,5 @@ réforme de structure, pour un gain propre modeste mais durable et un capital à
 8. Le seuil d'exemption du gel en euros (attaque 5).
 9. Les tables de mortalité par génération (attaque 18).
 10. Le seuil et la part des gros salaires, et l'effet sur les hauts revenus (attaque 19).
+11. L'option par défaut au-delà de l'espérance de vie : plan de lissage ou rente garantie (attaque 21).
+12. Un chiffrage indépendant de la proposition, et la mise à jour des programmes des candidats (attaque 22).

@@ -129,7 +129,7 @@ framing is the author's.
 | `data/` | `officiel/` (CSV with `# titre/unite/statut/source/consulte/note` headers), `estimations/`, `hypotheses/`, `parametres-2026.json`, `sources.json`. Every source must be cited by a dataset or a parameter (test). |
 | `tools/` | `build.mjs`, `load-data.cjs`, `fetch-officiel.mjs` (INSEE BDM + Eurostat, no key), check scripts (`verifier-*.sh`, `captures.sh`, `chrome.sh`), INSEE helpers (Python). See `tools/README.md`. |
 | `tests/` | `node:test`, no dependency: data consistency and engine. |
-| `presentation/` | The 50-minute talk (Slidev, template-presentation 1.1.0, French numbers with `deck.locale: fr-FR`): 48 slides, speaker notes, `components/SlidingBands.vue`, screenshots from `tools/captures.sh`. See its README (every figure with its source). |
+| `presentation/` | The talk (Slidev, template-presentation 1.1.0, French numbers with `deck.locale: fr-FR`): 62 slides in six parts (about 60 minutes), speaker notes, `components/SlidingBands.vue`, screenshots from `tools/captures.sh`. See its README (every figure with its source). |
 
 Tabs: `cycle rend gen ctx cost demo mix regles prof table meth`; a tab opens from the address (`index.html#mix`).
 Adding a tab: button + `<section class="view">` in `index.html`, entry in `VIEWS`, and the `TABS` lists in
@@ -138,7 +138,7 @@ Adding a tab: button + `<section class="view">` in `index.html`, entry in `VIEWS
 ## Commands
 
 ```
-npm test            # 22 tests (data + engine)
+npm test            # 25 tests (data + engine)
 npm run build       # dist/simulateur-retraite.html (share) + build/donnees.js (index.html) + build/artefact.html (claude.ai)
 npm run check       # every tab × every deflator in headless Chromium, no JavaScript error
 npm run links       # every link of data/sources.json answers
@@ -160,7 +160,15 @@ slides come from the simulator: when the model or the data change, re-read them 
 and the source table of `presentation/README.md`, and retake the screenshots (`bash tools/captures.sh`). Rules:
 cover title on two lines (« Retraites ? » / « Le choix de la raison »), last slide « Questions ? » only, signature
 « Rudy Marty, PhD, et Claude Opus 5.5 / Fable 5.1 · 2026 » on the cover and the last slide. Box marks over screenshots use
-`v-mark="{ at, type: 'box' }"` without `v-click` (the reveal moves the element and offsets the mark).
+`v-mark="{ at, type: 'box' }"` without `v-click` (the reveal moves the element and offsets the mark); they are placed
+in percent of the screenshot, so when a note or a card is added above, re-measure them (slides 7 and 60).
+
+The sixth part, « Et les candidats de 2027 ? » (slides 54–58, rose), summarises the pension programmes of the six
+leading candidates in the polls (Le Pen, Mélenchon, Philippe, Glucksmann, Lisnard, Retailleau) **as of 17 November
+2026**, with what joins the proposal, what does not hold for the budget, and a five-criteria grid that is the author's
+reading (said in the footnote). Sources and costings are in the README source table. Programmes move: refresh these
+slides when a candidate publishes or changes a programme, when the polls reorder, and when the independent costings
+come out (expected early 2027). Stay fair: quote each camp's own figure next to the independent one.
 
 ## Open issues (state on 2026-11-15, evening)
 
@@ -171,7 +179,7 @@ guarantees / call-to-action slides. Not done: tab regrouping, civil-service cash
 expectancy data (F8), Monte-Carlo in the aggregate model, national-accounts treatment of the fund, the short deck.
 
 [AMELIORATIONS.md](AMELIORATIONS.md) (tool and deck, with the state of what was done) and [OPPOSANT.md](OPPOSANT.md)
-(seventeen attacks, each with its answer and what remains) list what to fix before any wide diffusion.
+(twenty-two attacks, each with its answer and what remains) list what to fix before any wide diffusion.
 The first item changes every figure of the mixed system: the interest on the transition debt must be paid by
 someone in the model (today it compounds, so the generational gain grows with the debt rate: +44 % at an OAT of
 3.4 %, +104 % at 4.8 %). Read it before touching `mixCore`.
@@ -213,6 +221,14 @@ After work, remove what the work created: `build/`, `captures/`, `presentation/n
   the legal contribution. Counting it made only recent generations look better and bent the generations curve upward
   after 1970 (the user spotted it). The checkbox stays as the employer's view.
 - `pts(v)` writes « 1,5 point » / « 2,7 points » (plural from 2).
+- Death (author's request, 2026-11-17): in répartition nothing is left at death but a limited, temporary survivor
+  pension; in capitalisation the remaining capital goes to the family, and if life lasts longer the monthly drawdown
+  must be adjusted (smoothing plans offered by the State, or a life annuity). The two formulas the author uses:
+  « La répartition, c'est un héritage intergénérationnel à l'envers » and « La capitalisation, c'est un auto-héritage :
+  de soi aujourd'hui à soi demain ». The end of `viewCycle()` adds a note for the chosen profile: capital left at a death
+  five years early (`early.K`), and the cut of the monthly payment that makes the capital last five years longer
+  (annuity factors at the placement rate `S.rd`, survivor pension `S.rev` % for `S.survive` years when in couple): 191 k€
+  and 14 % for the median 1977 profile.
 
 ## Traps already met
 

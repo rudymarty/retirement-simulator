@@ -3,7 +3,7 @@
 Fait par Rudy Marty, PhD, et Claude Opus 5.5 / Fable 5.1 (2026).
 
 L'exposé qui accompagne le simulateur : les deux systèmes, l'outil, les injustices chiffrées, la solution d'un système
-mixte par générations, et des règles justes pour tous. 57 diapositives, environ 55 minutes (45 à 60 selon le rythme), avec le texte de l'orateur dans les notes de chaque diapositive et l'endroit de chaque clic.
+mixte par générations, des règles justes pour tous, et la comparaison avec les six principaux candidats de 2027. 62 diapositives, environ 60 minutes (50 à 65 selon le rythme), avec le texte de l'orateur dans les notes de chaque diapositive et l'endroit de chaque clic.
 
 Faite avec [Slidev](https://sli.dev) et l'habillage commun
 [template-presentation](template-presentation/README.md) (version 1.1.0 : nombres à la française par
@@ -20,7 +20,8 @@ sans serveur ni connexion.
 | Les injustices | 13 à 26 | ambre | rendement par génération (les boomers), parents et enfants, démographie, niveau de vie, entre générations, régimes spéciaux, espérance de vie, statu quo (rien n'est épargné), coût de la justice, le hold-up social des générations nées avant 1960 |
 | La solution | 27 à 47 | vert | principe, tranches glissantes en courbe, droits respectés, épargne prêtée à l'État, qui paie les intérêts, effort partagé, dette des choix passés, gagnants nets, première pension, scénarios, robustesse, ce qui existe déjà, dix pays (un bloc chacun), objections, garanties, calendrier, conditions |
 | Des règles justes | 48 à 53 | violet | un seul régime, espérance de vie du métier (plafond de huit trimestres, les femmes), maladie grave, les grands héritages, la réversion |
-| Conclusion | 54 à 57 | bleu | ce qu'il faut retenir, vérifier soi-même, ce que nous demandons, questions |
+| Les candidats de 2027 | 54 à 58 | rose | les six premiers des sondages : programmes, convergences, ce qui ne tient pas, la comparaison |
+| Conclusion | 59 à 62 | bleu | ce qu'il faut retenir, vérifier soi-même, ce que nous demandons, questions |
 
 ## Présenter
 
@@ -117,6 +118,15 @@ règle d'or, gel de 24 mois pour les retraités de 70 ans et plus, avec 20 % de 
 | 49, 50, 51 | 164 à 180 trimestres ; 4,1 ans, 37,5 % ; 62 ans, 55 ans, 50 % | onglet Propositions (Insee, Drees fiche 05, Service Public, Code du travail numérique) |
 | 52 | 300 Md€, 15 Md€, 4,2 M€, 13 M€, 70 000 € ; 10 à 15 Md€ reçus par an, 25 % des intérêts au plus, 11 Md€ en 2052 | CAE note n° 69 (2021) ; estimation du simulateur |
 | 53 | 39 Md€, 4,4 millions, 87 %, 884 000 | Drees 2025 fiche 03 ; COR |
+| 4 | 191 000 € transmis pour un décès cinq ans plus tôt ; −14 % de mensualité pour tenir cinq ans de plus | onglet Cycle de vie, note « Au décès » (salaire médian né en 1977, tout capitalisé) |
+| 55 | sondages : RN 30 à 35 %, LFI 16 à 20 %, Horizons 11 à 15 %, PP 10 à 13 %, NE 8 à 10 %, LR 4 à 6 % | Elabe (12-13 nov.), OpinionWay (9-10 et 10-12 nov.), Cluster17 (9-10 nov. 2026) |
+| 55, 57 | RN : 60 à 62 ans, 40 à 42 annuités, 2e pilier obligatoire (Caisse des dépôts, 4 à 6 % visés), décote de 5 % par trimestre, 18,6 Md€ en 2032 | Public Sénat, 17 novembre 2026 ; Institut Montaigne, chiffrage du programme législatif 2024 (34,7 Md€ par an) |
+| 55, 57 | LFI : 60 ans, 40 annuités ; 27 Md€ selon LFI ; 85,8 Md€ (médian, 2022) et 70,1 Md€ (révision NUPES) | Institut Montaigne, présidentielle 2022 et législatives 2022 |
+| 55, 57 | Horizons : 65 ans, 45 annuités, capitalisation collective, 500 € au premier emploi | edouardphilippe.fr/programme/retraites ; CNews, 15 novembre 2026 |
+| 55, 57 | PP : retour à 62 ans, pénibilité, pas de capitalisation ; retour à 62 ans : 10,4 Md€ en 2035, 14,3 Md€ avec 42 annuités | programme Place publique ; Cour des comptes, simulation présentée au Sénat (2025) |
+| 55, 57 | NE : 65 ans, 40 % des cotisations sur un compte individuel, socle de 1 000 €, gel au-dessus de 2 000 à 2 200 € | unenouvelleenergie.fr (FAQ, 29 novembre 2025) ; presse |
+| 55, 57 | LR : 63 ans au plus tôt (décote de 7 % par an), taux plein à 65 ans, capitalisation pour les jeunes (au moins 4 %), heures supplémentaires exonérées | LCP, 22 septembre 2026 |
+| 58 | grille de comparaison | lecture de l'auteur, d'après les programmes publiés au 17 novembre 2026 |
 
 ## Crédits
 
