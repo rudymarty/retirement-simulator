@@ -28,7 +28,7 @@ les retraités de 70 ans et plus ; la part des salaires n'est payée que par les
 pour un départ en 2070, gagnants dès 2040, plus aucun perdant parmi les départs après 2027 ; décès selon l'espérance
 de vie de l'Insee (depuis le 17 novembre, au lieu de 82 ans) et réversion de cinq ans ; chaque génération vit selon l'espérance de vie à 60 ans de son
 époque, et entre dans la vie active à l'âge moyen de sa génération (Drees) : le croisement est à la génération de 1962,
-le graphique en euros reçus pour 1 € cotisé est ajouté (onglet Générations ; vérification complète dans
+les euros reçus pour 1 € cotisé sont cités dans l'encadré des boomers (onglet Générations ; vérification complète dans
 [VERIFICATION.md](VERIFICATION.md)) ; tableau
 de robustesse (garanties, scénarios).
 
@@ -219,4 +219,4 @@ convaincre plutôt que mobiliser.
   - les notes tiennent 50 minutes à condition de ne pas lire : prévoir une version courte (25 minutes, 20
     diapositives) pour les formats contraints.
 
-La suite est dans [OPPOSANT.md](OPPOSANT.md) : dix-neuf attaques, chacune avec sa réponse et ce qui reste à faire.
+La suite est dans [OPPOSANT.md](OPPOSANT.md) : vingt attaques, chacune avec sa réponse et ce qui reste à faire.

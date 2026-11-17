@@ -64,6 +64,10 @@ génération.
   constants, sans actualisation.
 - **Capitalisation, même effort** : les mêmes cotisations placées à 3 % par an au-dessus des prix, moins 0,6 % de frais,
   puis converties en rente au taux réel de 1 %, réversion comprise.
+- **Le contexte à 30 ans** (trois petits graphiques sous le rendement, mêmes années de naissance) : l'inflation de
+  l'année des 30 ans (Insee), le prix d'un logement en années de revenu (indice Friggit, depuis 1965) et le salaire net
+  moyen en euros constants, prix seuls ou logement compris. Un rendement sur toute une vie lisse les chocs (1973,
+  2003-2008) ; ils se voient à un âge donné.
 - Les âges non entiers (décès, début de carrière) mêlent les deux âges entiers qui les encadrent ; votre propre
   génération garde exactement les âges choisis dans le formulaire, si bien que le point « vous » du graphique est
   celui des indicateurs.

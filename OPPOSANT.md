@@ -261,6 +261,35 @@ c'est le gain propre de la capitalisation, qui ne dépend pas du nombre de cotis
 **Reste.** Choisir le couple seuil et part ; chiffrer l'effet sur la fuite des hauts revenus et l'optimisation
 (dividendes au lieu de salaires), à rapprocher de la part « bénéfices ».
 
+## 20. « Pourquoi ne pas simplement financer le statu quo ? » (attaque ajoutée le 17 novembre)
+
+**Attaque.** Gardez la répartition et trouvez l'argent qui manque, par exemple sur les héritages : pas de transition,
+pas de dette de 131 % du PIB, pas de pari sur quarante ans.
+
+**Réponse (fait, chiffres du simulateur).**
+
+- Les héritages seuls ne suffisent pas. Le plafonnement à 2 ou 3 M€ par enfant rapporte 12 à 16 Md€ par an : il
+  couvre le déficit du statu quo jusque vers 2033, un quart en 2052 (53 Md€), un sixième en 2070 (98 Md€). Pour couvrir
+  98 Md€ avec les seuls héritages, il faudrait prélever environ un quart de tout ce qui se transmet, classes moyennes
+  comprises.
+- Les héritages et les entreprises ensemble le peuvent : ce que le système mixte leur demande (55 Md€ en 2052, 112 Md€
+  en 2070) paierait tout le déficit du statu quo, sans dette.
+- Mais financer le statu quo ne répare pas l'injustice : les règles restent, et les jeunes restent à +1,6 % par an
+  (1,65 € reçu pour 1 € cotisé), contre +2,9 % pour les boomers. Rendre la répartition aussi rentable qu'un placement
+  pour la génération 2000 demanderait 11 % de pensions en plus pour elle, 60 à 75 Md€ par an de plus que le déficit ; lui
+  rendre le rendement des boomers, 57 % de plus : impossible.
+- Ce que le système mixte apporte en propre : l'indépendance vis-à-vis du nombre de cotisants (+11 % de pensions pour
+  un départ en 2070, à garantie égale à la croissance et intérêts payés par les actifs), et un capital au nom de
+  chacun, transmissible. Le reste de son gain (+37 % au total) vient de la marge garantie au-dessus de la croissance et
+  des transferts des entreprises, des héritages et des gros salaires, que l'on pourrait aussi verser à la répartition.
+
+Le scénario « Statu quo financé » du simulateur le montre : rien n'est placé, le déficit est payé chaque année (53 Md€
+en 2052, 98 Md€ en 2070, dont 77 par les entreprises, 11 % de leur excédent brut), pas de dette ; gain de 0,8 % pour un
+départ en 2070, parce que les actifs ne paient plus les intérêts du déficit. Les règles, elles, ne changent pas.
+
+**Reste.** Le dire ainsi : financer le statu quo est la première marche, possible tout de suite ; le système mixte est la
+réforme de structure, pour un gain propre modeste mais durable et un capital à soi.
+
 ## Ce qui reste, par ordre d'importance
 
 1. Le coût budgétaire des cotisations employeur de la fonction publique (attaques 6 et 15).

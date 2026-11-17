@@ -201,8 +201,9 @@ function lines(host, cfg) {
       } else { d += (on ? 'L' : 'M') + px + ',' + py; on = true; }
     });
     if (s.area && areaPts.length) sv('path', {d:'M' + areaPts.map(p => p.join(',')).join('L') + `L${areaPts[areaPts.length - 1][0]},${y(cfg.logY ? sc.lo : Math.max(sc.lo, 0))}L${areaPts[0][0]},${y(cfg.logY ? sc.lo : Math.max(sc.lo, 0))}Z`, fill:s.color, opacity:0.12, 'clip-path':`url(#${cid})`}, svg);
-    if (d) sv('path', {d, fill:'none', stroke:s.color, 'stroke-width':s.width || 2, 'stroke-linejoin':'round', 'stroke-linecap':'round', 'clip-path':`url(#${cid})`}, svg);
-    if (d2) sv('path', {d:d2, fill:'none', stroke:s.color, 'stroke-width':s.width || 2, opacity:0.5, 'stroke-linejoin':'round', 'stroke-linecap':'round', 'clip-path':`url(#${cid})`}, svg);
+    const dash = s.dash ? {'stroke-dasharray':s.dash} : {};   // s.dash : courbe de référence en pointillés
+    if (d) sv('path', Object.assign({d, fill:'none', stroke:s.color, 'stroke-width':s.width || 2, 'stroke-linejoin':'round', 'stroke-linecap':'round', 'clip-path':`url(#${cid})`}, dash), svg);
+    if (d2) sv('path', Object.assign({d:d2, fill:'none', stroke:s.color, 'stroke-width':s.width || 2, opacity:0.5, 'stroke-linejoin':'round', 'stroke-linecap':'round', 'clip-path':`url(#${cid})`}, dash), svg);
   }
   if (cfg.endLabels) {
     // étiquette au bout de chaque courbe, écartée de ses voisines de 13 px au plus

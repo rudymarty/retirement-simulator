@@ -145,3 +145,18 @@ test('qui paie : gel à partir de 70 ans, gros salaires au-dessus d’un seuil, 
   assert.ok(y(2030).heritCap < y(2052).heritCap && y(2052).heritCap < y(2090).heritCap);
   for (const r of from70.years.filter(r => r.t > 2027)) assert.ok(r.levyHerit <= 0.25 * r.levy + 1e-9 && r.levyProfit >= 0.42 * r.levy - 1e-9);
 });
+
+test('statu quo financé : le déficit payé chaque année par les héritages et les entreprises, sans dette', () => {
+  const sc = D.SCENARIOS.real;
+  const o = {g:sc.g / 100, pi:sc.pi / 100, demo2070:sc.demo2070, start:2027, target:2052, split:'cohort', bands:[0], rd:0.015, r:0.015, rDebt:0.015,
+    gel:0, cut:0, surcot:0, levyWage:0.33, levyHerit:0.25, heritCap:12, heritYield:0.03, richShare:X.wageExcess(3.3).share, mode:'dette', service:'preleve', golden:true};
+  const borrowed = X.mixTransition(o), funded = X.mixTransition({...o, fundSq:true});
+  for (const r of funded.years.filter(r => r.t > 2027)) {
+    assert.equal(r.debtMix, 0); assert.equal(r.levyWage, 0);
+    assert.ok(Math.abs(r.levyHerit + r.levyProfit - Math.max(0, r.gapMix)) < 1e-6 && r.levyHerit <= r.heritCap + 1e-9);
+  }
+  assert.ok(borrowed.years.find(r => r.t === 2070).debtSq > 30);
+  // les pensions ne changent pas : le petit gain vient des intérêts que les actifs ne paient plus
+  const c = funded.cohorts.find(k => k.R === 2070);
+  assert.ok(Math.abs(c.life) < 1e-9 && c.lifeNet > 0 && c.lifeNet < 0.03, String(c.lifeNet));
+});

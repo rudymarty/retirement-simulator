@@ -1,0 +1,15 @@
+# titre: Patrimoine brut moyen des ménages hors reste, séries longues
+# unite: euros constants 2024
+# statut: officiel
+# source: insee-hvp-series-longues
+# note: Insee, Patrimoine et endettement des ménages, séries longues (février 2026), France métropolitaine, patrimoine immobilier, financier et professionnel. Rupture de méthode en 2010 : deux mesures cette année-là ; pour comparer avant et après, l'Insee recommande de chaîner les deux
+# consulte: 2026-11-17
+annee,patrimoine_brut,dont_immobilier,methode
+1998,179600,106000,ancienne
+2004,224300,149800,ancienne
+2010,294200,195400,ancienne
+2010,317000,206900,nouvelle
+2015,309000,201500,nouvelle
+2018,306600,203900,nouvelle
+2021,336500,222500,nouvelle
+2024,355400,232100,nouvelle

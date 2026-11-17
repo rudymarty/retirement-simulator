@@ -47,7 +47,9 @@ framing is the author's.
      (`heritCap` = 12 Md€/yr transferred from the start, growing with g; payout `FONDS_HERITAGES_RENDEMENT` 3 %/yr,
      `heritYield`; `heritFund` per year), company profits pay all the rest (the biggest part)**; the inheritance
      shortfall never falls on wages; only the wage part enters what generations pay (cohort average); the « Pour vous »
-     card counts nothing paid when the user's salary stays under the threshold. The author's argument: the market economy creates inflation, so its profits should pay the
+     card counts nothing paid when the user's salary stays under the threshold. The high-wage cut is the author's
+     decision (2026-11-17): the biggest part is paid by companies, so it is not unfair; the threshold stays a slider.
+     The author's argument: the market economy creates inflation, so its profits should pay the
      interest of the retirement capital;
    - death age = **INSEE life expectancy at 60** (average of sexes, measured the year one turns 60): 86 for the median
      profile of the generation aged 60 in 2026 (`AGE_DECES_HYPOTHESE`, profiles keep their gaps; `deathDefault(p, b)`
@@ -64,8 +66,20 @@ framing is the author's.
      tab, parents, `simFor()`/`ppFor()` in the hold-up and status quo texts, anchored on `SIM.b` with the user's death
      and start). With the default profile the crossing where the same effort placed beats PAYG is the 1962 generation
      (computed, `genSweep().cross`, never hard-coded; it depends mostly on the placement return: 1953 at 4 %, none at
-     2 %). The tab also shows « Pour 1 € cotisé, combien reçu » (recv / paid in constant euros, `recvCap` for the
-     placement), the author's preferred way to show the hold-up (4.02 € for 1930, 1.65 € for 1977). The whole check of
+     2 %). The euros received per euro paid (recv / paid in constant euros, undiscounted: 4.02 € for 1930, 1.65 € for
+     1977) is the author's preferred way to show the hold-up: it is quoted in the boomers callout and on slide 16 (a
+     separate chart was tried and removed on 2026-11-17 at the author's request). Under it, `viewAt30()` draws three mini
+     charts on the same birth-year axis, each read at age 30: inflation of the year, housing price in years of income
+     (Friggit), net average wage in constant euros with prices only vs prices and housing (the housing-inclusive line
+     flattens from the 1968 generation). The author asked to « feel » 1973 and 2003-2008: a lifetime average (a dashed
+     « pour suivre le niveau de vie » line was tried) smooths them away. Two dashed third lines were tried on the rendement chart and removed at the author's request (« pour suivre le
+     niveau de vie », then the wage's purchasing power over the career, housing included): neither showed what the
+     1960-1975 generations really lived (end of the Trente Glorieuses for jobs and raises, then the post-2002 housing
+     boom that raised their wealth). Keep the chart to two lines (charts.js keeps `series.dash`). `viewWealth()` adds
+     the households' mean gross wealth by age (INSEE Focus 371: 2015, 2021, 2024, 2024 euros; no age tables are published
+     before) and the long series since 1998 chained at the 2010 method break (`D.WEALTH_AGE`, `D.WEALTH_SERIES`); the
+     author wanted 1950-2008 by age class: only Garbinti, Goupille-Lebret and Piketty (WID) go back to 1970, not done
+     yet. The whole check of
      this chart (data, independent IRR, COR replacement rates, INSEE Destinie comparison, sensitivity) is
      [VERIFICATION.md](VERIFICATION.md): update it when the model changes;
    - 1983 (retraite à 60 ans, ordonnance du 26 mars 1982) is quoted as the start of the hold-up, with the life-expectancy
@@ -74,6 +88,10 @@ framing is the author's.
      start (`gelAge`, slider; younger retirees benefited less from the system) and **no transition contribution** (the
      slider was removed on 2026-11-16: the workers already pay their share through the interest; the engine keeps
      `o.surcot`, the page always passes 0); the rest is borrowed. No effort applies in the status quo;
+   - « Statu quo financé » (preset `sqf`, `mixState.fundSq`, engine `o.fundSq`, link `fsq=1`): nothing placed, the
+     whole COR deficit paid each year without debt by the inheritance fund's income then company profits, wages pay
+     nothing; compared with the borrowed status quo (+0.8 % net for a 2070 departure; 77 Md€ of profits in 2070, 11 % of
+     EBE). The author asked for it (2026-11-17) to answer « why not just fund the status quo ? » (OPPOSANT.md, attack 20);
    - each retiree's PAYG pension follows the share of **their own** career left in PAYG (`fP(R)`); the transition gap is
      always borrowed, **never** cut from earned rights (the « pensions baissent » mode was removed on purpose; the
      cut it would need is only quoted as the reason to borrow);

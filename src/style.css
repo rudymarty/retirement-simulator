@@ -214,6 +214,7 @@ ul.desc b { color: var(--text); font-weight: 600; }
 .legend span { display: inline-flex; align-items: center; gap: 7px; }
 .sw { display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: var(--c); flex: none; }
 .sw.line { width: 14px; height: 2.5px; border-radius: 2px; }
+.sw.line.dash { background: repeating-linear-gradient(90deg, var(--c) 0 4px, transparent 4px 7px); }
 .plot { position: relative; flex: 1; min-height: 180px; }
 .plot svg { position: absolute; inset: 0; display: block; overflow: visible; }
 .plot.h240 { min-height: 240px; }

@@ -55,5 +55,7 @@
   "drees-niveau-pensions-2025": {"organisme": "Drees", "titre": "Les retraités et les retraites, édition 2025, fiche 05 : le niveau des pensions", "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2025-07/Fiche%2005%20-%20Le%20niveau%20des%20pensions.pdf"},
   "insee-ip2020": {"organisme": "Insee", "titre": "Les salaires dans le secteur privé en 2023 (Insee Première n° 2020, octobre 2024)", "url": "https://www.insee.fr/fr/statistiques/8270416"},
   "drees-retraites-2022-fiche12": {"organisme": "Drees", "titre": "Les retraités et les retraites, édition 2022, fiche 12 : les durées d’assurance validées par les actifs pour leur retraite", "url": "https://www.drees.solidarites-sante.gouv.fr/sites/default/files/2022-05/12-Les_dur%C3%A9es_d-assurance_valid%C3%A9es_par_les_actifs_pour_leur_retraite.pdf"},
+  "insee-if371": {"organisme": "Insee", "titre": "Les montants de patrimoine détenus par les ménages en 2024 (Insee Focus n° 371)", "url": "https://www.insee.fr/fr/statistiques/8672665"},
+  "insee-hvp-series-longues": {"organisme": "Insee", "titre": "Patrimoine et endettement des ménages : séries longues (Insee Résultats, février 2026)", "url": "https://www.insee.fr/fr/statistiques/8736844?sommaire=8736846"},
   "legifrance-ordonnance-1982": {"organisme": "Légifrance", "titre": "Ordonnance n° 82-270 du 26 mars 1982 relative à l’abaissement de l’âge de la retraite", "url": "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000888522/"}
 }

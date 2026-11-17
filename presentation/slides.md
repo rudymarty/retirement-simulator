@@ -274,15 +274,15 @@ glowSeed: 35
 
 <div class="grid grid-cols-3 gap-6 mt-12 text-center">
   <div class="card !py-7">
-    <div class="text-6xl font-bold text-sky-300"><CountUp :value="42" /></div>
+    <div class="text-6xl font-bold text-sky-300"><CountUp :value="46" /></div>
     <div class="mt-2 text-white/60">séries de données</div>
   </div>
   <div class="card !py-7">
-    <div class="text-6xl font-bold text-teal-300"><CountUp :value="50" /></div>
+    <div class="text-6xl font-bold text-teal-300"><CountUp :value="63" /></div>
     <div class="mt-2 text-white/60">paramètres de la loi et de l'économie</div>
   </div>
   <div class="card !py-7">
-    <div class="text-6xl font-bold text-amber-300"><CountUp :value="50" /></div>
+    <div class="text-6xl font-bold text-amber-300"><CountUp :value="59" /></div>
     <div class="mt-2 text-white/60">sources citées, une par chiffre</div>
   </div>
 </div>
@@ -294,7 +294,7 @@ glowSeed: 35
 <!--
 Tout repose sur des données officielles. Avant 2026, ce sont les vrais chiffres : l'inflation, le SMIC depuis 1951 converti des francs en euros, les taux de cotisation complets, part patronale comprise, la population, l'espérance de vie.
 
-42 séries de données, 50 paramètres, et 50 sources : chaque chiffre a la sienne, et l'onglet Méthode les donne toutes.
+46 séries de données, 63 paramètres, et 59 sources : chaque chiffre a la sienne, et l'onglet Méthode les donne toutes.
 
 [click] Les séries viennent directement de l'Insee et d'Eurostat, par leurs services en ligne ; les projections, du Conseil d'orientation des retraites ; les règles, des textes de loi.
 
@@ -523,10 +523,10 @@ glowSeed: 63
 
 <div class="grid grid-cols-[1.1fr_1fr] gap-8 mt-4 items-center">
   <img src="/screens/gen-chart.png" class="shot rounded-xl mx-auto" style="max-height: 390px" alt="Rendement réel selon l'année de naissance" />
-  <div class="flex flex-col gap-4">
-    <div v-click class="card"><b>Le bleu</b> : la répartition. Le rendement baisse pour chaque génération.</div>
-    <div v-click class="card"><b>L'orange</b> : le même effort placé. Stable, autour de 2 %.</div>
-    <div v-click class="card"><b>Le croisement</b> : dès les générations nées au début des années 1960, placer aurait rapporté davantage.</div>
+  <div class="flex flex-col gap-3 text-base">
+    <div v-click class="card !py-3"><b>Le bleu</b> : la répartition. Le rendement baisse pour chaque génération.</div>
+    <div v-click class="card !py-3"><b>L'orange</b> : le même effort placé. Stable, autour de 2 %.</div>
+    <div v-click class="card !py-3"><b>Le croisement</b> : dès les générations nées au début des années 1960, placer aurait rapporté davantage.</div>
   </div>
 </div>
 
@@ -549,34 +549,31 @@ glowSeed: 67
 
 # Pour 1 € cotisé, combien reçu ?
 
-<div class="grid grid-cols-[1.1fr_1fr] gap-8 mt-2 items-center">
-  <img src="/screens/gen-euro.png" class="shot rounded-xl mx-auto" style="max-height: 340px" alt="Pour 1 € cotisé, euros reçus selon l'année de naissance" />
-  <div class="grid grid-cols-2 gap-4 text-center">
-    <div class="card !py-5">
-      <div class="text-5xl font-bold text-amber-300"><CountUp :value="4.02" :decimals="2" /> €</div>
-      <div class="mt-1 text-white/60">né·e en 1930</div>
-    </div>
-    <div v-click class="card !py-5">
-      <div class="text-5xl font-bold text-amber-200"><CountUp :value="2.41" :decimals="2" /> €</div>
-      <div class="mt-1 text-white/60">né·e en 1950</div>
-    </div>
-    <div v-click class="card !py-5">
-      <div class="text-5xl font-bold text-sky-300"><CountUp :value="1.65" :decimals="2" /> €</div>
-      <div class="mt-1 text-white/60">né·e en 1977</div>
-    </div>
-    <div v-click class="card !py-5">
-      <div class="text-5xl font-bold text-sky-300"><CountUp :value="1.68" :decimals="2" /> €</div>
-      <div class="mt-1 text-white/60">né·e en 2000</div>
-    </div>
+<div class="grid grid-cols-4 gap-5 mt-12 text-center">
+  <div class="card !py-8">
+    <div class="text-5xl font-bold text-amber-300"><CountUp :value="4.02" :decimals="2" /> €</div>
+    <div class="mt-2 text-white/60">né·e en 1930</div>
+  </div>
+  <div v-click class="card !py-8">
+    <div class="text-5xl font-bold text-amber-200"><CountUp :value="2.41" :decimals="2" /> €</div>
+    <div class="mt-2 text-white/60">né·e en 1950</div>
+  </div>
+  <div v-click class="card !py-8">
+    <div class="text-5xl font-bold text-sky-300"><CountUp :value="1.65" :decimals="2" /> €</div>
+    <div class="mt-2 text-white/60">né·e en 1977</div>
+  </div>
+  <div v-click class="card !py-8">
+    <div class="text-5xl font-bold text-sky-300"><CountUp :value="1.68" :decimals="2" /> €</div>
+    <div class="mt-2 text-white/60">né·e en 2000</div>
   </div>
 </div>
 
-<div v-click class="mt-3 text-center text-lg text-white/80">Même métier, même effort : la génération 1930 a reçu <b class="text-white">2,4 fois plus</b> que celle de 1977 pour chaque euro versé.</div>
+<div v-click class="mt-10 text-center text-xl text-white/80">Même métier, même effort : la génération 1930 a reçu <b class="text-white">2,4 fois plus</b> que celle de 1977 pour chaque euro versé.</div>
 
 <div class="footnote mt-2">Salaire médian, euros constants 2026 (prix Insee), sans actualisation : pensions reçues jusqu'au décès, réversion comprise, divisées par les cotisations du salarié et de l'employeur.</div>
 
 <!--
-Le rendement en pourcentage parle aux économistes. Voici le même calcul en euros, plus parlant : pour un euro cotisé, combien d'euros reçus, en euros d'aujourd'hui ? En bleu la répartition, en orange le même effort placé.
+Le rendement en pourcentage parle aux économistes. Voici le même calcul en euros, plus parlant : pour un euro cotisé, combien d'euros reçus, en euros d'aujourd'hui ?
 
 Pour le salaire médian né en 1930 : 4 euros pour un euro versé.
 
@@ -1298,7 +1295,8 @@ glowSeed: 159
     <span v-click>En ligne droite</span><span v-click="1">210 Md€/an</span><span v-click="1">152 % &lt; 194 %</span><span v-click="1">26 % en 2079</span><span v-click="1">+37 %</span><span v-click="1">2035</span>
     <span v-click>En 3 tranches</span><span v-click="2">219 Md€/an</span><span v-click="2">159 % &lt; 199 %</span><span v-click="2">27 % en 2077</span><span v-click="2">+36 %</span><span v-click="2">2042</span>
     <span v-click>Plus prudent (33 %)</span><span v-click="3">104 Md€/an</span><span v-click="3">76 % &lt; 98 %</span><span v-click="3">16 % en 2084</span><span v-click="3">+18 %</span><span v-click="3">2040</span>
-    <span v-click class="text-white/60">Statu quo</span><span v-click="4" class="text-white/60">—</span><span v-click="4" class="text-white/60">—</span><span v-click="4" class="text-white/60">8 % en 2100</span><span v-click="4" class="text-white/60">0</span><span v-click="4" class="text-white/60">—</span>
+    <span v-click class="text-white/80">Statu quo financé</span><span v-click="4">—</span><span v-click="4">pas de dette</span><span v-click="4">aucun</span><span v-click="4">+0,8 %</span><span v-click="4">—</span>
+    <span v-click class="text-white/60">Statu quo</span><span v-click="5" class="text-white/60">—</span><span v-click="5" class="text-white/60">—</span><span v-click="5" class="text-white/60">8 % en 2100</span><span v-click="5" class="text-white/60">0</span><span v-click="5" class="text-white/60">—</span>
   </div>
 </div>
 
@@ -1314,6 +1312,8 @@ La proposition, en courbe : 181 milliards par an de financement supplémentaire 
 [click] En trois grandes tranches de quatorze ans : encore plus cher au début, et pas mieux à l'arrivée.
 
 [click] Une version prudente, qui ne vise que 33 % de capitalisation : presque moitié moins chère, mais un gain moitié moindre.
+
+[click] Le statu quo financé : on ne place rien, et le déficit est payé chaque année par les entreprises et le fonds des héritages, 53 milliards en 2052, 98 milliards en 2070, dont 77 par les entreprises, 11 % de leur excédent brut. Pas de dette, et les actifs ne paient plus rien : un gain de 0,8 %. Mais les règles restent, et les jeunes gardent leur rendement : on évite la dette, on ne répare rien.
 
 [click] Et le statu quo : lui aussi fait payer des intérêts, 8 % de la part des gros salaires en 2100, pour un gain nul.
 

@@ -235,7 +235,27 @@ appliquer les corrections ; montrer aussi les euros reçus pour 1 € cotisé ; 
 - Corrections : décès selon l'espérance de vie de l'Insee (86 ans pour la génération qui a 60 ans en 2026, au lieu de
   82) ; début de carrière selon l'âge moyen de la Drees pour chaque génération ; même ancrage dans les textes du
   hold-up et du statu quo. Résultat : +5,3 % (1930), +2,9 % (1950), +1,5 % (1980), +1,6 % (2000), croisement en 1962.
-- Nouveau graphique « Pour 1 € cotisé, combien reçu » : 4,02 € (1930), 2,41 € (1950), 1,65 € (1977), 1,68 € (2000).
+- Euros reçus pour 1 € cotisé : 4,02 € (1930), 2,41 € (1950), 1,65 € (1977), 1,68 € (2000) ; un graphique dédié, essayé, a été
+  retiré à la demande de l'auteur : les chiffres restent dans l'encadré des boomers et sur la diapositive 16.
+- Décision de l'auteur : la part des salaires reste payée par les seuls gros salaires (au-dessus de 3,3 SMIC brut,
+  réglable), les entreprises payant la plus grosse part.
+- Le contexte de chaque génération à 30 ans, sous le rendement : inflation de l'année (7,2 % pour la génération 1943,
+  30 ans en 1973, jusqu'à 13,8 %), logement en années de revenu (2,7 ans pour 1950, 4,2 ans pour 1978, 30 ans en 2008),
+  salaire net moyen prix seuls ou logement compris (logement compris, il ne progresse plus depuis la génération 1968).
+  Une troisième courbe en pointillés (« pour suivre le niveau de vie ») a été essayée puis remplacée : une moyenne sur
+  toute une vie lissait les chocs de 1973 et de 2003-2008.
+- Le patrimoine dans l'onglet Générations : patrimoine brut moyen selon l'âge en 2015, 2021 et 2024 (Insee Focus n° 371 :
+  211 k€ à 30 ans, 379 k€ à 45 ans, 469 k€ à 60 ans début 2024) et sa hausse depuis 1998 (séries longues de l'Insee, ×1,8,
+  l'immobilier ×2,1, surtout de 1998 à 2010). Les tableaux par âge n'existent pas avant 2015 ; remonter à 1970 demanderait
+  les séries de Garbinti, Goupille-Lebret et Piketty.
+- Scénario « Statu quo financé » (onglet Système mixte, préréglage et tableau de comparaison, diapositive 40) : le
+  déficit payé chaque année par le fonds des héritages et les entreprises, sans dette ; 53 Md€ en 2052, 98 Md€ en 2070
+  (77 par les entreprises, 11 % de leur excédent brut) ; +0,8 % pour un départ en 2070 ; les règles ne changent pas.
+- Une autre troisième courbe, le pouvoir d'achat du salaire pendant la carrière, logement compris, a aussi été retirée :
+  elle ne montrait pas ce qu'ont vécu les générations 1960-1975 (fin des Trente Glorieuses pour l'emploi et les hausses
+  de salaire, puis la flambée de l'immobilier après 2002, qui a valorisé leur patrimoine).
+- Analyse « faut-il vraiment un système mixte ? » : OPPOSANT.md, attaque 20 (financer le statu quo : les héritages seuls
+  ne couvrent qu'un sixième du déficit de 2070 ; avec les entreprises, tout le déficit, mais l'injustice demeure).
 - Système mixte avec la vraie durée de vie : +37 % net en 2070 (dont +16 % de la capitalisation seule), gagnants dès
   2040, dette 131 % < épargne 167 % en 2052.
 - Les rendements des jeunes n'ont jamais été négatifs sur ce graphique (vérifié dans chaque version depuis le

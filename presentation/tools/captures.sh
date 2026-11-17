@@ -49,7 +49,6 @@ PY
 shoot site        cycle  1440 900
 shoot site-mix    mix    1440 900
 shoot gen-chart   gen    1440 5000 '#shot-gen1' "document.getElementById('plot-gen1').closest('.card').id='shot-gen1'"
-shoot gen-euro    gen    1440 5000 '#shot-gen3' "document.getElementById('plot-gen3').closest('.card').id='shot-gen3'"
 shoot mix-new     mix    1440 5000 '#shot-new' "document.getElementById('plot-mix-new').closest('.card').id='shot-new'"
 shoot mix-gen     mix    1440 5000 '#shot-gen' "document.getElementById('plot-mix-gen').closest('.card').id='shot-gen'"
 shoot mix-fin     mix    1440 5000 '#shot-fin' "document.getElementById('plot-mix-fin').closest('.card').id='shot-fin'"

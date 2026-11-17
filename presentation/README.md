@@ -85,11 +85,11 @@ règle d'or, gel de 24 mois pour les retraités de 70 ans et plus, avec 20 % de 
 | 5 | 4,0 cotisants par retraité en 1960, 1,7 en 2026 | COR, rapport annuel 2026 (ordres de grandeur) |
 | 5 | 1,2 en 2070 | hypothèse « réaliste » du simulateur (`data/hypotheses/scenarios.json`) |
 | 6 | 422 Md€, 14,1 % du PIB ; déficit 2,4 % du PIB en 2070 | COR, rapport annuel 2026 |
-| 8 | 42 séries, 50 paramètres, 50 sources | `npm run build` du simulateur |
+| 8 | 46 séries, 63 paramètres, 59 sources | `npm run build` du simulateur |
 | 10 | +4,1 % par an depuis 1950 ; logement 18 % | Insee (IPC) ; Banque de France |
 | 11 | +1,5 % ; +1,9 % ; 1,65 € (353 k€ → 581 k€) ; 2,55 € ; décès à 87 ans | indicateurs du simulateur et « Au même âge », né·e en 1977 |
 | 14, 15 | +5,3 % (vers 1930), +2,9 % (1950), +1,5 % (1980), +1,6 % (2000) ; premier emploi à 17 et 21 ans (Drees) ; décès à 85, 87, 89 ans (Insee) ; croisement : génération de 1962 | onglet Générations (encadré et texte du graphique) |
-| 16 | 4,02 € (1930), 2,41 € (1950), 1,65 € (1977), 1,68 € (2000) ; 2,4 fois | onglet Générations, « Pour 1 € cotisé, combien reçu » |
+| 16 | 4,02 € (1930), 2,41 € (1950), 1,65 € (1977), 1,68 € (2000) ; 2,4 fois | onglet Générations, encadré des boomers |
 | 17 | 15,5 % / 26,2 % ; 2,6 / 4,3 années ; 2,7 / 1,9 ; 60 ans en 2007 / 64 ans en 2041 ; +3,2 % / +1,5 % | onglet Générations, « Au même âge, vous et vos aînés » |
 | 18 | espérance de vie à 60 ans 15,4 / 18,4 ans (1950), 23,9 / 28,0 (2025) | Insee |
 | 19 | 100,2 % en 2023 | COR, rapport annuel 2026 |
@@ -111,7 +111,7 @@ règle d'or, gel de 24 mois pour les retraités de 70 ans et plus, avec 20 % de 
 | 37 | 98 Md€ (2030), 274 Md€ (2052) | onglet Système mixte, « Ce qu'il faut retenir » |
 | 38, 39 | −3 % ; ±0,1 % (2027 à 2039) ; +37 % dès 2040 ; 2 342 € / 1 933 € (+21 %) | onglet Système mixte, graphiques |
 | 43 | dix pays | Suisse : LPP 1985, votation du 22 septembre 2024 ; Suède : Pensionsmyndigheten, affaires Falcon Funds et Allra, réforme de 2018 ; Pays-Bas : Wtp 2023 ; Canada : réforme du RPC de 1997 ; Singapour : CPF ; Australie : Superannuation Guarantee 1992, 12 % en 2025 ; Royaume-Uni : auto-enrolment 2012 ; Allemagne : Riester 2001 ; Chili : décret-loi 3500 de 1981, loi 21.735 de 2025 ; Pologne : loi du 6 décembre 2013 (51,5 % des actifs des OFE à la ZUS en 2014) ; Hongrie : loi de décembre 2010 |
-| 40 | tableau des scénarios | onglet Système mixte, « Comparer les scénarios » |
+| 40 | tableau des scénarios, dont le statu quo financé (53 Md€ en 2052, 98 Md€ en 2070, dont 77 par les entreprises, 11,3 % de l'EBE ; +0,8 %) | onglet Système mixte, « Comparer les scénarios » et préréglage « Statu quo financé » |
 | 41 | tableau de robustesse (garanties, scénarios) | onglet Système mixte, « Robustesse » |
 | 42 | RAFP 2005 ; 85,6 Md€ ; FRR 1999 | ERAFP ; Agirc-Arrco, communiqué du 27 mars 2025 ; LFSS 1999 et réforme de 2010 |
 | 49, 50, 51 | 164 à 180 trimestres ; 4,1 ans, 37,5 % ; 62 ans, 55 ans, 50 % | onglet Propositions (Insee, Drees fiche 05, Service Public, Code du travail numérique) |

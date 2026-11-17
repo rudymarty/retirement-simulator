@@ -97,6 +97,8 @@ function load() {
     LIFE_EXP_CSP:numeric(csv('officiel/esperance-vie-categorie.csv'), 3),
     WAGE_DIST:pairs(csv('officiel/salaires-distribution.csv')),
     CAREER_START:pairs(csv('officiel/age-debut-carriere.csv')),
+    WEALTH_AGE:numeric(csv('officiel/patrimoine-par-age.csv'), 4),
+    WEALTH_SERIES:csv('officiel/patrimoine-moyen-series.csv').rows,
     LIFE_EXP_60:le.rows.map(r => [r[0], (r[1] + r[2]) / 2]).concat([[2070, scen.esperance_vie_60_2070.valeur]]),
     NET_GROWTH:pairs(csv('estimations/croissance-salaire-net.csv')),
     BRUT_EXTRA_GROWTH:pairs(csv('estimations/croissance-brut-supplementaire.csv')),

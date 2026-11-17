@@ -314,14 +314,14 @@ function simulate(S, E, opt = {}) {
   }
   // indicateurs
   const flowsRep = [], flowsCap = [], flowsNom = [];
-  let paid = 0, recv = 0, paidN = 0, recvN = 0, recvCap = 0;
+  let paid = 0, recv = 0, paidN = 0, recvN = 0;
   const kf = E.k; // les montants du calcul sont en euros constants IPC ; kf les convertit avec l'indice choisi
   for (const w of work) { const t = w.y - yS, c = w.C * kf(w.y); flowsRep.push({t, v:-c}); flowsCap.push({t, v:-c}); flowsNom.push({t, v:-w.C * E.P(w.y)}); paid += c; paidN += w.C * E.P(w.y); }
   let cum = 0, breakeven = null;
   for (const r of ret) {
     const t = r.y - yS;
     const g = r.gross * kf(r.y);
-    flowsRep.push({t, v:g}); flowsCap.push({t, v:r.capG * kf(r.y)}); flowsNom.push({t, v:r.gross * E.P(r.y)}); recvCap += r.capG * kf(r.y);
+    flowsRep.push({t, v:g}); flowsCap.push({t, v:r.capG * kf(r.y)}); flowsNom.push({t, v:r.gross * E.P(r.y)});
     recv += g; recvN += r.gross * E.P(r.y);
     if (breakeven === null && cum + g >= paid) breakeven = r.a + (paid - cum) / g;
     cum += g;
@@ -329,7 +329,7 @@ function simulate(S, E, opt = {}) {
   const first = ret[0] || {gross:0, compl:0, capG:0};
   const np1 = netPension(first.gross, first.compl, S);
   const out = {S, E, kind, b, a0, aR, aD, N2, L, yS, work, ret, Q, decQ, surQ, prorata, decF, surF, base0, compl0, rafp0, mico0,
-    K, Kw, rente, rn, irrRep:irr(flowsRep), irrCap:irr(flowsCap), irrNom:irr(flowsNom), paid, recv, paidN, recvN, recvCap, breakeven,
+    K, Kw, rente, rn, irrRep:irr(flowsRep), irrCap:irr(flowsCap), irrNom:irr(flowsNom), paid, recv, paidN, recvN, breakeven,
     lastNet, lastB, tr:lastNet > 0 ? (first.gross - np1.soc) / lastNet : 0, floorOn:ret.length > 0 && ret[0].floorOn, aToday:Y0 - b};
   // Monte-Carlo : dispersion du capital selon les rendements annuels
   if (opt.mc && work.length) {
@@ -365,6 +365,9 @@ function simulate(S, E, opt = {}) {
    o.richShare : part de la masse salariale au-dessus du seuil des « gros salaires » (wageExcess) ; la part des salaires
    n'est payée que sur cette tranche, d'où son taux levyRichRate. o.heritYield : le surplus des héritages plafonnés
    (o.heritCap par an) est gardé par un fonds public, dont les revenus (taux o.heritYield) paient la part des héritages.
+   o.fundSq (« statu quo financé », sans part placée) : le déficit du monde comparé n'est pas emprunté mais payé chaque
+   année par le fonds des héritages, dans la limite de ses revenus, et par les bénéfices des entreprises pour le reste ;
+   les salaires ne paient rien. La référence reste le statu quo emprunté.
    Par génération : life (pensions reçues, brut) et lifeNet (moins la cotisation de transition et le prélèvement payés). */
 const MIX_CAREER = 42, MIX_AGE = 64, MIX_AGE0 = MIX_AGE - MIX_CAREER;
 let MIX_PROFILE = null;
@@ -480,10 +483,11 @@ function mixCore(o) {
         const intTr = Math.max(0, trans) * o.rDebt;
         if (o.golden && trans > A) { repay = trans - A; trans = A; }
         levy = levySq + intTr + repay; dMix = dSq + trans;
+        if (o.fundSq) { levy = Math.max(0, gapMix); trans = 0; dMix = 0; repay = 0; }   // déficit payé dans l'année
       } else { dSq = (dSq + gapSq) * (1 + o.rDebt); dMix = (dMix + gapMix) * (1 + o.rDebt); trans = dMix - dSq; }
     }
     const surplus = (o.heritCap || 0) * Math.pow(1 + g, t - Y0), capH = fundMode ? heritFund * o.heritYield : surplus;
-    const sp = split(levy, capH), spSq = split(levySq, capH);
+    const sp = o.fundSq ? (h => ({wage:0, herit:h, profit:levy - h, cap:capH}))(Math.min(levy, capH)) : split(levy, capH), spSq = split(levySq, capH);
     levyRate[t] = sp.wage / wb; levyRateSq[t] = spSq.wage / wb;
     const fundNow = heritFund;
     if (fundMode) heritFund = heritFund * (1 + g) + (t >= o.start ? surplus : 0);
@@ -609,7 +613,7 @@ function forBirth(params, b, E) {
   if (sims.length === 1) return Object.assign(s0, {death:d, startAge:st});
   const mix = k => sims.reduce((a, x) => a + x.w * x.s[k], 0);
   return Object.assign({}, s0, {death:d, startAge:st, irrRep:mix('irrRep'), irrCap:mix('irrCap'), irrNom:mix('irrNom'), paid:mix('paid'), paidN:mix('paidN'),
-    recv:mix('recv'), recvN:mix('recvN'), recvCap:mix('recvCap'), tr:mix('tr')});
+    recv:mix('recv'), recvN:mix('recvN'), tr:mix('tr')});
 }
 // Paramètres d'un profil type, dans la situation et avec les hypothèses générales données
 function profileParams(p, params) {
