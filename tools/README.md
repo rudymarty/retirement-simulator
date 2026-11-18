@@ -30,6 +30,7 @@ Aucune dépendance à installer : Node 18 ou plus, Python 3, `curl`, et Chromium
 | `verifier-liens.sh` | `npm run links` | Teste chaque lien de `data/sources.json` (403 ou 000 : souvent un site qui refuse les robots). |
 | `verifier-export.sh` | `bash tools/verifier-export.sh` | Simule l'export CSV de l'onglet Tableau et affiche le fichier produit. |
 | `verifier-debordement.sh` | `bash tools/verifier-debordement.sh 500 cycle` | Cherche ce qui dépasse à droite de l'écran à une largeur donnée. |
+| `verifier-graphiques.mjs` | `npm run charts` | Ouvre chaque onglet à neuf tailles d'écran (1920×1080 à 1000×900, ou celles données : `node tools/verifier-graphiques.mjs 1280x800`) et vérifie que chaque graphique reste dans sa carte et que son dessin a la taille de sa zone. Pilote Chrome en temps réel par son protocole de débogage (Node 22, sans dépendance) : avec `--virtual-time-budget`, les ResizeObserver ne se déclenchent pas comme dans un navigateur. |
 | `captures.sh` | `bash tools/captures.sh` | Captures d'écran de tous les onglets, à plusieurs largeurs et en thème sombre, dans `captures/` (non versionné). |
 | `chrome.sh` | (utilisé par les autres) | Trouve Chromium et fixe les options communes. Sans interface, Chrome ne descend pas sous ~485 px de large. |
 

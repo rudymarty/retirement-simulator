@@ -302,8 +302,23 @@ pour le budget, et montrer que le système mixte est de loin le plus intéressan
   indépendants paraîtront, début 2027. Captures site et site-mix refaites (la note du décès décale les onglets) et
   repères des diapositives 7 et 60 déplacés.
 
+**Demande (17 novembre).** Les graphiques du premier onglet débordent largement de leurs blocs : revérifier.
+
+- Cause : dans l'onglet Cycle de vie, les deux cartes se partagent la hauteur de l'écran (3/5 et 2/5) avec une hauteur
+  minimale fixe (400 et 300 px) qui leur permettait d'être plus petites que leur contenu ; le graphique, qui garde sa
+  propre hauteur minimale, sortait alors de la carte. La note « Au décès » (trois lignes sous les résultats) a réduit la
+  place et rendu le défaut visible : jusqu'à 59 px de débordement à 1280 px de large, 9 px même sur un grand écran.
+  Corrigé : plus de hauteur minimale fixe sur les cartes (leur minimum est leur contenu), et la vue remplit l'écran
+  sans jamais descendre sous ses cartes.
+- Trouvé en même temps : dans l'onglet Contexte économique, les petits graphiques étaient dessinés avant l'apparition
+  des « Lire la suite », qui agrandissent leur rangée ; ils gardaient l'ancienne hauteur (bande vide de 30 px). Les
+  « Lire la suite » sont maintenant posés avant le dessin.
+- Nouvelle vérification `npm run charts` (tools/verifier-graphiques.mjs) : chaque onglet, neuf tailles d'écran,
+  chaque graphique dans sa carte et dessiné à la taille de sa zone ; elle retrouve les deux défauts sur l'ancienne
+  version et n'en trouve plus aucun.
+
 ## Vérifications à chaque étape
 
 `npm test` (cohérence des données, moteur), `npm run check` (chaque onglet avec chaque indice dans Chromium sans
-interface), `tools/verifier-debordement.sh` à 500, 900 et 1440 px, `tools/verifier-export.sh`, captures d'écran
+interface), `npm run charts` (chaque graphique dans sa carte, neuf tailles d'écran), `tools/verifier-debordement.sh` à 500, 900 et 1440 px, `tools/verifier-export.sh`, captures d'écran
 relues. La page publiée est mise à jour à la même adresse après chaque étape.

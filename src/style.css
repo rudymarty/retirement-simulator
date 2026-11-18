@@ -196,7 +196,8 @@ input[type=range]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px co
 .tabs button[aria-selected="true"] { background: var(--surface); color: var(--text); font-weight: 600; box-shadow: var(--shadow-sm); }
 .view { display: flex; flex-direction: column; gap: 14px; min-height: 0; }
 .view[hidden] { display: none; }
-#view-cycle { flex: 1; min-height: 720px; }
+/* la vue remplit l'écran mais ne descend jamais sous son contenu (sinon les graphiques sortent des cartes) */
+#view-cycle { flex: 1 0 auto; min-height: 720px; }
 .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px 16px; flex-wrap: wrap; }
 .card h3 { margin: 0; font-size: 15px; font-weight: 600; letter-spacing: -.01em; }
@@ -222,8 +223,9 @@ ul.desc b { color: var(--text); font-weight: 600; }
 .plot.h280 { min-height: 280px; }
 .plot.h320 { min-height: 320px; }
 .plot.h460 { min-height: 460px; }
-.flows { flex: 3; min-height: 400px; }
-.stock { flex: 2; min-height: 300px; }
+/* pas de hauteur minimale fixe sur les cartes : leur minimum est leur contenu (en-tête, légende, graphique) */
+.flows { flex: 3; }
+.stock { flex: 2; }
 .flows .plot { min-height: 260px; }
 .stock .plot { min-height: 190px; }
 .tip { position: absolute; z-index: 8; pointer-events: none; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--shadow-md); padding: 9px 11px; font-size: 12.5px; min-width: 200px; max-width: 300px; }

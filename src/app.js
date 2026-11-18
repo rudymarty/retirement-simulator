@@ -664,6 +664,7 @@ function viewCtx() {
     [{label:'hommes', color:'var(--c5)', values:val(y => le[y] ? le[y][1] : null, 1950, leLast[0])}, {label:'femmes', color:'var(--c4)', values:val(y => le[y] ? le[y][2] : null, 1950, leLast[0])}], {yFmt:v => nf0.format(v), tipFmt:v => nf1.format(v) + ' ans'});
   mini('Niveau de vie des retraités', 'Niveau de vie moyen des retraités, en % de celui de toute la population. COR : 100,2 % en 2023, 90,3 % en 2070 dans son scénario de référence.',
     [{label:'niveau de vie relatif', color:'var(--rep)', values:val(y => y <= Y0 ? X.interp(D.RETIREE_LIVING_STD, y) : X.interp([[Y0, 99.5], [2070, sc.living2070]], y), 1970)}], {yFmt:v => nf0.format(v) + ' %', tipFmt:v => pct(v)});
+  clampSubs($('view-ctx'));   // les « Lire la suite » d'abord : ils changent la hauteur des rangées, donc des graphiques
   draws.forEach(d => d());
   if (focused) { const b = host.querySelector(`[data-toggle="${focused}"]`); if (b) b.focus(); }
 }

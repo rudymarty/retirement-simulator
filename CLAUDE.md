@@ -142,6 +142,7 @@ npm test            # 25 tests (data + engine)
 npm run build       # dist/simulateur-retraite.html (share) + build/donnees.js (index.html) + build/artefact.html (claude.ai)
 npm run check       # every tab × every deflator in headless Chromium, no JavaScript error
 npm run links       # every link of data/sources.json answers
+npm run charts      # every chart stays inside its card, every tab, nine screen sizes (real-time Chrome via CDP)
 npm run fetch-data  # refresh official series (internet)
 bash tools/verifier-debordement.sh 500 mix   # horizontal overflow at a width, for a tab
 bash tools/verifier-export.sh                # CSV export
@@ -238,5 +239,11 @@ After work, remove what the work created: `build/`, `captures/`, `presentation/n
 - Shell edits: `$` inside `sed`/`grep` patterns of template literals; prefer small Python replacements with a count
   assertion. Re-serialising JSON with Python reformats the whole file: insert text instead.
 - Charts drawn before their card exists get a zero size: draw after the layout (two passes in the context tab).
+- Charts take their host's size when drawn (`reset()`), and the SVG is absolutely placed: it never makes its card
+  grow, so a card smaller than its content lets the chart spill out. Never give a flex card a fixed `min-height`
+  (its automatic minimum is its content); `#view-cycle` is `flex: 1 0 auto` (fills the screen, never shrinks below
+  its cards). Cards built at each render (context minis) must get their « Lire la suite » (`clampSubs`) before their
+  charts are drawn, or the chart keeps the row's old height. `npm run charts` checks both, in real time:
+  `--virtual-time-budget` does not deliver ResizeObserver notifications like a browser (false alarms).
 - The quarters formula of the propositions table: a longer life expectancy means **more** quarters
   (`qRef + 4 × (LE − mean)`).
