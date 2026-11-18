@@ -142,7 +142,7 @@ dernières années, Monte-Carlo dans le modèle d'ensemble.
 
 ## 11. « La compensation d'équité est un épouvantail »
 
-**Attaque.** Personne ne propose de verser 26 % du PIB ; vous l'inventez pour faire paraître votre transition modeste.
+**Attaque.** Personne ne propose de verser 15 % du PIB ; vous l'inventez pour faire paraître votre transition modeste.
 
 **Réponse (fait).** L'outil et la présentation disent désormais : « ce chiffre mesure l'écart entre générations, pas
 une dépense ; personne ne propose de le verser ».

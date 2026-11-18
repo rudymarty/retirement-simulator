@@ -910,8 +910,12 @@ const realRate = (nom, pi) => ((1 + nom / 100) / (1 + pi / 100) - 1) * 100;
 // taux réel de la dette de transition : la garantie de l'État quand l'épargne lui est prêtée, sinon l'OAT moins l'inflation
 const debtReal = () => mixState.invest === 'etat' ? mixState.guar : realRate(mixState.debtNom, state.pi);
 const fundReturn = ms => (ms || mixState).invest === 'etat' ? debtReal() : (ms || mixState).r;
-// génération des parents du profil choisi (30 ans plus tôt) et rendement réel de leurs cotisations, calculé par le simulateur
-const parentsGen = () => Math.min(1990, Math.max(1930, SIM.b - 30));
+// génération des parents : ceux des actifs au début de la transition. L'actif moyen a 42,5 ans (carrière de 22 à 63 ans) :
+// né en 1984-1985 pour un début en 2027, ses parents 30 ans plus tôt, en 1955. Leur rendement réel est calculé par le
+// simulateur pour le profil choisi né cette année-là (le profil choisi ne fixe plus la génération : la compensation vaut
+// pour tous les départs à partir du début de la transition)
+const ACTIF_MOYEN = (X.MIX_AGE - X.MIX_CAREER + X.MIX_AGE - 1) / 2;
+const parentsGen = () => Math.min(1990, Math.max(1930, Math.round(mixState.start - ACTIF_MOYEN - 30)));
 let mixParents = {key:'', r:2.5};
 function parentsReturn() {
   const key = JSON.stringify([params(), parentsGen()]);
@@ -1250,7 +1254,7 @@ function viewMix() {
     {l:'Statu quo', sub:'combler le déficit projeté par le COR', v:sqRow.costSq, c:'var(--text-3)', cur:isSq},
     ...rowsC.filter(r => r.id !== 'sq' && r.id !== 'sqf').map(r => ({l:r.id === 'cur' ? 'Votre réglage' : MIX_PRESETS.find(q => q.id === r.id).name, sub:'déficit du statu quo et coût de la transition, effort compris', v:r.s.costMix, c:'var(--c4)', cur:r.cur})),
     {sep:'Rendre justice aux jeunes : personne ne propose de le verser'},
-    {l:'Compensation d’équité', sub:`déficit du statu quo, plus le rendement de leurs parents (${sgnPct(rP)} par an) pour tous les départs à partir de ${ms.start}`, v:costJ, c:'var(--c3)', hyp:true},
+    {l:'Compensation d’équité', sub:`déficit du statu quo, plus le rendement de leurs parents, nés en ${parentsGen()} (${sgnPct(rP)} par an), pour tous les départs à partir de ${ms.start}`, v:costJ, c:'var(--c3)', hyp:true},
   ];
   const hiC = Math.max(...bars.filter(b => !b.sep).map(b => b.v)), host = $('mix-eq-bars'); host.replaceChildren();
   for (const b of bars) {
@@ -1260,7 +1264,7 @@ function viewMix() {
     el('i', {class:'b' + (b.hyp ? ' hyp' : ''), style:`--c:${b.c};left:0;width:${Math.max(0, b.v) / hiC * 100}%;border-radius:0 4px 4px 0`}, t);
     el('div', {class:'bv', text:pct(b.v, 1)}, host);
   }
-  html($('mix-eq-sub'), `<b>Ce chiffre mesure l'écart entre générations, pas une dépense : personne ne propose de le verser.</b> Donner aux générations qui partent à partir de ${ms.start} le rendement obtenu par leurs parents (${sgnPct(rP)} par an au-dessus des prix, calculé par le simulateur pour le profil choisi, né en ${parentsGen()}) coûterait <b>${pct(costJ, 0)} du PIB chaque année</b>, ${nf0.format(costJ / Math.max(0.1, propRow.costMix))} fois la proposition (${pct(propRow.costMix, 1)}). Coûts en % du PIB, chaque année en moyenne de ${ms.start} à 2100.`);
+  html($('mix-eq-sub'), `<b>Ce chiffre mesure l'écart entre générations, pas une dépense : personne ne propose de le verser.</b> Donner aux générations qui partent à partir de ${ms.start} le rendement obtenu par leurs parents (${sgnPct(rP)} par an au-dessus des prix : la génération née en ${parentsGen()}, celle des parents des actifs de ${ms.start}, dont l'âge moyen est de ${numFr(ACTIF_MOYEN)} ans ; calculé par le simulateur pour le profil choisi) coûterait <b>${pct(costJ, 0)} du PIB chaque année</b>, ${nf0.format(costJ / Math.max(0.1, propRow.costMix))} fois la proposition (${pct(propRow.costMix, 1)}). Coûts en % du PIB, chaque année en moyenne de ${ms.start} à 2100.`);
   const young = simFor('median', 'career10'), old = simFor('cadresup', 'retired15'), le60 = y => D.LIFE_EXP_60_HF.find(r => r[0] === y) || [y, 0, 0];
   const jl = $('mix-eq-list'); jl.replaceChildren();
   [`On a donné trop aux générations nées avant 1960, et pas assez aux suivantes : un <b>hold-up social</b>, commis par les règles, au profit des boomers.`,

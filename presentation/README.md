@@ -100,7 +100,7 @@ règle d'or, gel de 24 mois pour les retraités de 70 ans et plus, avec 20 % de 
 | 22 | 6,4 et 3,2 ans ; 13 ans | Insee Première n° 1584 (2016) et n° 1687 (2018) |
 | 23 | 98 Md€ en 2070 | modèle du simulateur calé sur le COR (2,4 % du PIB) |
 | 24 | 666 k€, 663 k€ ; +1,5 % / +1,9 % ; +2,9 % (1950) | onglet Système mixte, scénario « Statu quo » |
-| 25 | 1,4 %, 4,6 %, 24,4 % du PIB par an | onglet Système mixte, « Ce que coûterait la justice » |
+| 25 | 1,4 %, 4,6 %, 15,2 % du PIB par an ; parents nés en 1955 (ceux des actifs de 2027, âge moyen 42,5 ans), +2,3 % par an | onglet Système mixte, « Ce que coûterait la justice » |
 | 26 | 1983 (65 → 60 ans) ; +2,4 / +2,6 ans à 60 ans de 1981 à 1995 ; +6,3 / +5,4 depuis 1983 | Légifrance, ordonnance n° 82-270 ; Insee, espérance de vie à 60 ans |
 | 30 | 19, 29, 40, 49, 58, 63, 66 % | modèle du simulateur (`mixTransition`), proposition |
 | 31 | 19 % / 30 % ; 98 / 144 Md€ ; gagnants nets dès 2040 / 2035 | onglet Système mixte, les deux découpages |

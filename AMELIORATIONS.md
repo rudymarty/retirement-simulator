@@ -124,10 +124,10 @@ arrive.
   d'ensemble est déterministe, seule la simulation individuelle a du Monte-Carlo), l'immigration, les périodes
   validées sans cotisation (chômage, maladie, enfants), la réversion, les indépendants, les carrières féminines,
   les réserves existantes (Agirc-Arrco, Fonds de réserve pour les retraites, RAFP).
-- **F10. La compensation d'équité** (24 % du PIB par an) sera lue comme un épouvantail : « personne ne propose
+- **F10. La compensation d'équité** (15 % du PIB par an depuis le 18 novembre 2026 ; 24 % quand les parents étaient nés en 1947) sera lue comme un épouvantail : « personne ne propose
   cela ». La garder comme mesure de l'écart, mais la nommer « ce que vaut l'écart entre générations », et ne pas
   la mettre sur le même graphique que des solutions réelles sans dire clairement qu'elle n'en est pas une.
-- **F11. Le rendement des parents** (+3,2 %) sert de référence de justice. Un opposant dira que c'est le
+- **F11. Le rendement des parents** (+2,3 %, génération 1955, celle des parents des actifs de 2027 ; +3,2 % avec la génération 1947) sert de référence de justice. Un opposant dira que c'est le
   rendement exceptionnel d'un système jeune (règle d'Aaron : les premières générations gagnent toujours). Dire
   que la référence juste n'est pas « le rendement des parents » mais « un rendement au moins égal à la croissance,
   identique pour tous », et montrer que les jeunes sont même en dessous de cela avec les indices logement et

@@ -203,7 +203,12 @@ After work, remove what the work created: `build/`, `captures/`, `presentation/n
 - `o.gel` is in years in the engine; the page passes months / 12. The freeze applies to people retired before
   `o.start`, counted from `o.start`.
 - Equity compensation: pension that would give the young their parents' real return; the parents' return is computed
-  by `forBirth()` for the selected profile born 30 years earlier (not a setting).
+  by `forBirth()` for the selected profile, born in `parentsGen()` (not a setting). Since 2026-11-18 (author's
+  correction: « pour mes parents, on est plus proche de 1955 ») the parents' generation is that of the parents of the
+  workers at the start of the transition: start − 42.5 (mean age of the 22–63 career, `ACTIF_MOYEN`) − 30, i.e. 1955
+  for 2027, +2.3 % a year, compensation 15.2 % of GDP (3 times the proposal). It no longer follows the selected
+  profile's birth year (which gave 1947 and +3.2 % for the default 1977 profile, 24.4 % of GDP). The Générations tab
+  and slides 16–17 keep « vos parents » = the profile's own parents, 30 years earlier.
 - Costs compared in the equity bars: average of yearly gaps / GDP from the start to 2100.
 - `o.service = 'preleve'` (page default): in BOTH worlds the deficit is borrowed and its interest is paid each year by a
   levy on wages (`levy`, `levyPt`; status quo: `levySq`, `levySqPt`); the transition principal `trans` carries no

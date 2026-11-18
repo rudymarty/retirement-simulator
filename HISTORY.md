@@ -317,6 +317,19 @@ pour le budget, et montrer que le système mixte est de loin le plus intéressan
   chaque graphique dans sa carte et dessiné à la taille de sa zone ; elle retrouve les deux défauts sur l'ancienne
   version et n'en trouve plus aucun.
 
+**Demande (18 novembre).** La compensation d'équité prenait le rendement des parents nés en 1947 (+3,2 %) : « pour mes
+parents, on est plus proche des années de naissance 1955, soit 2,4 % ». Corriger et recalculer.
+
+- La génération des parents suivait l'année de naissance du profil choisi (1977 par défaut, donc 1947). Elle est
+  maintenant celle des parents des actifs au début de la transition : l'actif moyen a 42,5 ans (carrière de 22 à
+  63 ans), né en 1984-1985 pour un début en 2027 ; ses parents, 30 ans plus tôt : 1955. Leur rendement, calculé par le
+  simulateur pour le profil choisi : +2,3 % par an (+2,4 % pour la génération 1954).
+- Recalcul : la compensation d'équité coûterait 15,2 % du PIB par an de 2027 à 2100 (24,4 % avant), trois fois la
+  proposition (4,6 %) au lieu de cinq ; statu quo 1,4 %.
+- Présentation : diapositives 25 (« Rendre justice coûterait 15 % du PIB, chaque année ») et 59 ; README de la
+  présentation, AMELIORATIONS (F10, F11), OPPOSANT (attaque 11), CLAUDE.md. La diapositive 17 (« À 30 ans, vous et vos
+  parents ») garde la comparaison du profil né en 1977 avec ses propres parents, nés en 1947.
+
 ## Vérifications à chaque étape
 
 `npm test` (cohérence des données, moteur), `npm run check` (chaque onglet avec chaque indice dans Chromium sans

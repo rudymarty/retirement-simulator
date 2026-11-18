@@ -857,26 +857,26 @@ glow: bottom
 glowSeed: 103
 ---
 
-# Rendre justice coûterait 24 % du PIB, chaque année
+# Rendre justice coûterait 15 % du PIB, chaque année
 
 <div class="mt-8 flex flex-col gap-3 text-lg">
-  <div class="grid grid-cols-[13rem_1fr_5rem] items-center gap-4"><span>Statu quo</span><div class="h-5 rounded-r bg-white/45" style="width: 5.7%" /><b class="text-right">1,4 %</b></div>
-  <div class="grid grid-cols-[13rem_1fr_5rem] items-center gap-4"><span>La proposition</span><div class="h-5 rounded-r bg-rose-400" style="width: 18.9%" /><b class="text-right">4,6 %</b></div>
-  <div v-click class="grid grid-cols-[13rem_1fr_5rem] items-center gap-4"><span>Rendre justice <span class="text-white/50 text-sm">(personne ne le propose)</span></span><div class="h-5 rounded-r hatch" style="width: 100%" /><b class="text-right">24,4 %</b></div>
+  <div class="grid grid-cols-[13rem_1fr_5rem] items-center gap-4"><span>Statu quo</span><div class="h-5 rounded-r bg-white/45" style="width: 9.2%" /><b class="text-right">1,4 %</b></div>
+  <div class="grid grid-cols-[13rem_1fr_5rem] items-center gap-4"><span>La proposition</span><div class="h-5 rounded-r bg-rose-400" style="width: 30.3%" /><b class="text-right">4,6 %</b></div>
+  <div v-click class="grid grid-cols-[13rem_1fr_5rem] items-center gap-4"><span>Rendre justice <span class="text-white/50 text-sm">(personne ne le propose)</span></span><div class="h-5 rounded-r hatch" style="width: 100%" /><b class="text-right">15,2 %</b></div>
 </div>
 
-<div v-click class="mt-10 text-center text-xl text-white/80">Donner aux jeunes le rendement de leurs parents coûterait <b class="text-white">cinq fois</b> la proposition. Personne ne le paiera.</div>
+<div v-click class="mt-10 text-center text-xl text-white/80">Donner aux jeunes le rendement de leurs parents coûterait <b class="text-white">trois fois</b> la proposition. Personne ne le paiera.</div>
 
-<div class="footnote mt-4">Coût moyen en % du PIB chaque année, de 2027 à 2100 : déficit du statu quo, plus la transition ou la compensation. Simulateur, onglet Système mixte.</div>
+<div class="footnote mt-4">Coût moyen en % du PIB chaque année, de 2027 à 2100 : déficit du statu quo, plus la transition ou la compensation. Les parents : la génération née en 1955, celle des parents des actifs de 2027 (+2,3 % par an). Simulateur, onglet Système mixte.</div>
 
 <!--
-Alors, combien coûterait la justice ? Le simulateur le calcule : c'est ce que j'appelle la compensation d'équité. C'est ce qu'il faudrait verser aux générations qui partent à partir de 2027 pour que leurs cotisations leur rapportent autant qu'à leurs parents.
+Alors, combien coûterait la justice ? Le simulateur le calcule : c'est ce que j'appelle la compensation d'équité. C'est ce qu'il faudrait verser aux générations qui partent à partir de 2027 pour que leurs cotisations leur rapportent autant qu'à leurs parents : la génération née vers 1955, les parents des actifs d'aujourd'hui, qui ont obtenu 2,3 % par an au-dessus des prix.
 
 En moyenne chaque année, de 2027 à 2100 : le statu quo coûte 1,4 % du PIB, pour combler son déficit. La proposition que je vais vous présenter coûte 4,6 %, transition comprise.
 
-[click] Rendre justice coûterait 24,4 % du PIB, chaque année.
+[click] Rendre justice coûterait 15,2 % du PIB, chaque année.
 
-[click] Cinq fois la proposition. Personne ne propose de verser cette compensation : personne ne peut la payer. Ce chiffre mesure l'ampleur de l'écart entre générations, pas une dépense ; et il montre que la transition, à côté, est raisonnable.
+[click] Trois fois la proposition. Personne ne propose de verser cette compensation : personne ne peut la payer. Ce chiffre mesure l'ampleur de l'écart entre générations, pas une dépense ; et il montre que la transition, à côté, est raisonnable.
 -->
 
 ---
@@ -1924,7 +1924,7 @@ glowSeed: 187
 
 <div class="mt-8 flex flex-col gap-3 text-lg">
   <div v-click class="layer !grid-cols-[2rem_16rem_1fr]"><span class="i-ph-warning-duotone text-amber-300" /><b>Un hold-up social, avant 1960</b><span>4,02 € reçus pour 1 € cotisé par la génération de 1930, 2,41 € par les boomers, 1,65 € par leurs enfants ; 1983, la retraite à 60 ans</span></div>
-  <div v-click class="layer !grid-cols-[2rem_16rem_1fr]"><span class="i-ph-coins-duotone text-amber-300" /><b>Et il n'est pas financé</b><span>98 Md€ de déficit en 2070 ; la justice coûterait 24 % du PIB par an</span></div>
+  <div v-click class="layer !grid-cols-[2rem_16rem_1fr]"><span class="i-ph-coins-duotone text-amber-300" /><b>Et il n'est pas financé</b><span>98 Md€ de déficit en 2070 ; la justice coûterait 15 % du PIB par an</span></div>
   <div v-click class="layer !grid-cols-[2rem_16rem_1fr]"><span class="i-ph-plant-duotone text-emerald-300" /><b>La cigale et la fourmi</b><span>le système mixte, seule alternative pour une retraite rentable à terme, pour tous : 7 tranches glissantes en courbe, 66 % placés, droits respectés</span></div>
   <div v-click class="layer !grid-cols-[2rem_16rem_1fr]"><span class="i-ph-bank-duotone text-emerald-300" /><b>Financé par les Français</b><span>épargne prêtée à l'État, garantie prix + 1,5 % ; 131 % de dette &lt; 167 % d'épargne en 2052 ; intérêts payés surtout par les bénéfices, un tiers au plus par les gros salaires, un quart au plus par les héritages</span></div>
   <div v-click class="layer !grid-cols-[2rem_16rem_1fr]"><span class="i-ph-users-three-duotone text-violet-300" /><b>Un effort partagé</b><span>24 mois de gel à partir de 70 ans (petites pensions épargnées), aucune cotisation en plus ; +37 % net pour les générations futures</span></div>
@@ -1935,7 +1935,7 @@ Je conclus.
 
 [click] Le hold-up social est celui des générations nées avant 1960 : pour un euro cotisé, la génération de 1930 a reçu 4 euros, les boomers 2,41 euros, leurs enfants 1,65 euro, soit 5,3 %, 2,9 % et 1,5 % par an, même métier, même effort ; et 1983, la retraite à 60 ans, cinq années de pension offertes sans épargne.
 
-[click] Et il n'est pas financé : 98 milliards de déficit en 2070. Rendre justice coûterait 24 % du PIB chaque année : personne ne le paiera.
+[click] Et il n'est pas financé : 98 milliards de déficit en 2070. Rendre justice coûterait 15 % du PIB chaque année : personne ne le paiera.
 
 [click] La solution, c'est la cigale et la fourmi ensemble : un système mixte, la seule alternative pour retrouver, à terme, une retraite rentable pour tous, avec sept tranches glissantes en courbe, 66 % placés à terme, et les droits de chacun respectés.
 
