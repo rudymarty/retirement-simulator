@@ -368,6 +368,29 @@ T0, euros par mois, garanties, appel à l'action, manifeste de l'auteur).
 - Vérifié : chaque clic des 76 diapositives (deckshots, 314 états, seule erreur le Wake Lock), rien ne déborde, le
   nombre de clics des notes égale celui des diapositives.
 
+## 2 décembre 2026 : le capital de la dette de transition, la présentation reprise
+
+**Demande.** « Pour la dette générée par le début de cotisation au capital, en année T0 + 1, comment cette première dette
+de placement est payée ? Je ne parle pas des intérêts, mais de la première dette de placement elle-même. » Réponse : elle
+n'est pas remboursée ; elle est refinancée par l'épargne des suivants (78 Md€ à T0, 4 714 Md€ en 2052, 9 835 Md€ au plus
+en 2081, puis elle baisse d'elle-même), du même ordre que les 9 964 Md€ de pensions déjà promises. L'auteur a demandé
+les deux suites proposées : une dixième objection, et une option de remboursement dans le simulateur. Puis : supprimer
+le PDF de la présentation ; la diapositive de l'espérance de vie du métier plus lisible ; la 74 plus professionnelle et
+moins basse, la règle de la réversion remplacée ; la réversion retirée des diapositives (gardée dans les calculs et les
+propositions) ; la 75 reformulée en gardant la blague, en disant que « boomer », « hold-up social » sont des piques
+voulues.
+
+- Simulateur : réglage « Le capital de la dette de transition » (refinancé par défaut, ou chaque emprunt annuel remboursé
+  en 60, 40 ou 25 ans), payé par le capital du fonds des héritages d'abord, ou par le prélèvement seul ; textes, titre et
+  chiffres de « Qui paie les intérêts et le remboursement », lien partageable (`am`, `ams`), test du moteur. Rembourser
+  coûte cher : en 40 ans, 7,9 % du PIB par an au plus (4,4 % refinancé), les gros salaires jusqu'à 47 %, les entreprises
+  jusqu'à 30 % de leur excédent brut, gain d'un départ en 2070 +32 % au lieu de +37 %, premiers gagnants en 2046.
+- Présentation (76 diapositives) : objection 3 « Et le capital de la dette, qui le rembourse ? » (dix objections) ;
+  « Repenser la réversion » retirée, et la réversion du plan et des garanties ; les six règles à porter : un seul régime,
+  l'espérance de vie du métier, la maladie grave, le système mixte, la règle d'or, les grands héritages ; « Diffusez ce
+  simulateur » ; « Pourquoi ce travail » reformulée ; les encadrés de la diapositive 64 refaits (le nombre de trimestres
+  en grand, le métier et l'écart dessous). OPPOSANT : attaque 23. Le PDF du 16 novembre est supprimé.
+
 ## Vérifications à chaque étape
 
 `npm test` (cohérence des données, moteur), `npm run check` (chaque onglet avec chaque indice dans Chromium sans

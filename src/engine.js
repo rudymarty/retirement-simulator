@@ -447,6 +447,9 @@ function mixCore(o) {
   // o.service 'preleve' : les intérêts de la dette de transition sont payés chaque année par un prélèvement sur les
   // salaires (levy, Md€ ; levyPt en points de salaire) ; le principal (trans) ne porte pas d'intérêts composés.
   // o.golden : règle d'or, le principal ne dépasse jamais l'épargne retraite (l'excédent est remboursé par le prélèvement).
+  // o.amortYears : chaque emprunt annuel de la transition est remboursé en o.amortYears parts égales, les années suivantes
+  // (0 : jamais, le principal est refinancé par l'épargne des suivants, comme toute dette de l'État) ; o.amortSrc 'fonds' :
+  // le capital du fonds des héritages paie d'abord, le prélèvement le reste ; sinon tout passe par le prélèvement.
   // qui paie les intérêts : les salaires paient exactement leur part (o.levyWage), le plafonnement des héritages la
   // sienne (o.levyHerit) dans la limite de ce qu'il rapporte, et les bénéfices des entreprises tout le reste. Ce que
   // rapporte le plafonnement : sans o.heritYield, le surplus de l'année (o.heritCap, Md€ de 2026, croissant avec
@@ -455,6 +458,7 @@ function mixCore(o) {
   const shW = o.levyWage == null ? 1 : o.levyWage, shH = o.levyHerit || 0, fundMode = o.heritYield != null;
   const split = (L, cap) => { const wage = shW * L, herit = Math.min(shH * L, cap); return {wage, profit:Math.max(0, L - wage - herit), herit, cap}; };
   let heritFund = 0;
+  const amN = service && o.amortYears > 0 ? Math.round(o.amortYears) : 0, loans = [];
   const years = [], lamSq = {}, lamMix = {};
   let dSq = 0, dMix = 0, dEq = 0, trans = 0;
   for (let t = Y0; t <= o.end; t++) {
@@ -473,7 +477,7 @@ function mixCore(o) {
     // fin d'année t : le manque de l'année est emprunté comme les cotisations sont placées, avec un an d'intérêts ;
     // l'épargne de fin d'année est celle du début de t+1
     const A = assetsAt(t + 1) * wb * (1 + g);                   // épargne retraite en fin d'année, Md€
-    let levy = 0, levySq = 0, repay = 0;
+    let levy = 0, levySq = 0, repay = 0, amort = 0, amortFund = 0;
     if (t > Y0) {
       dEq = (dEq + eq) * (1 + o.rDebt);
       if (service) {
@@ -482,7 +486,14 @@ function mixCore(o) {
         levySq = Math.max(0, dSq) * o.rDebt;
         const intTr = Math.max(0, trans) * o.rDebt;
         if (o.golden && trans > A) { repay = trans - A; trans = A; }
-        levy = levySq + intTr + repay; dMix = dSq + trans;
+        if (amN && !o.fundSq) {
+          // échéances des emprunts des amN années précédentes, puis l'emprunt de l'année
+          let due = 0; for (const l of loans) if (t > l.t && t <= l.t + amN) due += l.v / amN;
+          loans.push({t, v:Math.max(0, gapMix - gapSq)});
+          amort = Math.min(due, Math.max(0, trans)); trans -= amort;
+          if (o.amortSrc === 'fonds') { amortFund = Math.min(amort, heritFund); heritFund -= amortFund; }
+        }
+        levy = levySq + intTr + repay + amort - amortFund; dMix = dSq + trans;
         if (o.fundSq) { levy = Math.max(0, gapMix); trans = 0; dMix = 0; repay = 0; }   // déficit payé dans l'année
       } else { dSq = (dSq + gapSq) * (1 + o.rDebt); dMix = (dMix + gapMix) * (1 + o.rDebt); trans = dMix - dSq; }
     }
@@ -492,10 +503,10 @@ function mixCore(o) {
     const fundNow = heritFund;
     if (fundMode) heritFund = heritFund * (1 + g) + (t >= o.start ? surplus : 0);
     years.push({t, x:x(t), gapSq, gapMix, eq, gdp, debtSq:dSq / gdp * 100, debtMix:dMix / gdp * 100, debtEq:dEq / gdp * 100,
-      trans:trans / gdp * 100, assets:A / gdp * 100, levy, levyPt:levy / wb * 100, levyWagePt:sp.wage / wb * 100, levyWage:sp.wage, levyProfit:sp.profit, levyHerit:sp.herit, heritCap:sp.cap,
+      trans:trans / gdp * 100, assets:A / gdp * 100, levy:levy + amortFund, levyPt:levy / wb * 100, levyWagePt:sp.wage / wb * 100, levyWage:sp.wage, levyProfit:sp.profit, levyHerit:sp.herit + amortFund, heritCap:sp.cap,
       heritFund:fundNow, levyRichRate:o.richShare ? sp.wage / (o.richShare * wb) * 100 : null,
-      levyOther:sp.profit + sp.herit, levySq, levySqPt:levySq / wb * 100, levySqWagePt:spSq.wage / wb * 100, levySqWage:spSq.wage, levySqProfit:spSq.profit, levySqHerit:spSq.herit,
-      surcotMd:surc(t) * wb, golden:repay > 0, lamSq:lamSq[t], lamMix:lamMix[t]});
+      levyOther:sp.profit + sp.herit + amortFund, levySq, levySqPt:levySq / wb * 100, levySqWagePt:spSq.wage / wb * 100, levySqWage:spSq.wage, levySqProfit:spSq.profit, levySqHerit:spSq.herit,
+      surcotMd:surc(t) * wb, golden:repay > 0, amort, amortFund, lamSq:lamSq[t], lamMix:lamMix[t]});
   }
   // générations : première pension (unités de salaire) et pensions reçues pendant toute la retraite, à partir de o.start
   const cohorts = [];

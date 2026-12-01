@@ -138,7 +138,7 @@ Adding a tab: button + `<section class="view">` in `index.html`, entry in `VIEWS
 ## Commands
 
 ```
-npm test            # 25 tests (data + engine)
+npm test            # 26 tests (data + engine)
 npm run build       # dist/simulateur-retraite.html (share) + build/donnees.js (index.html) + build/artefact.html (claude.ai)
 npm run check       # every tab × every deflator in headless Chromium, no JavaScript error
 npm run links       # every link of data/sources.json answers
@@ -192,10 +192,18 @@ The author's choices for the deck (2026-12-01), to keep:
   « Comment financer la transition » comes before « Qui paie les intérêts, et pourquoi eux » (the author's reasons for
   companies, high wages, big inheritances and the future sovereign fund); the transition cost is set against the hidden
   debt (slide 41: 9 964 Md€ of accrued pension rights, Insee table 29);
-- objections: **one slide per objection**, its own part (lime glow, `objections: -125`); the robustness table lives in
-  objection 3 with the « OAT de novembre 2026 » row; the old robustness slide is gone;
-- the end: « Partagez cet outil » is the first ask; « Pourquoi ce travail » (slide 75) is the author's own manifesto,
-  first person, signed « Rudy Marty, PhD »: keep its wording and its humour; the offensive titles stay;
+- objections: **one slide per objection** (ten), their own part (lime glow, `objections: -125`); objection 3 answers « Et le
+  capital de la dette, qui le rembourse ? » (refinanced by the next savers like any State debt; repaying it in 60/40/25
+  years is shown with its cost, from the simulator's amortization setting); the robustness table lives in objection 4
+  with the « OAT de novembre 2026 » row; the old robustness slide is gone;
+- the end: « Diffusez ce simulateur » is the first ask, and the « six règles » are un seul régime, l'espérance de vie du
+  métier, la maladie grave, le système mixte, la règle d'or, les grands héritages; « Pourquoi ce travail » (slide 75) is
+  the author's manifesto, first person, signed « Rudy Marty, PhD », rewritten in a professional tone on 2026-12-02: it
+  says that « boomers », « hold-up social », « gérontocratie » are deliberate jabs to make people react (the figures are
+  sourced), « Je demande justice, pas une revanche », and keeps the cancer-cure joke (« le sens de l'humour : l'une des
+  rares choses que l'on ne prélève pas encore à la source »); the offensive titles stay;
+- survivor pensions: the reform idea (limit réversion, split rights) is **not on the slides** any more (author,
+  2026-12-02); it stays in the Propositions tab and in the calculations. Facts about today's réversion stay;
 - no short version: the talk may run over an hour, but keep it concise and avoid repeating a figure on two slides.
 
 ## Open issues (state on 2026-11-15, evening)
@@ -208,7 +216,7 @@ expectancy data (F8), Monte-Carlo in the aggregate model, national-accounts trea
 decision, 2026-12-01).
 
 [AMELIORATIONS.md](AMELIORATIONS.md) (tool and deck, with the state of what was done) and [OPPOSANT.md](OPPOSANT.md)
-(twenty-two attacks, each with its answer and what remains) list what to fix before any wide diffusion.
+(twenty-three attacks, each with its answer and what remains) list what to fix before any wide diffusion.
 The first item changes every figure of the mixed system: the interest on the transition debt must be paid by
 someone in the model (today it compounds, so the generational gain grows with the debt rate: +44 % at an OAT of
 3.4 %, +104 % at 4.8 %). Read it before touching `mixCore`.
@@ -249,6 +257,12 @@ After work, remove what the work created: `build/`, `captures/`, `presentation/n
   (`levySqWage`…). `EBE_SNF` grown at g gives the profits comparison.
 - Note severities use classes `n-info` / `n-warn`: `.info` alone is the help-button class (16 px) and once squeezed the
   note under the tabs.
+- Transition debt principal (author's question, 2026-12-02): by default it is **refinanced**, never repaid (the next
+  savers' placements pay the first savers' annuities, like maturing OATs; it peaks at 9 835 Md€ in 2081, the order of the
+  9 964 Md€ of accrued rights, then falls by itself from 2082). Setting « Le capital de la dette de transition »
+  (`mixState.amort` 0/60/40/25, `amortSrc` 'fonds'|'preleve', link `am`/`ams`; engine `o.amortYears`, `o.amortSrc`, years
+  `amort`, `amortFund`): each yearly loan repaid in N equal instalments, paid like the interest, the inheritance fund's
+  capital first. Repaying costs a lot (40 years: 7.9 % of GDP a year at most, high wages 47 %, gain 2070 +32 %).
 - `S.allege` (page default **false** since 2026-11-17): employer pension contributions reduced for wages under 1.6 SMIC
   (general relief; 1.33 SMIC and 60 % of the old-age part for 1996–2002; complementary since 2019). Off by default
   because the State compensates the relief to the funds with VAT (fully for Agirc-Arrco): the cost of a pension is

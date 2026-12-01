@@ -163,7 +163,7 @@ glowSeed: 15
   <div v-click class="layer"><span class="i-ph-warning-duotone text-amber-300" /><b>Les injustices</b><span>entre générations, entre métiers, entre régimes, chiffrées</span></div>
   <div v-click class="layer"><span class="i-ph-plant-duotone text-emerald-300" /><b>La solution</b><span>un système mixte, génération par génération, financé par les Français</span></div>
   <div v-click class="layer"><span class="i-ph-chats-teardrop-duotone text-lime-300" /><b>Les objections</b><span>une par une, et nos réponses</span></div>
-  <div v-click class="layer"><span class="i-ph-gavel-duotone text-violet-300" /><b>Des règles justes</b><span>un seul régime, l'espérance de vie du métier, la maladie grave, les grands héritages, la réversion</span></div>
+  <div v-click class="layer"><span class="i-ph-gavel-duotone text-violet-300" /><b>Des règles justes</b><span>un seul régime, l'âge de départ selon le métier et la santé, les grands héritages</span></div>
   <div v-click class="layer"><span class="i-ph-check-square-offset-duotone text-rose-300" /><b>Les candidats 2027</b><span>les six principaux candidats, leurs retraites, et la comparaison</span></div>
 </div>
 
@@ -180,7 +180,7 @@ Le plan, en sept parties.
 
 [click] Puis les objections, une par une, avec nos réponses.
 
-[click] Puis des règles nouvelles pour que la retraite soit juste aussi entre métiers, face à la maladie, devant l'héritage et dans le couple.
+[click] Puis des règles nouvelles pour que la retraite soit juste aussi entre métiers, face à la maladie, et devant l'héritage.
 
 [click] Et pour finir, ce que proposent les six principaux candidats de 2027, comparé à notre solution.
 -->
@@ -1623,7 +1623,7 @@ glowSeed: 165
   <div v-click class="layer !grid-cols-[2rem_14rem_1fr]"><span class="i-ph-users-three-duotone text-emerald-300" /><b>Transmissible</b><span>au décès, avant ou pendant la retraite, ce qui reste revient à votre famille : ce que la répartition ne fera jamais</span></div>
   <div v-click class="layer !grid-cols-[2rem_14rem_1fr]"><span class="i-ph-chart-line-up-duotone text-emerald-300" /><b>Un rendement garanti</b><span>prix + 1,5 % par an, indexé sur l'inflation comme les OATi : ni krach ni inflation ne la rongent</span></div>
   <div v-click class="layer !grid-cols-[2rem_14rem_1fr]"><span class="i-ph-coins-duotone text-emerald-300" /><b>Des frais quasi nuls</b><span>un fonds public, gouverné paritairement et contrôlé par le Parlement : 0,08 % par an au RAFP</span></div>
-  <div v-click class="layer !grid-cols-[2rem_14rem_1fr]"><span class="i-ph-sliders-horizontal-duotone text-emerald-300" /><b>Une sortie à votre choix</b><span>mensualités, rente viagère, ou plans de lissage si la vie dure plus ; réversible sur deux têtes, par choix</span></div>
+  <div v-click class="layer !grid-cols-[2rem_14rem_1fr]"><span class="i-ph-sliders-horizontal-duotone text-emerald-300" /><b>Une sortie à votre choix</b><span>mensualités, rente viagère, ou plans de lissage si la vie dure plus longtemps que prévu</span></div>
 </div>
 
 <!--
@@ -1639,7 +1639,7 @@ Ce que chacun y gagne, personnellement. Ce sont les garanties que la loi doit do
 
 [click] Des frais quasi nuls : un fonds public, gouverné paritairement, qui rend compte au Parlement chaque année. Le RAFP des fonctionnaires coûte 0,08 % de ses actifs par an ; les fonds privés en prennent souvent dix fois plus.
 
-[click] Et une sortie à votre choix : des mensualités, une rente viagère, ou des plans de lissage si la vie dure plus longtemps que prévu ; et une rente réversible au conjoint, sur deux têtes, si vous le choisissez.
+[click] Et une sortie à votre choix : des mensualités, une rente viagère, ou des plans de lissage si la vie dure plus longtemps que prévu.
 -->
 
 ---
@@ -1715,7 +1715,7 @@ glowSeed: 168
 </div>
 
 <!--
-Cinquième partie. Une proposition qui touche aux retraites sera attaquée, et c'est sain. Voici les neuf objections que nous entendrons, une par une, chacune avec sa réponse. Ne pas y répondre nous-mêmes, ce serait laisser l'opposant le faire à notre place.
+Cinquième partie. Une proposition qui touche aux retraites sera attaquée, et c'est sain. Voici les dix objections que nous entendrons, une par une, chacune avec sa réponse. Ne pas y répondre nous-mêmes, ce serait laisser l'opposant le faire à notre place.
 -->
 
 ---
@@ -1723,7 +1723,7 @@ glow: left
 glowSeed: 170
 ---
 
-<div class="kicker">Objection 1 sur 9</div>
+<div class="kicker">Objection 1 sur 10</div>
 
 # « Le gain est payé par la dette. »
 
@@ -1750,7 +1750,7 @@ glow: right
 glowSeed: 171
 ---
 
-<div class="kicker">Objection 2 sur 9</div>
+<div class="kicker">Objection 2 sur 10</div>
 
 # « Vous doublez la dette publique. »
 
@@ -1773,11 +1773,62 @@ glowSeed: 171
 -->
 
 ---
+glow: left
+glowSeed: 180
+---
+
+<div class="kicker">Objection 3 sur 10</div>
+
+# « Et le capital de la dette, qui le rembourse ? »
+
+<div class="mt-2 text-lg font-semibold text-lime-300">Personne n'a besoin de le rembourser : l'épargne des suivants le refinance, comme toute dette de l'État.</div>
+
+<div class="grid grid-cols-[0.85fr_1.5fr] gap-6 mt-4">
+  <div class="card !p-4 text-sm">
+    <div class="kicker">La dette de transition, en euros de 2026</div>
+    <div class="mt-2 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-base">
+      <span class="text-white/60">T0 = 2027</span><b>78 Md€</b>
+      <span class="text-white/60">2052</span><b>4 714 Md€</b>
+      <span class="text-white/60">2081, au plus</span><b>9 835 Md€</b>
+      <span class="text-white/60">ensuite</span><span>elle baisse</span>
+    </div>
+    <div class="mt-2 text-white/70">Du même ordre que les <b class="text-white">9 964 Md€</b> de pensions déjà promises sans épargne : la dette cachée, devenue visible.</div>
+  </div>
+  <div class="self-center">
+    <div class="grid grid-cols-[13rem_repeat(3,1fr)] gap-x-3 gap-y-2.5 items-center">
+      <span /><b class="text-white/60 text-sm">Payé par an, au plus (% du PIB)</b><b class="text-white/60 text-sm">Gros salaires, au plus</b><b class="text-white/60 text-sm">Gain net, départ 2070</b>
+      <b class="text-emerald-300">Refinancé : la proposition</b><span>4,4 %</span><span>27 %</span><b>+37 %</b>
+      <span v-click>Remboursé en 60 ans</span><span v-click="1">6,9 %</span><span v-click="1">40 %</span><span v-click="1">+34 %</span>
+      <span v-click>Remboursé en 40 ans</span><span v-click="2">7,9 %</span><span v-click="2">47 %</span><span v-click="2">+32 %</span>
+      <span v-click>Remboursé en 25 ans</span><span v-click="3">8,4 %</span><span v-click="3" class="text-amber-300">50 %</span><span v-click="3">+30 %</span>
+    </div>
+  </div>
+</div>
+
+<div v-click class="mt-4 text-center text-lg text-white/80">Rembourser, c'est faire payer deux fois la transition : <b class="text-white">les pensions des aînés, puis la dette</b>.</div>
+
+<div class="footnote mt-2">Simulateur, onglet Système mixte, « Le capital de la dette de transition » : chaque emprunt annuel remboursé en parts égales, par le fonds des héritages d'abord. « Payé par an » : intérêts de toute la dette et remboursement. Insee, tableau 29 (droits acquis fin 2021).</div>
+
+<!--
+« Et le capital de la dette, qui le rembourse ? » C'est la question d'un économiste, et elle mérite une réponse précise : personne n'a besoin de le rembourser.
+
+L'épargne placée à T0, 78 milliards d'euros, est prêtée à l'État, qui s'en sert pour payer les pensions de l'année. Quand ces épargnants partent à la retraite, leur rente est payée par le fonds, avec les placements des plus jeunes : l'État rembourse les anciens épargnants en empruntant aux nouveaux, comme il rembourse aujourd'hui une OAT arrivée à échéance par une nouvelle OAT. La dette grandit pendant la transition, 4 700 milliards en 2052, 9 800 au plus vers 2081, puis elle baisse d'elle-même, quand la répartition ne porte plus que sa part du déficit démographique. C'est du même ordre que les près de 10 000 milliards de pensions déjà promises sans épargne : la répartition ne rembourse jamais cette dette-là non plus, elle la fait payer à chaque génération suivante. La transition la rend visible, et la confie aux épargnants. C'est ce que fait Singapour depuis des décennies.
+
+[click] Et si l'on voulait quand même la rembourser ? Le simulateur le permet. Chaque emprunt remboursé en 60 ans : on paie jusqu'à 6,9 % du PIB par an au lieu de 4,4 %, les gros salaires jusqu'à 40 % de leur part au-dessus du seuil, et le gain d'un départ en 2070 tombe à 34 %.
+
+[click] En 40 ans : 7,9 % du PIB, 47 % pour les gros salaires, les entreprises jusqu'à 30 % de leur excédent brut ; le gain tombe à 32 %, et les premiers gagnants n'arrivent qu'en 2046.
+
+[click] En 25 ans : 8,4 % du PIB, la moitié de la part des gros salaires au-dessus du seuil, et 30 % de gain.
+
+[click] Rembourser, c'est faire payer deux fois les générations de la transition : les pensions de leurs aînés, puis la dette. Le vrai risque est ailleurs : que les placements des jeunes ne suffisent plus un jour à payer les rentes, après un effondrement des naissances par exemple. C'est ce que surveille la règle d'or, qui ferait alors rembourser l'excédent.
+-->
+
+---
 glow: top
 glowSeed: 172
 ---
 
-<div class="kicker">Objection 3 sur 9</div>
+<div class="kicker">Objection 4 sur 10</div>
 
 # « Et si les taux montent ? »
 
@@ -1819,7 +1870,7 @@ glow: bottom-left
 glowSeed: 173
 ---
 
-<div class="kicker">Objection 4 sur 9</div>
+<div class="kicker">Objection 5 sur 10</div>
 
 # « Un cadeau à la finance : voyez le Chili. »
 
@@ -1846,7 +1897,7 @@ glow: right
 glowSeed: 174
 ---
 
-<div class="kicker">Objection 5 sur 9</div>
+<div class="kicker">Objection 6 sur 10</div>
 
 # « Et la crise de 2008 ? Un krach, et tout est perdu. »
 
@@ -1873,7 +1924,7 @@ glow: top-left
 glowSeed: 175
 ---
 
-<div class="kicker">Objection 6 sur 9</div>
+<div class="kicker">Objection 7 sur 10</div>
 
 # « La Suisse a dit non en 2024. »
 
@@ -1900,7 +1951,7 @@ glow: bottom
 glowSeed: 176
 ---
 
-<div class="kicker">Objection 7 sur 9</div>
+<div class="kicker">Objection 8 sur 10</div>
 
 # « La génération de la transition paie deux fois. »
 
@@ -1927,7 +1978,7 @@ glow: right
 glowSeed: 178
 ---
 
-<div class="kicker">Objection 8 sur 9</div>
+<div class="kicker">Objection 9 sur 10</div>
 
 # « Vous gelez les pensions des pauvres. »
 
@@ -1954,7 +2005,7 @@ glow: top
 glowSeed: 179
 ---
 
-<div class="kicker">Objection 9 sur 9</div>
+<div class="kicker">Objection 10 sur 10</div>
 
 # « Des chiffres d'intelligence artificielle. »
 
@@ -2087,16 +2138,16 @@ glowSeed: 179
 <div class="grid grid-cols-2 gap-6 mt-4">
   <div class="card !p-5" style="border-color: rgb(52 211 153 / 50%)">
     <div class="kicker">D'abord : partir plus tôt</div>
-    <div class="mt-3 grid grid-cols-[1fr_auto_auto] gap-x-4 gap-y-1">
-      <span>Ouvriers</span><b class="text-emerald-300 text-right">164 trim.</b><span class="text-right">jusqu'à 2 ans plus tôt</span>
-      <span>Employés</span><b class="text-emerald-300 text-right">169 trim.</b><span class="text-right">9 mois plus tôt</span>
+    <div class="mt-3 flex flex-col gap-3">
+      <div class="flex items-center gap-4"><span class="text-4xl font-bold text-emerald-300 w-20 text-right">164</span><div><b class="text-lg">Ouvriers</b><div class="text-sm text-white/60">trimestres : jusqu'à 2 ans plus tôt</div></div></div>
+      <div class="flex items-center gap-4"><span class="text-4xl font-bold text-emerald-300 w-20 text-right">169</span><div><b class="text-lg">Employés</b><div class="text-sm text-white/60">trimestres : 9 mois plus tôt</div></div></div>
     </div>
   </div>
   <div v-click class="card !p-5">
     <div class="kicker">Ensuite, après évaluation</div>
-    <div class="mt-3 grid grid-cols-[1fr_auto_auto] gap-x-4 gap-y-1">
-      <span>Professions intermédiaires</span><b class="text-amber-300 text-right">175 trim.</b><span class="text-right">9 mois plus tard</span>
-      <span>Cadres</span><b class="text-amber-300 text-right">180 trim.</b><span class="text-right">jusqu'à 2 ans plus tard</span>
+    <div class="mt-3 flex flex-col gap-3">
+      <div class="flex items-center gap-4"><span class="text-4xl font-bold text-amber-300 w-20 text-right">175</span><div><b class="text-lg">Professions intermédiaires</b><div class="text-sm text-white/60">trimestres : 9 mois plus tard</div></div></div>
+      <div class="flex items-center gap-4"><span class="text-4xl font-bold text-amber-300 w-20 text-right">180</span><div><b class="text-lg">Cadres</b><div class="text-sm text-white/60">trimestres : jusqu'à 2 ans plus tard</div></div></div>
     </div>
   </div>
 </div>
@@ -2187,42 +2238,6 @@ Cinquième règle : les grands héritages. Le Conseil d'analyse économique a fa
 [click] La règle : ce qu'un enfant peut recevoir au cours de sa vie, donations et successions cumulées, est plafonné entre 2 et 3 millions d'euros. Au-delà, le surplus revient à la France, en nature : immeubles, titres, parts d'entreprise cédés à un fonds public comme Bpifrance, qui les garde en gestion patiente. Aucune entreprise n'est démembrée, aucune vente forcée. Le fonds reçoit de l'ordre de 10 à 15 milliards par an ; ses revenus, les bénéfices des entreprises qu'il détient, les dividendes, les loyers, paient jusqu'à un quart des intérêts des comptes de retraite : 11 milliards en 2052, davantage ensuite, à mesure qu'il grandit.
 
 [click] Le principe : ce sont les gens qui capitalisent, pas leurs enfants, qui n'y sont pour rien. Il faudra une loi, et sans doute une révision constitutionnelle ; le plafond ne vaut que pour les transmissions futures.
--->
-
----
-glow: bottom-left
-glowSeed: 186
----
-
-# Repenser la réversion
-
-<div class="grid grid-cols-2 gap-8 mt-10">
-  <div v-click class="card !p-6">
-    <div class="kicker">Aujourd'hui</div>
-    <ul class="mt-3 text-white/70 space-y-2">
-      <li>Près de <b class="text-white">39 Md€</b> par an, 4,4 millions de bénéficiaires, 87 % de femmes</li>
-      <li>Un droit lié au mariage, pas à la vie commune ; des règles différentes selon les régimes</li>
-      <li>Payé par tous les cotisants, mariés ou non</li>
-    </ul>
-  </div>
-  <div v-click class="card !p-6" style="border-color: rgb(167 139 250 / 55%)">
-    <div class="kicker">Proposé</div>
-    <ul class="mt-3 text-white/70 space-y-2">
-      <li>La réversion limitée aux droits acquis pendant la vie commune, puis remplacée par le <b class="text-white">partage des droits</b> entre conjoints</li>
-      <li>La rente de l'épargne réversible <b class="text-white">par choix</b>, sur deux têtes, payée par le couple</li>
-      <li>Les 884 000 personnes qui n'ont que cela gardent une pension minimale</li>
-    </ul>
-  </div>
-</div>
-
-<div class="footnote mt-8">Drees, Les retraités et les retraites 2025 (fiche 03) ; COR. Partage des droits : Allemagne, Suisse.</div>
-
-<!--
-Sixième règle : la réversion.
-
-[click] Aujourd'hui, près de 39 milliards d'euros par an, pour 4,4 millions de bénéficiaires, dont 87 % de femmes. Un droit lié au mariage, pas à la vie commune, avec des règles différentes selon les régimes, et payé par tous les cotisants, mariés ou non.
-
-[click] Proposé : limiter la réversion aux droits acquis pendant la vie commune, puis la remplacer par le partage des droits entre conjoints, comme en Allemagne et en Suisse : chacun part avec ses propres droits. La rente de l'épargne reste réversible, par choix, sur deux têtes, payée par le couple lui-même. Et les 884 000 personnes qui n'ont que cette pension gardent un minimum : la réforme ne vaut que pour les nouveaux droits.
 -->
 
 ---
@@ -2450,39 +2465,36 @@ glowSeed: 195
 
 # Ce que nous vous demandons
 
-<div v-click class="mt-6 card !p-5 text-center" style="border-color: rgb(56 189 248 / 55%)">
-  <div class="flex items-center justify-center gap-3"><span class="i-ph-share-network-duotone text-4xl text-sky-300" /><span class="text-2xl font-semibold">Partagez cet outil</span></div>
-  <div class="mt-2 text-white/70 text-lg">pour pousser les responsables politiques à adopter au moins les bons gestes financiers, et mettre fin à des décennies d'injustice en devenir</div>
+<div v-click class="mt-4 card !p-5" style="border-color: rgb(56 189 248 / 55%)">
+  <div class="flex items-center gap-3"><span class="i-ph-share-network-duotone text-3xl text-sky-300" /><span class="text-xl font-semibold">Diffusez ce simulateur</span></div>
+  <div class="mt-2 text-white/75">Pour que le débat s'appuie sur des chiffres vérifiables, et que les responsables politiques adoptent au moins les règles de bonne gestion : épargner plutôt que promettre, payer les intérêts plutôt que les reporter, sanctuariser l'épargne de chacun. C'est ainsi que cessera une injustice annoncée depuis des décennies.</div>
 </div>
 
-<div class="grid grid-cols-3 gap-6 mt-6">
-  <div v-click class="card !p-5">
-    <span class="i-ph-magnifying-glass-duotone text-3xl text-sky-300" />
-    <div class="mt-2 text-lg font-semibold">Vérifiez</div>
-    <div class="mt-1 text-white/60">Ouvrez le simulateur, mettez vos chiffres, cherchez l'erreur. Si vous la trouvez, dites-le.</div>
+<div class="grid grid-cols-3 gap-5 mt-4">
+  <div v-click class="card !p-4">
+    <div class="flex items-center gap-2"><span class="i-ph-magnifying-glass-duotone text-2xl text-sky-300" /><b class="text-lg">Vérifiez</b></div>
+    <div class="mt-1 text-sm text-white/60">Ouvrez le simulateur, mettez vos chiffres, cherchez l'erreur. Si vous la trouvez, dites-le.</div>
   </div>
-  <div v-click class="card !p-5">
-    <span class="i-ph-megaphone-duotone text-3xl text-teal-300" />
-    <div class="mt-2 text-lg font-semibold">Demandez le calcul au COR</div>
-    <div class="mt-1 text-white/60">Le Conseil d'orientation des retraites a les moyens de refaire ces projections : exigez qu'il le fasse.</div>
+  <div v-click class="card !p-4">
+    <div class="flex items-center gap-2"><span class="i-ph-megaphone-duotone text-2xl text-teal-300" /><b class="text-lg">Demandez le calcul au COR</b></div>
+    <div class="mt-1 text-sm text-white/60">Le Conseil d'orientation des retraites a les moyens de refaire ces projections : exigez qu'il le fasse, publiquement.</div>
   </div>
-  <div v-click class="card !p-5">
-    <span class="i-ph-hand-fist-duotone text-3xl text-amber-300" />
-    <div class="mt-2 text-lg font-semibold">Portez les six règles</div>
-    <div class="mt-1 text-white/60">Un seul régime, l'espérance de vie du métier, la maladie grave, le système mixte, les grands héritages, la réversion : auprès de vos élus.</div>
+  <div v-click class="card !p-4">
+    <div class="flex items-center gap-2"><span class="i-ph-hand-fist-duotone text-2xl text-amber-300" /><b class="text-lg">Portez les six règles</b></div>
+    <div class="mt-1 text-sm text-white/60">Un seul régime, l'espérance de vie du métier, la maladie grave, le système mixte, la règle d'or, les grands héritages : auprès de vos élus.</div>
   </div>
 </div>
 
 <!--
 Pour finir, quatre demandes.
 
-[click] La première, la plus importante : partagez cet outil. Envoyez le simulateur, envoyez cette présentation. Plus nous serons nombreux à savoir compter, plus les responsables politiques devront adopter au moins les bons gestes financiers : payer les intérêts au lieu de les cacher, épargner au lieu de promettre, sanctuariser au lieu de se servir. C'est ainsi que l'on mettra fin à des décennies d'injustice en devenir.
+[click] La première, la plus importante : diffusez ce simulateur, et cette présentation. Plus nous serons nombreux à savoir compter, plus le débat s'appuiera sur des chiffres vérifiables, et plus les responsables politiques devront adopter au moins les règles de bonne gestion : épargner plutôt que promettre, payer les intérêts plutôt que les reporter, sanctuariser l'épargne de chacun. C'est ainsi que cessera une injustice que chacun voit venir depuis des décennies.
 
 [click] Vérifiez. Ouvrez le simulateur, mettez vos propres chiffres, cherchez l'erreur. Si vous la trouvez, dites-le : l'outil est fait pour cela.
 
 [click] Demandez le calcul au Conseil d'orientation des retraites. Il a les données et les modèles pour refaire ces projections avec plus de finesse : exigez qu'il le fasse, publiquement.
 
-[click] Et portez les six règles auprès de vos élus : un seul régime pour tous, l'espérance de vie du métier, la maladie grave, le système mixte, le plafonnement des grands héritages, et le partage des droits dans le couple. C'est le choix de la raison.
+[click] Et portez les six règles auprès de vos élus : un seul régime pour tous, l'espérance de vie du métier, la maladie grave, le système mixte, la règle d'or qui protège l'épargne, et le plafonnement des grands héritages. C'est le choix de la raison.
 -->
 
 ---
@@ -2492,23 +2504,26 @@ glowSeed: 196
 
 # Pourquoi ce travail
 
-<div class="mt-6 flex flex-col gap-4 text-lg text-white/80 max-w-3xl">
-  <div><b class="text-white">Cet outil n'est pas un argument politique.</b> Père de deux enfants, 41 ans, inquiet pour notre avenir et ayant la chance de savoir compter, je vous demande de le voir comme un manifeste : celui d'un ressenti, aussi fidèle que possible, mais pragmatique, qui met en lumière les anomalies et les injustices que je vois traîner depuis mon enfance.</div>
-  <div v-click class="text-2xl font-semibold text-white">Je demande justice.</div>
-  <div v-click>Il serait dommage qu'un actif oublie de sortir de son tiroir le remède contre le cancer, à cause de la pression économique. Vous ne trouvez pas ça drôle ? Moi, je n'ai pas encore perdu le sens de l'humour. Pas encore.</div>
+<div class="mt-4 flex flex-col gap-3 text-white/80 max-w-4xl">
+  <div class="text-lg"><b class="text-white">Ce travail n'est pas un programme politique.</b> Père de deux enfants, 41 ans, inquiet pour leur avenir et ayant la chance de savoir compter, je le livre comme un manifeste : fidèle aux chiffres, assumé dans le ton.</div>
+  <div v-click>« Boomers », « hold-up social », « gérontocratie » : ces mots sont des piques, choisies pour faire réagir. Les chiffres, eux, sont sourcés et vérifiables. Né avant 1960 et piqué au vif ? C'était voulu : vos droits sont garantis ; c'est votre regard que nous voulions réveiller.</div>
+  <div v-click class="text-2xl font-semibold text-white">Je demande justice, pas une revanche.</div>
+  <div v-click>Il serait dommage qu'un jeune chercheur laisse le remède contre le cancer au fond de son tiroir, faute de pouvoir payer à la fois son loyer, ses cotisations et la retraite des autres. Pas drôle ? Je garde pourtant le sens de l'humour : c'est l'une des rares choses que l'on ne prélève pas encore à la source.</div>
   <div v-click class="text-xl text-white">Ne votez pas pour vous, ni pour cinq ans. Votez pour votre vie, et pour celle de vos proches.</div>
 </div>
 
-<div class="mt-6 text-white/50">Rudy Marty, PhD</div>
+<div class="mt-4 text-white/50">Rudy Marty, PhD</div>
 
 <!--
 Un mot plus personnel, pour finir.
 
-Cet outil n'est pas un argument politique. Je suis père de deux enfants, j'ai 41 ans, je suis inquiet pour notre avenir, et j'ai la chance de savoir compter. Voyez ce travail comme un manifeste : celui d'un ressenti, aussi fidèle que possible, mais pragmatique, qui met en lumière les anomalies et les injustices que je vois traîner depuis mon enfance.
+Ce travail n'est pas un programme politique. Je suis père de deux enfants, j'ai 41 ans, je suis inquiet pour leur avenir, et j'ai la chance de savoir compter. Je le livre comme un manifeste : fidèle aux chiffres, et assumé dans le ton.
 
-[click] Je demande justice.
+[click] « Boomers », « hold-up social », « gérontocratie » : ces mots sont des piques, choisies pour faire réagir. Les chiffres, eux, sont sourcés, et chacun peut les vérifier. Si vous êtes né avant 1960 et que vous vous êtes senti piqué au vif : c'était voulu. Vos droits sont garantis ; c'est votre regard que nous voulions réveiller.
 
-[click] Il serait dommage qu'un actif oublie de sortir de son tiroir le remède contre le cancer, à cause de la pression économique. Vous ne trouvez pas ça drôle ? Moi, je n'ai pas encore perdu le sens de l'humour. Pas encore.
+[click] Je demande justice, pas une revanche.
+
+[click] Il serait dommage qu'un jeune chercheur laisse le remède contre le cancer au fond de son tiroir, faute de pouvoir payer à la fois son loyer, ses cotisations et la retraite des autres. Vous ne trouvez pas ça drôle ? Je garde pourtant le sens de l'humour : c'est l'une des rares choses que l'on ne prélève pas encore à la source.
 
 [click] Alors ne votez pas pour vous, ni pour cinq ans. Votez pour votre vie, et pour celle de vos proches.
 -->

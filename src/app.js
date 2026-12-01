@@ -897,7 +897,7 @@ const presetOn = p => JSON.stringify(p.bands) === JSON.stringify(mixState.bands.
 // revenus du fonds public qui garde le surplus (heritCap, Md€ par an de 2026) ; les bénéfices des entreprises paient le reste
 const MIX_PROP = {gel:24, gelAge:70, gelExempt:20, gelCap:4, guar:1.5, levyWage:33, levyThresh:3.3, levyHerit:25, heritCap:D.P.HERITAGE_PLAFOND_PRODUIT};
 const mixState = {start:2027, nBands:7, bands:[66, 46, 29, 17, 7, 2, 0], gel:MIX_PROP.gel, gelAge:MIX_PROP.gelAge, gelExempt:MIX_PROP.gelExempt, gelCap:MIX_PROP.gelCap, cut:0,
-  levyWage:MIX_PROP.levyWage, levyThresh:MIX_PROP.levyThresh, levyHerit:MIX_PROP.levyHerit, heritCap:MIX_PROP.heritCap, service:'preleve', golden:true, invest:'etat', guar:MIX_PROP.guar, r:null, debtNom:null, fundSq:false};
+  levyWage:MIX_PROP.levyWage, levyThresh:MIX_PROP.levyThresh, levyHerit:MIX_PROP.levyHerit, heritCap:MIX_PROP.heritCap, service:'preleve', golden:true, amort:0, amortSrc:'fonds', invest:'etat', guar:MIX_PROP.guar, r:null, debtNom:null, fundSq:false};
 const MIX_DEFAULTS = JSON.parse(JSON.stringify(mixState));
 // tranche i de la carrière (22 à 63 ans) : âges [début, fin]
 const bandAges = (i, n) => [22 + Math.round(i * X.MIX_CAREER / n), 22 + Math.round((i + 1) * X.MIX_CAREER / n) - 1];
@@ -938,13 +938,15 @@ const MIX_FIELDS = [
   {grp:G_PAY, key:'heritCap', label:'Surplus des héritages reçu chaque année par le fonds public', min:0, max:40, step:1, fmt:v => `${v} Md€/an`, hint:'mix-levy-hint'},
   {grp:G_DEBT, key:'service', type:'seg', label:'Les intérêts de la dette de transition', opts:[['preleve', 'Payés chaque année'], ['emprunt', 'Empruntés aussi']]},
   {grp:G_DEBT, key:'golden', type:'check', label:'Règle d’or : la dette de transition ne dépasse jamais l’épargne'},
+  {grp:G_DEBT, key:'amort', type:'seg', label:'Le capital de la dette de transition : refinancé, ou remboursé en', opts:[[0, 'Refinancé'], [60, '60 ans'], [40, '40 ans'], [25, '25 ans']], hint:'mix-amort-hint', when:() => mixState.service === 'preleve'},
+  {grp:G_DEBT, key:'amortSrc', type:'seg', label:'Remboursé d’abord par', opts:[['fonds', 'Fonds des héritages'], ['preleve', 'Prélèvement']], when:() => mixState.service === 'preleve' && mixState.amort > 0},
   {grp:G_DEBT, key:'invest', type:'seg', label:'Où va l’épargne placée', opts:[['etat', 'Prêtée à l’État'], ['marche', 'Marchés financiers']]},
   {grp:G_DEBT, key:'guar', label:'Garantie de l’État, au-dessus des prix', min:0, max:3, step:0.1, fmt:v => 'prix + ' + pct(v) + '/an', hint:'mix-guar-hint', when:() => mixState.invest === 'etat'},
   {grp:G_DEBT, key:'debtNom', label:'Taux de la dette de l’État (OAT à 10 ans)', min:1, max:7, step:0.1, fmt:v => pct(v), hint:'mix-debt-hint', when:() => mixState.invest === 'marche'},
   {grp:G_DEBT, key:'r', label:'Rendement des marchés, au-dessus des prix', min:-1, max:6, step:0.1, fmt:v => sgnPct(v) + '/an', when:() => mixState.invest === 'marche'},
 ];
 // le scénario dans l'adresse de la page : #mix?s=2027&b=66,46,…  (lien partageable)
-const MIX_Q = {start:'s', gel:'gel', gelAge:'ga', gelExempt:'ex', gelCap:'cap', cut:'cut', levyWage:'lw', levyThresh:'lt', levyHerit:'lh', heritCap:'hc', fundSq:'fsq', service:'svc', golden:'or', invest:'inv', guar:'g', debtNom:'oat', r:'r'};
+const MIX_Q = {start:'s', gel:'gel', gelAge:'ga', gelExempt:'ex', gelCap:'cap', cut:'cut', levyWage:'lw', levyThresh:'lt', levyHerit:'lh', heritCap:'hc', fundSq:'fsq', service:'svc', golden:'or', amort:'am', amortSrc:'ams', invest:'inv', guar:'g', debtNom:'oat', r:'r'};
 function mixQuery() {
   const q = new URLSearchParams(); q.set('b', mixState.bands.slice(0, mixState.nBands).join(','));
   for (const [k, n] of Object.entries(MIX_Q)) q.set(n, typeof mixState[k] === 'boolean' ? (mixState[k] ? 1 : 0) : mixState[k]);
@@ -955,7 +957,8 @@ function mixApplyQuery(str) {
   const b = q.get('b').split(',').map(Number).filter(v => isFinite(v)).slice(0, MIX_MAX_BANDS); if (b.length) { mixState.bands = b.map(v => Math.min(100, Math.max(0, v))); mixState.nBands = b.length; }
   for (const [k, n] of Object.entries(MIX_Q)) {
     if (!q.has(n)) continue; const v = q.get(n);
-    if (typeof MIX_DEFAULTS[k] === 'boolean') mixState[k] = v === '1'; else if (k === 'service' || k === 'invest') { if (MIX_FIELDS.find(f => f.key === k).opts.some(o => o[0] === v)) mixState[k] = v; } else if (isFinite(+v)) mixState[k] = +v;
+    const opts = (MIX_FIELDS.find(f => f.key === k) || {}).opts, o = opts && opts.find(x => String(x[0]) === v);
+    if (typeof MIX_DEFAULTS[k] === 'boolean') mixState[k] = v === '1'; else if (opts) { if (o) mixState[k] = o[0]; } else if (isFinite(+v)) mixState[k] = +v;
   }
   if (q.has('scen') && SC[q.get('scen')]) applyScenario(q.get('scen'));
 }
@@ -975,6 +978,7 @@ function buildMixControls() {
       el('span', {class:'lbl', text:f.label}, el('div', {class:'frow'}, w));
       const box = el('div', {class:'seg', role:'group', 'aria-label':f.label}, w);
       for (const [v, t] of f.opts) { const b = el('button', {type:'button', id:`mix-${f.key}-${v}`, text:t, 'aria-pressed':String(mixState[f.key] === v)}, box); b.addEventListener('click', () => { mixState[f.key] = v; syncMix(); renderView(); }); }
+      if (f.hint) el('p', {class:'hint', id:f.hint}, w);
       continue;
     }
     if (f.type === 'check') {
@@ -1024,6 +1028,7 @@ function syncMix() {
   }
   $('mix-hyp-hint').textContent = (mixState.invest === 'etat' ? 'Prêtée à l’État, l’épargne est convertie en rente au taux de la dette. ' : '') + 'Démographie, salaires, inflation' + (mixState.invest === 'etat' ? '' : ', taux de la rente') + ' : hypothèses de la colonne de gauche.';
   $('mix-debt-hint').textContent = `Soit ${sgnPct(realRate(mixState.debtNom, state.pi))} par an au-dessus des prix, avec l'inflation du scénario (${pct(state.pi)}). OAT à 10 ans : ${pct(D.P.OAT_10_ANS, 2)} en moyenne en 2025, ${pct(D.P.OAT_10_ANS_RECENT, 2)} en novembre 2026.`;
+  $('mix-amort-hint').textContent = mixState.amort ? `Chaque emprunt annuel de la transition est remboursé en ${mixState.amort} parts égales, payées comme les intérêts${mixState.amortSrc === 'fonds' ? ', par le capital du fonds des héritages tant qu’il en reste, puis par le prélèvement' : ''}. Rembourser, c’est faire payer deux fois les générations de la transition : le simulateur en montre le prix.` : `Comme toute dette de l’État, le capital est refinancé : l’épargne des générations suivantes rembourse les rentes des premiers épargnants. Seuls les intérêts sont payés, chaque année.`;
   $('mix-guar-hint').textContent = `Prêt indexé sur les prix (comme les OATi) : l'État garantit la valeur de l'épargne, plus cette marge, et emprunte le manque de la transition au même taux. Repère : l'OAT à 10 ans valait ${pct(D.P.OAT_10_ANS, 2)} en 2025, soit ${sgnPct(realRate(D.P.OAT_10_ANS, state.pi))} au-dessus des prix du scénario.`;
   $('mix-levy-hint').textContent = `Le surplus des héritages au-delà du plafond (${mixState.heritCap} Md€ par an en 2026, estimation d'après le CAE, croissant avec l'économie) est gardé par un fonds public, sans vente forcée ; ses revenus (bénéfices des entreprises, dividendes, loyers : ${pct(D.P.FONDS_HERITAGES_RENDEMENT, 0)} de sa valeur par an, hypothèse) paient sa part. Les bénéfices des entreprises paient le reste, ${100 - mixState.levyWage - mixState.levyHerit} % au moins (${nf0.format(D.P.EBE_SNF)} Md€ d'excédent brut d'exploitation en 2025).`;
   { const w = X.wageExcess(mixState.levyThresh);
@@ -1040,7 +1045,8 @@ function mixRun(over = {}) {
     bands:ms.bands.slice(0, ms.nBands).map(v => v / 100), rd:(etat ? rD : state.rd) / 100, r:rF / 100, rDebt:rD / 100,
     rParents:parentsReturn() / 100, gel:none ? 0 : ms.gel / 12, gelExempt:none ? 0 : ms.gelExempt / 100, gelCap:none ? 1 : ms.gelCap / 100,
     cut:none ? 0 : ms.cut / 100, gelAge:ms.gelAge, surcot:0, levyWage:ms.levyWage / 100, levyHerit:ms.levyHerit / 100, heritCap:ms.heritCap,
-    heritYield:D.P.FONDS_HERITAGES_RENDEMENT / 100, richShare:X.wageExcess(ms.levyThresh).share, fundSq:none && !!ms.fundSq, mode:ms.mode || 'dette', service:ms.service, golden:!!ms.golden});
+    heritYield:D.P.FONDS_HERITAGES_RENDEMENT / 100, richShare:X.wageExcess(ms.levyThresh).share, fundSq:none && !!ms.fundSq, mode:ms.mode || 'dette', service:ms.service, golden:!!ms.golden,
+    amortYears:ms.amort || 0, amortSrc:ms.amortSrc});
 }
 // Résumé d'une option (les options fixes sont gardées en cache)
 const mixCache = {key:'', rows:{}};
@@ -1054,7 +1060,7 @@ function mixSummary(over, run) {
     levyMax:lev.levyWagePt, levyMaxYear:lev.t, richMax:lev.levyRichRate || 0, levyOtherMax:lev.levyOther, levyRef:yd(ref).levyWagePt, levyOtherRef:yd(ref).levyOther, golden, costSq:avg(r => r.gapSq), costMix:avg(r => r.gapMix), costEq:avg(r => r.eq)};
 }
 function viewMixCompare(run) {
-  const hyp = JSON.stringify([mixState.start, mixState.r, mixState.debtNom, mixState.guar, mixState.levyWage, mixState.levyThresh, mixState.levyHerit, mixState.heritCap, mixState.gel, mixState.gelAge, mixState.gelExempt, mixState.gelCap, mixState.cut, mixState.invest, mixState.service, mixState.golden, state.scen, state.g, state.pi, state.rd, parentsReturn()]);
+  const hyp = JSON.stringify([mixState.start, mixState.r, mixState.debtNom, mixState.guar, mixState.levyWage, mixState.levyThresh, mixState.levyHerit, mixState.heritCap, mixState.gel, mixState.gelAge, mixState.gelExempt, mixState.gelCap, mixState.cut, mixState.invest, mixState.service, mixState.golden, mixState.amort, mixState.amortSrc, state.scen, state.g, state.pi, state.rd, parentsReturn()]);
   if (mixCache.key !== hyp) mixCache.key = hyp, mixCache.rows = {};
   const cur = JSON.stringify(mixState.bands.slice(0, mixState.nBands));
   const rows = MIX_PRESETS.map(p => ({id:p.id, name:`<b>${p.name}</b><br><span class="muted">${p.bands.length > 1 ? p.bands.join(', ') + ' %' : p.fund ? 'rien de placé, déficit payé chaque année' : 'rien de placé'}</span>`, s:mixCache.rows[p.id] ||= mixSummary({nBands:p.bands.length, bands:p.bands, fundSq:!!p.fund}), cur:presetOn(p)}));
@@ -1125,6 +1131,11 @@ function viewMix() {
   const gc = m.cohorts.filter(c => c.R >= 2005 && c.R <= 2085 && c.lifeNet != null);
   const losers = gc.filter(c => c.lifeNet < -0.005), winners = gc.filter(c => c.R > ms.start && c.lifeNet > 0.005), worst = gc.reduce((a, c) => c.lifeNet < a.lifeNet ? c : a), best = gc.reduce((a, c) => c.lifeNet > a.lifeNet ? c : a);
   const c70 = co(2070);
+  // le capital de la dette de transition : refinancé (par défaut) ou remboursé en ms.amort ans
+  const amOn = !isSq && ms.service === 'preleve' && ms.amort > 0, ysA = m.years.filter(r => r.t >= ms.start);
+  const amPk = ysA.reduce((a, r) => r.amort > a.amort ? r : a, ysA[0]), amEnd = amOn ? ysA.find(r => r.t > ms.start + 10 && r.trans <= 0.5) : null;
+  const selfNeg = ysA.find(r => r.t > ms.start + 5 && r.gapMix - r.gapSq < 0);
+  const amTxt = amOn ? ` Le capital de la dette de transition est remboursé en ${ms.amort} ans : jusqu'à ${nf0.format(amPk.amort)} Md€ par an (${amPk.t}), ${amEnd ? `dette éteinte en ${amEnd.t}` : 'dette encore due en 2100'}. C'est faire payer deux fois les générations de la transition.` : '';
 
   // statu quo financé : le déficit payé chaque année par le fonds des héritages et les bénéfices, sans dette
   const fsq = isSq && !!ms.fundSq, y70f = yr(2070), ebeAt = t => D.P.EBE_SNF * Math.pow(1 + state.g / 100, t - Y0);
@@ -1132,7 +1143,7 @@ function viewMix() {
   // en bref
   html($('mix-brief'), fsq ? `<b>En bref.</b> Statu quo financé : rien n'est placé ; le déficit projeté par le COR est payé chaque année, sans dette : ${fundTxt(ref)} en ${ref}, ${fundTxt(2070)} en 2070. Les salaires ne paient rien. Mais les règles ne changent pas : le rendement des jeunes reste celui de la répartition, bien en dessous de celui de leurs aînés. L'injustice demeure ; elle ne grossit plus par la dette.` :
     isSq ? `<b>En bref.</b> Rien ne change : le déficit du statu quo s'emprunte, ses intérêts sont payés par les actifs, et l'écart entre générations demeure.` :
-    `<b>En bref.</b> ${effort ? `${gelWho[0].toUpperCase() + gelWho.slice(1)} perdent ${pct(effort * 100, 1)} de pouvoir d'achat${ms.gelExempt ? ` (les ${pct(ms.gelExempt, 0)} de pensions les plus petites sont épargnées)` : ''} ; les retraités plus jeunes, qui ont moins profité du système, ne sont pas touchés. ` : ''}Aucune cotisation en plus : la part des actifs dans les intérêts de la dette est payée par les gros salaires, sur la part au-dessus de ${kS} (${pct(wex.pop * 100, 0)} des salariés) : ${pct(yRef.levyRichRate || 0, 0)} de cette part en ${ref}, ${pct(lev.levyRichRate || 0, 0)} au plus en ${lev.t}. Les bénéfices des entreprises (${nf0.format(yRef.levyProfit)} Md€ en ${ref}) et le fonds des héritages (${nf0.format(yRef.levyHerit)} Md€) paient le reste. En échange, les départs à partir de <b>${winners.length ? winners[0].R : '—'}</b> gagnent, net de ce qu'ils ont payé : <b>${sgnPct(c70.lifeNet * 100, 0)}</b> de pensions pour un départ en 2070.`);
+    `<b>En bref.</b> ${effort ? `${gelWho[0].toUpperCase() + gelWho.slice(1)} perdent ${pct(effort * 100, 1)} de pouvoir d'achat${ms.gelExempt ? ` (les ${pct(ms.gelExempt, 0)} de pensions les plus petites sont épargnées)` : ''} ; les retraités plus jeunes, qui ont moins profité du système, ne sont pas touchés. ` : ''}Aucune cotisation en plus : la part des actifs dans les intérêts de la dette est payée par les gros salaires, sur la part au-dessus de ${kS} (${pct(wex.pop * 100, 0)} des salariés) : ${pct(yRef.levyRichRate || 0, 0)} de cette part en ${ref}, ${pct(lev.levyRichRate || 0, 0)} au plus en ${lev.t}. Les bénéfices des entreprises (${nf0.format(yRef.levyProfit)} Md€ en ${ref}) et le fonds des héritages (${nf0.format(yRef.levyHerit)} Md€) paient le reste. En échange, les départs à partir de <b>${winners.length ? winners[0].R : '—'}</b> gagnent, net de ce qu'ils ont payé : <b>${sgnPct(c70.lifeNet * 100, 0)}</b> de pensions pour un départ en 2070.${amTxt}`);
 
   // description du scénario, en liste ; exemple : départ 18 ans après le début de la transition
   const exR = ms.start + 18, exBand = Math.min(ms.nBands - 1, Math.floor((X.MIX_AGE - 18 - 22) * ms.nBands / X.MIX_CAREER));
@@ -1225,7 +1236,7 @@ function viewMix() {
   C.lines($('plot-mix-fin'), {xs:fx, series:[{label:'épargne retraite des Français', color:'var(--cap)', values:yrsF.map(r => r.assets)}, {label:'dette de transition', color:'var(--c4)', values:yrsF.map(r => r.trans)}, {label:'dette du statu quo', color:'var(--text-3)', values:yrsF.map(r => r.debtSq)}],
     fromZero:true, tickEvery:20, tickFrom:2030, yFmt:v => nf0.format(v) + ' %', tipFmt:v => pct(v, 0) + ' du PIB', yUnit:'% du PIB', markers:[{x:ref, label:String(ref)}], aria:'Épargne retraite et dette de transition'});
   legend($('mix-fin-legend'), [{c:'var(--cap)', t:'Épargne retraite des Français', line:true}, {c:'var(--c4)', t:'Dette de transition', line:true}, {c:'var(--text-3)', t:'Dette du statu quo, avec ou sans réforme', line:true}]);
-  html($('mix-fin-sub'), fsq ? `Sans part placée, ni épargne ni dette de transition ; payé chaque année, le déficit projeté par le COR ne crée pas non plus de dette. Le trait gris montre celle qu'il aurait créée s'il était emprunté : ${pct(y70f.debtSq, 0)} du PIB en 2070, ${pct(yr(2100).debtSq, 0)} en 2100.` : isSq ? `Sans part placée, il n'y a ni épargne ni dette de transition. Reste la dette due au déficit projeté par le COR.` : `En % du PIB. En ${ref} : <b>${pct(yRef.assets, 0)}</b> d'épargne, <b>${pct(yRef.trans, 0)}</b> de dette de transition. ${over ? `L'épargne couvre la dette de transition jusqu'en <b>${over.t - 1}</b> seulement.` : `L'épargne couvre la dette de transition jusqu'en 2100.`}${ms.service === 'preleve' ? ' Les intérêts étant payés chaque année, cette dette ne grossit que de l’emprunt de l’année ; elle commence à se rembourser d’elle-même quand les rentes de l’épargne prennent le relais.' : ' Ses intérêts étant empruntés, elle grossit d’elle-même.'} La dette du statu quo vient du déficit projeté par le COR : elle existe avec ou sans réforme.`);
+  html($('mix-fin-sub'), fsq ? `Sans part placée, ni épargne ni dette de transition ; payé chaque année, le déficit projeté par le COR ne crée pas non plus de dette. Le trait gris montre celle qu'il aurait créée s'il était emprunté : ${pct(y70f.debtSq, 0)} du PIB en 2070, ${pct(yr(2100).debtSq, 0)} en 2100.` : isSq ? `Sans part placée, il n'y a ni épargne ni dette de transition. Reste la dette due au déficit projeté par le COR.` : `En % du PIB. En ${ref} : <b>${pct(yRef.assets, 0)}</b> d'épargne, <b>${pct(yRef.trans, 0)}</b> de dette de transition. ${over ? `L'épargne couvre la dette de transition jusqu'en <b>${over.t - 1}</b> seulement.` : `L'épargne couvre la dette de transition jusqu'en 2100.`}${ms.service !== 'preleve' ? ' Ses intérêts étant empruntés, elle grossit d’elle-même.' : amOn ? ` Les intérêts sont payés chaque année, et chaque emprunt annuel est remboursé en ${ms.amort} ans${amEnd ? ` : la dette de transition s’éteint en <b>${amEnd.t}</b>` : ''}.` : ` Les intérêts étant payés chaque année, cette dette ne grossit que de l’emprunt de l’année. Son capital n’est pas remboursé : il est refinancé par l’épargne des générations suivantes, comme toute dette de l’État${selfNeg ? ` ; il commence à baisser de lui-même en ${selfNeg.t}, quand la répartition ne porte plus que sa part du déficit démographique` : ''}.`} La dette du statu quo vient du déficit projeté par le COR : elle existe avec ou sans réforme.`);
 
   // qui paie les intérêts : le prélèvement sur les salaires, dans le système mixte et dans le statu quo
   const rowsL = yrsF.filter(r => r.t >= ms.start).map(r => ({x:r.t, y:r.t, wage:r.levyWage, profit:r.levyProfit, herit:r.levyHerit, cap:r.heritCap, sq:r.levySq}));
@@ -1234,6 +1245,7 @@ function viewMix() {
     markers:[{x:ref, label:String(ref)}], aria:'Qui paie les intérêts, en milliards d’euros par an',
     tip:r => ({head:`${r.x} · Md€ de 2026`, rows:[{color:'var(--rep)', box:true, value:nf0.format(r.wage), label:'gros salaires'}, {color:'var(--c1)', box:true, value:nf0.format(r.profit), label:'bénéfices des entreprises'}, {color:'var(--c3)', box:true, value:nf0.format(r.herit), label:'fonds des héritages'}, {sep:true}, {color:'var(--text)', value:nf0.format(r.cap), label:'revenus du fonds des héritages'}, {color:'var(--text-3)', value:nf0.format(r.sq), label:'statu quo : intérêts de son propre déficit'}]})});
   legend($('mix-levy-legend'), [{c:'var(--rep)', t:`Gros salaires (au-dessus de ${kS})`}, {c:'var(--c1)', t:'Bénéfices des entreprises'}, {c:'var(--c3)', t:'Fonds des héritages plafonnés'}, {c:'var(--text)', t:'Revenus du fonds des héritages', line:true}, {c:'var(--text-3)', t:'Statu quo : intérêts de son déficit', line:true}]);
+  $('mix-levy-h').textContent = amOn ? 'Qui paie les intérêts et le remboursement : gros salaires, bénéfices, héritages' : 'Qui paie les intérêts : gros salaires, bénéfices, héritages';
   const ebeRef = D.P.EBE_SNF * Math.pow(1 + state.g / 100, ref - Y0), lf = $('mix-levy-facts'); lf.replaceChildren();
   const lfact = (v, l) => { const d = el('div', {class:'fact'}, lf); el('span', {class:'fv', text:v}, d); el('span', {class:'fl', text:l}, d); };
   if (fsq) {
@@ -1243,10 +1255,11 @@ function viewMix() {
   if (!isSq) {
     lfact(`${nf0.format(yRef.levyWage)} Md€`, `par les gros salaires en ${ref} : ${pct(yRef.levyRichRate || 0, 1)} de la part des salaires au-dessus de ${kS} (${pct(wex.pop * 100, 0)} des salariés), ${pct(lev.levyRichRate || 0, 1)} au plus en ${lev.t} ; en dessous, rien. Soit ${pts(yRef.levyWagePt)} de la masse salariale.`);
     lfact(`${nf0.format(yRef.levyProfit)} Md€`, `par les bénéfices des entreprises en ${ref} : ${pct(yRef.levyProfit / ebeRef * 100, 1)} d'un excédent brut d'exploitation qui atteindrait ${nf0.format(ebeRef)} Md€ au rythme de la croissance (${nf0.format(D.P.EBE_SNF)} en 2025).`);
+    if (amOn) lfact(`${nf0.format(amPk.amort)} Md€`, `de capital remboursé au plus, en ${amPk.t} (${pct(amPk.amort / amPk.gdp * 100, 1)} du PIB)${ms.amortSrc === 'fonds' ? `, dont ${nf0.format(amPk.amortFund)} par le capital du fonds des héritages` : ''} ; ${amEnd ? `la dette de transition s'éteint en ${amEnd.t}` : 'la dette de transition est encore due en 2100'}.`);
     lfact(`${nf0.format(yRef.levyHerit)} Md€`, `par le fonds public des héritages plafonnés en ${ref} : ${pct(yRef.levyHerit / Math.max(1e-9, yRef.levy) * 100, 0)} des intérêts, payés par ses revenus (bénéfices des entreprises, dividendes, loyers : ${nf0.format(yRef.heritCap)} Md€, ${pct(D.P.FONDS_HERITAGES_RENDEMENT, 0)} d'un fonds qui vaudrait ${nf0.format(yRef.heritFund)} Md€, reçus depuis ${ms.start})${yRef.levyHerit < hShare * yRef.levy - 0.5 ? ` ; sa part demandée est de ${pct(hShare * 100, 0)}, le manque va aux bénéfices` : ''}.`);
   }
   html($('mix-levy-sub'), fsq ? `Le déficit projeté par le COR, payé chaque année, en milliards d'euros de 2026 : par le fonds des héritages dans la limite de ses revenus, et par les bénéfices des entreprises pour le reste ; les salaires ne paient rien. <b>${nf0.format(yRef.levy)} Md€ en ${ref}</b>, ${nf0.format(y70f.levy)} Md€ en 2070. Le trait gris : les seuls intérêts qu'il faudrait payer chaque année si ce déficit était emprunté, comme dans le statu quo.` : isSq ? `Dans le statu quo, le déficit projeté par le COR s'emprunte ; ses intérêts coûtent ${nf0.format(yRef.levySq)} Md€ en ${ref} et ${nf0.format(yr(2100).levySq)} Md€ en 2100, répartis de la même façon.` :
-    `Intérêts de la dette (transition et déficit), en milliards d'euros de 2026 par an, et qui les paie : ${whoPays}. <b>${nf0.format(yRef.levy)} Md€ en ${ref}</b>, dont ${nf0.format(yRef.levySq)} que le statu quo exige de toute façon pour son propre déficit (trait gris). Le trait noir est ce que rapporte le fonds des héritages, ses revenus, qui grandissent à mesure qu'il reçoit : au-delà, sa part va aux bénéfices, jamais aux salaires. C'est le vrai prix de la transition : affiché, payé, et il baisse quand la dette se rembourse.`);
+    `${amOn ? `Intérêts de la dette (transition et déficit) et remboursement de la dette de transition en ${ms.amort} ans` : `Intérêts de la dette (transition et déficit)`}, en milliards d'euros de 2026 par an, et qui les paie : ${whoPays}. <b>${nf0.format(yRef.levy)} Md€ en ${ref}</b>, dont ${nf0.format(yRef.levySq)} que le statu quo exige de toute façon pour son propre déficit (trait gris). Le trait noir est ce que rapporte le fonds des héritages, ses revenus, qui grandissent à mesure qu'il reçoit : au-delà, sa part va aux bénéfices, jamais aux salaires. C'est le vrai prix de la transition : affiché, payé chaque année${amOn ? `, jusqu'à ce que la dette de transition soit éteinte` : ''}.`);
 
   // ce que coûterait la justice : la compensation d'équité, jamais versée, comparée aux autres solutions
   const rowsC = mixCache.last, sqRow = rowsC.find(r => r.id === 'sq').s, propRow = rowsC.find(r => r.id === 'p7').s;

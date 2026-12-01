@@ -72,6 +72,23 @@ test('indice des euros constants : « prix + logement » et « salaire » corrig
   assert.ok(Math.abs(a.irrNom - b.irrNom) < 1e-9);               // le rendement en euros courants ne dépend pas de l'indice
 });
 
+test('système mixte : le capital de la dette de transition, refinancé ou remboursé', () => {
+  const o = {g:0.007, pi:0.018, demo2070:1.2, start:2027, target:2052, split:'cohort', bands:[0.66, 0.46, 0.29, 0.17, 0.07, 0.02, 0], r:0.015, rd:0.015,
+    rDebt:0.015, gel:2, gelAge:70, gelExempt:0.2, gelCap:0.04, cut:0, surcot:0, mode:'dette', service:'preleve', golden:true, levyWage:0.33, levyHerit:0.25,
+    heritCap:12, heritYield:0.03, rParents:0.023};
+  const y = (m, t) => m.years.find(r => r.t === t), c = (m, R) => m.cohorts.find(q => q.R === R);
+  const ref = X.mixTransition(o), am = X.mixTransition({...o, amortYears:40, amortSrc:'preleve'}), fd = X.mixTransition({...o, amortYears:40, amortSrc:'fonds'});
+  // refinancé : rien n'est remboursé, le capital grandit tant que la transition emprunte
+  assert.ok(ref.years.every(r => r.amort === 0) && y(ref, 2052).trans > y(ref, 2040).trans);
+  // remboursé en 40 ans : l'emprunt de 2027 est remboursé en 2028–2067 ; la dette baisse, le prélèvement monte, le gain baisse
+  const first = y(ref, 2027).gapMix - y(ref, 2027).gapSq;
+  assert.ok(Math.abs(y(am, 2028).amort - first / 40) < 1e-6);
+  assert.ok(y(am, 2052).trans < y(ref, 2052).trans && y(am, 2100).trans < 1 && y(am, 2052).levy > y(ref, 2052).levy);
+  assert.ok(c(am, 2070).lifeNet < c(ref, 2070).lifeNet && c(am, 2070).lifeNet > 0);
+  // par le fonds des héritages d'abord : son capital paie, puis le prélèvement ; la dette suit le même calendrier
+  assert.ok(y(fd, 2028).amortFund > 0 && Math.abs(y(fd, 2052).trans - y(am, 2052).trans) < 1e-6);
+});
+
 test('système mixte : statu quo calé sur le COR, double paiement, tranches glissantes et compensation d’équité', () => {
   const o = {g:0.007, pi:0.018, demo2070:1.2, start:2027, target:2052, x0:0.25, x1:0.67, rd:0.01, r:0.024, rDebt:0.012, gel:5, cut:0, surcot:0, mode:'dette', rParents:0.028};
   const y = (m, t) => m.years.find(r => r.t === t), c = (m, R) => m.cohorts.find(q => q.R === R);

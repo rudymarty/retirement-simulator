@@ -325,6 +325,23 @@ fiscalité du capital et de l'héritage de Raphaël Glucksmann, l'égalité sala
 **Reste.** La proposition elle-même n'a pas de chiffrage indépendant : ses chiffres viennent du simulateur. Mettre à
 jour ces diapositives à chaque nouveau programme et quand les chiffrages indépendants paraîtront, début 2027.
 
+## 23. « Le capital de votre dette n'est jamais remboursé » (attaque ajoutée le 2 décembre)
+
+**Attaque.** Les intérêts sont payés, soit ; mais le capital de la dette de transition grandit jusqu'à près de
+10 000 Md€ (2081) et personne ne le rembourse : c'est une dette laissée aux générations suivantes.
+
+**Réponse.** Le capital est refinancé, comme toute dette de l'État : les rentes des premiers épargnants sont payées par
+les placements des suivants, comme une OAT arrivée à échéance l'est par une nouvelle. Ce capital est du même ordre que
+les 9 964 Md€ de pensions déjà promises sans épargne (Insee, tableau 29, fin 2021) : la répartition ne rembourse jamais
+cette dette-là non plus, elle la fait payer à chaque génération suivante. La transition la rend visible, la confie aux
+épargnants, et en paie les intérêts. Il baisse de lui-même à partir de 2082. Le rembourser est possible, et le
+simulateur le chiffre : en 40 ans, jusqu'à 7,9 % du PIB par an au lieu de 4,4 %, les gros salaires jusqu'à 47 % de leur
+part au-dessus du seuil, un gain ramené de +37 à +32 % ; c'est faire payer deux fois les générations de la transition.
+
+**Reste.** Le modèle suit la dette et l'épargne séparément et vérifie que la dette reste sous l'épargne ; il ne détaille
+pas, année par année, le refinancement entre le fonds et l'État, ni le cas où les placements des jeunes ne couvriraient
+plus les rentes (effondrement des naissances) : c'est la règle d'or qui ferait alors rembourser l'excédent.
+
 ## Ce qui reste, par ordre d'importance
 
 1. Le coût budgétaire des cotisations employeur de la fonction publique (attaques 6 et 15).
