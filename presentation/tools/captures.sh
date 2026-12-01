@@ -48,9 +48,10 @@ PY
 
 shoot site        cycle  1440 900
 shoot site-mix    mix    1440 900
+# le graphique du cycle de vie, salaire médian à 15 ans de la retraite, décès à 80 ans, sans réversion (diapositives 13 et 14)
+shoot cycle-80    cycle  1440 1250 '#shot-cycle' "const d = document.getElementById('in-death'); d.value = 80; d.dispatchEvent(new Event('input')); const c = document.getElementById('in-couple'); c.checked = false; c.dispatchEvent(new Event('change')); document.getElementById('plot-flows').closest('.card').id = 'shot-cycle'"
 shoot gen-chart   gen    1440 5000 '#shot-gen1' "document.getElementById('plot-gen1').closest('.card').id='shot-gen1'"
 shoot mix-new     mix    1440 5000 '#shot-new' "document.getElementById('plot-mix-new').closest('.card').id='shot-new'"
 shoot mix-gen     mix    1440 5000 '#shot-gen' "document.getElementById('plot-mix-gen').closest('.card').id='shot-gen'"
 shoot mix-fin     mix    1440 5000 '#shot-fin' "document.getElementById('plot-mix-fin').closest('.card').id='shot-fin'"
-shoot mix-levy   mix    1440 5000 '#shot-levy' "document.getElementById('plot-mix-levy').closest('.card').id='shot-levy'"
 shoot demo        demo   1440 5000 '#shot-demo' "document.getElementById('plot-pyr') ? document.getElementById('plot-pyr').closest('.card').id='shot-demo' : 0"

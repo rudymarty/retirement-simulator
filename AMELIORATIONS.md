@@ -39,7 +39,13 @@ points d'attention ne s'écrase plus sous les onglets (collision de classe `info
 
 **Fait, dans la présentation.** 57 diapositives ; chiffres nets ; qui paie les intérêts, robustesse, ce qui existe déjà,
 objections, garanties, calendrier, appel à l'action, héritages, réversion ; cigale et fourmi, hold-up social, boomers,
-1983.
+1983. Le 1er décembre, à la demande de l'auteur : 76 diapositives ; toutes les pistes du § 3 traitées (une objection par
+diapositive, dont la Suisse de 2024, le Chili, 2008, la double peine et la dette ; ce qui existe déjà, chiffré ; T0 et le
+coût du retard ; les euros par mois du salaire médian ; les garanties personnelles ; partager l'outil en premier appel) ;
+diapositive 20 devenue « à profil égal » (24) ; 34 avec la condition sur le taux de la dette (38) ; le tableau de
+robustesse agrandi avec la ligne « OAT de novembre 2026 » (53) ; l'espérance de vie du métier montre d'abord le sens
+favorable et le prorata (63). Le titre « Les boomers, grands gagnants » est gardé (décision de l'auteur), et la
+diapositive 75 dit, dans ses mots, que l'outil n'est pas un argument politique.
 
 **Décisions de l'auteur.** Le ton offensif est gardé (§ 2.2). Le décès suit l'espérance de vie de l'Insee pour chaque génération (82 ans jusqu'au 17 novembre ; l'écart avec l'Insee faussait le graphique par génération, voir VERIFICATION.md). Les
 allègements, d'abord comptés par défaut, ne le sont plus depuis le 17 novembre : compensés aux caisses par la TVA, ils
@@ -48,7 +54,7 @@ ne réduisent pas le coût de la retraite, et les compter faisait remonter la co
 
 **Reste.** F3 (coût budgétaire de la fonction publique), F7 (citer le ratio du COR mot pour mot), F8 (espérance de vie
 par catégorie récente), F9 (aléa de marché dans le modèle d'ensemble) ; le regroupement des onglets, le téléphone et
-l'accessibilité (§ 2.3) ; la version courte de la présentation ; la base fiscale du plafonnement des héritages et
+l'accessibilité (§ 2.3) ; la base fiscale du plafonnement des héritages et
 l'incidence d'une taxe sur les bénéfices (OPPOSANT.md, attaque 17) ; les tables de mortalité par génération de l'Insee
 au lieu de l'espérance de vie du moment (OPPOSANT.md, attaque 18) ; le couple seuil et part des gros salaires, dont le
 taux atteint 26 % de leur part au-dessus du seuil en 2077 (attaque 19).

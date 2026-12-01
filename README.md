@@ -48,7 +48,7 @@ coûterait bien plus que toutes les autres solutions.
 ## La présentation
 
 Le dossier [`presentation/`](presentation/README.md) contient l'exposé d'environ une heure qui accompagne le simulateur
-(Slidev, 62 diapositives, dont les programmes retraite des six principaux candidats de 2027, au 17 novembre 2026) : `npm ci && npm run export-html` y produit un fichier HTML unique à partager.
+(Slidev, 76 diapositives, dont neuf objections avec leur réponse et les programmes retraite des six principaux candidats de 2027, au 17 novembre 2026) : `npm ci && npm run export-html` y produit un fichier HTML unique à partager.
 
 ## Les propositions
 

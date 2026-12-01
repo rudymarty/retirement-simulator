@@ -66,12 +66,27 @@ async function run(size) {
     }
     const ws = new WebSocket(target.webSocketDebuggerUrl);
     await new Promise(r => ws.addEventListener('open', r, {once: true}));
-    const res = await new Promise(r => {
-      ws.addEventListener('message', e => { const m = JSON.parse(e.data); if (m.id === 1) r(m); });
-      ws.send(JSON.stringify({id: 1, method: 'Runtime.evaluate', params: {expression: probe, awaitPromise: true, returnByValue: true}}));
+    let id = 0;
+    const evaluate = expression => new Promise(r => {
+      const me = ++id;
+      const on = e => { const m = JSON.parse(e.data); if (m.id === me) { ws.removeEventListener('message', on); r(m); } };
+      ws.addEventListener('message', on);
+      ws.send(JSON.stringify({id: me, method: 'Runtime.evaluate', params: {expression, awaitPromise: true, returnByValue: true}}));
     });
+    // attendre la fin du chargement : sinon la page peut finir de se charger pendant la mesure (« Execution context was
+    // destroyed », vu avec le Chromium « headless shell »), et réessayer si cela arrive quand même
+    let res;
+    for (let k = 0; k < 3; k++) {
+      for (let t = 0; t < 100; t++) {
+        const st = await evaluate('document.readyState');
+        if (st.result?.result?.value === 'complete') break;
+        await new Promise(r => setTimeout(r, 100));
+      }
+      res = await evaluate(probe);
+      if (!/context was destroyed/i.test(res.error?.message || '')) break;
+    }
     ws.close();
-    return res.result?.result?.value ?? JSON.stringify(res.result?.exceptionDetails || res);
+    return res.result?.result?.value ?? JSON.stringify(res.error || res.result?.exceptionDetails || res);
   } finally {
     proc.kill();
     await new Promise(r => setTimeout(r, 200));

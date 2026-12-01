@@ -330,6 +330,44 @@ parents, on est plus proche des années de naissance 1955, soit 2,4 % ». Corrig
   présentation, AMELIORATIONS (F10, F11), OPPOSANT (attaque 11), CLAUDE.md. La diapositive 17 (« À 30 ans, vous et vos
   parents ») garde la comparaison du profil né en 1977 avec ses propres parents, nés en 1947.
 
+## 1er décembre 2026 : la présentation retravaillée
+
+**Demande.** Ajouter cinq diapositives proposées par l'auteur (ce que l'on attend d'une retraite ; à votre niveau, que
+faire ? ; compter soi-même sur le graphique du salaire médian à 15 ans de la retraite ; ses chiffres avec un décès à
+80 ans sans réversion et « le but n'est pas d'être rentable, ni défavorable » ; l'âge de départ, tous égaux ?), à la
+bonne place, d'un ton professionnel ; une synthèse des injustices sur une diapositive ; le covid ; et une série de
+corrections diapositive par diapositive, plus les suites des pistes d'AMELIORATIONS (objections, ce qui existe déjà,
+T0, euros par mois, garanties, appel à l'action, manifeste de l'auteur).
+
+- 62 → 76 diapositives, sept parties : une partie « Les objections » (halo vert-jaune), une objection par diapositive
+  (neuf), qui remplace l'ancienne diapositive des objections et celle de la robustesse ; le tableau de robustesse est
+  dans l'objection « Et si les taux montent ? », avec une ligne au taux de l'OAT de novembre 2026 (4,77 %, prix + 2,9 % :
+  +95 % de gain mais 53 % pour les gros salaires, d'où une garantie fixée par la loi).
+- Nouvelles diapositives : 2 (ce que l'on attend d'une retraite), 8 (à votre niveau), 13 (compter soi-même, capture
+  `cycle-80.png` : décès à 80 ans, sans réversion), 23 (le covid : 94 % des décès après 65 ans, Drees ; dépression des
+  18-24 ans de 10 à 22 %, pertes d'emploi, Insee ; +18 points de dette en 2020), 29 (synthèse des neuf injustices),
+  50 à 59 (objections), 62 (tous égaux ?), 75 (« Pourquoi ce travail », le texte de l'auteur).
+- Réécrites : 14 (1 706 € ; +0,1 % par an contre +2,1 % placé ; 1,02 € pour 1 € ; 583 k€ de capital), 21 (la répartition
+  n'est pas robuste aux crises démographiques), 24 (à profil égal : 1947 contre 1995 pour le smicard, le salaire médian,
+  le cadre dirigeant), 27 (les deux diapositives du statu quo réunies), 28 (« rendre justice » expliqué en une phrase),
+  36 (la rente en part de la pension : 97 % + 5 % en 2045, 34 % + 107 % en 2070), 38 (l'épargne couvre la dette tant
+  que son taux reste proche de la croissance, sinon la règle d'or), 39 (comment financer la transition, avant 40), 40
+  (qui paie les intérêts, et pourquoi eux), 41 (la dette des choix passés face à la dette cachée : 9 964 Md€ de droits
+  acquis fin 2021, Insee ; 1 573 Md€ pour les fonctionnaires de l'État ; 396,5 Md€ repris par la CADES ; le FRR, 150 Md€
+  visés, 31 Md€ reçus), 43 (+800 € par mois pour un salaire médian parti en 2070), 44 (tableau agrandi, astérisque du
+  statu quo financé : ses +0,8 % ne viennent que des intérêts que les salariés ne paient plus, et ne valent que sans
+  crise), 45 (RAFP 47,8 Md€ et 0,08 % de frais, FRR 20,4 Md€), 46 (à la ligne avant « Ce qui tient »), 47 (les
+  garanties personnelles), 48 (T0 et le coût du retard : 2032 → gagnants dès 2045, +34 % ; 2037 → 2050, +20 %), 63 (le
+  sens favorable d'abord, le prorata : 20 ans ouvrier puis 22 ans technicien → 170 trimestres), 68 (sans les
+  pourcentages des sondages), 74 (partager l'outil d'abord).
+- Le covid : l'idée de l'auteur que « laisser faire » aurait réduit le nombre de retraités n'est pas sur la diapositive
+  (environ 145 000 décès de plus qu'attendus en 2020-2022, Insee, pour quelque 17 millions de retraités : moins de 1 %) ;
+  les notes gardent « nous aurions pu faire un autre choix ».
+- `tools/chrome.sh` trouve aussi le Chromium « headless shell » de Playwright (le seul que `npm run export-browser`
+  installe) ; la capture `mix-levy.png` est retirée (la diapositive 40 n'a plus de graphique).
+- Vérifié : chaque clic des 76 diapositives (deckshots, 314 états, seule erreur le Wake Lock), rien ne déborde, le
+  nombre de clics des notes égale celui des diapositives.
+
 ## Vérifications à chaque étape
 
 `npm test` (cohérence des données, moteur), `npm run check` (chaque onglet avec chaque indice dans Chromium sans

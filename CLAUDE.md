@@ -129,7 +129,7 @@ framing is the author's.
 | `data/` | `officiel/` (CSV with `# titre/unite/statut/source/consulte/note` headers), `estimations/`, `hypotheses/`, `parametres-2026.json`, `sources.json`. Every source must be cited by a dataset or a parameter (test). |
 | `tools/` | `build.mjs`, `load-data.cjs`, `fetch-officiel.mjs` (INSEE BDM + Eurostat, no key), check scripts (`verifier-*.sh`, `captures.sh`, `chrome.sh`), INSEE helpers (Python). See `tools/README.md`. |
 | `tests/` | `node:test`, no dependency: data consistency and engine. |
-| `presentation/` | The talk (Slidev, template-presentation 1.1.0, French numbers with `deck.locale: fr-FR`): 62 slides in six parts (about 60 minutes), speaker notes, `components/SlidingBands.vue`, screenshots from `tools/captures.sh`. See its README (every figure with its source). |
+| `presentation/` | The talk (Slidev, template-presentation 1.1.0, French numbers with `deck.locale: fr-FR`): 76 slides in seven parts (about 80 minutes), speaker notes, `components/SlidingBands.vue`, screenshots from `tools/captures.sh`. See its README (every figure with its source). |
 
 Tabs: `cycle rend gen ctx cost demo mix regles prof table meth`; a tab opens from the address (`index.html#mix`).
 Adding a tab: button + `<section class="view">` in `index.html`, entry in `VIEWS`, and the `TABS` lists in
@@ -156,20 +156,47 @@ the stored capability `{downloads: true}` (CSV export) carries over when `capabi
 
 `presentation/` follows the `project-presentation` skill. Work there with Node 24 (`nvm use`), `npm ci`,
 `npm run dev`; `npm run export-html` builds `standalone/retraites-le-choix-de-la-raison.html` (the file to share, never
-committed); walk every click with `~/Projects/templates/template-presentation/verify/deckshots.mjs`. Figures on the
+committed); walk every click with `~/Projects/tools/templates/template-presentation/verify/deckshots.mjs`. Figures on the
 slides come from the simulator: when the model or the data change, re-read them in the page, update `slides.md`
 and the source table of `presentation/README.md`, and retake the screenshots (`bash tools/captures.sh`). Rules:
 cover title on two lines (« Retraites ? » / « Le choix de la raison »), last slide « Questions ? » only, signature
 « Rudy Marty, PhD, et Claude Opus 5.5 / Fable 5.1 · 2026 » on the cover and the last slide. Box marks over screenshots use
 `v-mark="{ at, type: 'box' }"` without `v-click` (the reveal moves the element and offsets the mark); they are placed
-in percent of the screenshot, so when a note or a card is added above, re-measure them (slides 7 and 60).
+in percent of the screenshot, so when a note or a card is added above, re-measure them (slides 9, 13 and 73). The
+headless Chromium is the Playwright « headless shell » that `npm run export-browser` installs; `tools/chrome.sh` finds it
+(the full Playwright Chromium was gone from `~/.cache/ms-playwright` on 2026-12-01).
 
-The sixth part, « Et les candidats de 2027 ? » (slides 54–58, rose), summarises the pension programmes of the six
-leading candidates in the polls (Le Pen, Mélenchon, Philippe, Glucksmann, Lisnard, Retailleau) **as of 17 November
+The seventh part, « Et les candidats de 2027 ? » (slides 67–71, rose), summarises the pension programmes of the six
+main candidates (Le Pen, Mélenchon, Philippe, Glucksmann, Lisnard, Retailleau) **as of 17 November
 2026**, with what joins the proposal, what does not hold for the budget, and a five-criteria grid that is the author's
 reading (said in the footnote). Sources and costings are in the README source table. Programmes move: refresh these
-slides when a candidate publishes or changes a programme, when the polls reorder, and when the independent costings
-come out (expected early 2027). Stay fair: quote each camp's own figure next to the independent one.
+slides when a candidate publishes or changes a programme, and when the independent costings come out (expected early
+2027). No poll percentages on the slides (author's request, 2026-12-01: off topic; « les principaux candidats »). Stay fair: quote each camp's own figure next to the independent one.
+
+The author's choices for the deck (2026-12-01), to keep:
+- slide 2 « Ce que l'on attend d'une retraite » (une vie de travail, un repos mérité, un montant à la hauteur du mérite,
+  l'égalité en droits et en devoirs; a bet on people that must withstand time, demography, the economy, social crises)
+  is the grid the talk comes back to (demography on slide 21, crises on the « statu quo financé » asterisk);
+- the tool part opens with « À votre niveau, que faire ? » and shows the median profile at 15 years from retirement with
+  a **death at 80 and no survivor pension** (slides 13–14, capture `cycle-80.png`: +0.1 % a year, 1.02 € per 1 €); the
+  INSEE default (87, survivor pension: +1.5 %, 1.65 €) is quoted next to it; « Le but n'est pas d'être rentable, ni
+  défavorable » is the author's line;
+- injustices: compare **the same profile** across generations (slide 24: 1947 vs 1995 for SMIC, median, cadre dirigeant),
+  never a young median against an old executive; one synthesis slide (29) before the hold-up; the covid slide (23) says
+  the young paid to protect the old. The author also suggested that letting the epidemic run would have « considérablement
+  réduit le problème du nombre de retraités »: not kept on the slide (≈ 145 000 excess deaths 2020–2022 against ~17
+  million retirees, under 1 %, and it would discredit the deck); the notes keep « Nous aurions pu faire un autre
+  choix »;
+- solution: « T0 = la première année après la loi » (T0 = 2027 in the figures) and the cost of each year of delay
+  (slide 48); the rente shown as a share of the status quo pension (slide 36: 97 % + 5 % in 2045, 34 % + 107 % in 2070);
+  « Comment financer la transition » comes before « Qui paie les intérêts, et pourquoi eux » (the author's reasons for
+  companies, high wages, big inheritances and the future sovereign fund); the transition cost is set against the hidden
+  debt (slide 41: 9 964 Md€ of accrued pension rights, Insee table 29);
+- objections: **one slide per objection**, its own part (lime glow, `objections: -125`); the robustness table lives in
+  objection 3 with the « OAT de novembre 2026 » row; the old robustness slide is gone;
+- the end: « Partagez cet outil » is the first ask; « Pourquoi ce travail » (slide 75) is the author's own manifesto,
+  first person, signed « Rudy Marty, PhD »: keep its wording and its humour; the offensive titles stay;
+- no short version: the talk may run over an hour, but keep it concise and avoid repeating a figure on two slides.
 
 ## Open issues (state on 2026-11-15, evening)
 
@@ -177,7 +204,8 @@ Done (see AMELIORATIONS.md « État des suites »): interest paid each year and 
 freeze (F6), relief at low wages (F4), between-generations wording (F5), capped life-expectancy rule, ALD, rights-
 constant conversion, shareable link, reset, « En bref », the deck's objections / existing schemes / calendar /
 guarantees / call-to-action slides. Not done: tab regrouping, civil-service cash cost (F3), newer INSEE life-
-expectancy data (F8), Monte-Carlo in the aggregate model, national-accounts treatment of the fund, the short deck.
+expectancy data (F8), Monte-Carlo in the aggregate model, national-accounts treatment of the fund. No short deck (author's
+decision, 2026-12-01).
 
 [AMELIORATIONS.md](AMELIORATIONS.md) (tool and deck, with the state of what was done) and [OPPOSANT.md](OPPOSANT.md)
 (twenty-two attacks, each with its answer and what remains) list what to fix before any wide diffusion.

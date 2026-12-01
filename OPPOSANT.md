@@ -311,7 +311,7 @@ coût d'une rente garantie par l'État (tables de mortalité par génération, a
 
 ## 22. « Votre comparaison des candidats est partisane » (attaque ajoutée le 17 novembre)
 
-**Attaque.** La grille des diapositives 54 à 58 est faite par l'auteur de la proposition, sur ses propres critères :
+**Attaque.** La grille des diapositives 67 à 71 est faite par l'auteur de la proposition, sur ses propres critères :
 elle gagne forcément.
 
 **Réponse (en partie).** C'est vrai pour la grille, et elle le dit (« lecture de l'auteur »). Le reste est vérifiable :
