@@ -1,5 +1,11 @@
 # Suggestions, critiques et améliorations
 
+> **Chiffres antérieurs au 2 décembre 2026.** Depuis, le décès par défaut est l'espérance de vie de l'Insee moins quatre
+> ans, la réversion la moitié du taux du régime, et la proposition comprend le retour à 62 ans : les chiffres du système
+> mixte ont changé (gain net d'un départ en 2070 : +55 % au lieu de +37 % ; dette 159 % < épargne 170 % en 2052). Les
+> chiffres à jour sont dans la table des sources de [presentation/README.md](presentation/README.md).
+
+
 Fait par Rudy Marty, PhD, et Claude Opus 5.5 / Fable 5.1 (2026). Cette analyse critique a été rédigée avec Claude Fable 5.1,
 le 15 novembre 2026, après relecture complète de l'outil (les onze onglets, le moteur, les données) et des 48
 diapositives, et après des tests de résistance du modèle du système mixte.

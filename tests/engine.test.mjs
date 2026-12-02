@@ -149,9 +149,11 @@ test('système mixte : statu quo calé sur le COR, double paiement, tranches gli
 
 test('générations : âge au décès (Insee) et début de carrière (Drees) de chaque génération', () => {
   const pp = X.profileParams(X.profileById('median'), base);
-  // âge au décès par défaut : 86 ans pour la génération qui a 60 ans en 2026, plus les gains d'espérance de vie
-  assert.equal(X.deathDefault(X.profileById('median'), 1966), 86);
-  assert.ok(pp.death >= 86 && pp.death <= 88, String(pp.death));
+  // âge au décès par défaut : l'Insee moins l'écart prudent de l'auteur (4 ans), 82 ans pour la génération qui a 60 ans
+  // en 2026, plus les gains d'espérance de vie ; la réversion par défaut : la moitié du taux du régime
+  assert.equal(X.deathDefault(X.profileById('median'), 1966), 86 - D.P.DECES_PRUDENCE);
+  assert.ok(pp.death >= 82 && pp.death <= 84, String(pp.death));
+  assert.equal(pp.rev, Math.round(D.REGIMES.prive.rev / 2));
   const same = X.forBirth(pp, pp.birth, E), old = X.forBirth(pp, 1950, E), young = X.forBirth(pp, 2000, E);
   assert.equal(same.aD, pp.death); assert.equal(same.a0, pp.start);
   assert.ok(old.death < pp.death - 1.5 && old.death > pp.death - 5, String(old.death));

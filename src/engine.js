@@ -410,7 +410,7 @@ function mixCore(o) {
   const tau = totalT1(Y0) / 100, g = o.g, pi = o.pi, Lc = MIX_CAREER, A0 = MIX_AGE0, {emp, rel, N} = mixProfile();
   const ratio = t => t <= Y0 ? X_RATIO0() : t >= 2070 ? o.demo2070 : X_RATIO0() + (o.demo2070 - X_RATIO0()) * (t - Y0) / (2070 - Y0);
   // durée de la retraite : décès à P.AGE_DECES_HYPOTHESE en 2026, puis les gains d'espérance de vie à 60 ans s'ajoutent
-  const le0 = interp(D.LIFE_EXP_60, Y0), Lr = t => Math.round(interp(D.LIFE_EXP_60, t) - le0 + (P.AGE_DECES_HYPOTHESE - MIX_AGE));
+  const le0 = interp(D.LIFE_EXP_60, Y0), Lr = t => Math.round(interp(D.LIFE_EXP_60, t) - le0 + (P.AGE_DECES_HYPOTHESE - (P.DECES_PRUDENCE || 0) - MIX_AGE));
   const byYear = t => t < o.start ? 0 : t >= o.target ? o.x1 : o.x0 + (o.x1 - o.x0) * (t - o.start) / Math.max(1, o.target - o.start);
   const bands = o.bands || [0], nb = bands.length;
   const share = o.split === 'cohort'
@@ -650,7 +650,7 @@ const startFor = (params, b) => params.start + careerStart(b) - careerStart(para
 // Âge au décès par défaut d'un profil né en b : celui du profil pour la génération qui a 60 ans en Y0, décalé de
 // l'écart d'espérance de vie à 60 ans ; âge de début par défaut : celui du profil pour une personne née en 1977,
 // décalé de même
-const deathDefault = (p, b) => Math.round(p.death + LE60(b + 60) - LE60(Y0));
+const deathDefault = (p, b) => Math.round(p.death - (P.DECES_PRUDENCE || 0) + LE60(b + 60) - LE60(Y0));
 function forBirth(params, b, E) {
   const regime = profileById(params.profile).regime, r = rulesFor(b, regime, params.prop);
   const run = (death, start) => simulate(prepare(Object.assign({}, params, {birth:b, death, start, legal:r.legal, q:r.q, best:r.best, taux:r.taux, dec:r.dec, annul:r.annul, retire:defaultRetire(start, r)}), E), E, {});
@@ -674,7 +674,7 @@ function neutralTaux(params, E) {
 function profileParams(p, params) {
   const b = birthForSituation(params.situation, {start:p.start, regime:p.regime}, params.customBirth), r = rulesFor(b, p.regime, params.prop);
   return Object.assign({}, params, {profile:p.id, net:p.net, smic:!!p.smic, primes:p.primes || 0, slope:p.slope, start:p.start, gaps:p.gaps || 0,
-    death:deathDefault(p, b), rev:D.REGIMES[p.regime].rev, birth:b, legal:r.legal, q:r.q, best:r.best, taux:r.taux, dec:r.dec, annul:r.annul, retire:defaultRetire(p.start, r)});
+    death:deathDefault(p, b), rev:Math.round(D.REGIMES[p.regime].rev * (P.REVERSION_PART ?? 1)), birth:b, legal:r.legal, q:r.q, best:r.best, taux:r.taux, dec:r.dec, annul:r.annul, retire:defaultRetire(p.start, r)});
 }
 
 const ENGINE = {DATA:D, DEFLATORS, MIX_AGE, MIX_CAREER, mixTransition, clamp, interp, econ, rulesFor, propAge, propQ, propAgeYear, neutralTaux, defaultRetire, birthForSituation, privRates, totalT1, employeeT1, employerT1, salRates, otherEmployeeRate,

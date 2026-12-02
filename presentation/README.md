@@ -4,7 +4,7 @@ Fait par Rudy Marty, PhD, et Claude Opus 5.5 / Fable 5.1 (2026).
 
 L'exposé qui accompagne le simulateur : ce que l'on attend d'une retraite, les deux systèmes, l'outil, les injustices
 chiffrées, la solution d'un système mixte par générations, les objections et nos réponses, des règles justes pour tous, et
-la comparaison avec les principaux candidats de 2027. 80 diapositives, environ 85 minutes (75 à 95 selon le rythme),
+la comparaison avec les principaux candidats de 2027. 84 diapositives, environ 90 minutes (80 à 100 selon le rythme),
 avec le texte de l'orateur dans les notes de chaque diapositive et l'endroit de chaque clic.
 
 Faite avec [Slidev](https://sli.dev) et l'habillage commun
@@ -23,8 +23,8 @@ sans serveur ni connexion.
 | La solution | 31 à 49 | vert | T0, principe, tranches glissantes en courbe, droits respectés (part de la rente), épargne prêtée à l'État, financer la transition, qui paie les intérêts et pourquoi eux, la dette des choix passés comparée à la dette cachée, gagnants nets, première pension (en euros pour le salaire médian), scénarios, ce qui existe déjà, dix pays, garanties personnelles, calendrier (coût du retard), conditions |
 | Les objections | 50 à 60 | vert-jaune | une objection par diapositive : la dette, la dette publique, le capital de la dette (refinancé ou remboursé), les taux (tableau de robustesse, OAT à 4,8 %), le Chili, 2008, la Suisse, la double peine, le gel, l'intelligence artificielle |
 | Des règles justes | 61 à 68 | violet | un seul régime, le retour à 62 ans (grâce au système mixte), la pension sur toute la carrière, tous égaux devant l'âge de départ ?, espérance de vie du métier (le sens favorable d'abord, le prorata), maladie grave, grands héritages (la réversion reste dans le simulateur, pas dans l'exposé) |
-| Les candidats de 2027 | 69 à 75 | rose | les principaux candidats : programmes, Éric Zemmour (sortir de la répartition), convergences, ce qui ne tient pas, deux failles et deux réponses (Libération), la comparaison |
-| Conclusion | 76 à 80 | bleu | ce qu'il faut retenir, vérifier soi-même, ce que nous demandons (diffuser le simulateur d'abord), pourquoi ce travail (les piques sont voulues), questions |
+| Les candidats de 2027 | 69 à 79 | rose | le tableau des programmes, puis une diapositive par candidat (ce qu'il propose, ce qui rejoint notre proposition, ce qui ne tient pas) : Le Pen, Mélenchon, Philippe, Glucksmann, Lisnard, Retailleau, Zemmour ; deux failles et deux réponses (Libération) ; la comparaison |
+| Conclusion | 80 à 84 | bleu | ce qu'il faut retenir, vérifier soi-même, ce que nous demandons (diffuser le simulateur d'abord), pourquoi ce travail (les piques sont voulues), questions |
 
 ## Présenter
 
@@ -60,7 +60,7 @@ bash tools/captures.sh    # construit la page du simulateur, puis public/screens
 
 Le script ouvre `dist/simulateur-retraite.html` dans Chromium sans interface (thème sombre, double résolution) et
 découpe chaque carte d'après sa position ; `cycle-80.png` est le graphique du cycle de vie avec un décès à 80 ans et sans
-réversion (le script règle ces deux champs avant la capture). Les cadres orange des diapositives 9, 13 et 77 sont placés
+réversion (le script règle ces deux champs avant la capture). Les cadres orange des diapositives 9, 13 et 81 sont placés
 en % de l'image : à revoir si la page change de mise en page. Le Chromium vient de `npm run export-browser` (le « headless
 shell » de Playwright, que `../tools/chrome.sh` trouve).
 
@@ -78,68 +78,70 @@ shell » de Playwright, que `../tools/chrome.sh` trouve).
 
 Tous les chiffres viennent du simulateur (`../dist/simulateur-retraite.html`, scénario réaliste, indice des prix de
 l'Insee, profil « salaire médian », cotisations au taux légal (les allègements sont compensés aux caisses par la TVA), réglages par défaut du système mixte : proposition
-en courbe, épargne prêtée à l'État garantie prix + 1,5 %, intérêts payés chaque année 33 % au plus par les gros salaires (la part
+en courbe avec le retour à 62 ans, épargne prêtée à l'État garantie prix + 1,5 %, intérêts payés chaque année 33 % au plus par les gros salaires (la part
 au-dessus de 3,3 SMIC brut), 25 % au plus par les revenus du fonds public des héritages plafonnés (12 Md€ reçus par an,
 3 % de revenus), le reste par les bénéfices des entreprises, décès
-selon l'espérance de vie à 60 ans de l'Insee de chaque génération (87 ans pour 1977 ; diapositives 13 et 14 : 80 ans, sans réversion), premier emploi selon l'âge moyen de la Drees pour chaque génération, réversion de cinq ans,
+à l'espérance de vie à 60 ans de l'Insee de chaque génération moins quatre ans, hypothèse prudente de l'auteur (83 ans pour 1977 ; diapositives 13 et 14 : 80 ans, sans réversion), premier emploi selon l'âge moyen de la Drees pour chaque génération, réversion de 28 % (la moitié du taux du régime) pendant cinq ans,
 règle d'or, gel de 24 mois pour les retraités de 70 ans et plus, avec 20 % de pensions épargnées et perte plafonnée à 4 %, aucune cotisation de transition), lui-même fondé sur les sources de
 `../data/sources.json`.
 
 | Diapositive | Chiffre | Source |
 | --- | --- | --- |
-| 3 | cotisation retraite de 28 % du salaire brut | taux 2026 du privé (Urssaf, Agirc-Arrco), onglet Système mixte |
-| 5 | 191 000 € transmis pour un décès cinq ans plus tôt ; −14 % de mensualité pour tenir cinq ans de plus | onglet Cycle de vie, note « Au décès » (salaire médian né en 1977, tout capitalisé) |
-| 6 | 4,0 cotisants par retraité en 1960, 1,7 en 2026 | COR, rapport annuel 2026 (ordres de grandeur) |
-| 6 | 1,2 en 2070 | hypothèse « réaliste » du simulateur (`data/hypotheses/scenarios.json`) |
+| 3 | cotisation retraite de 28 % du salaire brut ; rendement 2,4 fois (boomers) et 4,9 fois (1930) celui de la génération 2000 | taux 2026 du privé (Urssaf, Agirc-Arrco) ; onglet Générations |
+| 5 | 195 000 € transmis pour un décès cinq ans plus tôt (78 ans au lieu de 83) ; −18 % de mensualité pour tenir cinq ans de plus | onglet Cycle de vie, note « Au décès » (salaire médian né en 1977, tout capitalisé) |
+| 6 | 4,0 cotisants par retraité en 1960, 1,7 en 2026 ; 1,2 en 2070 | COR, rapport annuel 2026 ; hypothèse « réaliste » du simulateur (`data/hypotheses/scenarios.json`) |
 | 7 | 422 Md€, 14,1 % du PIB ; déficit 2,4 % du PIB en 2070 | COR, rapport annuel 2026 |
-| 10 | 47 séries, 63 paramètres, 62 sources | `npm run build` du simulateur |
+| 10 | 47 séries, 68 paramètres, 65 sources | `npm run build` du simulateur |
 | 12 | +4,1 % par an depuis 1950 ; logement 18 % | Insee (IPC) ; Banque de France |
-| 13, 14 | salaire médian né en 1977, décès à 80 ans, sans réversion : 1 706 € net par mois (70 %) ; +0,1 % par an, placé +2,1 % ; 1,02 € (353 k€ versés, 361 k€ reçus) ; 583 k€ de capital au départ. Avec le décès de l'Insee (87 ans) et la réversion : +1,5 %, 1,65 € (581 k€) ; parents nés en 1947 : 2,55 € | onglet Cycle de vie (indicateurs, âge au décès 80, case de la réversion décochée) ; capture `cycle-80.png` |
-| 17, 18 | +5,3 % (vers 1930), +2,9 % (1950), +1,5 % (1980), +1,6 % (2000) ; premier emploi à 17 et 21 ans (Drees) ; décès à 85, 87, 89 ans (Insee) ; croisement : génération de 1962 | onglet Générations (encadré et texte du graphique) |
-| 19 | 4,02 € (1930), 2,41 € (1950), 1,65 € (1977), 1,68 € (2000) ; 2,4 fois | onglet Générations, encadré des boomers |
-| 20 | 15,5 % / 26,2 % ; 2,6 / 4,3 années ; 2,7 / 1,9 ; 60 ans en 2007 / 64 ans en 2041 ; +3,2 % / +1,5 % | onglet Générations, « Au même âge, vous et vos aînés » |
+| 13, 14 | salaire médian né en 1977, décès à 80 ans, sans réversion : 1 706 € net par mois (70 %) ; +0,1 % par an, placé +2,1 % ; 1,02 € (353 k€ versés, 361 k€ reçus) ; 583 k€ de capital au départ. Avec le réglage par défaut (décès à 83 ans, réversion de 28 %) : +0,9 %, 1,30 € (460 k€) ; parents nés en 1947 : 2,05 € | onglet Cycle de vie ; capture `cycle-80.png` |
+| 17, 18 | +4,8 % (1930), +2,4 % (1950), +0,9 % (1980), +1,0 % (2000) ; premier emploi à 17 et 21 ans (Drees) ; décès à 81, 83, 85 ans (Insee moins quatre ans) ; croisement : génération de 1953 ; Destinie : 2,5 % (1950), 1,75 % (1970) | onglet Générations ; Insee (Destinie, 2015) |
+| 19 | 3,16 € (1930), 1,95 € (1950), 1,30 € (1977), 1,35 € (2000) ; 2,4 fois ; une fois et demie | onglet Générations, encadré des boomers |
+| 20 | 15,5 % / 26,2 % ; 2,6 / 4,3 années ; 2,7 / 1,9 ; 60 ans en 2007 / 64 ans en 2041 ; +2,7 % / +0,9 % | onglet Générations, « Au même âge, vous et vos aînés » |
 | 21 | espérance de vie à 60 ans 15,4 / 18,4 ans (1950), 23,9 / 28,0 (2025) | Insee |
 | 22 | 100,2 % en 2023 | COR, rapport annuel 2026 |
-| 23 | 94 % des décès du covid en 2020 à 65 ans ou plus, âge médian 86 ans ; moins d'un décès à l'hôpital pour 100 000 personnes de 18 à 29 ans ; syndromes dépressifs des 18-24 ans 10 % (2019), 22 % (mai 2020) ; 9 % des 18-24 ans en emploi ont perdu leur travail au printemps 2020, contre 2 % des 30 ans et plus ; dette publique 97,6 % puis 115,7 % du PIB | Drees, Études et résultats n° 1250 (décembre 2022) ; Insee, France, portrait social 2021, « Moins à risque face à la Covid-19, les jeunes adultes subissent les contrecoups économiques et sociaux de l'épidémie » ; Insee, dette publique 2020 (première estimation) |
-| 24 | nés en 1947 / en 1995 : smicard 2,64 € (+3,3 %) / 1,45 € (+1,1 %) ; salaire médian 2,55 € (+3,2 %) / 1,67 € (+1,5 %) ; cadre dirigeant 2,27 € (+2,9 %) / 1,30 € (+0,8 %) | simulateur, `forBirth()` pour chaque profil, ancré comme l'onglet Générations (génération 1977, décès et premier emploi par défaut du profil) |
-| 25 | 56,2 à 59,8 ans ; 63,5 ans | Drees, Les retraités et les retraites, édition 2025, fiche 15 |
-| 25 | 3,2 Md€ de subvention pour 2,0 Md€ de cotisations | COR, fiche régime de la SNCF |
+| 23 | 94 % des décès du covid en 2020 à 65 ans ou plus, âge médian 86 ans ; moins d'un décès à l'hôpital pour 100 000 personnes de 18 à 29 ans ; syndromes dépressifs des 18-24 ans 10 % (2019), 22 % (mai 2020) ; 9 % des 18-24 ans en emploi ont perdu leur travail au printemps 2020, contre 2 % des 30 ans et plus ; dette publique 97,6 % puis 115,7 % du PIB | Drees, Études et résultats n° 1250 (décembre 2022) ; Insee, France, portrait social 2021 ; Insee, dette publique 2020 |
+| 24 | nés en 1947 / en 1995 : smicard 2,08 € (+2,8 %) / 1,14 € (+0,4 %) ; salaire médian 2,05 € (+2,7 %) / 1,34 € (+0,9 %) ; cadre dirigeant 1,86 € (+2,4 %) / 1,04 € (+0,1 %) | simulateur, `forBirth()` pour chaque profil, ancré comme l'onglet Générations |
+| 25 | 56,2 à 59,8 ans ; 63,5 ans ; 3,2 Md€ de subvention pour 2,0 Md€ de cotisations | Drees, Les retraités et les retraites, édition 2025, fiche 15 ; COR, fiche régime de la SNCF |
 | 26 | 6,4 et 3,2 ans ; 13 ans | Insee Première n° 1584 (2016) et n° 1687 (2018) |
-| 27 | 98 Md€ en 2070 ; 666 k€, 663 k€ ; +1,5 % / +1,9 % | modèle du simulateur calé sur le COR (2,4 % du PIB) ; onglet Système mixte, scénario « Statu quo » |
-| 28 | 1,4 %, 4,6 %, 15,2 % du PIB par an ; parents nés en 1955 (ceux des actifs de 2027, âge moyen 42,5 ans), +2,3 % par an | onglet Système mixte, « Ce que coûterait la justice » |
+| 27 | 98 Md€ en 2070 ; 534 k€ ; +0,9 % / +2,0 % ; 663 k€ ; 2,1 Md€ par an retirés du Fonds de réserve depuis 2011 | modèle calé sur le COR ; onglet Système mixte, scénario « Statu quo » ; FRR, rapports annuels |
+| 28 | 1,5 %, 5,3 %, 14,7 % du PIB par an ; parents nés en 1955, +1,7 % par an | onglet Système mixte, « Ce que coûterait la justice » |
 | 29 | la synthèse reprend les chiffres des diapositives 6, 19, 20, 22 à 28 | voir ces lignes |
-| 30 | 1983 (65 → 60 ans) ; +2,4 / +2,6 ans à 60 ans de 1981 à 1995 ; +6,3 / +5,4 depuis 1983 | Légifrance, ordonnance n° 82-270 ; Insee, espérance de vie à 60 ans |
-| 34 | 19, 29, 40, 49, 58, 63, 66 % | modèle du simulateur (`mixTransition`), proposition |
-| 35 | 19 % / 30 % ; 98 / 144 Md€ ; gagnants nets dès 2040 / 2035 | onglet Système mixte, les deux découpages |
-| 36 | départ à T0 : 100 % ; 2045 : 97 % + 5 % de rente = 101 % ; 2070 : 34 % + 107 % = 141 % (en % de la première pension du statu quo) ; −19 % sans emprunt | modèle du simulateur : cohortes de `mixTransition` (`paygNew` et `fundNew` rapportés à `newSq`) |
+| 30 | 1983 (65 → 60 ans) ; +2,4 / +2,6 ans à 60 ans de 1981 à 1995 ; +6,3 / +5,4 depuis 1983 | Légifrance, ordonnance n° 82-270 ; Insee |
+| 34 | 19, 29, 40, 49, 58, 63, 66 % ; 19 % en 2027, 49 % en 2045, 66 % en 2063 | modèle du simulateur (`mixTransition`) |
+| 35 | 19 % / 30 % ; 116 / 162 Md€ en 2030 (retour à 62 ans compris) | onglet Système mixte, les deux découpages |
+| 36 | départ à T0 : 100 % ; 2045 : 97 % + 6 % de rente, 102 % ; 2070 : 34 % + 125 %, 159 % ; −19 % sans emprunt | cohortes de `mixTransition` (`paygNew` et `fundNew` rapportés à `newSq`) ; mode « équilibre » |
 | 37 | garantie prix + 1,5 % ; repère OAT 3,37 % en 2025, +1,6 % réel | réglage de la proposition ; oblig.fr |
-| 38 | 131 % < 167 % du PIB ; 71 Md€ | onglet Système mixte |
-| 39 | 70 ans, 24 mois, −3,5 %, 52 €/mois sur 1 486 €, 68 Md€ ; 3,3 SMIC ; salaire médian 0 € ; deux tiers des intérêts au moins | onglet Système mixte, « Un effort partagé » ; brut médian 2 527 € |
-| 40 | 82 Md€ ; 54 %, 44 Md€, 7,4 % de l'EBE ; 33 % au plus, 3,3 SMIC brut, un salarié sur dix, 141 € pour 1 000 € au-dessus du seuil en 2052, 27 % en 2080 dont 6 statu quo ; 13 %, 11 Md€, 22 % en 2100 ; +37 % net, +16 % à garantie = croissance | onglet Système mixte, « Qui paie les intérêts » ; distribution des salaires : Insee Première n° 2020 ; EBE : Insee Première n° 2105 ; héritages : CAE 2021 |
-| 41 | 98 Md€ (2030), 274 Md€ (2052) ; 9 964 Md€ de droits à pension acquis fin 2021 (hypothèse centrale ; 8 324 à 12 173 Md€ selon le taux d'actualisation), quatre années de PIB ; 1 573 Md€ d'engagements de retraite de l'État fin 2024 ; 396,5 Md€ de dette sociale reprise par la CADES depuis 1996 ; FRR : 150 Md€ visés pour 2020, 31,4 Md€ reçus, 2,1 Md€ par an versés à la CADES depuis 2011 | onglet Système mixte ; Insee, comptes nationaux, tableau 29 (`pension-entitlements_2021.xls`) ; Compte général de l'État 2024, note 25 ; CADES, rapport financier annuel 2024 ; COR, séance du 14 décembre 2016 ; FRR, rapport annuel 2024 |
-| 42, 43 | −3 % ; ±0,1 % (2027 à 2039) ; +37 % dès 2040 ; 2 342 € / 1 933 € (+21 %) ; salaire médian parti en 2070 : 1 946 € net dans le statu quo, +41 % (environ +800 €) | onglet Système mixte, graphiques ; `forBirth()` du salaire médian né en 2006 et gain de la cohorte 2070 avant intérêts (le salaire médian ne paie rien) |
-| 44 | tableau des scénarios, dont le statu quo financé (53 Md€ en 2052, 98 Md€ en 2070, dont 77 par les entreprises, 11,3 % de l'EBE ; +0,8 %, qui ne vient que des intérêts que les salariés ne paient plus) | onglet Système mixte, « Comparer les scénarios » et préréglage « Statu quo financé » |
-| 45 | RAFP 2005, 47,8 Md€ d'actifs fin 2024, 0,08 % de frais ; 85,6 Md€ ; FRR 1999, 20,4 Md€ fin 2024 | ERAFP, rapport annuel 2024 ; Agirc-Arrco, communiqué du 27 mars 2025 ; FRR, rapport annuel 2024 ; LFSS 1999 et réforme de 2010 |
-| 46 | dix pays | Suisse : LPP 1985, votation du 22 septembre 2024 ; Suède : Pensionsmyndigheten, affaires Falcon Funds et Allra, réforme de 2018 ; Pays-Bas : Wtp 2023 ; Canada : réforme du RPC de 1997 ; Singapour : CPF ; Australie : Superannuation Guarantee 1992, 12 % en 2025 ; Royaume-Uni : auto-enrolment 2012 ; Allemagne : Riester 2001 ; Chili : décret-loi 3500 de 1981, loi 21.735 de 2025 ; Pologne : loi du 6 décembre 2013 (51,5 % des actifs des OFE à la ZUS en 2014) ; Hongrie : loi de décembre 2010 |
-| 47 | 0,08 % de frais par an | ERAFP, rapport annuel 2024 |
-| 48 | T0 = 2027 : gagnants dès 2040, +37 % en 2070 ; T0 = 2032 : 2045, +34 % ; T0 = 2037 : 2050, +20 % | onglet Système mixte, année de début de la transition |
-| 53 | dette de transition : 78 Md€ (T0 = 2027), 4 714 Md€ (2052), 9 835 Md€ au plus (2081), puis elle baisse ; refinancée : 4,4 % du PIB par an au plus, gros salaires 27 %, +37 % ; remboursée en 60, 40, 25 ans : 6,9, 7,9, 8,4 % du PIB, gros salaires 40, 47, 50 %, gain +34, +32, +30 % (entreprises jusqu'à 26, 30, 32 % de leur excédent brut) ; 9 964 Md€ de droits acquis | onglet Système mixte, réglage « Le capital de la dette de transition » (fonds des héritages d'abord) ; Insee, tableau 29 |
-| 59 | revalorisation 2027 : +1,8 % jusqu'à 1 260 € de pension totale, 4,1 Md€ d'économies ; supprimé par le Sénat (18 novembre), échec de la CMP (26 novembre) | PLFSS 2027, article 35 ; JeChange, 27 novembre 2026 (`REVALO_2027`) |
-| 63 | 64 ans au plus, puis 63,5 ; 63 ; 62,5 ; 62 ans tous les deux ans dès T0 + 2, de 172 à 164 trimestres ; 47 % des nouveaux retraités de 2025 partis avant l'âge légal ; coût 59 Md€ (1,8 % du PIB) en 2035, 0,7 % en 2070, statu quo 2,0 % puis 1,9 % ; dette 157 % < épargne 167 % en 2052 ; +39 % en 2070 ; règle d'or onze ans | onglet Système mixte, scénario « Avec le retour à 62 ans » ; Cour des comptes, note du 23 novembre 2026 (`DEPARTS_AVANT_AGE_LEGAL`) |
+| 38 | 159 % < 170 % du PIB ; 86 Md€ ; règle d'or de 2032 à 2044 | onglet Système mixte |
+| 39 | 70 ans, 24 mois, −3,5 %, 52 €/mois sur 1 486 €, 48 Md€ sur quinze ans ; 3,3 SMIC ; salaire médian 0 € ; deux tiers des intérêts au moins | onglet Système mixte, « Un effort partagé » |
+| 40 | 97 Md€ ; 56 %, 54 Md€, 9,1 % de l'EBE ; 33 % au plus, 3,3 SMIC brut, un salarié sur dix, 167 € pour 1 000 € au-dessus du seuil en 2052, 30 % en 2079 dont 6 statu quo ; 11 %, 11 Md€, 19 % en 2100 ; +55 % net, +32 % à garantie = croissance | onglet Système mixte, « Qui paie les intérêts » ; Insee Première n° 2020 et n° 2105 ; CAE 2021 |
+| 41 | 116 Md€ (2030), 321 Md€ (2052) ; 159 % / 170 % ; 9 964 Md€ de droits à pension acquis fin 2021 (8 324 à 12 173 selon le taux d'actualisation) ; 1 573 Md€ ; 396,5 Md€ ; FRR : 150 Md€ visés, 31,4 Md€ reçus, 2,1 Md€ par an depuis 2011 | onglet Système mixte ; Insee, tableau 29 ; Compte général de l'État 2024 ; CADES 2024 ; COR (2016) ; FRR 2024 |
+| 42, 43 | −3 % ; à l'équilibre jusqu'en 2029 ; +55 % dès 2030 ; 2 533 € / 1 928 € (+31 %) ; salaire médian parti en 2070 : 1 946 € net, +62 % (environ +1 200 €) | onglet Système mixte, graphiques ; `forBirth()` du salaire médian né en 2006 |
+| 44 | proposition (62 ans) : 230 Md€/an, 159 % < 170 %, 30 % en 2079, +55 %, 2030 ; à 64 ans : 181, 131 % < 170 %, 26 % en 2077, +54 %, 2040 ; ligne droite : 253, 180 % < 199 %, 29 % en 2078, +55 % ; 3 tranches : 263, 184 % < 204 %, 29 % en 2076, +55 % ; prudent : 155, 99 % < 100 %, 22 % en 2100, +31 % ; statu quo financé : +1,0 % (52 Md€ en 2052, 98 Md€ en 2070 dont 77 par les entreprises, 11,3 % de l'EBE) | onglet Système mixte, « Comparer les scénarios » |
+| 45 | RAFP 2005, 47,8 Md€ d'actifs fin 2024, 0,08 % de frais ; 85,6 Md€ ; FRR 1999, 20,4 Md€ fin 2024 | ERAFP 2024 ; Agirc-Arrco, 27 mars 2025 ; FRR 2024 ; LFSS 1999 et réforme de 2010 |
+| 46 | dix pays | Suisse : LPP 1985, votation du 22 septembre 2024 ; Suède : Pensionsmyndigheten, Falcon Funds et Allra, réforme de 2018 ; Pays-Bas : Wtp 2023 ; Canada : RPC 1997 ; Singapour : CPF ; Australie : Superannuation Guarantee 1992, 12 % en 2025 ; Royaume-Uni : auto-enrolment 2012 ; Allemagne : Riester 2001 ; Chili : décret-loi 3500 de 1981, loi 21.735 de 2025 ; Pologne : loi du 6 décembre 2013 ; Hongrie : loi de décembre 2010 |
+| 47 | 0,08 % de frais par an | ERAFP 2024 |
+| 48 | T0 = 2027 : gagnants dès 2030, +55 % en 2070 ; T0 = 2032 : 2035, +52 % ; T0 = 2037 : 2040, +34 % | onglet Système mixte, année de début de la transition |
+| 51, 52 | 97 Md€, 56 / 33 / 11 % ; +55 %, +32 % ; 159 % < 170 % ; 86 Md€ | onglet Système mixte |
+| 53 | dette de transition : 78 Md€ (T0), 5 709 Md€ (2052), 11 103 Md€ au plus (2082), puis elle baisse ; refinancée : 4,8 % du PIB au plus, gros salaires 30 %, +55 % ; remboursée en 60, 40, 25 ans : 7,8, 9,2, 9,8 % du PIB, gros salaires 46, 54, 58 %, gain +51, +48, +45 % | onglet Système mixte, « Le capital de la dette de transition » ; Insee, tableau 29 |
+| 54 | prix + 1,5 % : 159 % < 170 %, 30 %, +55 % ; + 0,5 % : 150 % < 152 %, 11 %, +27 % ; = croissance : 153 % < 155 %, 14 %, +32 % ; + 2,5 % : 164 % < 190 %, 50 %, +95 % ; OAT de novembre 2026 (4,77 %, prix + 2,9 %) : 165 % < 200 %, 59 %, +117 % ; pessimiste : 166 % < 178 %, 38 %, +70 % ; optimiste : 151 % < 160 %, 23 %, +40 % | onglet Système mixte, « Robustesse » (`OAT_10_ANS_RECENT`) |
+| 55 à 58 | RAFP 0,08 % ; Suisse : 67,1 % de non, taux de conversion de 6,8 % à 6 % ; −19 % sans emprunt ; équilibre jusqu'aux départs de 2029 | ERAFP 2024 ; résultats de la votation du 22 septembre 2024 (Le Temps, RTS) ; onglet Système mixte |
+| 59 | gel : −3,5 %, 52 € sur 1 486 €, 4 % au plus ; revalorisation 2027 : +1,8 % jusqu'à 1 260 €, 4,1 Md€ ; Sénat 18 novembre, CMP 26 novembre | onglet Système mixte ; PLFSS 2027, article 35 ; JeChange, 27 novembre 2026 (`REVALO_2027`) |
+| 60 | 47 séries, 68 paramètres, 65 sources ; Destinie 2,5 % (1950) et 1,75 % (1970), simulateur 2,4 % et 0,9 % | `npm run build` ; Insee (Destinie, 2015) |
+| 63 | 64 ans au plus, puis 63,5 ; 63 ; 62,5 ; 62 ans tous les deux ans dès T0 + 2, de 172 à 164 trimestres ; 47 % des nouveaux retraités de 2025 partis avant l'âge légal ; coût 67 Md€ (2,1 % du PIB) en 2035, 0,7 % en 2070, statu quo 2,3 % puis 2,2 % ; dette 159 % < épargne 170 % en 2052 ; +55 % ; gagnants dès 2030 ; règle d'or 2032 à 2044 | onglet Système mixte, la proposition ; Cour des comptes, note du 23 novembre 2026 (`DEPARTS_AVANT_AGE_LEGAL`) |
 | 64 | taux de base 50 → 56 % (neutre pour le salaire médian né en 1977 et en 1995) ; fonction publique : 105 % du traitement moyen au lieu de 75 % du dernier ; profils nés vers 1975 : smicard 1 288 € (+4 %), carrière hachée 1 428 € (+2 %), médian 1 689 € (−1 %), ingénieur 2 344 € (−3 %), cadre dirigeant 3 969 € (0 %) | onglet Propositions, proposition 5 (`neutralTaux`, règles proposées) |
-| 51, 52, 54 à 60 | 82 Md€, 54 / 33 / 13 % ; +37 %, +16 % ; 131 % < 167 % ; 71 Md€ ; robustesse : prix + 0,5 % (150 %, 9 %, +11 %), garantie = croissance (153 %, 13 %, +16 %), prix + 2,5 % (187 %, 45 %, +75 %), OAT de novembre 2026 à 4,77 %, soit prix + 2,9 % (196 %, 53 %, +95 %), pessimiste (136 % < 175 %, 34 %, +50 %), optimiste (126 % < 158 %, 21 %, +23 %) ; RAFP 0,08 % ; Suisse : 67,1 % de non, taux de conversion de 6,8 % à 6 % ; −19 % sans emprunt ; gel ; Destinie 2,5 % (1950) et 1,75 % (1970) | onglet Système mixte, « Robustesse » (`OAT_10_ANS_RECENT`) ; ERAFP 2024 ; résultats officiels de la votation du 22 septembre 2024 (Le Temps, RTS) ; Insee (Destinie, 2015) |
-| 62, 66, 67 | 164 à 180 trimestres ; 170 trimestres pour 20 ans ouvrier et 22 ans technicien ((20 × 164 + 22 × 175) / 42) ; 4,1 ans, 37,5 % ; 62 ans, 55 ans, 50 % | onglet Propositions (Insee, Drees fiche 05, Service Public, Code du travail numérique) |
+| 62, 66, 67 | 164 à 180 trimestres ; 170 trimestres pour 20 ans ouvrier et 22 ans technicien ; 4,1 ans ; 62 ans, 55 ans, 50 % | onglet Propositions (Insee, Drees fiche 05, Service Public, Code du travail numérique) |
 | 65 | 6,4 ans ; compte de prévention réduit à six facteurs en 2017 | Insee Première n° 1584 ; ordonnance n° 2017-1389 du 22 septembre 2017 |
 | 68 | 300 Md€, 15 Md€, 4,2 M€, 13 M€, 70 000 € ; 10 à 15 Md€ reçus par an, 25 % des intérêts au plus, 11 Md€ en 2052 | CAE note n° 69 (2021) ; estimation du simulateur |
-| 70, 73 | RN : 60 à 62 ans, 40 à 42 annuités, 2e pilier obligatoire (Caisse des dépôts, 4 à 6 % visés), décote de 5 % par trimestre, 18,6 Md€ en 2032 | Public Sénat, 17 novembre 2026 ; Institut Montaigne, chiffrage du programme législatif 2024 (34,7 Md€ par an) |
-| 70, 73 | LFI : 60 ans, 40 annuités ; 27 Md€ selon LFI ; 85,8 Md€ (médian, 2022) et 70,1 Md€ (révision NUPES) | Institut Montaigne, présidentielle 2022 et législatives 2022 |
-| 70, 73 | Horizons : 65 ans, 45 annuités, capitalisation collective, 500 € au premier emploi | edouardphilippe.fr/programme/retraites ; CNews, 15 novembre 2026 |
-| 70, 73 | PP : retour à 62 ans, pénibilité, pas de capitalisation ; retour à 62 ans : 10,4 Md€ en 2035, 14,3 Md€ avec 42 annuités | programme Place publique ; Cour des comptes, simulation présentée au Sénat (2025) |
-| 70, 73 | NE : 65 ans, 40 % des cotisations sur un compte individuel, socle de 1 000 €, gel au-dessus de 2 000 à 2 200 € | unenouvelleenergie.fr (FAQ, 29 novembre 2025) ; presse |
-| 70, 73 | LR : 63 ans au plus tôt (décote de 7 % par an), taux plein à 65 ans, capitalisation pour les jeunes (au moins 4 %), heures supplémentaires exonérées | LCP, 22 septembre 2026 |
-| 71 | Zemmour : sortir de la répartition en 20 à 30 ans, nés avant 1980 en répartition, 64 puis 65 ans dès 2032, CSG d'activité supprimée (90 Md€) ; hausse de la dette selon l'iFRAP | Europe 1 et CNews, « Objectif Élysée 2027 », 26 novembre 2026 ; MonVote2027 ; PolitiqueMatin |
-| 74 | six candidats pour une part de capitalisation ; deux failles : rendements pas garantis, financement de la transition | Libération, F. Durupt, 28 novembre 2026 (et sa reprise par l'Université populaire de Toulouse) |
-| 75 | grille de comparaison | lecture de l'auteur, d'après les programmes publiés au 26 novembre 2026 |
+| 70 à 76 | RN : 60 à 62 ans, 40 à 42 annuités, 2e pilier obligatoire (Caisse des dépôts, 4 à 6 % visés), financé sur les cotisations logement et formation, décote de 5 % par trimestre, 18,6 Md€ en 2032 ; 35 Md€ par an (programme de 2024) | Public Sénat, 17 novembre 2026 ; presse ; Institut Montaigne |
+| 70 à 76 | LFI : 60 ans, 40 annuités ; 27 Md€ selon LFI ; 85,8 Md€ (médian, 2022) et 70,1 Md€ (révision NUPES) | Institut Montaigne, présidentielle 2022 et législatives 2022 |
+| 70 à 76 | Horizons : 65 ans, 45 annuités, capitalisation collective, 500 € au premier emploi | edouardphilippe.fr/programme/retraites ; CNews, 15 novembre 2026 |
+| 70 à 76 | PP : retour à 62 ans, pénibilité, pas de capitalisation ; retour à 62 ans : 10,4 Md€ en 2035, 14,3 Md€ avec 42 annuités | programme Place publique ; Cour des comptes (2025) |
+| 70 à 76 | NE : 65 ans, 40 % des cotisations sur un compte individuel, socle de 1 000 €, gel au-dessus de 2 000 à 2 200 € | unenouvelleenergie.fr (FAQ, 29 novembre 2025) ; presse |
+| 70 à 76 | LR : 63 ans au plus tôt (décote de 7 % par an), taux plein à 65 ans, capitalisation pour les jeunes (au moins 4 %), heures supplémentaires exonérées | LCP, 22 septembre 2026 ; LCI, 16 novembre 2026 |
+| 77 | Zemmour : sortir de la répartition en 20 à 30 ans, nés avant 1980 en répartition, 64 puis 65 ans dès 2032, CSG d'activité supprimée (90 Md€) ; hausse de la dette selon l'iFRAP | Europe 1 et CNews, « Objectif Élysée 2027 », 26 novembre 2026 ; MonVote2027 ; PolitiqueMatin |
+| 78 | six candidats pour une part de capitalisation ; deux failles : rendements pas garantis, financement de la transition | Libération, F. Durupt, 28 novembre 2026 |
+| 79 | grille de comparaison ; +55 % en 2070 | lecture de l'auteur, d'après les programmes publiés au 26 novembre 2026 |
+| 80 | 3,16 €, 1,95 €, 1,30 € ; 4,8 %, 2,4 %, 0,9 % ; 98 Md€ ; 15 % du PIB ; 159 % < 170 % ; 0,7 % / 2,2 % du PIB ; +55 % | voir les lignes 19, 28, 38, 63 |
 
 ## Crédits
 

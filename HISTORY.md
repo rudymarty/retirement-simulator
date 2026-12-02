@@ -417,6 +417,28 @@ avec GitHub Pages.
   du dépôt refait le site (le simulateur et la présentation se construisent sans fichier hors de git).
 - OPPOSANT : attaque 24 (le retour à 62 ans). La capture de l'onglet Système mixte est refaite (scénario en plus).
 
+## 2 décembre 2026, fin : décès prudent, réversion, retour à 62 ans par défaut ; une diapositive par candidat
+
+**Demande.** Reformuler la diapositive 24 ; signaler le Fonds de réserve vidé depuis 2011 (27) ; ajouter au vote des
+boomers « malgré le sacrifice des jeunes pendant le covid » (30) ; dire que le manque est « prêté à l'État par les
+cotisants » (36) ; les entreprises ont répercuté l'inflation sur le consommateur final (40) ; retirer la ligne du statu
+quo (44) ; « démographie maîtrisée : pas besoin d'immigration retraite » (47) ; l'ajustement selon les professions (63,
+64) ; une diapositive par candidat, sur le modèle de celle de Zemmour. Dans le simulateur : un décès plus réaliste,
+« vers 82 ans (4 ans de moins) » selon l'âge, la réversion à la moitié, et le retour à 62 ans par défaut. Sur le site :
+retirer l'encadré CSG et CRDS ; ne pas publier.
+
+- Simulateur : `DECES_PRUDENCE` (4 ans retirés à l'espérance de vie de l'Insee, 82 ans pour la génération qui a 60 ans,
+  83 pour le salaire médian né en 1977), `REVERSION_PART` (la moitié du taux du régime : 28 % au privé) ; le retour à
+  62 ans dans la proposition par défaut (« La proposition à 64 ans » pour comparer). Nouveaux chiffres : salaire médian
+  né en 1977 +0,9 % par an, 1,30 € pour 1 € ; générations : 3,16 € (1930), 1,95 € (1950), 1,30 € (1977) ; croisement
+  1953 ; système mixte : +55 % net en 2070, gagnants dès 2030, 159 % de dette < 170 % d'épargne en 2052, règle d'or de
+  2032 à 2044 ; capital de la dette au plus 11 103 Md€ (2082) ; justice 14,7 % du PIB.
+- Présentation : 84 diapositives ; les chiffres refaits partout ; les corrections demandées ; sept diapositives de
+  candidats (proposition, ce qui rejoint, ce qui ne tient pas, verdict) à la place de « Zemmour », « Ce qui rejoint »
+  et « Ce qui ne tient pas » ; captures refaites.
+- Site : chiffres à jour, encadré CSG et CRDS retiré ; pas de publication.
+- VERIFICATION, OPPOSANT, AMELIORATIONS : une note sur les chiffres d'avant le 2 décembre.
+
 ## Vérifications à chaque étape
 
 `npm test` (cohérence des données, moteur), `npm run check` (chaque onglet avec chaque indice dans Chromium sans

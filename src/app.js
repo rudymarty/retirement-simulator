@@ -41,7 +41,7 @@ const state = {
   profile:'median', situation:'pre15', birth:1977, customBirth:1985,
   net:2000, smic:false, primes:0, slope:0.12, start:21, retire:64, gaps:0,
   legal:64, q:172, best:25, taux:50, dec:1.25, annul:67, indexW:false, under:0, primesInBase:false, realEmployer:false,
-  death:86, couple:true, survive:5, rev:55, propRules:false,
+  death:82, couple:true, survive:5, rev:28, propRules:false,
   scen:'real', pi:1.8, g:0.7,
   placement:'equil', r:3.0, fees:0.6, vol:9, rd:1.0, mix:0, incEmp:true, allege:false,
   taxMode:'bareme', parts:1, taxA:5, taxR:4, csgMode:'auto',
@@ -79,7 +79,7 @@ function applySituation(sit) {
 }
 function applyProfile(id) {
   state.profile = id; const p = prof();
-  Object.assign(state, {net:p.net, smic:!!p.smic, primes:p.primes || 0, slope:p.slope, start:p.start, gaps:p.gaps || 0, death:null, rev:D.REGIMES[p.regime].rev});
+  Object.assign(state, {net:p.net, smic:!!p.smic, primes:p.primes || 0, slope:p.slope, start:p.start, gaps:p.gaps || 0, death:null, rev:Math.round(D.REGIMES[p.regime].rev * D.P.REVERSION_PART)});
   applySituation(state.situation);
   defaults = JSON.parse(JSON.stringify(state));
 }
@@ -115,10 +115,10 @@ const FIELDS = {
     {key:'primesInBase', type:'check', label:'Intégrer les primes au calcul de la pension', when:() => kindNow() === 'fp'},
   ],
   life:[
-    {key:'death', label:'Âge au décès', min:65, max:100, step:1, fmt:v => v + ' ans', hint:"Par défaut, l'espérance de vie à 60 ans de votre génération (Insee, moyenne des femmes et des hommes), plus l'écart de votre profil ; l'onglet Générations décale cet âge selon l'espérance de vie de chaque époque. Insee : 13 ans d'espérance de vie à la naissance séparent les 5 % d'hommes les plus aisés des 5 % les plus modestes."},
+    {key:'death', label:'Âge au décès', min:65, max:100, step:1, fmt:v => v + ' ans', hint:"Par défaut, l'espérance de vie à 60 ans de votre génération (Insee, moyenne des femmes et des hommes), moins 4 ans (hypothèse prudente de l'auteur : le mode de vie actuel), plus l'écart de votre profil ; l'onglet Générations décale cet âge selon l'espérance de vie de chaque époque. Insee : 13 ans d'espérance de vie à la naissance séparent les 5 % d'hommes les plus aisés des 5 % les plus modestes."},
     {key:'couple', type:'check', label:'Un conjoint touche une réversion'},
     {key:'survive', label:'Années de survie du conjoint', min:0, max:25, step:1, fmt:v => v + ' an' + (v > 1 ? 's' : ''), when:() => state.couple},
-    {key:'rev', label:'Taux de réversion', min:0, max:100, step:1, fmt:v => pct(v, 0), when:() => state.couple, hint:'Privé : 54 % pour la base (sous conditions de ressources), 60 % pour Agirc-Arrco. Fonction publique : 50 %.'},
+    {key:'rev', label:'Taux de réversion', min:0, max:100, step:1, fmt:v => pct(v, 0), when:() => state.couple, hint:'Privé : 54 % pour la base (sous conditions de ressources), 60 % pour Agirc-Arrco. Fonction publique : 50 %. Par défaut, la moitié du taux du régime (28 % au privé) : toutes les pensions n’ont pas un conjoint survivant qui y a droit.'},
   ],
   eco:[
     {key:'scen', type:'seg', label:'Projection après 2026', opts:[['pess', 'Pessimiste'], ['real', 'Réaliste'], ['opt', 'Optimiste']]},
@@ -893,11 +893,11 @@ function viewDemo() {
 // 7. Système mixte : une part des cotisations placée, par générations, en tranches glissantes
 const MIX_MAX_BANDS = 7;
 const MIX_PRESETS = [
-  {id:'p7', name:'La proposition', note:'7 tranches de 6 ans, en courbe : 66, 46, 29, 17, 7, 2 et 0 % placés. Les plus proches de la retraite placent très peu.', bands:[66, 46, 29, 17, 7, 2, 0]},
-  {id:'p62', name:'Avec le retour à 62 ans', note:'La proposition, et l’âge légal ramené de 64 à 62 ans : six mois de moins tous les deux ans, de 172 à 164 trimestres.', bands:[66, 46, 29, 17, 7, 2, 0], age62:true},
-  {id:'lin', name:'En ligne droite', note:'7 tranches de 6 ans : 66, 55, 44, 33, 22, 11 et 0 % placés. Plus rapide, plus coûteux au début.', bands:[66, 55, 44, 33, 22, 11, 0]},
-  {id:'p3', name:'En 3 tranches', note:'3 tranches de 14 ans : 66, 33 et 0 % placés. Même but, par paliers plus gros.', bands:[66, 33, 0]},
-  {id:'prudent', name:'Plus prudent', note:'7 tranches de 6 ans, de 33 à 0 % placés. À terme, 33 % pour tous.', bands:[33, 28, 22, 17, 11, 6, 0]},
+  {id:'p7', name:'La proposition', note:'7 tranches de 6 ans, en courbe : 66, 46, 29, 17, 7, 2 et 0 % placés ; l’âge légal ramené de 64 à 62 ans, six mois de moins tous les deux ans.', bands:[66, 46, 29, 17, 7, 2, 0], age62:true},
+  {id:'p64', name:'La proposition à 64 ans', note:'Les mêmes tranches, sans le retour à 62 ans : 64 ans et 172 trimestres, comme aujourd’hui.', bands:[66, 46, 29, 17, 7, 2, 0], age62:false},
+  {id:'lin', name:'En ligne droite', note:'7 tranches de 6 ans : 66, 55, 44, 33, 22, 11 et 0 % placés. Plus rapide, plus coûteux au début.', bands:[66, 55, 44, 33, 22, 11, 0], age62:true},
+  {id:'p3', name:'En 3 tranches', note:'3 tranches de 14 ans : 66, 33 et 0 % placés. Même but, par paliers plus gros.', bands:[66, 33, 0], age62:true},
+  {id:'prudent', name:'Plus prudent', note:'7 tranches de 6 ans, de 33 à 0 % placés. À terme, 33 % pour tous.', bands:[33, 28, 22, 17, 11, 6, 0], age62:true},
   {id:'sqf', name:'Statu quo financé', note:'Rien n’est placé ; le déficit est payé chaque année par les entreprises et le fonds des héritages, sans dette. Les règles ne changent pas.', bands:[0], fund:true},
   {id:'sq', name:'Statu quo', note:'Rien n’est placé. Les nouveaux retraités ne retrouveront jamais le capital de leurs cotisations, dont leurs aînés ont profité.', bands:[0]},
 ];
@@ -911,7 +911,7 @@ const presetOn = p => JSON.stringify(p.bands) === JSON.stringify(mixState.bands.
 // revenus du fonds public qui garde le surplus (heritCap, Md€ par an de 2026) ; les bénéfices des entreprises paient le reste
 const MIX_PROP = {gel:24, gelAge:70, gelExempt:20, gelCap:4, guar:1.5, levyWage:33, levyThresh:3.3, levyHerit:25, heritCap:D.P.HERITAGE_PLAFOND_PRODUIT};
 const mixState = {start:2027, nBands:7, bands:[66, 46, 29, 17, 7, 2, 0], gel:MIX_PROP.gel, gelAge:MIX_PROP.gelAge, gelExempt:MIX_PROP.gelExempt, gelCap:MIX_PROP.gelCap, cut:0,
-  levyWage:MIX_PROP.levyWage, levyThresh:MIX_PROP.levyThresh, levyHerit:MIX_PROP.levyHerit, heritCap:MIX_PROP.heritCap, service:'preleve', golden:true, amort:0, amortSrc:'fonds', age62:false, age62Lag:2, invest:'etat', guar:MIX_PROP.guar, r:null, debtNom:null, fundSq:false};
+  levyWage:MIX_PROP.levyWage, levyThresh:MIX_PROP.levyThresh, levyHerit:MIX_PROP.levyHerit, heritCap:MIX_PROP.heritCap, service:'preleve', golden:true, amort:0, amortSrc:'fonds', age62:true, age62Lag:2, invest:'etat', guar:MIX_PROP.guar, r:null, debtNom:null, fundSq:false};
 const MIX_DEFAULTS = JSON.parse(JSON.stringify(mixState));
 // tranche i de la carrière (22 à 63 ans) : âges [début, fin]
 const bandAges = (i, n) => [22 + Math.round(i * X.MIX_CAREER / n), 22 + Math.round((i + 1) * X.MIX_CAREER / n) - 1];
@@ -1332,7 +1332,7 @@ function viewMix() {
    ms.invest === 'etat' ? `<b>Prêtée à l'État, l'épargne ne craint pas les marchés.</b> Son rendement est celui de la dette ; le gain durable des générations futures vient de ce que la capitalisation ne dépend pas du nombre de cotisants par retraité (${sgnPct(gDemo * 100, 0)} pour un départ en 2070 quand le taux égale la croissance).` : `<b>Le risque de marché.</b> Les marchés peuvent baisser plusieurs années de suite ; une baisse juste avant le départ réduit la rente pour toujours. Une gestion publique, indicielle, qui réduit le risque dans les dix dernières années, limite ce danger.`,
    `<b>Ce qui existe déjà en France.</b> La fonction publique a un régime obligatoire par capitalisation depuis 2005 (le RAFP, sur les primes) ; l'Agirc-Arrco détient des réserves ; le Fonds de réserve pour les retraites, créé en 1999, a été vidé en dix ans : d'où la règle d'or et un compte au nom de chacun, hors de portée du budget.`,
    `<b>Les exemples étrangers.</b> En Suisse, la retraite repose depuis 1985 sur l'AVS (répartition) et la prévoyance professionnelle obligatoire (capitalisation) ; ses difficultés viennent d'un taux de conversion garanti trop haut, défaut évitable. En Suède, depuis 1999, 2,5 points des 18,5 % de cotisation sont placés sur des comptes individuels ; le libre choix parmi des centaines de fonds a produit des fraudes (Falcon Funds, Allra), corrigées en 2018 par une sélection publique des fonds. Au Chili, des gestionnaires privés, des frais élevés et pas de pilier de solidarité, jusqu'à la réforme de 2025 : l'inverse de cette proposition. En Pologne (2014) et en Hongrie (2010), l'État a repris l'épargne des fonds obligatoires pour réduire sa dette : d'où la règle d'or et le compte hors de portée du budget.`,
-   `<b>Un modèle d'ensemble.</b> Carrière de 42 ans, départ à 64 ans, retraite d'une durée égale à l'espérance de vie à 60 ans moins quatre ans ; les cotisations employeur de la fonction publique, aujourd'hui notionnelles, demanderaient des décaissements réels non chiffrés ici. Des ordres de grandeur, pas une prévision : le code et les données sont ouverts, le COR peut refaire le calcul.`].forEach(t => html(el('li', {}, t2), t));
+   `<b>Un modèle d'ensemble.</b> Carrière de 42 ans, départ à 64 ans (puis 62 ans avec la proposition), décès à l'espérance de vie à 60 ans de l'Insee moins ${D.P.DECES_PRUDENCE} ans (hypothèse prudente de l'auteur) ; les cotisations employeur de la fonction publique, aujourd'hui notionnelles, demanderaient des décaissements réels non chiffrés ici. Des ordres de grandeur, pas une prévision : le code et les données sont ouverts, le COR peut refaire le calcul.`].forEach(t => html(el('li', {}, t2), t));
 }
 
 // 8. Propositions : les règles qu'il faudrait changer pour l'équité sociale et humaine

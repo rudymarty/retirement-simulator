@@ -449,6 +449,22 @@
       "source": "insee-esperance-vie",
       "note": "60 ans plus l’espérance de vie à 60 ans de l’Insee en 2025 (23,9 ans pour les hommes, 28,0 pour les femmes, 26,0 en moyenne) ; chaque autre génération suit l’espérance de vie de son époque. Le modèle d’ensemble du système mixte s’y cale aussi. Jusqu’au 17 novembre 2026 : 82 ans, hypothèse de l’auteur abandonnée car elle écartait le calcul de celui de l’Insee"
     },
+    "DECES_PRUDENCE": {
+      "titre": "Années retirées à l’espérance de vie de l’Insee pour l’âge au décès par défaut (hypothèse prudente)",
+      "valeur": 4,
+      "unite": "ans",
+      "statut": "hypothèse",
+      "source": "auteur",
+      "note": "Choix de l’auteur (2 décembre 2026) : le mode de vie actuel ; 82 ans pour la génération qui a 60 ans en 2026 au lieu de 86, chaque génération décalée de l’espérance de vie à 60 ans de son époque. 0 retrouve l’Insee."
+    },
+    "REVERSION_PART": {
+      "titre": "Part du taux de réversion du régime retenue par défaut",
+      "valeur": 0.5,
+      "unite": "part",
+      "statut": "hypothèse",
+      "source": "auteur",
+      "note": "Choix de l’auteur (2 décembre 2026) : toutes les pensions n’ont pas un conjoint survivant qui y a droit (conditions de ressources au régime de base, remariage) ; la moitié du taux du régime, soit 28 % au privé au lieu de 55 %."
+    },
     "REVERSION_ANNEES": {
       "titre": "Durée de la réversion retenue par défaut (écart d’espérance de vie entre femmes et hommes)",
       "valeur": 5,

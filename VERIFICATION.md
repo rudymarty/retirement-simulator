@@ -1,5 +1,13 @@
 # Vérification du graphique « Rendement réel selon l'année de naissance »
 
+> **Depuis le 2 décembre 2026**, l'âge au décès par défaut est l'espérance de vie à 60 ans de l'Insee **moins quatre ans**
+> (hypothèse prudente de l'auteur, paramètre `DECES_PRUDENCE`), et la réversion par défaut la moitié du taux du régime
+> (`REVERSION_PART`). Cette vérification a été faite avec l'espérance de vie de l'Insee : ses comparaisons valent avec
+> `DECES_PRUDENCE` à 0. Avec la prudence, la courbe est plus basse : salaire médian +2,4 % pour la génération 1950 (2,9 %
+> à l'Insee), +0,9 % pour 1980 (1,5 %), croisement avec le placement à la génération 1953 (1962) ; l'Insee trouvait
+> avec Destinie 2,5 % pour 1950 et 1,75 % à partir de 1970.
+
+
 Fait par Rudy Marty, PhD, et Claude Opus 5.5 / Fable 5.1 (2026). État au 17 novembre 2026.
 
 Ce graphique porte la thèse du « hold-up social » : il sera le plus regardé et le plus attaqué. Ce document dit ce qu'il
