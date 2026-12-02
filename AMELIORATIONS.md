@@ -52,13 +52,13 @@ diapositive, dont la Suisse de 2024, le Chili, 2008, la double peine et la dette
 coût du retard ; les euros par mois du salaire médian ; les garanties personnelles ; partager l'outil en premier appel) ;
 diapositive 20 devenue « à profil égal » (24) ; 34 avec la condition sur le taux de la dette (38) ; le tableau de
 robustesse agrandi avec la ligne « OAT de novembre 2026 » (53) ; l'espérance de vie du métier montre d'abord le sens
-favorable et le prorata (63). Le titre « Les boomers, grands gagnants » est gardé (décision de l'auteur), et la
+favorable et le prorata (63). Le titre « Les boomers, grands gagnants » est gardé (décision de l'auteur ; devenu « les mieux servis » le 2 décembre), et la
 diapositive 75 dit, dans ses mots, que l'outil n'est pas un argument politique. Le 2 décembre : une dixième objection sur le capital de la dette (refinancé ; le
 simulateur chiffre son remboursement en 60, 40 ou 25 ans), la réversion retirée des diapositives (gardée dans l'outil). Puis le retour progressif à 62 ans (option du système
 mixte, coût chiffré), la pension sur toute la carrière au taux neutre, la CSG et la CRDS, Éric Zemmour et deux failles
 de la capitalisation des candidats, et un site statique pour GitHub Pages.
 
-**Décisions de l'auteur.** Le ton offensif est gardé (§ 2.2). Le décès suit l'espérance de vie de l'Insee pour chaque génération (82 ans jusqu'au 17 novembre ; l'écart avec l'Insee faussait le graphique par génération, voir VERIFICATION.md). Les
+**Décisions de l'auteur.** Le ton, offensif jusqu'au 2 décembre, est devenu factuel et moins agressif (§ 2.2). Le décès suit l'espérance de vie de l'Insee pour chaque génération (82 ans jusqu'au 17 novembre ; l'écart avec l'Insee faussait le graphique par génération, voir VERIFICATION.md). Les
 allègements, d'abord comptés par défaut, ne le sont plus depuis le 17 novembre : compensés aux caisses par la TVA, ils
 ne réduisent pas le coût de la retraite, et les compter faisait remonter la courbe des jeunes (salaire médian né en
 1977 : +1,5 % par an, 1,65 € reçu pour 1 € cotisé ; né en 1995 : +1,5 %). Pas de cotisation de transition : les actifs paient leur part par les intérêts.
@@ -155,7 +155,13 @@ arrive.
 
 ### 2.2 Les textes et le ton
 
-Décision de l'auteur (15 novembre 2026) : le ton reste offensif. « Boomers », « gérontocratie », « hold-up social »
+**Décision de l'auteur (2 décembre 2026, nuit) : un ton moins agressif, factuel sur les injustices** ; « boomers »,
+« hold-up social » et « smicard » sont gardés. Les deux premières remarques ci-dessous sont faites : aucun vote n'est
+imputé à une génération (« certains parlent de gérontocratie », une fois, attribué), et la critique des régimes spéciaux
+repose sur les âges de départ et sur la démographie du régime de la SNCF (peu de cotisants pour beaucoup de retraités).
+Le manifeste final reste dans les mots de l'auteur.
+
+Décision précédente (15 novembre 2026) : le ton reste offensif. « Boomers », « gérontocratie », « hold-up social »
 et « la cigale et la fourmi » sont placés dans l'outil et la présentation, en les attribuant à la thèse de l'auteur
 et en gardant les faits sourcés à côté. Les remarques ci-dessous restent valables pour un public qu'il faudrait
 convaincre plutôt que mobiliser.

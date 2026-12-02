@@ -303,7 +303,7 @@ glowSeed: 29
     <ul class="mt-3 text-white/75 space-y-2 text-lg">
       <li>Des lois compliquées, réformées sans cesse</li>
       <li>1950–2026 : plus de 75 ans de lois et de chiffres</li>
-      <li>Des régimes spéciaux, parfois privilégiés</li>
+      <li>Des régimes spéciaux, aux règles à part</li>
       <li>Des contextes sociaux, politiques et économiques complexes</li>
     </ul>
   </div>
@@ -322,7 +322,7 @@ glowSeed: 29
 <!--
 Deuxième partie : l'outil. Mais d'abord, une question : à votre niveau, que faire ?
 
-[click] Tout est compliqué. Des lois réformées sans cesse, plus de 75 ans de règles et de chiffres depuis 1950, des régimes spéciaux parfois privilégiés, et des contextes sociaux, politiques et économiques qui changent tout le temps. Personne ne peut tout suivre.
+[click] Tout est compliqué. Des lois réformées sans cesse, plus de 75 ans de règles et de chiffres depuis 1950, des régimes spéciaux aux règles à part, et des contextes sociaux, politiques et économiques qui changent tout le temps. Personne ne peut tout suivre.
 
 [click] Au milieu de tout cela, une seule chose ne change pas : vous. Votre travail, votre carrière, ce que vous avez cotisé. Où en êtes-vous aujourd'hui ? Êtes-vous confiant pour votre avenir, et pour celui de vos enfants ?
 
@@ -624,7 +624,7 @@ glowSeed: 59
 <div class="footnote mt-8">Par an, au-dessus des prix (Insee), réversion comprise, cotisations au taux légal. Chaque génération avec ses salaires, son inflation, ses taux de cotisation, ses règles, son âge moyen d'entrée dans la vie active (Drees : 17 ans pour 1950, 21 ans pour 1977) et l'espérance de vie à 60 ans de son époque (Insee ; après 2025, son hypothèse basse) : décès à 84 ans pour 1950, 86 ans pour 1977, 87 ans pour 2000. Simulateur, scénario réaliste après 2026.</div>
 
 <!--
-Premier constat : le rendement de la répartition s'est effondré.
+Premier constat : le rendement de la répartition a fortement baissé.
 
 Pour une personne née vers 1930, chaque euro cotisé a rapporté l'équivalent de 5,2 % par an au-dessus de l'inflation. C'est un rendement exceptionnel, qu'aucun placement sûr n'a jamais offert.
 
@@ -642,7 +642,7 @@ glow: left
 glowSeed: 63
 ---
 
-# Les « boomers », grands gagnants
+# Les « boomers », les mieux servis
 
 <div class="grid grid-cols-[1.1fr_1fr] gap-8 mt-4 items-center">
   <img src="/screens/gen-chart.png" class="shot rounded-xl mx-auto" style="max-height: 390px" alt="Rendement réel selon l'année de naissance" />
@@ -660,9 +660,9 @@ Voici la courbe complète, telle que la montre le simulateur.
 
 [click] En orange, ce qu'aurait rapporté le même effort placé : il est stable, autour de 2 % par an.
 
-[click] L'essentiel n'est pas l'année où les deux courbes se croisent, vers 1960 : elle dépend du rendement supposé du placement. L'essentiel, c'est l'écart. Les générations nées avant 1960 ont obtenu de 2 à 5 % par an, plus qu'un placement prudent : une affaire en or. Celles nées après 1970, environ 1,3 %, moins qu'un placement prudent. Ces chiffres tiennent compte de tout : la croissance des Trente Glorieuses, dont les aînés ont profité pendant leur carrière, l'inflation, les taux de cotisation et les règles de chaque génération, l'âge d'entrée dans la vie active, et l'espérance de vie de chaque génération.
+[click] L'essentiel n'est pas l'année où les deux courbes se croisent, vers 1960 : elle dépend du rendement supposé du placement. L'essentiel, c'est l'écart. Les générations nées avant 1960 ont obtenu de 2 à 5 % par an, plus qu'un placement prudent. Celles nées après 1970, environ 1,3 %, moins qu'un placement prudent. Ces chiffres tiennent compte de tout : la croissance des Trente Glorieuses, dont les aînés ont bénéficié pendant leur carrière, l'inflation, les taux de cotisation et les règles de chaque génération, l'âge d'entrée dans la vie active, et l'espérance de vie de chaque génération.
 
-Les générations nées avant 1960 ont donc tout intérêt au maintien du système tel qu'il est, et elles ont voté pour : les boomers sont nombreux, ils votent plus que les jeunes, et chaque réforme a protégé leurs règles. C'est une gérontocratie, qui garde ses privilèges et les fait payer par ses enfants et petits-enfants. Les plus jeunes, qui financent le système, n'en retireront jamais un tel rendement. C'est le hold-up social : celui des générations nées avant 1960.
+Personne n'a choisi l'année de sa naissance, et les boomers ont eux aussi payé les pensions de leurs parents. Mais les règles, puis les réformes, ont été faites de telle sorte que les générations nées avant 1960 ont reçu bien plus qu'elles n'ont versé, et que les suivantes, qui financent aujourd'hui le système, n'en retireront pas un tel rendement. C'est ce que j'appelle le hold-up social : celui des générations nées avant 1960.
 -->
 
 ---
@@ -803,7 +803,7 @@ glow: bottom-right
 glowSeed: 81
 ---
 
-# Le covid : les jeunes ont payé pour protéger les plus âgés
+# Le covid : un coût porté surtout par les jeunes
 
 <div class="grid grid-cols-3 gap-6 mt-8">
   <div class="card !p-6">
@@ -816,11 +816,11 @@ glowSeed: 81
   </div>
   <div v-click class="card !p-6">
     <div class="text-5xl font-bold text-rose-300">+<CountUp :value="18" /> <span class="text-3xl">points</span></div>
-    <div class="mt-2 text-white/65">de dette publique en un an : de 97,6 % à 115,7 % du PIB en 2020. Une facture que ces mêmes jeunes rembourseront.</div>
+    <div class="mt-2 text-white/65">de dette publique en un an : de 97,6 % à 115,7 % du PIB en 2020. Une dette que ces mêmes jeunes rembourseront.</div>
   </div>
 </div>
 
-<div v-click class="mt-8 text-center text-xl text-white/80">Protéger les plus âgés était un choix de société. Il a été payé, une fois de plus, <b class="text-white">par les plus jeunes</b> ; personne ne le leur a rendu.</div>
+<div v-click class="mt-8 text-center text-xl text-white/80">Protéger les plus âgés était un choix de société. Son coût a surtout pesé <b class="text-white">sur les plus jeunes</b>, sans compensation.</div>
 
 <div class="footnote mt-4">Drees, Études et résultats n° 1250 (2022) : causes de décès en 2020. Insee, France, portrait social 2021 : décès à l'hôpital par âge (mars 2020 à mars 2021), syndromes dépressifs (EHIS 2019, EpiCov mai 2020), pertes d'emploi au printemps 2020. Insee : dette publique 2019 et 2020.</div>
 
@@ -831,9 +831,9 @@ Les victimes du virus ont été, pour l'essentiel, les plus âgés : 94 % des d�
 
 [click] Mais ce sont les jeunes qui ont porté les restrictions : les étudiants seuls devant leurs cours à distance, les stages et les premiers emplois perdus. Au printemps 2020, 9 % des 18-24 ans qui travaillaient ont perdu leur emploi, contre 2 % après 30 ans. Et les états dépressifs des 18-24 ans ont plus que doublé : de 10 % en 2019 à 22 % en mai 2020.
 
-[click] Et la facture : la dette publique a pris 18 points de PIB en une seule année. Ce sont ces mêmes jeunes qui la rembourseront.
+[click] Et la dette publique a pris 18 points de PIB en une seule année. Ce sont ces mêmes jeunes qui la rembourseront.
 
-[click] Nous aurions pu faire un autre choix. La France a choisi de protéger ses aînés : c'était un choix de société. Mais il a eu un prix, et ce prix a été payé, une fois de plus, par les plus jeunes, au profit des plus âgés. Personne ne le leur a rendu.
+[click] Nous aurions pu faire un autre choix. La France a choisi de protéger ses aînés : c'était un choix de société. Mais ce choix a eu un prix, et ce prix a surtout été payé par les plus jeunes. Il ne leur a jamais été compensé.
 -->
 
 ---
@@ -863,7 +863,7 @@ Nés en 1947, partis à la retraite en 2007 : le smicard a reçu 2,44 euros pour
 
 [click] Nés en 1995 : 1,27 euro pour le smicard, 1,48 pour le salaire médian, 1,15 pour le cadre dirigeant. En rendement, de 3,2 à 0,7 % par an pour le smicard, de 2,8 à 0,5 % pour le cadre dirigeant.
 
-[click] La leçon est simple : quel que soit le métier, chaque euro cotisé rapporte bien moins aux jeunes qu'à leurs aînés, du SMIC au cadre dirigeant. Et comme les cotisations de tous les actifs paient toutes les pensions en cours, on demande aux plus modestes des futurs retraités de payer pour les plus aisés des retraités actuels. Ce n'est pas une dette abstraite : c'est le hold-up social des boomers.
+[click] La leçon est simple : quel que soit le métier, chaque euro cotisé rapporte bien moins aux jeunes qu'à leurs aînés, du SMIC au cadre dirigeant. Et comme les cotisations de tous les actifs paient toutes les pensions en cours, on demande aux plus modestes des futurs retraités de payer pour les plus aisés des retraités actuels. C'est, en euros, ce que j'appelle le hold-up social des boomers.
 -->
 
 ---
@@ -871,7 +871,7 @@ glow: bottom-left
 glowSeed: 87
 ---
 
-# Les régimes spéciaux : partir plus tôt, payé par les autres
+# Les régimes spéciaux : partir plus tôt, avec l'aide de l'impôt
 
 <div class="grid grid-cols-3 gap-6 mt-12 text-center">
   <div class="card !py-7">
@@ -884,7 +884,7 @@ glowSeed: 87
   </div>
   <div v-click class="card !py-7">
     <div class="text-5xl font-bold text-rose-300"><CountUp :value="3.2" :decimals="1" /> Md€</div>
-    <div class="mt-2 text-white/60">de subvention de l'État par an à la SNCF, pour 2,0 Md€ de cotisations</div>
+    <div class="mt-2 text-white/60">de subvention de l'État par an à la SNCF, pour 2,0 Md€ de cotisations : peu de cotisants pour beaucoup de retraités</div>
   </div>
 </div>
 
@@ -897,7 +897,7 @@ Fin 2023, dans les régimes de la RATP, de la SNCF et des industries électrique
 
 [click] Au régime général, celui des salariés du privé : 63 ans et demi.
 
-[click] Et ces avantages sont payés par les autres : le régime de la SNCF reçoit chaque année 3,2 milliards d'euros de subvention de l'État, pour 2 milliards de cotisations. C'est l'impôt de tous qui comble l'écart.
+[click] Et c'est l'impôt de tous qui comble l'écart : le régime de la SNCF reçoit chaque année 3,2 milliards d'euros de subvention de l'État, pour 2 milliards de cotisations. Une grande part de cet écart vient de sa démographie, peu de cotisants pour beaucoup de retraités ; le reste, de règles plus favorables.
 
 La loi de 2023 a fermé ces régimes aux nouveaux embauchés, mais les agents en poste y restent : ils verseront des pensions pendant des décennies.
 -->
@@ -968,7 +968,7 @@ glowSeed: 95
   </div>
 </div>
 
-<div v-click class="mt-6 text-center text-lg text-white/80">Pas de réserve, pas de capital, un déficit non financé : la répartition seule ne rendra plus jamais une retraite rentable.</div>
+<div v-click class="mt-6 text-center text-lg text-white/80">Pas de réserve, pas de capital, un déficit non financé : la répartition seule ne rendra plus aux jeunes une retraite rentable.</div>
 
 <div class="footnote mt-4">Déficit : COR, rapport annuel 2026. Fonds de réserve : rapports annuels du FRR. Euros constants 2026, cotisations au taux légal, espérance de vie de chaque génération ; simulateur, onglet Système mixte, scénario « Statu quo ».</div>
 
@@ -983,7 +983,7 @@ D'abord, le système n'est pas financé : selon le COR, il manquera 98 milliards
 
 [click] Et ce qui avait été mis de côté pour les boomers a été consommé : depuis 2011, le Fonds de réserve pour les retraites verse 2,1 milliards d'euros par an pour rembourser la dette sociale. L'épargne prévue pour demain a payé les déficits d'aujourd'hui : c'est une dette de plus, que les jeunes rembourseront.
 
-[click] Pas de réserve, pas de capital, un déficit que personne ne finance : la répartition seule ne rendra plus jamais aux jeunes une retraite rentable.
+[click] Pas de réserve, pas de capital, un déficit que personne ne finance : la répartition seule ne rendra plus aux jeunes une retraite rentable.
 -->
 
 ---
@@ -1031,17 +1031,17 @@ glowSeed: 105
   <div class="card !py-3"><b class="text-amber-300">À profil égal</b><div class="text-white/70 mt-1">cadre dirigeant : 2,13 € pour 1 € s'il est né en 1947, 1,15 € en 1995 ; smicard : 2,44 €, puis 1,27 €</div></div>
   <div class="card !py-3"><b class="text-rose-300">Les régimes spéciaux</b><div class="text-white/70 mt-1">départ entre 56 et 60 ans, contre 63,5 ans au régime général ; 3,2 Md€ de subvention par an à la SNCF</div></div>
   <div class="card !py-3"><b class="text-rose-300">L'espérance de vie</b><div class="text-white/70 mt-1">6,4 ans de moins pour un ouvrier que pour un cadre, pour la même durée de cotisation</div></div>
-  <div class="card !py-3"><b class="text-rose-300">Le statu quo</b><div class="text-white/70 mt-1">98 Md€ de déficit en 2070, rien de transmis, le Fonds de réserve vidé ; la justice coûterait 15 % du PIB par an</div></div>
+  <div class="card !py-3"><b class="text-rose-300">Le statu quo</b><div class="text-white/70 mt-1">98 Md€ de déficit en 2070, rien de transmis, le Fonds de réserve mis au service de la dette ; la justice coûterait 15 % du PIB par an</div></div>
 </div>
 
-<div v-click class="mt-5 text-center text-lg text-white/80">Neuf injustices, toujours les mêmes perdants : <b class="text-white">les plus jeunes, et les plus modestes</b>.</div>
+<div v-click class="mt-5 text-center text-lg text-white/80">Neuf injustices, qui pèsent surtout sur les mêmes : <b class="text-white">les plus jeunes, et les plus modestes</b>.</div>
 
 <!--
 Je résume les injustices sur une seule diapositive.
 
-Entre générations : 3,72 euros reçus pour un euro cotisé par la génération de 1930, 1,50 euro par celle de 1977. Entre parents et enfants : à 30 ans, une cotisation presque doublée, un logement presque deux fois plus cher. La démographie : de quatre cotisants par retraité à 1,2, et ce sont les générations les moins nombreuses qui paient. Le niveau de vie : les retraités ont rejoint la moyenne, les jeunes actifs paient plus cher. Le covid : les plus âgés protégés, les jeunes qui en portent le coût. À profil égal, chaque métier perd d'une génération à l'autre. Les régimes spéciaux, qui partent plus tôt aux frais des autres. L'espérance de vie : l'ouvrier cotise autant que le cadre, pour une retraite plus courte. Et le statu quo, qui ne finance rien et ne transmet rien.
+Entre générations : 3,72 euros reçus pour un euro cotisé par la génération de 1930, 1,50 euro par celle de 1977. Entre parents et enfants : à 30 ans, une cotisation presque doublée, un logement presque deux fois plus cher. La démographie : de quatre cotisants par retraité à 1,2, et ce sont les générations les moins nombreuses qui paient. Le niveau de vie : les retraités ont rejoint la moyenne, les jeunes actifs paient plus cher. Le covid : les plus âgés protégés, les jeunes qui en portent le coût. À profil égal, chaque métier perd d'une génération à l'autre. Les régimes spéciaux, qui partent plus tôt, avec l'aide de l'impôt. L'espérance de vie : l'ouvrier cotise autant que le cadre, pour une retraite plus courte. Et le statu quo, qui ne finance rien et ne transmet rien.
 
-[click] Neuf injustices, et toujours les mêmes perdants : les plus jeunes, et les plus modestes.
+[click] Neuf injustices, qui pèsent surtout sur les mêmes : les plus jeunes, et les plus modestes.
 -->
 
 ---
@@ -1052,25 +1052,25 @@ glowSeed: 107
 # Un hold-up social : les générations nées avant 1960
 
 <div class="mt-4 flex flex-col gap-2 text-lg">
-  <div v-click class="card"><span class="i-ph-scales-duotone text-amber-300 mr-3" />On a donné trop aux générations nées avant 1960, et pas assez aux suivantes.</div>
+  <div v-click class="card"><span class="i-ph-scales-duotone text-amber-300 mr-3" />Pour chaque euro cotisé, les générations nées avant 1960 ont reçu bien plus que les suivantes.</div>
   <div v-click class="card"><span class="i-ph-hand-coins-duotone text-amber-300 mr-3" />On demande encore aux plus modestes des futurs retraités de payer pour les plus aisés des retraités actuels.</div>
-  <div v-click class="card"><span class="i-ph-calendar-x-duotone text-amber-300 mr-3" />1983 : la retraite à 60 ans au lieu de 65, cinq années de pension offertes sans épargne, pendant que l'espérance de vie à 60 ans gagnait encore 2,4 et 2,6 ans sur les deux septennats de François Mitterrand, puis 6,3 et 5,4 ans depuis.</div>
-  <div v-click class="card"><span class="i-ph-users-three-duotone text-amber-300 mr-3" />Les boomers ont voté pour garder leurs règles : une gérontocratie qui fait payer ses enfants et petits-enfants, quelques années à peine après le sacrifice des jeunes pendant le covid.</div>
+  <div v-click class="card"><span class="i-ph-calendar-x-duotone text-amber-300 mr-3" />1983 : la retraite à 60 ans au lieu de 65, cinq années de pension accordées sans épargne, pendant que l'espérance de vie à 60 ans gagnait encore 2,4 et 2,6 ans sur les deux septennats de François Mitterrand, puis 6,3 et 5,4 ans depuis.</div>
+  <div v-click class="card"><span class="i-ph-users-three-duotone text-amber-300 mr-3" />Nombreux, les boomers votent plus que les jeunes : certains parlent de gérontocratie. En 2023, trois ans après le covid, la réforme a encore reporté l'effort sur les suivants.</div>
   <div v-click class="card"><span class="i-ph-hourglass-medium-duotone text-amber-300 mr-3" />Le hold-up est derrière nous : place à la cigale et la fourmi.</div>
 </div>
 
 <!--
 Je résume cette partie, et je pèse mes mots.
 
-[click] On a donné trop aux générations nées avant 1960, les boomers, et pas assez à celles qui ont suivi.
+[click] Pour chaque euro cotisé, les générations nées avant 1960, les boomers, ont reçu bien plus que celles qui ont suivi.
 
-[click] Et on demande encore aux plus modestes des futurs retraités de payer pour les plus aisés des retraités actuels. Ce n'est pas une dette implicite que personne ne serait tenu de payer : c'est un hold-up social, celui des boomers, et ce sont les jeunes qui le paient, chaque mois.
+[click] Et aujourd'hui encore, on demande aux plus modestes des futurs retraités de payer pour les plus aisés des retraités actuels. C'est ce que j'appelle un hold-up social, celui des boomers : non pas un vol commis par des personnes, mais un transfert inscrit dans les règles, que les jeunes paient chaque mois.
 
-[click] Le coup d'envoi date de 1983. L'ordonnance du 26 mars 1982 abaisse l'âge de la retraite de 65 à 60 ans : cinq années de pension offertes d'un coup, sans épargne en face. Et pendant les deux septennats de François Mitterrand, de 1981 à 1995, l'espérance de vie à 60 ans gagne encore 2,4 ans pour les hommes et 2,6 ans pour les femmes ; depuis 1983, 6,3 et 5,4 ans. Chaque année gagnée est une année de pension en plus, jamais financée.
+[click] Le point de départ date de 1983. L'ordonnance du 26 mars 1982 abaisse l'âge de la retraite de 65 à 60 ans : cinq années de pension accordées d'un coup, sans épargne en face. Et pendant les deux septennats de François Mitterrand, de 1981 à 1995, l'espérance de vie à 60 ans gagne encore 2,4 ans pour les hommes et 2,6 ans pour les femmes ; depuis 1983, 6,3 et 5,4 ans. Chaque année gagnée est une année de pension en plus, jamais financée.
 
-[click] Les boomers, nombreux et organisés, ont voté pour garder leurs règles, réforme après réforme. C'est une gérontocratie : elle garde ses privilèges et les fait payer par ses enfants et petits-enfants. Et ils l'ont fait quelques années à peine après le covid, où les jeunes s'étaient sacrifiés pour les protéger. Le mot a fait le buzz ; les chiffres que vous venez de voir le fondent.
+[click] Les boomers sont nombreux, et ils votent plus que les jeunes : certains parlent de gérontocratie. Le mot est fort ; les chiffres que vous venez de voir montrent le déséquilibre. Et la réforme de 2023, trois ans à peine après les efforts demandés aux jeunes pendant le covid, a encore reporté l'effort sur les générations suivantes : jusqu'à 64 ans pour les plus jeunes, quand leurs parents partaient à 60.
 
-[click] Le hold-up est derrière nous : on ne le réparera pas en reprenant aux aînés leurs droits, qui seront respectés. Mais pour toutes les générations nées après 1960, la répartition seule ne rendra plus jamais une retraite rentable. La seule alternative : la cigale et la fourmi, ensemble. Et chaque année d'attente alourdit la facture des plus jeunes. Voici comment.
+[click] Le hold-up est derrière nous : on ne le réparera pas en reprenant aux aînés leurs droits, qui seront respectés. Mais pour toutes les générations nées après 1960, la répartition seule ne rendra plus une retraite rentable. La seule alternative : la cigale et la fourmi, ensemble. Et chaque année d'attente alourdit la facture des plus jeunes. Voici comment.
 -->
 
 ---
@@ -1346,9 +1346,9 @@ glowSeed: 143
 <div v-click class="mt-5 text-center text-lg text-white/80">Pas de cotisation de transition : personne ne paie deux fois.</div>
 
 <!--
-Comment financer la transition ? En une phrase : une partie des cotisations part sur les comptes de chacun ; il manque donc de quoi payer les pensions en cours ; ce manque, les cotisants le prêtent eux-mêmes à l'État, et chaque année, on en paie les intérêts. Reste à dire qui fait l'effort : ceux qui ont le plus profité du système, chacun selon ses moyens.
+Comment financer la transition ? En une phrase : une partie des cotisations part sur les comptes de chacun ; il manque donc de quoi payer les pensions en cours ; ce manque, les cotisants le prêtent eux-mêmes à l'État, et chaque année, on en paie les intérêts. Reste à dire qui fait l'effort : chacun selon ses moyens, et d'abord ceux que le système a le mieux servis.
 
-[click] Les retraités de 70 ans et plus : leurs pensions sont gelées pendant 24 mois. Avec l'inflation, c'est 3,5 % de pouvoir d'achat en moins, une fois pour toutes : 52 euros par mois sur une pension de 1 486 euros. Les 20 % de pensions les plus petites sont épargnées, et la perte est plafonnée à 4 %. Les retraités plus jeunes, partis récemment, ont moins profité du système : ils ne sont pas gelés. Au total, 65 milliards d'euros sur quinze ans : un effort symbolique autant que financier.
+[click] Les retraités de 70 ans et plus : leurs pensions sont gelées pendant 24 mois. Avec l'inflation, c'est 3,5 % de pouvoir d'achat en moins, une fois pour toutes : 52 euros par mois sur une pension de 1 486 euros. Les 20 % de pensions les plus petites sont épargnées, et la perte est plafonnée à 4 %. Les retraités plus jeunes, partis récemment, ont été moins bien servis par le système : ils ne sont pas gelés. Au total, 65 milliards d'euros sur quinze ans : un effort symbolique autant que financier.
 
 [click] Les actifs : pas un point de cotisation en plus. Leur part des intérêts, un tiers au plus, n'est payée que par la part des salaires au-dessus de 3,3 SMIC brut : un salarié sur dix. Pour un salaire médian : zéro euro.
 
@@ -1994,7 +1994,7 @@ glowSeed: 178
 <div class="mt-3 text-2xl font-semibold text-lime-300">Non : seulement à partir de 70 ans, les plus petites pensions épargnées, la perte plafonnée.</div>
 
 <div class="grid grid-cols-3 gap-6 mt-5">
-  <div v-click class="card !p-6"><b class="text-white text-xl">70 ans et plus seulement</b><div class="mt-2 text-base text-white/70">ceux qui ont le plus profité du système ; les retraités partis récemment ne sont pas gelés.</div></div>
+  <div v-click class="card !p-6"><b class="text-white text-xl">70 ans et plus seulement</b><div class="mt-2 text-base text-white/70">ceux que le système a le mieux servis ; les retraités partis récemment ne sont pas gelés.</div></div>
   <div v-click class="card !p-6"><b class="text-white text-xl">Les petites pensions épargnées</b><div class="mt-2 text-base text-white/70">les 20 % de pensions les plus petites ne sont pas gelées.</div></div>
   <div v-click class="card !p-6"><b class="text-white text-xl">Une perte plafonnée</b><div class="mt-2 text-base text-white/70">−3,5 % de pouvoir d'achat une fois pour toutes, 4 % au plus : 52 € par mois sur 1 486 €. Les retraités vivent en moyenne aussi bien que les actifs (100,2 %).</div></div>
 </div>
@@ -2006,13 +2006,13 @@ glowSeed: 178
 <!--
 « Vous gelez les pensions des pauvres. » Non.
 
-[click] Le gel ne touche que les retraités de 70 ans et plus : ceux qui ont le plus profité du système. Les retraités partis récemment ne sont pas gelés.
+[click] Le gel ne touche que les retraités de 70 ans et plus : ceux que le système a le mieux servis. Les retraités partis récemment ne sont pas gelés.
 
 [click] Les 20 % de pensions les plus petites sont épargnées.
 
 [click] Et la perte est plafonnée : 3,5 % de pouvoir d'achat une fois pour toutes, 4 % au plus. 52 euros par mois sur une pension de 1 486 euros. Rappelons que les retraités vivent aujourd'hui, en moyenne, aussi bien que l'ensemble des Français.
 
-[click] Et l'idée d'épargner les petites pensions est déjà sur la table : pour 2027, le gouvernement proposait de ne revaloriser pleinement, de 1,8 %, que les pensions jusqu'à 1 260 euros par mois, pour 4,1 milliards d'économies. Le Sénat l'a refusé, le débat continue. Notre gel est plus juste : il ne touche que les plus âgés, ceux qui ont le plus profité du système.
+[click] Et l'idée d'épargner les petites pensions est déjà sur la table : pour 2027, le gouvernement proposait de ne revaloriser pleinement, de 1,8 %, que les pensions jusqu'à 1 260 euros par mois, pour 4,1 milliards d'économies. Le Sénat l'a refusé, le débat continue. Notre gel est plus juste : il ne touche que les plus âgés, ceux que le système a le mieux servis.
 -->
 
 ---
@@ -2075,7 +2075,7 @@ glowSeed: 175
   <div v-click class="card !p-6">
     <span class="i-ph-sliders-duotone text-4xl text-violet-300" />
     <div class="mt-3 text-lg font-semibold">Une fin progressive</div>
-    <div class="mt-2 text-white/60">Les régimes spéciaux, trop favorisés, s'éteignent par tranches d'âge glissantes.</div>
+    <div class="mt-2 text-white/60">Les régimes spéciaux, aux règles plus favorables, s'éteignent par tranches d'âge glissantes.</div>
   </div>
   <div v-click class="card !p-6">
     <span class="i-ph-seal-check-duotone text-4xl text-violet-300" />
@@ -2089,7 +2089,7 @@ Première règle : un seul régime pour tous.
 
 [click] Une caisse unique, avec les mêmes cotisations et le même calcul pour tous : salariés du privé, fonctionnaires, indépendants, professions libérales.
 
-[click] Les régimes spéciaux sont trop favorisés : leurs avantages sont payés par tous les autres. Ils doivent disparaître progressivement, avec la même méthode que le système mixte : par tranches d'âge glissantes. Les plus proches de la retraite gardent leurs règles ; les plus jeunes passent aux règles communes pour le reste de leur carrière.
+[click] Les régimes spéciaux ont des règles plus favorables, que l'impôt de tous aide à financer. Ils doivent disparaître progressivement, avec la même méthode que le système mixte : par tranches d'âge glissantes. Les plus proches de la retraite gardent leurs règles ; les plus jeunes passent aux règles communes pour le reste de leur carrière.
 
 [click] Et chaque trimestre acquis reste acquis. On ne retire rien à personne : on arrête d'ajouter des inégalités.
 -->
@@ -2408,7 +2408,7 @@ glowSeed: 200
   </div>
 </div>
 
-<div v-click class="mt-4 text-center text-lg text-white/80">La fourmi entre enfin dans le débat ; il lui manque <b class="text-white">la garantie de l'État et un financement honnête</b>.</div>
+<div v-click class="mt-4 text-center text-lg text-white/80">La fourmi entre enfin dans le débat ; il lui manque <b class="text-white">la garantie de l'État et un financement crédible</b>.</div>
 
 <div class="footnote mt-2">Public Sénat, 17 novembre 2026 ; presse ; Institut Montaigne, chiffrage du programme législatif de 2024.</div>
 
@@ -2419,7 +2419,7 @@ Marine Le Pen, pour le Rassemblement national, a présenté sa réforme le 17 no
 
 [click] Ce qui ne tient pas : un rendement visé n'est pas un rendement garanti. Le coût est contesté : l'Institut Montaigne chiffrait un programme proche à 35 milliards par an en 2024, et la note est payée surtout par les carrières incomplètes. Et l'épargne est prise sur le logement et la formation.
 
-[click] La fourmi entre enfin dans le débat ; il lui manque la garantie de l'État et un financement honnête.
+[click] La fourmi entre enfin dans le débat ; il lui manque la garantie de l'État et un financement crédible.
 -->
 
 ---
@@ -2519,7 +2519,7 @@ glowSeed: 203
   </div>
 </div>
 
-<div v-click class="mt-4 text-center text-lg text-white/80">Les bonnes intentions, <b class="text-white">sans la fourmi pour les payer</b>.</div>
+<div v-click class="mt-4 text-center text-lg text-white/80">De bons objectifs, <b class="text-white">sans la fourmi pour les financer</b>.</div>
 
 <div class="footnote mt-2">Programme de Place publique ; Cour des comptes, simulation présentée au Sénat (2025).</div>
 
@@ -2530,7 +2530,7 @@ Raphaël Glucksmann propose le retour à 62 ans, des départs anticipés selon l
 
 [click] Ce qui ne tient pas : revenir à 62 ans coûte 10 à 14 milliards par an selon la Cour des comptes, pour toujours, et rien ne le finance. Rien non plus pour rendre la retraite des jeunes à nouveau rentable.
 
-[click] Les bonnes intentions, sans la fourmi pour les payer.
+[click] De bons objectifs, sans la fourmi pour les financer.
 -->
 
 ---
@@ -2719,9 +2719,9 @@ Une retraite rentable à terme, pour tous : notre proposition y arrive avec 66 %
 
 [click] L'âge de départ, et son financement : nous revenons à 62 ans, financé par le système mixte, ajusté par l'espérance de vie du métier ; le RN, LFI et Raphaël Glucksmann promettent 60 ou 62 ans sans financement crédible ; Édouard Philippe, David Lisnard, Bruno Retailleau et Éric Zemmour vont à 65 ans.
 
-[click] Chiffré, sans dette cachée : nous payons les intérêts chaque année, avec une règle d'or. Le chiffrage du RN est contesté, celui de LFI trois fois trop bas, celui de Raphaël Glucksmann absent.
+[click] Chiffré, sans dette cachée : nous payons les intérêts chaque année, avec une règle d'or. Le chiffrage du RN est contesté, celui de LFI trois fois inférieur à celui de l'Institut Montaigne, celui de Raphaël Glucksmann absent.
 
-[click] Et l'essentiel : réparer l'écart entre générations. Notre proposition donne 45 % de pensions nettes en plus aux départs de 2070. Revenir à 60 ou 62 ans sans épargne l'aggrave ou le laisse tel quel : on fait payer encore plus les jeunes pour une retraite qui ne leur rapporte pas davantage. Les candidats qui ajoutent un peu de capitalisation le réduisent en partie.
+[click] Et l'essentiel : réparer l'écart entre générations. Notre proposition donne 45 % de pensions nettes en plus aux départs de 2070. Revenir à 60 ou 62 ans sans épargne l'aggrave ou le laisse tel quel : les jeunes paieraient encore plus, pour une retraite qui ne leur rapporte pas davantage. Les candidats qui ajoutent un peu de capitalisation le réduisent en partie.
 
 [click] Garder la solidarité de la cigale, ajouter l'épargne de la fourmi, garantie par l'État : c'est la seule alternative pour retrouver, à terme, une retraite rentable pour tous.
 -->
@@ -2746,7 +2746,7 @@ glowSeed: 187
 <!--
 Je conclus.
 
-[click] Le hold-up social est celui des générations nées avant 1960 : pour un euro cotisé, la génération de 1930 a reçu 3,72 euros, les boomers 2,25 euros, leurs enfants 1,50 euro, soit 5,2 %, 2,8 % et 1,3 % par an, même métier, même effort ; et 1983, la retraite à 60 ans, cinq années de pension offertes sans épargne.
+[click] Le hold-up social est celui des générations nées avant 1960 : pour un euro cotisé, la génération de 1930 a reçu 3,72 euros, les boomers 2,25 euros, leurs enfants 1,50 euro, soit 5,2 %, 2,8 % et 1,3 % par an, même métier, même effort ; et 1983, la retraite à 60 ans, cinq années de pension accordées sans épargne.
 
 [click] Et il n'est pas financé : 98 milliards de déficit en 2070. Rendre justice coûterait 15 % du PIB chaque année : personne ne le paiera.
 
@@ -2806,10 +2806,10 @@ glowSeed: 195
   </div>
   <div v-click class="card !p-4">
     <div class="flex items-center gap-2"><span class="i-ph-megaphone-duotone text-2xl text-teal-300" /><b class="text-lg">Demandez le calcul au COR</b></div>
-    <div class="mt-1 text-sm text-white/60">Le Conseil d'orientation des retraites a les moyens de refaire ces projections : exigez qu'il le fasse, publiquement.</div>
+    <div class="mt-1 text-sm text-white/60">Le Conseil d'orientation des retraites a les moyens de refaire ces projections : demandez-lui de le faire, publiquement.</div>
   </div>
   <div v-click class="card !p-4">
-    <div class="flex items-center gap-2"><span class="i-ph-hand-fist-duotone text-2xl text-amber-300" /><b class="text-lg">Portez ces propositions</b></div>
+    <div class="flex items-center gap-2"><span class="i-ph-handshake-duotone text-2xl text-amber-300" /><b class="text-lg">Portez ces propositions</b></div>
     <div class="mt-1 text-sm text-white/60">Un seul régime, le retour à 62 ans, l'espérance de vie du métier, la maladie grave, le système mixte, la règle d'or, les grands héritages : auprès de vos élus.</div>
   </div>
 </div>
@@ -2821,7 +2821,7 @@ Pour finir, quatre demandes.
 
 [click] Vérifiez. Ouvrez le simulateur, mettez vos propres chiffres, cherchez l'erreur. Si vous la trouvez, dites-le : l'outil est fait pour cela.
 
-[click] Demandez le calcul au Conseil d'orientation des retraites. Il a les données et les modèles pour refaire ces projections avec plus de finesse : exigez qu'il le fasse, publiquement.
+[click] Demandez le calcul au Conseil d'orientation des retraites. Il a les données et les modèles pour refaire ces projections avec plus de finesse : demandons-lui de le faire, publiquement.
 
 [click] Et portez ces propositions auprès de vos élus : un seul régime pour tous, le retour à 62 ans, l'espérance de vie du métier, la maladie grave, le système mixte, la règle d'or qui protège l'épargne, et le plafonnement des grands héritages. C'est le choix de la raison.
 -->
@@ -2833,26 +2833,26 @@ glowSeed: 196
 
 # Pourquoi ce travail
 
-<div class="mt-4 flex flex-col gap-3 text-white/80 max-w-4xl">
-  <div class="text-lg"><b class="text-white">Ce travail n'est pas un programme politique.</b> Père de deux enfants, 41 ans, inquiet pour leur avenir et ayant la chance de savoir compter, je le livre comme un manifeste : fidèle aux chiffres, assumé dans le ton.</div>
-  <div v-click>« Boomers », « hold-up social », « gérontocratie » : ces mots sont des piques, choisies pour faire réagir. Les chiffres, eux, sont sourcés et vérifiables. Né avant 1960 et piqué au vif ? C'était voulu : vos droits sont garantis ; c'est votre regard que nous voulions réveiller.</div>
+<div class="mt-3 flex flex-col gap-3 text-white/80 max-w-4xl">
+  <div class="text-lg"><b class="text-white">Ce travail n'est pas un programme politique.</b> Père de deux enfants, 41 ans, inquiet pour leur avenir et ayant la chance d'avoir une bonne éducation, je le livre comme un manifeste : fidèle aux chiffres, et assumé dans le ton.</div>
+  <div v-click>« Boomers », « hold-up social », « gérontocratie » : ces mots sont des détonateurs, choisis pour faire réagir. Les chiffres, eux, sont sourcés et vérifiables. Vous êtes né avant 1960 et piqué au vif ? C'est voulu : il s'agit de reconnaître les injustices chiffrées, et de donner une chance à notre futur, quand vous, vous ne serez plus là.</div>
   <div v-click class="text-2xl font-semibold text-white">Je demande justice, pas une revanche.</div>
-  <div v-click>Il serait dommage qu'un jeune chercheur laisse le remède contre le cancer au fond de son tiroir, faute de pouvoir payer à la fois son loyer, ses cotisations et la retraite des autres. Pas drôle ? Je garde pourtant le sens de l'humour : c'est l'une des rares choses que l'on ne prélève pas encore à la source.</div>
-  <div v-click class="text-xl text-white">Ne votez pas pour vous, ni pour cinq ans. Votez pour votre vie, et pour celle de vos proches.</div>
+  <div v-click>On le sait tous, la transparence et la clarté politiques et économiques ne sont pas le fer de lance de notre pays, malheureusement. Mais maintenant, entre le covid, la crise et les retraites, <b class="text-white">vous savez</b>. Quand vous voterez en 2027, n'oubliez pas cela. Après tout, un autre covid est vite arrivé, et la solidarité ne s'achète pas : elle se mérite.</div>
+  <div v-click class="text-xl font-semibold text-white">Ne votez pas pour vous, ni pour cinq ans. Votez pour votre vie, et pour celle de vos proches.</div>
 </div>
 
-<div class="mt-4 text-white/50">Rudy Marty, PhD</div>
+<div class="mt-3 text-white/50">Rudy Marty, PhD</div>
 
 <!--
 Un mot plus personnel, pour finir.
 
-Ce travail n'est pas un programme politique. Je suis père de deux enfants, j'ai 41 ans, je suis inquiet pour leur avenir, et j'ai la chance de savoir compter. Je le livre comme un manifeste : fidèle aux chiffres, et assumé dans le ton.
+Ce travail n'est pas un programme politique. Je suis père de deux enfants, j'ai 41 ans, je suis inquiet pour leur avenir, et j'ai eu la chance de recevoir une bonne éducation. Je le livre comme un manifeste : fidèle aux chiffres, et assumé dans le ton.
 
-[click] « Boomers », « hold-up social », « gérontocratie » : ces mots sont des piques, choisies pour faire réagir. Les chiffres, eux, sont sourcés, et chacun peut les vérifier. Si vous êtes né avant 1960 et que vous vous êtes senti piqué au vif : c'était voulu. Vos droits sont garantis ; c'est votre regard que nous voulions réveiller.
+[click] « Boomers », « hold-up social », « gérontocratie » : ces mots sont des détonateurs, choisis pour faire réagir. Les chiffres, eux, sont sourcés, et chacun peut les vérifier. Si vous êtes né avant 1960 et que vous vous sentez piqué au vif : c'est voulu. Il s'agit de reconnaître les injustices chiffrées, et de donner une chance à notre futur, quand vous, vous ne serez plus là.
 
 [click] Je demande justice, pas une revanche.
 
-[click] Il serait dommage qu'un jeune chercheur laisse le remède contre le cancer au fond de son tiroir, faute de pouvoir payer à la fois son loyer, ses cotisations et la retraite des autres. Vous ne trouvez pas ça drôle ? Je garde pourtant le sens de l'humour : c'est l'une des rares choses que l'on ne prélève pas encore à la source.
+[click] On le sait tous, la transparence et la clarté, en politique comme en économie, ne sont pas le fer de lance de notre pays, malheureusement. Mais maintenant, entre le covid, la crise et les retraites, vous savez. Quand vous voterez en 2027, ne l'oubliez pas. Après tout, un autre covid est vite arrivé, et la solidarité ne s'achète pas : elle se mérite.
 
 [click] Alors ne votez pas pour vous, ni pour cinq ans. Votez pour votre vie, et pour celle de vos proches.
 -->

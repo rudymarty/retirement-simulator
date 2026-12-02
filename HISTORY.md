@@ -476,6 +476,33 @@ personnes, dont les hautes autorités.
 - VERIFICATION.md refait (tableau, contrôle de l'âge au décès, Destinie, sensibilité) ; OPPOSANT : attaques 23 et 24
   refaites, attaque 25 (« l'âge au décès qui vous arrange ») ; site : chiffres à jour.
 
+## 2 décembre 2026, nuit : un ton moins agressif, le manifeste dans les mots de l'auteur
+
+**Demande.** « Reprendre un ton moins agressif en général. Garder smicard, boomer, et hold-up social, mais être moins
+agressif dans le ton, tout en étant factuel sur les injustices. » Et la diapositive « Pourquoi ce travail » reprise avec
+le texte de l'auteur.
+
+- Présentation : « Les boomers, les mieux servis » (18) ; ses notes reconnaissent que les boomers ont eux aussi payé
+  les pensions de leurs parents et que personne n'a choisi l'année de sa naissance. Le hold-up (30) : plus de vote
+  imputé ni de « gérontocratie qui fait payer ses enfants » ; les boomers sont nombreux et votent plus que les jeunes,
+  « certains parlent de gérontocratie », et la réforme de 2023, trois ans après le covid, a encore reporté l'effort sur
+  les suivants ; le hold-up est « un transfert inscrit dans les règles », pas un vol commis par des personnes. Covid
+  (23) : « un coût porté surtout par les jeunes », sans « une fois de plus » ni « au profit des plus âgés ». « Ceux que
+  le système a le mieux servis » au lieu de « ceux qui en ont le plus profité » (39, objection 9) ; « cinq années de
+  pension accordées » au lieu de « offertes » ; « demandez-lui » au lieu de « exigez » (82) ; candidats : « un
+  financement crédible » (Le Pen, au lieu de « honnête »), « De bons objectifs » (Glucksmann), le chiffrage de LFI
+  « trois fois inférieur à celui de l'Institut Montaigne ».
+- Deux faits corrigés au passage : la subvention de la SNCF vient surtout de la démographie du régime (peu de cotisants
+  pour beaucoup de retraités), pas seulement de règles plus favorables (25, 29, 62, simulateur) ; le Fonds de réserve
+  n'a pas été « vidé en dix ans » : mis au service de la dette sociale dès 2011, il garde 20,4 Md€ fin 2024 (29,
+  simulateur).
+- « Pourquoi ce travail » (83) : le texte de l'auteur, orthographe, accords et ponctuation revus ; la plaisanterie du
+  remède contre le cancer part avec l'ancien texte.
+- Simulateur : l'encadré des boomers (Générations), la liste du hold-up (Système mixte), les régimes spéciaux
+  (Propositions, avertissement du profil cheminot), au même ton ; site : la note finale reprend le manifeste.
+- Captures refaites (l'encadré des boomers figure dans celle du graphique des générations) ; images du site
+  resynchronisées.
+
 ## Vérifications à chaque étape
 
 `npm test` (cohérence des données, moteur), `npm run check` (chaque onglet avec chaque indice dans Chromium sans

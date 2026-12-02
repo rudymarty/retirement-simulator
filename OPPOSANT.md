@@ -162,15 +162,19 @@ une dépense ; personne ne propose de le verser ».
 **Attaque.** Ils ont financé leurs parents, élevé les enfants qui cotisent aujourd'hui, et touchent souvent des
 pensions modestes. Opposer les générations est un choix politique.
 
-**Réponse (choix de l'auteur).** Le ton reste offensif, avec des mots précis : le « hold-up social » est
+**Réponse (choix de l'auteur, revu le 2 décembre 2026).** Le ton est devenu factuel et moins agressif : aucun vote
+n'est imputé à une génération, « gérontocratie » n'apparaît qu'une fois, attribuée (« certains parlent de… »), et la
+présentation dit que les boomers ont eux aussi payé les pensions de leurs parents, que personne n'a choisi l'année de
+sa naissance, et que le hold-up est un transfert inscrit dans les règles, non un vol commis par des personnes. Les mots
+précis restent : le « hold-up social » est
 celui des générations nées avant 1960, les « boomers » ; « la cigale et la fourmi » désigne le système mixte, les deux
-ensemble, seule alternative pour retrouver à terme une retraite rentable pour tous ; « gérontocratie », et le rappel de 1983 (retraite à 60 ans au lieu de 65, cinq années de pension offertes sans épargne,
+ensemble, seule alternative pour retrouver à terme une retraite rentable pour tous ; « gérontocratie », et le rappel de 1983 (retraite à 60 ans au lieu de 65, cinq années de pension accordées sans épargne,
 pendant que l'espérance de vie à 60 ans gagnait 2,4 et 2,6 ans sur les deux septennats, puis 6,3 et 5,4 ans depuis
 1983). Ces mots sont présentés comme la thèse de l'auteur ; les faits sourcés restent à côté. L'effort demandé aux
 retraités actuels est faible et partagé (52 € par mois, petites pensions épargnées).
 
-**Reste.** Assumer le choix ; prévoir une version du discours pour un public qu'il faut convaincre plutôt que
-mobiliser.
+**Reste.** Le manifeste final (diapositive 83) garde, dans les mots de l'auteur, des mots « choisis pour faire
+réagir » : c'est assumé.
 
 ## 13. « Les cadres jusqu'à 67 ans, les ouvriers à 60 : une retraite par caste »
 

@@ -113,9 +113,17 @@ framing is the author's.
    - the status quo is described as unjust to new retirees: it will never give back the capital their contributions
      would have formed, which their elders did enjoy;
    - « Dette et épargne » KPI shows the sign (`141 % < 168 %`);
-   - wording the author insists on (2026-11-15): « hold-up social », « la cigale et la fourmi », « boomers », and
-     the thesis that the current gérontocratie voted to keep its privileges and make its children pay. Keep them;
-     the facts next to them must stay sourced. Since 2026-11-17, with precise meanings: the **hold-up social** is that
+   - wording the author insists on (2026-11-15): « hold-up social », « la cigale et la fourmi », « boomers », « smicard ».
+     Keep them; the facts next to them must stay sourced. **Tone since 2026-12-02 (night)**, the author's request:
+     « un ton moins agressif en général… tout en étant factuel sur les injustices ». No vote imputed to a generation,
+     no « gérontocratie qui garde ses privilèges et fait payer ses enfants », no « grands gagnants » (« les mieux
+     servis »), « profité » (« ceux que le système a le mieux servis »), « offertes » (« accordées »), « exigez »,
+     « une fois de plus », « au profit des plus âgés ». « Gérontocratie » stays once, attributed (« certains parlent de
+     gérontocratie »: slide 30 and the Système mixte list), because the manifesto (slide 83) names it among the
+     deliberate words. The hold-up is « un transfert inscrit dans les règles », not a theft by people; the boomers also
+     paid their parents' pensions and nobody chose their birth year (slide 18 notes). The facts carry the injustice:
+     euros per euro paid, the same profile across generations, reforms that weighed on later generations (60 for the
+     parents, up to 64 for their children; 2023, three years after covid), covid. Since 2026-11-17, with precise meanings: the **hold-up social** is that
      of the generations born before 1960 (the boomers) only, never « génération après génération »; **« la cigale et la
      fourmi »** names the mixed system itself (répartition and capitalisation together), the only alternative to get
      back a profitable pension in the long run, for all. Never « tout est cigale » for the status quo, never « la cigale
@@ -229,17 +237,20 @@ The author's choices for the deck (2026-12-01), to keep:
 - the end: « Diffusez ce simulateur » is the first ask, and « Portez ces propositions » lists un seul régime, le retour
   à 62 ans, l'espérance de vie du métier, la maladie grave, le système mixte, la règle d'or, les grands héritages;
   « Pourquoi ce travail » (slide 83) is
-  the author's manifesto, first person, signed « Rudy Marty, PhD », rewritten in a professional tone on 2026-12-02: it
-  says that « boomers », « hold-up social », « gérontocratie » are deliberate jabs to make people react (the figures are
-  sourced), « Je demande justice, pas une revanche », and keeps the cancer-cure joke (« le sens de l'humour : l'une des
-  rares choses que l'on ne prélève pas encore à la source »); the offensive titles stay;
+  the author's manifesto, first person, signed « Rudy Marty, PhD », **in the author's own words** (given on 2026-12-02,
+  night; only spelling, agreement and punctuation fixed, « covid » in lower case like slide 23): « Père de deux
+  enfants, 41 ans… ayant la chance d'avoir une bonne éducation », the words « boomers », « hold-up social »,
+  « gérontocratie » are « des détonateurs, choisis pour faire réagir », « Vous êtes né avant 1960 et piqué au vif ?
+  C'est voulu… », « Je demande justice, pas une revanche », a paragraph on transparency, covid, the crisis and the 2027
+  vote (« la solidarité ne s'achète pas : elle se mérite »), and « Ne votez pas pour vous, ni pour cinq ans… ». The
+  cancer-cure joke went with the old text. Do not rewrite this slide without the author;
 - survivor pensions: the reform idea (limit réversion, split rights) is **not on the slides** any more (author,
   2026-12-02); it stays in the Propositions tab and in the calculations. Facts about today's réversion stay; the
   « partage des droits dans le couple » condition of the women's rule is off the slides too (2026-12-02);
 - wording and content asked on 2026-12-02: the transition gap is « prêté à l'État par les cotisants eux-mêmes », not
   « emprunté »; the status quo slide (27) shows the Fonds de réserve drained since 2011 (2.1 Md€ a year to the social
-  debt: one more debt); the hold-up slide (30) adds that the boomers' vote came a few years after the young's sacrifice
-  during covid; the interest slide (40) says companies passed inflation on to the final consumer, who took it in full;
+  debt: one more debt); the hold-up slide (30) links covid and the 2023 reform (three years later, it again shifted the effort to
+  the following generations; softened on 2026-12-02, night); the interest slide (40) says companies passed inflation on to the final consumer, who took it in full;
   the scenario table (44) has no plain status-quo row any more; the guarantees slide (47) adds « à l'abri de la
   démographie : pas besoin d'une immigration de retraite pour faire payer à d'autres nos erreurs »; slide 24 ends on
   « quel que soit le métier, chaque euro cotisé rapporte bien moins aux jeunes » (the SMIC profile of 1995 gets

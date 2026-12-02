@@ -24,7 +24,7 @@ sans serveur ni connexion.
 | Les objections | 50 à 60 | vert-jaune | une objection par diapositive : la dette, la dette publique, le capital de la dette (refinancé ou remboursé), les taux (tableau de robustesse, OAT à 4,8 %), le Chili, 2008, la Suisse, la double peine, le gel, l'intelligence artificielle |
 | Des règles justes | 61 à 68 | violet | un seul régime, le retour à 62 ans (grâce au système mixte), la pension sur toute la carrière, tous égaux devant l'âge de départ ?, espérance de vie du métier (le sens favorable d'abord, le prorata), maladie grave, grands héritages (la réversion reste dans le simulateur, pas dans l'exposé) |
 | Les candidats de 2027 | 69 à 79 | rose | le tableau des programmes, puis une diapositive par candidat (ce qu'il propose, ce qui rejoint notre proposition, ce qui ne tient pas) : Le Pen, Mélenchon, Philippe, Glucksmann, Lisnard, Retailleau, Zemmour ; deux failles et deux réponses (Libération) ; la comparaison |
-| Conclusion | 80 à 84 | bleu | ce qu'il faut retenir, vérifier soi-même, ce que nous demandons (diffuser le simulateur d'abord), pourquoi ce travail (les piques sont voulues), questions |
+| Conclusion | 80 à 84 | bleu | ce qu'il faut retenir, vérifier soi-même, ce que nous demandons (diffuser le simulateur d'abord), pourquoi ce travail (le manifeste de l'auteur, dans ses mots), questions |
 
 ## Présenter
 
@@ -101,7 +101,7 @@ règle d'or, gel de 24 mois pour les retraités de 70 ans et plus, avec 20 % de 
 | 22 | 100,2 % en 2023 | COR, rapport annuel 2026 |
 | 23 | 94 % des décès du covid en 2020 à 65 ans ou plus, âge médian 86 ans ; moins d'un décès à l'hôpital pour 100 000 personnes de 18 à 29 ans ; syndromes dépressifs des 18-24 ans 10 % (2019), 22 % (mai 2020) ; 9 % des 18-24 ans en emploi ont perdu leur travail au printemps 2020, contre 2 % des 30 ans et plus ; dette publique 97,6 % puis 115,7 % du PIB | Drees, Études et résultats n° 1250 (décembre 2022) ; Insee, France, portrait social 2021 ; Insee, dette publique 2020 |
 | 24 | nés en 1947 / en 1995 : smicard 2,44 € (+3,2 %) / 1,27 € (+0,7 %) ; salaire médian 2,37 € (+3,0 %) / 1,48 € (+1,2 %) ; cadre dirigeant 2,13 € (+2,8 %) / 1,15 € (+0,5 %) | simulateur, `forBirth()` pour chaque profil, ancré comme l'onglet Générations |
-| 25 | 56,2 à 59,8 ans ; 63,5 ans ; 3,2 Md€ de subvention pour 2,0 Md€ de cotisations | Drees, Les retraités et les retraites, édition 2025, fiche 15 ; COR, fiche régime de la SNCF |
+| 25 | 56,2 à 59,8 ans ; 63,5 ans ; 3,2 Md€ de subvention pour 2,0 Md€ de cotisations (surtout la démographie du régime : peu de cotisants pour beaucoup de retraités) | Drees, Les retraités et les retraites, édition 2025, fiche 15 ; COR, fiche régime de la SNCF |
 | 26 | 6,4 et 3,2 ans ; 13 ans | Insee Première n° 1584 (2016) et n° 1687 (2018) |
 | 27 | 98 Md€ en 2070 ; 591 k€ ; +1,2 % / +1,9 % ; 663 k€ ; 2,1 Md€ par an retirés du Fonds de réserve depuis 2011 | modèle calé sur le COR ; onglet Système mixte, scénario « Statu quo » ; FRR, rapports annuels |
 | 28 | 1,5 %, 4,7 %, 15,0 % du PIB par an ; parents nés en 1955, +2,1 % par an | onglet Système mixte, « Ce que coûterait la justice » |

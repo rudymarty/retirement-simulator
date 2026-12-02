@@ -14,7 +14,8 @@ décrit dans [`../CLAUDE.md`](../CLAUDE.md) (les choix de l'auteur valent ici au
   `~/Projects/tools/templates/template-website/kit`, mises à jour par son `sync.mjs` (`sync.mjs website` depuis la
   racine du dépôt).
 - Seulement des chiffres que le simulateur ou la présentation montrent, avec leur source ; le ton est celui de
-  l'auteur (« hold-up social », « la cigale et la fourmi » dans leurs sens précis, voir `../CLAUDE.md`). La signature
+  l'auteur (« hold-up social », « la cigale et la fourmi » dans leurs sens précis, voir `../CLAUDE.md`), factuel et
+  sans agressivité depuis le 2 décembre 2026. La signature
   « Fait par Rudy Marty, PhD, et Claude Opus 5.5 / Fable 5.1 (2026) » est en commentaire, en `meta author` et en pied
   de page.
 - `site/docs/` est construit (simulateur, présentation), hors de git ; sur GitHub, le workflow
