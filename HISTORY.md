@@ -439,6 +439,43 @@ retirer l'encadré CSG et CRDS ; ne pas publier.
 - Site : chiffres à jour, encadré CSG et CRDS retiré ; pas de publication.
 - VERIFICATION, OPPOSANT, AMELIORATIONS : une note sur les chiffres d'avant le 2 décembre.
 
+## 2 décembre 2026, soir : passe complète avant diffusion ; espérance de vie de l'Insee, retour à 62 ans calé sur la Cour des comptes
+
+**Demande.** Prendre en compte la vie plus difficile, mais avec la médiane plutôt que la moyenne et « la limite basse des
+prévisions, même pour Destinie » ; 83 ans semblait cohérent, « si ce n'est vraiment pas le cas, corrige, il faut être
+honnête ». Le texte doit dire que l'argument principal est l'écart entre générations, pas le croisement. Puis une
+dernière passe complète sur tous les chiffres, les calculs et les choix : le document sera vu par de nombreuses
+personnes, dont les hautes autorités.
+
+- Vérifié dans les tables de mortalité de l'Insee (T69SUR, 2022) : l'âge médian au décès des personnes de 60 ans
+  (87,0 ans) est plus élevé que l'âge moyen (85,2) ; un tiers meurent avant 82 ans. Projections de l'Insee de 2026
+  (Insee Première n° 2108) : hypothèse basse en 2070, 86,5 ans pour les femmes et 83,7 pour les hommes à la naissance,
+  27,3 ans à 60 ans en moyenne. Pour le salaire médian né en 1977, l'hypothèse basse donne 86 ans : 83 n'est pas la
+  limite basse. Corrigé : `esperance_vie_60_2070` 29,0 → 27,3 (hypothèse basse), `DECES_PRUDENCE` retiré,
+  `AGE_DECES_MEDIAN_60` ajouté (cité dans l'aide du curseur). Destinie : 1,75 % pour les jeunes même dans sa variante à
+  1 % de productivité, avec l'espérance de vie de 2010 (30 ans à 60 ans en 2060, contre 27 aujourd'hui) et la
+  réversion entière.
+- Incohérence trouvée : le retour à 62 ans coûtait 2,1 % du PIB par an dans le modèle (tout le monde partant deux ans plus
+  tôt), quatre fois le chiffrage de la Cour des comptes (10,4 Md€ en 2035 pour l'âge légal, 3,9 Md€ par année de durée
+  requise en moins), cité pourtant sur la diapositive de R. Glucksmann. Corrigé : `RETOUR_62_PART` = 30 % des 62-63 ans
+  avancent leur départ (`o.age62Share`), calé sur la Cour : 18 Md€ en 2035 et 9 Md€ en 2070 avec le système mixte,
+  contre 20 puis 25 Md€ (0,6 % du PIB) dans le statu quo.
+- Nouveaux chiffres : salaire médian né en 1977, décès à 86 ans, +1,3 % par an, 1,50 € pour 1 € ; générations : +5,2 %
+  et 3,72 € (1930), +2,8 % et 2,25 € (1950), +1,3 % (1980), +1,2 % (2000) ; nés avant 1960 : 2 à 5 % par an, après
+  1970 : environ 1,3 % ; croisement 1960 ; à profil égal (1947 → 1995) : smicard 2,44 → 1,27 €, médian 2,37 → 1,48 €,
+  cadre dirigeant 2,13 → 1,15 € ; système mixte : +45 % net en 2070 (+45 % aussi à 64 ans), gagnants dès 2030 (de
+  peu, +22 % en 2060), 141 % de dette < 168 % d'épargne en 2052, règle d'or jamais déclenchée ; intérêts 87 Md€ en
+  2052 (55 % entreprises, 33 % gros salaires, 12 % héritages) ; capital de la dette au plus 10 121 Md€ (2081) ;
+  justice 15,0 % du PIB contre 4,7 % pour la proposition.
+- Présentation : chiffres refaits sur toutes les diapositives et dans les notes, le croisement remplacé par l'écart
+  (18), les décès à 80 ans situés (un tiers avant 82 ans, 14), la comparaison avec Destinie expliquée (17, objection
+  10), le retour à 62 ans chiffré comme la Cour des comptes (63, 80), « prêté à l'État par les épargnants » aussi sur les
+  deux failles (78) ; table des sources refaite.
+- Simulateur : texte Méthode (espérance de vie, réversion, retour à 62 ans, génération des parents : 1955, et non plus
+  « né trente ans plus tôt »), aides du curseur décès et du retour à 62 ans.
+- VERIFICATION.md refait (tableau, contrôle de l'âge au décès, Destinie, sensibilité) ; OPPOSANT : attaques 23 et 24
+  refaites, attaque 25 (« l'âge au décès qui vous arrange ») ; site : chiffres à jour.
+
 ## Vérifications à chaque étape
 
 `npm test` (cohérence des données, moteur), `npm run check` (chaque onglet avec chaque indice dans Chromium sans

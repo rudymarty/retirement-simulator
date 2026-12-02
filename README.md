@@ -43,7 +43,7 @@ coûterait bien plus que toutes les autres solutions.
 ## Les analyses
 
 [VERIFICATION.md](VERIFICATION.md) (la vérification complète du graphique par génération), [AMELIORATIONS.md](AMELIORATIONS.md) (ce qu'il faudrait améliorer, et l'état des suites) et [OPPOSANT.md](OPPOSANT.md)
-(vingt-quatre attaques d'un opposant, chacune avec sa réponse). Le journal du travail est dans [HISTORY.md](HISTORY.md).
+(vingt-cinq attaques d'un opposant, chacune avec sa réponse). Le journal du travail est dans [HISTORY.md](HISTORY.md).
 
 ## La présentation
 

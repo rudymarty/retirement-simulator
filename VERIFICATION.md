@@ -1,52 +1,46 @@
 # Vérification du graphique « Rendement réel selon l'année de naissance »
 
-> **Depuis le 2 décembre 2026**, l'âge au décès par défaut est l'espérance de vie à 60 ans de l'Insee **moins quatre ans**
-> (hypothèse prudente de l'auteur, paramètre `DECES_PRUDENCE`), et la réversion par défaut la moitié du taux du régime
-> (`REVERSION_PART`). Cette vérification a été faite avec l'espérance de vie de l'Insee : ses comparaisons valent avec
-> `DECES_PRUDENCE` à 0. Avec la prudence, la courbe est plus basse : salaire médian +2,4 % pour la génération 1950 (2,9 %
-> à l'Insee), +0,9 % pour 1980 (1,5 %), croisement avec le placement à la génération 1953 (1962) ; l'Insee trouvait
-> avec Destinie 2,5 % pour 1950 et 1,75 % à partir de 1970.
-
-
-Fait par Rudy Marty, PhD, et Claude Opus 5.5 / Fable 5.1 (2026). État au 17 novembre 2026.
+Fait par Rudy Marty, PhD, et Claude Opus 5.5 / Fable 5.1 (2026). État au 2 décembre 2026.
 
 Ce graphique porte la thèse du « hold-up social » : il sera le plus regardé et le plus attaqué. Ce document dit ce qu'il
 calcule, avec quelles données, ce qui a été contrôlé, ce qui a été corrigé, et ce qui reste discutable. Les chiffres
 sont ceux du simulateur avec ses réglages par défaut : salaire médian (2 000 € net par mois en niveau 2026), salarié du
-privé, scénario réaliste après 2026, euros constants de l'Insee.
+privé, scénario réaliste après 2026, euros constants de l'Insee, espérance de vie de l'Insee (son hypothèse basse après
+2025), réversion de la moitié du taux du régime pendant cinq ans.
 
 ## Le résultat
 
 | Né·e en | 1930 | 1950 | 1960 | 1970 | 1977 | 1980 | 2000 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Rendement réel de la répartition, par an | +5,3 % | +2,9 % | +2,1 % | +1,6 % | +1,5 % | +1,5 % | +1,6 % |
-| Euros reçus pour 1 € cotisé | 4,02 € | 2,41 € | 1,90 € | 1,66 € | 1,65 € | 1,64 € | 1,68 € |
+| Rendement réel de la répartition, par an | +5,2 % | +2,8 % | +1,9 % | +1,3 % | +1,3 % | +1,3 % | +1,2 % |
+| Euros reçus pour 1 € cotisé | 3,72 € | 2,25 € | 1,76 € | 1,52 € | 1,50 € | 1,49 € | 1,48 € |
 | Premier emploi (Drees, décalé pour le profil) | 17,5 ans | 17,4 ans | 18,8 ans | 20,2 ans | 21 ans | 21 ans | 21 ans |
-| Décès (Insee, espérance de vie à 60 ans) | 82 ans | 85 ans | 85 ans | 86,5 ans | 87 ans | 87 ans | 88,6 ans |
+| Décès (Insee, espérance de vie à 60 ans) | 81 ans | 84 ans | 85 ans | 86 ans | 86 ans | 86 ans | 86,7 ans |
 
-La courbe descend jusque vers la génération 1975, puis reste plate : les jeunes vivront plus longtemps, sans retrouver
-le rendement de leurs aînés. Le même effort placé (capitalisation, environ +1,9 % par an) l'emporte à partir des
-générations nées en 1962. Pour chaque euro cotisé, la génération 1930 a reçu 2,4 fois plus que celle de 1977, la
-génération 1950 1,5 fois plus.
+La courbe descend jusque vers la génération 1970, puis reste plate : les jeunes vivront un peu plus longtemps, sans
+retrouver le rendement de leurs aînés. **L'essentiel est l'écart** : les générations nées avant 1960 ont obtenu de 2 à
+5 % par an, celles nées après 1970 environ 1,3 %. Le même effort placé (capitalisation, environ +1,9 % par an)
+l'emporte à partir de la génération 1960. Pour chaque euro cotisé, la génération 1930 a reçu 2,5 fois plus que celle
+de 1977, la génération 1950 1,5 fois plus.
 
 ## Pourquoi le rendement des jeunes reste positif
 
 Un rendement réel positif veut dire qu'on récupère un peu plus que sa mise, une fois l'inflation déduite. C'est la
 règle d'un système par répartition : à long terme, il rend à chaque génération la croissance de la masse des salaires
 (salaires réels et nombre d'actifs). Les salaires réels continuant de croître (0,7 % par an dans le scénario réaliste)
-et la vie s'allongeant, le rendement reste positif, même dans le scénario pessimiste (+1,2 % pour le salaire médian né
-en 2000, +0,4 % pour le cadre dirigeant).
+et la vie s'allongeant, le rendement reste positif pour le salaire médian, même dans le scénario pessimiste (+0,9 % pour
+la génération 2000) ; le cadre dirigeant né en 2000 y tombe à zéro (+0,4 % dans le scénario réaliste).
 
-Ce n'est pas pour autant une bonne affaire : +1,5 % par an, c'est moins qu'un placement prudent (+1,9 %), deux fois
-moins que les boomers (+2,9 %), trois fois et demie moins que la génération 1930 (+5,3 %) ; 1,65 € reçu pour 1 € cotisé
-contre 4,02 €. Et ce rendement suppose que les règles d'aujourd'hui soient tenues alors que le système est en déficit :
-si le déficit projeté par le COR devait être comblé par les seuls jeunes, leur rendement baisserait encore.
+Ce n'est pas pour autant une bonne affaire : +1,3 % par an, c'est moins qu'un placement prudent (+1,9 %), deux fois
+moins que les boomers (+2,8 %), quatre fois moins que la génération 1930 (+5,2 %) ; 1,50 € reçu pour 1 € cotisé contre
+3,72 €. Et ce rendement suppose que les règles d'aujourd'hui soient tenues alors que le système est en déficit : si le
+déficit projeté par le COR devait être comblé par les seuls jeunes, leur rendement baisserait encore.
 
-Aucune version du simulateur n'a donné de rendement négatif aux jeunes générations sur ce graphique, avec les réglages
-par défaut : dès la première version (12 novembre), le salaire médian né en 2000 obtenait +1,24 %. Les chiffres
-négatifs venaient de l'onglet Système mixte, et ce sont des gains **par rapport au statu quo**, pas des rendements :
-jusqu'à −3 % pour les départs de la transition tant qu'existait la cotisation de transition, −3 % pour les retraités
-gelés, et −29 % dans le mode « pensions baissent » retiré le 13 novembre.
+Aucune version du simulateur n'a donné de rendement négatif au salaire médian des jeunes générations sur ce graphique,
+avec les réglages par défaut : dès la première version (12 novembre), le salaire médian né en 2000 obtenait +1,24 %. Les
+chiffres négatifs venaient de l'onglet Système mixte, et ce sont des gains **par rapport au statu quo**, pas des
+rendements : jusqu'à −3 % pour les départs de la transition tant qu'existait la cotisation de transition, −3 % pour les
+retraités gelés, et −29 % dans le mode « pensions baissent » retiré le 13 novembre.
 
 ## Ce que le graphique calcule
 
@@ -60,11 +54,13 @@ génération.
   reste donc la cotisation légale.
 - **Pensions reçues** : pension de base (salaire annuel moyen des 10 à 25 meilleures années revalorisé, taux, durée,
   décote ou surcote), complémentaire (points achetés chaque année, valeur du point à la liquidation), revalorisées sur
-  les salaires avant 1987 et sur les prix ensuite ; puis la réversion, 55 % pendant cinq ans (`simulate`).
+  les salaires avant 1987 et sur les prix ensuite ; puis la réversion, la moitié du taux du régime (28 % au privé au
+  lieu de 55 %) pendant cinq ans : toutes les pensions ne laissent pas un conjoint survivant qui y a droit (`simulate`).
 - **Départ** : au premier âge du taux plein, selon les règles de la génération (âge légal, trimestres requis, décote) ;
   la suspension de la réforme de 2023 (LFSS 2026, article 105) est prise en compte.
 - **Durée de vie** : l'espérance de vie à 60 ans de l'Insee, moyenne des femmes et des hommes, mesurée l'année des 60 ans
-  (Insee jusqu'en 2025, puis 29 ans à 60 ans en 2070), avec l'écart du profil (`deathFor`, `deathDefault`).
+  (Insee jusqu'en 2025, puis l'hypothèse basse des projections de 2026 : 27,3 ans à 60 ans en 2070), avec l'écart du
+  profil (`deathFor`, `deathDefault`).
 - **Début de carrière** : l'âge moyen de première année complète cotisée de la génération (Drees, échantillon
   interrégimes de cotisants), décalé de l'écart entre le profil et la moyenne (`careerStart`, `startFor`).
 - **Rendement** : le taux réel qui égalise cotisations et pensions (taux de rendement interne, `irr`), en euros
@@ -97,10 +93,36 @@ qu'un changement de signe dans ses flux (des cotisations, puis des pensions) : l
 | Rendement du point complémentaire | 10,8 % jusqu'en 1972, 9,3 % en 1993, 7,2 % en 2026 | Officiel en 2025-2026 ; avant 2019, trajectoire approchée |
 | Salaires et prix | Salaire net moyen et indice des prix de l'Insee depuis 1950 | Séries Insee téléchargées par `npm run fetch-data` |
 | Règles par génération | Âge légal, trimestres, meilleures années, décote | Réformes de 1993, 2003, 2010, 2014, 2023 et suspension de 2026 |
-| Espérance de vie à 60 ans | Insee, 1946-2025 ; 29 ans en 2070 (projection Insee, ordre de grandeur) | Insee |
+| Espérance de vie à 60 ans | Insee, 1946-2025 ; 27,3 ans en 2070, hypothèse basse des projections de 2026 | Insee ; Insee Première n° 2108 (juin 2026) |
 | Début de carrière | 19,2 ans (génération 1946), 19,1 (1950), 22,7 (1976), stable ensuite | Drees, Les retraités et les retraites 2022, fiche 12 |
 
-### 3. Le niveau des pensions
+### 3. L'âge au décès : moyenne, médiane, hypothèse basse
+
+L'auteur a demandé le 2 décembre 2026 un âge au décès prudent, pour tenir compte d'une vie plus difficile, économiquement
+et psychologiquement, dont l'effet n'est pas encore mesuré : l'espérance de vie de l'Insee moins quatre ans (82 ans pour
+la génération qui a 60 ans en 2026), puis, le même jour, « la limite basse des prévisions », à corriger si elle ne donnait
+pas cela. Les vérifications :
+
+- **La médiane est plus haute que la moyenne.** D'après la table de mortalité de l'Insee (survivants par âge, France
+  métropolitaine, 2022), la moitié des personnes de 60 ans meurent avant 87,0 ans (84,6 pour les hommes, 89,1 pour les
+  femmes), alors que l'espérance de vie, qui est l'âge moyen au décès, donne 85,2 ans : les décès précoces tirent la
+  moyenne vers le bas. Un tiers meurent avant 82,2 ans, un quart avant 79,2 ans. Prendre la médiane relèverait l'âge
+  d'environ deux ans : la moyenne est déjà le choix prudent.
+- **L'hypothèse basse de l'Insee ne descend pas à 82 ou 83 ans.** Les projections de 2026 (Insee Première n° 2108)
+  retiennent en 2070 une espérance de vie à la naissance de 89,5 ans pour les femmes et 86,7 pour les hommes, et une
+  hypothèse basse trois ans en dessous (86,5 et 83,7) : à 60 ans, environ 28,5 et 26,2 ans, 27,3 en moyenne, contre 26,0
+  en 2025. Pour le salaire médian né en 1977, qui aura 60 ans en 2037, cela donne 86 ans ; 87 ans pour la génération
+  2000. Même les hommes seuls, dont l'espérance de vie est la plus courte, atteignent 84 ans en 2025.
+- **L'espérance de vie du moment est déjà prudente** : elle ne compte aucun progrès après l'année des 60 ans, alors que
+  les tables par génération de l'Insee, qui en comptent, sont plus hautes.
+
+D'où le réglage par défaut : l'espérance de vie de l'Insee, son hypothèse basse après 2025, sans années retirées. Le
+simulateur garde le cas pessimiste à portée de main : la présentation montre le salaire médian avec un décès à 80 ans
+et sans réversion (+0,1 % par an, 1,02 € pour 1 €), et le curseur « Âge au décès » permet tous les choix. Retirer quatre
+ans à toutes les générations baisserait leur rendement d'environ un demi-point (ligne « Décès 3 ans plus tôt » du
+tableau de sensibilité), sans changer l'écart entre elles.
+
+### 4. Le niveau des pensions
 
 Le taux de remplacement net à la liquidation (première pension nette sur dernier salaire net) est comparé aux cas
 types du COR (rapport annuel 2025, salarié non cadre du privé à carrière complète) :
@@ -114,18 +136,31 @@ types du COR (rapport annuel 2025, salarié non cadre du privé à carrière com
 Pour les jeunes, l'accord est exact. Pour les aînés, le simulateur est un peu en dessous : il sous-estime plutôt leur
 avantage.
 
-### 4. La comparaison avec l'Insee
+### 5. La comparaison avec l'Insee (Destinie)
 
 L'Insee a calculé ce même rendement avec son modèle de microsimulation Destinie, sur les vraies carrières des
 salariés du privé jusqu'en 2009 et tous les paramètres historiques (Y. Dubois et A. Marino, « Le taux de rendement
 interne du système de retraite français », Économie et Statistique n° 481-482, 2015) : **environ 2,5 % pour la
 génération 1950, puis 1,75 % à partir de la génération 1970**, avec 1,3 % de gains de productivité, la législation de
-2014 (départ à 62 ans) et la mortalité projetée par l'Insee.
+2014 (départ à 62 ans) et la mortalité du scénario central des projections de l'Insee de 2010. Sa limite basse,
+la variante à 1 % de productivité, donne encore environ 1,75 % pour la génération 1985 (figure III) : le rendement
+réagit peu à la croissance, parce que les pensions sont indexées sur les prix.
 
-Avec les mêmes hypothèses de durée de vie et de croissance, le simulateur donne 2,7 % pour 1950 et 1,5 à 1,6 % à partir
-de 1970 : le même ordre de grandeur et la même forme. Les écarts qui restent s'expliquent : l'Insee mesure une moyenne
-de vrais salariés, avec leurs périodes de chômage et leurs carrières courtes, que la répartition favorise ; elle
-applique la loi de 2014 (départ à 62 ans), le simulateur celle de 2023 (64 ans), qui baisse le rendement des jeunes.
+Le simulateur donne 2,8 % pour 1950 et 1,2 à 1,3 % à partir de 1970 : la même forme, un peu plus haut pour les aînés,
+environ un demi-point plus bas pour les jeunes. Les écarts s'expliquent, et vont tous dans le sens de la prudence pour
+les jeunes :
+
+- **l'espérance de vie** : Destinie supposait 30 ans d'espérance de vie à 60 ans en 2060 (28,0 pour les hommes, 32,3
+  pour les femmes) ; l'hypothèse basse de 2026 en donne 27,0. Trois ans de moins pour les générations qui partent vers
+  2050-2060, soit environ 0,3 point de rendement ;
+- **la réversion** : Destinie la compte entière, et elle ajoute 0,4 point au rendement des couples ; le simulateur en
+  compte la moitié ;
+- **la loi** : 2014 (62 ans) pour Destinie, 2023 (64 ans) pour le simulateur, ce qui baisse le rendement des jeunes ;
+- **la population** : l'Insee mesure une moyenne de vrais salariés, avec leurs périodes de chômage et leurs carrières
+  courtes, que la répartition favorise ; le simulateur suit un profil à carrière complète.
+
+Avec l'espérance de vie de 2010 et la réversion entière, le simulateur se rapprocherait de Destinie (+1,6 % pour la
+génération 1977 avec trois ans de vie en plus, ligne « Décès 3 ans plus tard »).
 
 ## Ce qui a été corrigé
 
@@ -133,34 +168,38 @@ applique la loi de 2014 (départ à 62 ans), le simulateur celle de 2023 (64 ans
 | --- | --- | --- |
 | 16 novembre | Toutes les générations mouraient au même âge | Chaque génération suit l'espérance de vie de son époque |
 | 17 novembre | Les allègements de charges, comptés comme non payés, faisaient remonter la courbe des générations récentes, les seules à en bénéficier | Cotisations au taux légal : l'État compense les allègements par la TVA |
-| 17 novembre | Décès à 82 ans au salaire médian, 4 à 5 ans sous l'espérance de vie de l'Insee : le rendement de la répartition était sous-estimé d'environ un demi-point pour toutes les générations, et le croisement avançait à 1953 | Espérance de vie de l'Insee : 86 ans pour la génération qui a 60 ans en 2026, 87 ans pour celle de 1977 |
+| 17 novembre | Décès à 82 ans au salaire médian, 4 à 5 ans sous l'espérance de vie de l'Insee : le rendement de la répartition était sous-estimé d'environ un demi-point pour toutes les générations | Espérance de vie de l'Insee : 86 ans pour la génération qui a 60 ans en 2026 |
 | 17 novembre | Début de carrière à 21 ans pour toutes les générations, alors que les aînés commençaient vers 17 ans | Âge moyen de la Drees pour chaque génération |
 | 17 novembre | Les textes du hold-up et du statu quo décalaient l'âge au décès à partir d'une autre génération que le graphique | Même ancrage partout |
+| 2 décembre | Après 2025, une espérance de vie à 60 ans de 29 ans en 2070, « ordre de grandeur » des projections | L'hypothèse basse des projections de l'Insee de 2026 (27,3 ans), demandée par l'auteur comme limite prudente |
+| 2 décembre | Réversion entière (55 % au privé) pour chaque pension | La moitié du taux du régime (choix de l'auteur) : toutes les pensions ne laissent pas un conjoint survivant qui y a droit |
+| 2 décembre | Un essai à l'espérance de vie moins quatre ans, le même jour | Retiré : sous toutes les projections de l'Insee (voir le contrôle 3) |
 
 ## La sensibilité aux hypothèses
 
 | Variante | 1930 | 1950 | 1960 | 1977 | 2000 | Croisement |
 | --- | --- | --- | --- | --- | --- | --- |
-| Réglage du site | +5,3 % | +2,9 % | +2,1 % | +1,5 % | +1,6 % | 1962 |
-| Décès 3 ans plus tôt | +5,1 % | +2,7 % | +1,7 % | +1,2 % | +1,3 % | 1958 |
-| Décès 3 ans plus tard | +5,5 % | +3,2 % | +2,3 % | +1,8 % | +1,8 % | 1968 |
-| Même début de carrière (21 ans) pour tous | +5,6 % | +2,8 % | +2,0 % | +1,5 % | +1,6 % | 1962 |
-| Même âge au décès (87 ans) pour tous | +5,6 % | +3,1 % | +2,2 % | +1,5 % | +1,4 % | 1965 |
-| Sans réversion | +5,1 % | +2,7 % | +1,8 % | +1,2 % | +1,3 % | 1959 |
-| Croissance de 1,3 % après 2026 | +5,3 % | +2,9 % | +2,1 % | +1,6 % | +1,6 % | 1962 |
-| Euros constants du salaire moyen | +3,4 % | +2,3 % | +1,6 % | +0,9 % | +0,9 % | 1962 |
-| Allègements comptés (vue de l'employeur) | +5,3 % | +3,0 % | +2,1 % | +1,9 % | +2,2 % | 1966 |
-| Placement à 2 % au lieu de 3 % | inchangé | | | | | aucun |
-| Placement à 4 % au lieu de 3 % | inchangé | | | | | 1953 |
+| Réglage du site | +5,2 % | +2,8 % | +1,9 % | +1,3 % | +1,2 % | 1960 |
+| Décès 3 ans plus tôt | +4,9 % | +2,5 % | +1,5 % | +0,9 % | +0,9 % | 1954 |
+| Décès 3 ans plus tard | +5,4 % | +3,0 % | +2,2 % | +1,6 % | +1,5 % | 1966 |
+| Même début de carrière (21 ans) pour tous | +5,4 % | +2,6 % | +1,8 % | +1,3 % | +1,2 % | 1960 |
+| Même âge au décès (87 ans) pour tous | +5,5 % | +3,0 % | +2,1 % | +1,4 % | +1,3 % | 1963 |
+| Sans réversion | +5,0 % | +2,7 % | +1,7 % | +1,1 % | +1,1 % | 1957 |
+| Réversion entière (55 %) | +5,3 % | +2,9 % | +2,0 % | +1,4 % | +1,4 % | 1961 |
+| Croissance de 1,3 % après 2026 | +5,2 % | +2,8 % | +1,9 % | +1,3 % | +1,3 % | 1960 |
+| Euros constants du salaire moyen | +3,2 % | +2,2 % | +1,4 % | +0,7 % | +0,5 % | 1960 |
+| Allègements comptés (vue de l'employeur) | +5,2 % | +2,8 % | +1,9 % | +1,7 % | +1,9 % | 1961 |
+| Placement à 2 % au lieu de 3 % | inchangé | | | | | 1980 |
+| Placement à 4 % au lieu de 3 % | inchangé | | | | | 1952 |
 
-Ce qui résiste à toutes les variantes : la descente de 1930 à 1975, l'écart entre les générations du baby-boom et
-celles d'après 1970, et le rapport de 2,4 à 3 entre les euros reçus par la génération 1930 et ceux de la génération
+Ce qui résiste à toutes les variantes : la descente de 1930 à 1970, l'écart entre les générations du baby-boom et
+celles d'après 1970, et le rapport de 2,5 environ entre les euros reçus par la génération 1930 et ceux de la génération
 1977.
 
 Ce qui n'y résiste pas : **l'année du croisement** dépend surtout du rendement supposé du placement. Avec un placement
-prudent moitié actions, moitié obligations (3 % par an au-dessus des prix, avant 0,6 % de frais), il est en 1962 ; à
-4 %, en 1953 ; à 2 %, la capitalisation ne bat la répartition pour aucune génération. Il faut donc présenter le
-croisement comme « vers 1960, pour un placement prudent », jamais comme une date exacte.
+prudent moitié actions, moitié obligations (3 % par an au-dessus des prix, avant 0,6 % de frais), il est en 1960 ; à
+4 %, en 1952 ; à 2 %, en 1980. Il faut donc présenter le croisement comme « vers 1960, pour un placement prudent »,
+jamais comme une date exacte, et s'appuyer d'abord sur l'écart entre générations.
 
 ## Ce qui reste discutable
 
@@ -182,6 +221,9 @@ croisement comme « vers 1960, pour un placement prudent », jamais comme une da
 - Insee, Y. Dubois et A. Marino, « Le taux de rendement interne du système de retraite français : quelle
   redistribution au sein d'une génération et quelle évolution entre générations ? », Économie et Statistique
   n° 481-482, 2015 : https://www.insee.fr/fr/statistiques/1305193
+- Insee Première n° 2108, « Projections de population à l'horizon 2070 », 8 juin 2026 :
+  https://www.insee.fr/fr/statistiques/9004289
+- Insee, tables de mortalité annuelles (survivants par âge, T69SUR) : https://www.insee.fr/fr/statistiques/8210111
 - COR, rapport annuel 2025, cas types : https://www.cor-retraites.fr
 - Drees, Les retraités et les retraites, édition 2022, fiche 12 :
   https://www.drees.solidarites-sante.gouv.fr/sites/default/files/2022-05/12-Les_dur%C3%A9es_d-assurance_valid%C3%A9es_par_les_actifs_pour_leur_retraite.pdf

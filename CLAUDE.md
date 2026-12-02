@@ -51,16 +51,22 @@ framing is the author's.
      decision (2026-11-17): the biggest part is paid by companies, so it is not unfair; the threshold stays a slider.
      The author's argument: the market economy creates inflation, so its profits should pay the
      interest of the retirement capital;
-   - death age = **INSEE life expectancy at 60 minus 4 years** (author's decision, 2026-12-02: « vu le mode de vie
-     actuel », the pessimistic side of the observed lifespan; `DECES_PRUDENCE` = 4, hypothesis « auteur »): 82 for the
-     median profile of the generation aged 60 in 2026 instead of 86 (`AGE_DECES_HYPOTHESE` stays the INSEE value,
-     profiles keep their gaps; `deathDefault(p, b)` subtracts the prudence, `setBirth()` follows it unless the user moved
-     the slider; 83 for the median born in 1977). History: 82 until 2026-11-17, INSEE (86) from 2026-11-17 to 2026-12-02,
-     82 again since. Trade-off said to the author: the generations chart sits below INSEE's own Destinie estimates
-     (VERIFICATION.md was done at INSEE values; `DECES_PRUDENCE` = 0 reproduces them). Survivor pension: **half the
+   - death age = **INSEE life expectancy at 60, and INSEE's LOW hypothesis after 2025** (the precautionary principle
+     the author asked for, 2026-12-02): 86 for the median profile of the generation aged 60 in 2026 and for the median
+     born in 1977, 87 for 2000 (`AGE_DECES_HYPOTHESE` 86; `esperance_vie_60_2070` = 27.3 years at 60 in 2070, from
+     Insee Première n° 2108, June 2026: 86.5 / 83.7 years at birth for women / men in 2070, converted to age 60 with the
+     2000–2025 ratio; the central hypothesis would give about 29.5). Profiles keep their gaps; `deathDefault(p, b)`;
+     `setBirth()` follows it unless the user moved the slider. History: 82 until 2026-11-17, INSEE central-ish (29.0 in
+     2070) until 2026-12-02; on 2026-12-02 the author asked for INSEE − 4 years (82–83, « vie plus difficile ») then,
+     the same day, for « la limite basse des prévisions… si ce n'est vraiment pas le cas, corrige, il faut être
+     honnête »: checked, no INSEE projection goes below 86 for the 1977 median, and the median age at death after 60 is
+     HIGHER than the mean (87.0 against 85.2 in 2022, `AGE_DECES_MEDIAN_60`, computed from the INSEE T69SUR table; a
+     third die before 82), so the −4 was dropped (`DECES_PRUDENCE` removed). Do not bring it back without telling the
+     author it sits below every official projection. The deck's personal example (slides 13–14) keeps a death at 80
+     without survivor pension, the pessimistic case. Survivor pension: **half the
      regime's rate** (`REVERSION_PART` = 0.5: 28 % in the private sector instead of 55 %, author's decision 2026-12-02,
      not every pension leaves an eligible survivor) for 5 years (`survive`); the aggregate model's retirement length uses
-     the same prudent death age plus future gains in life expectancy;
+     the same death age plus the future gains of the low hypothesis;
    - **life expectancy per generation**: the chosen death age is the user's own generation's (`params.birth`);
      `forBirth()` shifts it for every other generation by the gap in life expectancy at 60 (`D.LIFE_EXP_60`, INSEE to
      2025 then the 2070 hypothesis) measured in the year each turns 60 (`deathFor()`), blending the two integer death
@@ -68,9 +74,10 @@ framing is the author's.
      year validated by generation (`D.CAREER_START`, `careerStart`, `startFor`: 19.2 for 1946, 19.1 for 1950, 22.7 from
      1976); `forBirth` blends up to four integer runs. Every cross-generation comparison goes through it (Générations
      tab, parents, `simFor()`/`ppFor()` in the hold-up and status quo texts, anchored on `SIM.b` with the user's death
-     and start). With the default profile the crossing where the same effort placed beats PAYG is the 1953 generation (1962 with the INSEE death age)
-     (computed, `genSweep().cross`, never hard-coded; it depends mostly on the placement return: 1953 at 4 %, none at
-     2 %). The euros received per euro paid (recv / paid in constant euros, undiscounted: 3.16 € for 1930, 1.30 € for
+     and start). With the default profile the crossing where the same effort placed beats PAYG is the 1960 generation
+     (computed, `genSweep().cross`, never hard-coded; it depends mostly on the placement return). The author's point
+     (2026-12-02): the crossing is not the main argument, the gap is: born before 1960, 2 to 5 % a year; after 1970, about
+     1.3 %. The euros received per euro paid (recv / paid in constant euros, undiscounted: 3.72 € for 1930, 1.50 € for
      1977) is the author's preferred way to show the hold-up: it is quoted in the boomers callout and on slide 16 (a
      separate chart was tried and removed on 2026-11-17 at the author's request). Under it, `viewAt30()` draws three mini
      charts on the same birth-year axis, each read at age 30: inflation of the year, housing price in years of income
@@ -95,7 +102,7 @@ framing is the author's.
      `o.surcot`, the page always passes 0); the rest is borrowed. No effort applies in the status quo;
    - « Statu quo financé » (preset `sqf`, `mixState.fundSq`, engine `o.fundSq`, link `fsq=1`): nothing placed, the
      whole COR deficit paid each year without debt by the inheritance fund's income then company profits, wages pay
-     nothing; compared with the borrowed status quo (+1.0 % net for a 2070 departure; 77 Md€ of profits in 2070, 11 % of
+     nothing; compared with the borrowed status quo (+0.9 % net for a 2070 departure; 77 Md€ of profits in 2070, 11 % of
      EBE). The author asked for it (2026-11-17) to answer « why not just fund the status quo ? » (OPPOSANT.md, attack 20);
    - each retiree's PAYG pension follows the share of **their own** career left in PAYG (`fP(R)`); the transition gap is
      always borrowed, **never** cut from earned rights (the « pensions baissent » mode was removed on purpose; the
@@ -105,7 +112,7 @@ framing is the author's.
      the young) is shown as **never paid** and far costlier than every solution;
    - the status quo is described as unjust to new retirees: it will never give back the capital their contributions
      would have formed, which their elders did enjoy;
-   - « Dette et épargne » KPI shows the sign (`112 % < 168 %`);
+   - « Dette et épargne » KPI shows the sign (`141 % < 168 %`);
    - wording the author insists on (2026-11-15): « hold-up social », « la cigale et la fourmi », « boomers », and
      the thesis that the current gérontocratie voted to keep its privileges and make its children pay. Keep them;
      the facts next to them must stay sourced. Since 2026-11-17, with precise meanings: the **hold-up social** is that
@@ -187,7 +194,8 @@ The author's choices for the deck (2026-12-01), to keep:
   is the grid the talk comes back to (demography on slide 21, crises on the « statu quo financé » asterisk);
 - the tool part opens with « À votre niveau, que faire ? » and shows the median profile at 15 years from retirement with
   a **death at 80 and no survivor pension** (slides 13–14, capture `cycle-80.png`: +0.1 % a year, 1.02 € per 1 €); the
-  default (prudent death at 83, survivor pension 28 %: +0.9 %, 1.30 €) is quoted next to it; « Le but n'est pas d'être rentable, ni
+  default (death at 86, INSEE's low hypothesis, survivor pension 28 %: +1.3 %, 1.50 €) is quoted next to it, with the
+  INSEE fact that a third of the people aged 60 die before 82; « Le but n'est pas d'être rentable, ni
   défavorable » is the author's line;
 - injustices: compare **the same profile** across generations (slide 24: 1947 vs 1995 for SMIC, median, cadre dirigeant),
   never a young median against an old executive; one synthesis slide (29) before the hold-up; the covid slide (23) says
@@ -196,7 +204,7 @@ The author's choices for the deck (2026-12-01), to keep:
   million retirees, under 1 %, and it would discredit the deck); the notes keep « Nous aurions pu faire un autre
   choix »;
 - solution: « T0 = la première année après la loi » (T0 = 2027 in the figures) and the cost of each year of delay
-  (slide 48); the rente shown as a share of the status quo pension (slide 36: 97 % + 5 % in 2045, 34 % + 107 % in 2070);
+  (slide 48); the rente shown as a share of the status quo pension (slide 36: 97 % + 5 % in 2045, 34 % + 115 % in 2070);
   « Comment financer la transition » comes before « Qui paie les intérêts, et pourquoi eux » (the author's reasons for
   companies, high wages, big inheritances and the future sovereign fund); the transition cost is set against the hidden
   debt (slide 41: 9 964 Md€ of accrued pension rights, Insee table 29);
@@ -211,8 +219,11 @@ The author's choices for the deck (2026-12-01), to keep:
   75 % of the last salary: it joins through the single regime). **Part of the default proposal since 2026-12-02**
   (author: « applique-le par défaut, c'est très important »): preset « La proposition » carries `age62`, « La
   proposition à 64 ans » (`p64`) is the comparison; the left-panel « Règles proposées » box stays unchecked (the
-  injustice analysis is about today's rules). Its cost falls from 2.1 % of GDP (2035) to 0.7 % (2070) against 2.2 % for
-  ever in the status quo; the golden rule repays the excess of debt from 2032 to 2044; slides 63–64 say that 62 is the
+  injustice analysis is about today's rules). Its cost is calibrated on the Cour des comptes (2026-12-02: 10.4 Md€ in
+  2035 for the legal age, 3.9 Md€ per year of required duration less; `RETOUR_62_PART` = 0.3 of the 62–63 year-olds
+  really leave earlier, the model's « everyone leaves two years earlier » gave 2.1 % of GDP, four times the Cour): 18 Md€
+  in 2035, 9 Md€ in 2070, against 20 then 25 Md€ a year (0.6 % of GDP) for ever in the status quo; gain 2070 +45 %, the
+  same as at 64; the golden rule never triggers with the defaults; slides 63–64 say that 62 is the
   base, each person's age then follows the adjustment by occupation (real life expectancy, arduousness); the Cour des
   comptes' 47 % of 2025 retirees leaving before the legal age backs it;
 - the end: « Diffusez ce simulateur » is the first ask, and « Portez ces propositions » lists un seul régime, le retour
@@ -231,8 +242,8 @@ The author's choices for the deck (2026-12-01), to keep:
   during covid; the interest slide (40) says companies passed inflation on to the final consumer, who took it in full;
   the scenario table (44) has no plain status-quo row any more; the guarantees slide (47) adds « à l'abri de la
   démographie : pas besoin d'une immigration de retraite pour faire payer à d'autres nos erreurs »; slide 24 ends on
-  « quel que soit le métier, chaque euro cotisé rapporte bien moins aux jeunes » (with the prudent death age the SMIC
-  profile of 1995 gets less than the median: the « redistribue vers le bas » sentence no longer held);
+  « quel que soit le métier, chaque euro cotisé rapporte bien moins aux jeunes » (the SMIC profile of 1995 gets
+  less than the median, its life expectancy being shorter: the « redistribue vers le bas » sentence no longer held);
 - no short version: the talk may run over an hour, but keep it concise and avoid repeating a figure on two slides.
 
 ## Open issues (state on 2026-11-15, evening)
@@ -245,7 +256,7 @@ expectancy data (F8), Monte-Carlo in the aggregate model, national-accounts trea
 decision, 2026-12-01).
 
 [AMELIORATIONS.md](AMELIORATIONS.md) (tool and deck, with the state of what was done) and [OPPOSANT.md](OPPOSANT.md)
-(twenty-four attacks, each with its answer and what remains) list what to fix before any wide diffusion.
+(twenty-five attacks, each with its answer and what remains) list what to fix before any wide diffusion.
 The first item changes every figure of the mixed system: the interest on the transition debt must be paid by
 someone in the model (today it compounds, so the generational gain grows with the debt rate: +44 % at an OAT of
 3.4 %, +104 % at 4.8 %). Read it before touching `mixCore`.
@@ -258,7 +269,8 @@ After work, remove what the work created: `build/`, `captures/`, `presentation/n
 
 ## Model notes (mixed system)
 
-- Aggregate cohort model: career 22–63 (42 years), departure at 64, retirement length = life expectancy at 60 − 4.
+- Aggregate cohort model: career 22–63 (42 years), departure at 64, retirement length = life expectancy at 60 (INSEE's
+  low hypothesis after 2025).
   Contributions by age weighted by cohort size (2025 pyramid), employment rate and relative wage (Eurostat): the young
   are fewer and paid less, so 66 % for them is far less than 66 % of all contributions.
 - Status quo balanced in 2026 and calibrated (`mixCalibration`, bisection on `f2070`) to the COR deficit of 2.4 % of
@@ -271,7 +283,7 @@ After work, remove what the work created: `build/`, `captures/`, `presentation/n
   by `forBirth()` for the selected profile, born in `parentsGen()` (not a setting). Since 2026-11-18 (author's
   correction: « pour mes parents, on est plus proche de 1955 ») the parents' generation is that of the parents of the
   workers at the start of the transition: start − 42.5 (mean age of the 22–63 career, `ACTIF_MOYEN`) − 30, i.e. 1955
-  for 2027, +1.7 % a year with the prudent death age, compensation 14.7 % of GDP (nearly 3 times the proposal). It no longer follows the selected
+  for 2027, +2.1 % a year, compensation 15.0 % of GDP (more than 3 times the proposal). It no longer follows the selected
   profile's birth year (which gave 1947 and +3.2 % for the default 1977 profile, 24.4 % of GDP). The Générations tab
   and slides 16–17 keep « vos parents » = the profile's own parents, 30 years earlier.
 - Costs compared in the equity bars: average of yearly gaps / GDP from the start to 2100.
@@ -287,11 +299,11 @@ After work, remove what the work created: `build/`, `captures/`, `presentation/n
 - Note severities use classes `n-info` / `n-warn`: `.info` alone is the help-button class (16 px) and once squeezed the
   note under the tabs.
 - Transition debt principal (author's question, 2026-12-02): by default it is **refinanced**, never repaid (the next
-  savers' placements pay the first savers' annuities, like maturing OATs; it peaks at 11 103 Md€ in 2082, the order of the
+  savers' placements pay the first savers' annuities, like maturing OATs; it peaks at 10 121 Md€ in 2081, the order of the
   9 964 Md€ of accrued rights, then falls by itself from 2082). Setting « Le capital de la dette de transition »
   (`mixState.amort` 0/60/40/25, `amortSrc` 'fonds'|'preleve', link `am`/`ams`; engine `o.amortYears`, `o.amortSrc`, years
   `amort`, `amortFund`): each yearly loan repaid in N equal instalments, paid like the interest, the inheritance fund's
-  capital first. Repaying costs a lot (40 years: 9.2 % of GDP a year at most, high wages 54 %, gain 2070 +48 % instead of +55 %).
+  capital first. Repaying costs a lot (40 years: 8.2 % of GDP a year at most, high wages 49 %, gain 2070 +40 % instead of +45 %).
 - Return to 62 (2026-12-02). Engine: `rulesFor(b, regime, prop)` with `prop = {from, tauxPrive}` (`propAge`, `propQ`,
   `propAgeYear`; whole career = `best: 43` and `taux: prop.tauxPrive` for the `prive` kind only); `neutralTaux(params,
   E)`; `params.prop` reaches `forBirth()` and `profileParams()`. Page: `state.propRules` (left panel, rules group),
@@ -300,8 +312,10 @@ After work, remove what the work created: `build/`, `captures/`, `presentation/n
   presets carry `age62`: `p7` and the other mixed presets true, `p64` false, the status quo ones false):
   the share of the 62–63 year-olds already retired in year t (`earlyAt`) draws its PAYG pension (`rhoSq(t)` × `fP` of
   its generation) and stops contributing; years carry `early62` (Md€) and `ageLegal`; cohorts get the extra pension
-  years. Simplifications (said on the page): everyone advances departure like the legal age (high estimate), the funded
-  savings simply pay out earlier, the benefits the 62–63 year-olds without a job drew are not deducted. The status quo
+  years. Only `o.age62Share` (default `P.RETOUR_62_PART` = 0.3) of the 62–63 year-olds advance their departure, calibrated
+  on the Cour des comptes (half the departures already happen before the legal age, others keep working);
+  simplifications said on the page: the funded savings simply pay out earlier, the benefits the 62–63 year-olds without
+  a job drew are not deducted. The status quo
   keeps 64.
 - CSG and CRDS (Propositions tab, proposition 8, author's request 2026-12-02): wages 9.53 % of gross from the first euro
   (`SAL_RATES`), pensions 0 to 9.1 % by household income (`CSG_PENSION`); CRDS created in 1996 for thirteen years,
@@ -319,8 +333,8 @@ After work, remove what the work created: `build/`, `captures/`, `presentation/n
   « La répartition, c'est un héritage intergénérationnel à l'envers » and « La capitalisation, c'est un auto-héritage :
   de soi aujourd'hui à soi demain ». The end of `viewCycle()` adds a note for the chosen profile: capital left at a death
   five years early (`early.K`), and the cut of the monthly payment that makes the capital last five years longer
-  (annuity factors at the placement rate `S.rd`, survivor pension `S.rev` % for `S.survive` years when in couple): 191 k€
-  and 14 % for the median 1977 profile.
+  (annuity factors at the placement rate `S.rd`, survivor pension `S.rev` % for `S.survive` years when in couple): 173 k€
+  and 16 % for the median 1977 profile.
 
 ## Traps already met
 

@@ -90,6 +90,11 @@ test('retour à 62 ans : âge légal et trimestres par pas de deux ans, toute la
   assert.ok(y(a, 2035).early62 > 0 && y(a, 2070).early62 / y(a, 2070).gdp < 0.5 * y(a, 2035).early62 / y(a, 2035).gdp);
   assert.ok(y(sq, 2070).early62 / y(sq, 2070).gdp > 2 * y(a, 2070).early62 / y(a, 2070).gdp);
   assert.ok(c(a, 2045).life > c(ref, 2045).life && y(a, 2052).trans > y(ref, 2052).trans);   // deux ans de pension en plus, plus de dette
+  // calé sur la Cour des comptes : dans le statu quo, l'âge légal à 62 ans et huit trimestres de moins coûtent environ
+  // 18 Md€ en 2035 (10,4 + 2 × 3,9, euros 2024), soit 0,4 à 0,8 % du PIB, et non 2 % (tout le monde parti plus tôt)
+  const sh = y(sq, 2035).early62 / y(sq, 2035).gdp * 100, all = X.mixTransition({...o, bands:[0], age62From:2029, age62Share:1});
+  assert.ok(D.P.RETOUR_62_PART > 0.2 && D.P.RETOUR_62_PART < 0.4 && sh > 0.4 && sh < 0.8, String(sh));
+  assert.ok(Math.abs(y(all, 2035).early62 / y(sq, 2035).early62 - 1 / D.P.RETOUR_62_PART) < 0.05);
 });
 
 test('système mixte : le capital de la dette de transition, refinancé ou remboursé', () => {
@@ -149,10 +154,10 @@ test('système mixte : statu quo calé sur le COR, double paiement, tranches gli
 
 test('générations : âge au décès (Insee) et début de carrière (Drees) de chaque génération', () => {
   const pp = X.profileParams(X.profileById('median'), base);
-  // âge au décès par défaut : l'Insee moins l'écart prudent de l'auteur (4 ans), 82 ans pour la génération qui a 60 ans
-  // en 2026, plus les gains d'espérance de vie ; la réversion par défaut : la moitié du taux du régime
-  assert.equal(X.deathDefault(X.profileById('median'), 1966), 86 - D.P.DECES_PRUDENCE);
-  assert.ok(pp.death >= 82 && pp.death <= 84, String(pp.death));
+  // âge au décès par défaut : l'espérance de vie de l'Insee, 86 ans pour la génération qui a 60 ans en 2026, plus les
+  // gains de l'hypothèse basse de l'Insee ; la réversion par défaut : la moitié du taux du régime
+  assert.equal(X.deathDefault(X.profileById('median'), 1966), 86);
+  assert.ok(pp.death >= 86 && pp.death <= 87, String(pp.death));
   assert.equal(pp.rev, Math.round(D.REGIMES.prive.rev / 2));
   const same = X.forBirth(pp, pp.birth, E), old = X.forBirth(pp, 1950, E), young = X.forBirth(pp, 2000, E);
   assert.equal(same.aD, pp.death); assert.equal(same.a0, pp.start);

@@ -1,9 +1,11 @@
 # L'opposant et les réponses
 
-> **Chiffres antérieurs au 2 décembre 2026.** Depuis, le décès par défaut est l'espérance de vie de l'Insee moins quatre
-> ans, la réversion la moitié du taux du régime, et la proposition comprend le retour à 62 ans : les chiffres du système
-> mixte ont changé (gain net d'un départ en 2070 : +55 % au lieu de +37 % ; dette 159 % < épargne 170 % en 2052). Les
-> chiffres à jour sont dans la table des sources de [presentation/README.md](presentation/README.md).
+> **Chiffres antérieurs au 2 décembre 2026.** Depuis, le décès par défaut suit l'hypothèse basse de l'espérance de vie de
+> l'Insee après 2025, la réversion vaut la moitié du taux du régime, et la proposition comprend le retour à 62 ans, calé
+> sur les chiffrages de la Cour des comptes : les chiffres ont changé (salaire médian né en 1977 : +1,3 % par an au lieu
+> de +1,5 % ; gain net d'un départ en 2070 : +45 % au lieu de +37 % ; dette 141 % < épargne 168 % en 2052). Les chiffres
+> à jour sont dans la table des sources de [presentation/README.md](presentation/README.md) et dans
+> [VERIFICATION.md](VERIFICATION.md).
 
 
 Fait par Rudy Marty, PhD, et Claude Opus 5.5 / Fable 5.1 (2026). Analyse rédigée avec Claude Fable 5.1 ; état au 16
@@ -333,16 +335,17 @@ jour ces diapositives à chaque nouveau programme et quand les chiffrages indép
 
 ## 23. « Le capital de votre dette n'est jamais remboursé » (attaque ajoutée le 2 décembre)
 
-**Attaque.** Les intérêts sont payés, soit ; mais le capital de la dette de transition grandit jusqu'à près de
+**Attaque.** Les intérêts sont payés, soit ; mais le capital de la dette de transition grandit jusqu'à plus de
 10 000 Md€ (2081) et personne ne le rembourse : c'est une dette laissée aux générations suivantes.
 
 **Réponse.** Le capital est refinancé, comme toute dette de l'État : les rentes des premiers épargnants sont payées par
-les placements des suivants, comme une OAT arrivée à échéance l'est par une nouvelle. Ce capital est du même ordre que
-les 9 964 Md€ de pensions déjà promises sans épargne (Insee, tableau 29, fin 2021) : la répartition ne rembourse jamais
-cette dette-là non plus, elle la fait payer à chaque génération suivante. La transition la rend visible, la confie aux
-épargnants, et en paie les intérêts. Il baisse de lui-même à partir de 2082. Le rembourser est possible, et le
-simulateur le chiffre : en 40 ans, jusqu'à 7,9 % du PIB par an au lieu de 4,4 %, les gros salaires jusqu'à 47 % de leur
-part au-dessus du seuil, un gain ramené de +37 à +32 % ; c'est faire payer deux fois les générations de la transition.
+les placements des suivants, comme une OAT arrivée à échéance l'est par une nouvelle. Ce capital (10 121 Md€ au plus,
+en 2081) est du même ordre que les 9 964 Md€ de pensions déjà promises sans épargne (Insee, tableau 29, fin 2021) : la
+répartition ne rembourse jamais cette dette-là non plus, elle la fait payer à chaque génération suivante. La transition
+la rend visible, la confie aux épargnants, et en paie les intérêts. Il baisse de lui-même à partir de 2082. Le
+rembourser est possible, et le simulateur le chiffre : en 40 ans, jusqu'à 8,2 % du PIB par an au lieu de 4,5 %, les gros
+salaires jusqu'à 49 % de leur part au-dessus du seuil, un gain ramené de +45 à +40 % ; c'est faire payer deux fois les
+générations de la transition.
 
 **Reste.** Le modèle suit la dette et l'épargne séparément et vérifie que la dette reste sous l'épargne ; il ne détaille
 pas, année par année, le refinancement entre le fonds et l'État, ni le cas où les placements des jeunes ne couvriraient
@@ -353,17 +356,35 @@ plus les rentes (effondrement des naissances) : c'est la règle d'or qui ferait 
 **Attaque.** Après avoir dénoncé le coût du retour à 62 ans chez les autres candidats, la proposition le reprend, avec
 164 trimestres en plus : c'est la promesse la plus chère de la campagne.
 
-**Réponse.** Le retour à 62 ans n'est pas gratuit, et le simulateur le chiffre : 1,8 % du PIB en 2035, estimation
-haute (tout le monde avance son départ de deux ans). La différence est ailleurs : dans le statu quo, ce coût reste pour
-toujours (1,9 % du PIB en 2070) ; avec le système mixte, il baisse à 0,7 % en 2070, parce que chacun finance de plus en
-plus ses années de retraite en plus avec sa propre épargne. La règle est progressive (six mois tous les deux ans), la
-pension est calculée sur toute la carrière à un taux neutre, et l'âge légal ne fait que rejoindre l'âge réel d'une partie
-des assurés : 47 % des nouveaux retraités de 2025 sont partis avant l'âge légal (Cour des comptes).
+**Réponse.** Le retour à 62 ans n'est pas gratuit, et le simulateur le chiffre comme la Cour des comptes : 10,4 Md€ en
+2035 pour l'âge légal, 3,9 Md€ par année de durée requise en moins ; dans le statu quo, 20 Md€ en 2035 et 25 Md€ en
+2070, 0,6 % du PIB, pour toujours. La différence est là : avec le système mixte, le coût baisse de 18 Md€ en 2035 à
+9 Md€ en 2070 (0,2 % du PIB), parce que chacun finance de plus en plus ses années de retraite en plus avec sa propre
+épargne ; et le gain net d'un départ en 2070 reste de +45 %, le même qu'à 64 ans. La règle est progressive (six mois
+tous les deux ans), la pension est calculée sur toute la carrière à un taux neutre, et l'âge légal ne fait que rejoindre
+l'âge réel d'une partie des assurés : 47 % des nouveaux retraités de 2025 sont partis avant l'âge légal (Cour des
+comptes).
 
-**Reste.** La règle d'or rembourse l'excédent de dette pendant onze ans : le retour à 62 ans pèse surtout pendant la
-transition, et il pourrait commencer plus tard (réglage « Premier pas vers 62 ans »). Le modèle ne déduit pas les
-allocations que touchaient les 62-63 ans sans emploi, ce qui surestime le coût ; il ne compte pas non plus l'effet sur
-l'emploi des seniors.
+**Reste.** Le modèle d'ensemble ne fait avancer leur départ qu'à 30 % des 62-63 ans, une part calée sur la Cour des
+comptes, pas mesurée ; il ne déduit pas les allocations que touchaient les 62-63 ans sans emploi, ni l'effet sur l'emploi
+des seniors. Le premier réglage (tout le monde partant deux ans plus tôt) donnait 2 % du PIB, quatre fois la Cour des
+comptes : il a été corrigé le 2 décembre.
+
+## 25. « Vous choisissez l'âge au décès qui vous arrange » (attaque ajoutée le 2 décembre)
+
+**Attaque.** Avec un décès plus tôt, la répartition rapporte moins et la capitalisation laisse un héritage : l'âge au
+décès choisi fabrique le résultat.
+
+**Réponse.** L'âge au décès est celui de l'Insee : l'espérance de vie à 60 ans de chaque génération jusqu'en 2025, puis
+l'hypothèse basse des projections de 2026 (Insee Première n° 2108), 86 ans pour le salaire médian né en 1977. Un essai
+à l'espérance de vie moins quatre ans a été retiré le jour même : aucune projection de l'Insee ne descend aussi bas, et
+l'âge médian au décès des personnes de 60 ans (87,0 ans en 2022) est plus élevé que l'âge moyen (85,2 ans). Le même âge
+vaut pour toutes les générations, décalé de l'espérance de vie de chacune : un décès trois ans plus tôt ou plus tard
+baisse ou monte tous les rendements d'environ 0,3 point, sans changer l'écart entre générations (VERIFICATION.md). Le
+cas pessimiste est montré à part : décès à 80 ans, sans réversion, +0,1 % par an.
+
+**Reste.** L'hypothèse basse donne aux jeunes un rendement plus bas que Destinie (1,3 % contre 1,75 %) : l'écart vient
+aussi de la loi de 2023 et de la réversion réduite de moitié, et il est dit dans la présentation (objection 10).
 
 ## Ce qui reste, par ordre d'importance
 

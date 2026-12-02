@@ -1,9 +1,9 @@
 {
   "titre": "Scénarios de projection après 2026 et placements de référence",
   "statut": "hypothèse",
-  "source": "auteur; cor-ra-2026",
+  "source": "auteur; cor-ra-2026; insee-projections-2026",
   "note": "Scénario réaliste proche du scénario de référence du COR ; rendements des placements : ordres de grandeur réels de long terme",
-  "esperance_vie_60_2070": {"valeur": 29.0, "note": "Moyenne femmes et hommes, ordre de grandeur des projections de l’Insee"},
+  "esperance_vie_60_2070": {"valeur": 27.3, "note": "Moyenne femmes et hommes, hypothèse basse de l’Insee (projections de population 2026, Insee Première n° 2108) : à la naissance en 2070, 86,5 ans pour les femmes et 83,7 pour les hommes, soit à 60 ans environ 28,5 et 26,2 ans (gains de 2025 à 2070 convertis au rapport observé de 2000 à 2025 entre l’espérance de vie à la naissance et à 60 ans). L’hypothèse centrale donnerait environ 29,5 ans. Jusqu’au 2 décembre 2026 : 29,0, ordre de grandeur entre les deux"},
   "scenarios": {
     "pess": {"name": "Pessimiste", "pi": 3, "g": 0.3, "under": 0.5, "rShift": -1.5, "demo2070": 1.1, "living2070": 85},
     "real": {"name": "Réaliste", "pi": 1.8, "g": 0.7, "under": 0, "rShift": 0, "demo2070": 1.2, "living2070": 90.3},

@@ -410,7 +410,7 @@ function mixCore(o) {
   const tau = totalT1(Y0) / 100, g = o.g, pi = o.pi, Lc = MIX_CAREER, A0 = MIX_AGE0, {emp, rel, N} = mixProfile();
   const ratio = t => t <= Y0 ? X_RATIO0() : t >= 2070 ? o.demo2070 : X_RATIO0() + (o.demo2070 - X_RATIO0()) * (t - Y0) / (2070 - Y0);
   // durée de la retraite : décès à P.AGE_DECES_HYPOTHESE en 2026, puis les gains d'espérance de vie à 60 ans s'ajoutent
-  const le0 = interp(D.LIFE_EXP_60, Y0), Lr = t => Math.round(interp(D.LIFE_EXP_60, t) - le0 + (P.AGE_DECES_HYPOTHESE - (P.DECES_PRUDENCE || 0) - MIX_AGE));
+  const le0 = interp(D.LIFE_EXP_60, Y0), Lr = t => Math.round(interp(D.LIFE_EXP_60, t) - le0 + (P.AGE_DECES_HYPOTHESE - MIX_AGE));
   const byYear = t => t < o.start ? 0 : t >= o.target ? o.x1 : o.x0 + (o.x1 - o.x0) * (t - o.start) / Math.max(1, o.target - o.start);
   const bands = o.bands || [0], nb = bands.length;
   const share = o.split === 'cohort'
@@ -475,11 +475,13 @@ function mixCore(o) {
   // l'économie) ; avec o.heritYield, les revenus du fonds public qui garde ce surplus depuis o.start (heritFund, Md€)
   // o.age62From : retour progressif à 62 ans dans le système mixte (le statu quo garde 64 ans). La part des 62 et 63 ans
   // déjà partis l'année t touche sa pension par répartition (rho de l'année, droits fP de sa génération) et ne cotise plus ;
-  // leur épargne leur est versée plus tôt, sur plus d'années (même capital, non compté ici). Hypothèses simples : tout le
-  // monde avance son départ comme l'âge légal (la durée requise baisse au même rythme), les allocations que touchaient les
-  // 62-63 ans sans emploi ne sont pas déduites.
+  // leur épargne leur est versée plus tôt, sur plus d'années (même capital, non compté ici). Seule une part des 62-63 ans
+  // avance son départ (o.age62Share, P.RETOUR_62_PART : les autres partent déjà avant l'âge légal ou continuent de
+  // travailler), calée sur les chiffrages de la Cour des comptes ; les allocations que touchaient les 62-63 ans sans emploi
+  // ne sont pas déduites.
   const wAll = t => { let w = 0; for (let a = A0; a < MIX_AGE; a++) w += N(t - a) * emp[a] * rel[a]; return w; };
-  const earlyAt = (t, a) => o.age62From ? clamp(a + 1 - propAgeYear(t, o.age62From), 0, 1) : 0;
+  const s62 = o.age62Share ?? (P.RETOUR_62_PART ?? 1);
+  const earlyAt = (t, a) => o.age62From ? s62 * clamp(a + 1 - propAgeYear(t, o.age62From), 0, 1) : 0;
   const service = o.service === 'preleve', levyRate = {}, levyRateSq = {};
   const shW = o.levyWage == null ? 1 : o.levyWage, shH = o.levyHerit || 0, fundMode = o.heritYield != null;
   const split = (L, cap) => { const wage = shW * L, herit = Math.min(shH * L, cap); return {wage, profit:Math.max(0, L - wage - herit), herit, cap}; };
@@ -650,7 +652,7 @@ const startFor = (params, b) => params.start + careerStart(b) - careerStart(para
 // Âge au décès par défaut d'un profil né en b : celui du profil pour la génération qui a 60 ans en Y0, décalé de
 // l'écart d'espérance de vie à 60 ans ; âge de début par défaut : celui du profil pour une personne née en 1977,
 // décalé de même
-const deathDefault = (p, b) => Math.round(p.death - (P.DECES_PRUDENCE || 0) + LE60(b + 60) - LE60(Y0));
+const deathDefault = (p, b) => Math.round(p.death + LE60(b + 60) - LE60(Y0));
 function forBirth(params, b, E) {
   const regime = profileById(params.profile).regime, r = rulesFor(b, regime, params.prop);
   const run = (death, start) => simulate(prepare(Object.assign({}, params, {birth:b, death, start, legal:r.legal, q:r.q, best:r.best, taux:r.taux, dec:r.dec, annul:r.annul, retire:defaultRetire(start, r)}), E), E, {});

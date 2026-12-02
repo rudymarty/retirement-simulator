@@ -447,15 +447,23 @@
       "unite": "ans",
       "statut": "estimé",
       "source": "insee-esperance-vie",
-      "note": "60 ans plus l’espérance de vie à 60 ans de l’Insee en 2025 (23,9 ans pour les hommes, 28,0 pour les femmes, 26,0 en moyenne) ; chaque autre génération suit l’espérance de vie de son époque. Le modèle d’ensemble du système mixte s’y cale aussi. Jusqu’au 17 novembre 2026 : 82 ans, hypothèse de l’auteur abandonnée car elle écartait le calcul de celui de l’Insee"
+      "note": "60 ans plus l’espérance de vie à 60 ans de l’Insee en 2025 (23,9 ans pour les hommes, 28,0 pour les femmes, 26,0 en moyenne) ; chaque autre génération suit l’espérance de vie de son époque, puis l’hypothèse basse de l’Insee après 2025 (86 ans pour la génération 1977, 87 pour celle de 2000). Le modèle d’ensemble du système mixte s’y cale aussi. Historique : 82 ans jusqu’au 17 novembre 2026 ; l’Insee ensuite ; le 2 décembre 2026, l’Insee moins 4 ans (82 ans), hypothèse de l’auteur pour tenir compte d’une vie plus difficile, retirée le même jour : aucune projection de l’Insee ne descend aussi bas (son hypothèse basse donne 86 ans pour la génération 1977), et l’âge médian au décès est plus élevé que l’âge moyen (AGE_DECES_MEDIAN_60)"
     },
-    "DECES_PRUDENCE": {
-      "titre": "Années retirées à l’espérance de vie de l’Insee pour l’âge au décès par défaut (hypothèse prudente)",
-      "valeur": 4,
+    "AGE_DECES_MEDIAN_60": {
+      "titre": "Âge médian au décès des personnes qui atteignent 60 ans (femmes et hommes, 2022)",
+      "valeur": 87.0,
       "unite": "ans",
-      "statut": "hypothèse",
-      "source": "auteur",
-      "note": "Choix de l’auteur (2 décembre 2026) : le mode de vie actuel ; 82 ans pour la génération qui a 60 ans en 2026 au lieu de 86, chaque génération décalée de l’espérance de vie à 60 ans de son époque. 0 retrouve l’Insee."
+      "statut": "estimé",
+      "source": "insee-tables-mortalite",
+      "note": "Calcul sur la table de mortalité de l’Insee (survivants par âge, France métropolitaine, 2022) : la moitié des personnes de 60 ans meurent avant 87,0 ans (84,6 pour les hommes, 89,1 pour les femmes), alors que l’espérance de vie, l’âge moyen au décès, donne 85,2 ans : les décès précoces tirent la moyenne vers le bas. Un tiers meurent avant 82,2 ans. La moyenne retenue par le simulateur est donc l’hypothèse prudente"
+    },
+    "RETOUR_62_PART": {
+      "titre": "Part des 62 et 63 ans qui avancent réellement leur départ quand l’âge légal et la durée requise baissent de deux ans",
+      "valeur": 0.3,
+      "unite": "part",
+      "statut": "estimé",
+      "source": "cour-comptes-retraites-2025; senat-cour-comptes-62-ans",
+      "note": "Calée sur la Cour des comptes (euros 2024) : revenir à 62 ans coûterait 10,4 Md€ en 2035 au système de retraite, et chaque année de durée requise en moins 3,9 Md€ en 2035, 7,7 Md€ en 2045 ; pour deux ans d’âge et huit trimestres, environ 18 Md€ en 2035 et 23 Md€ en 2045. Le modèle d’ensemble, s’il faisait partir tout le monde deux ans plus tôt, en donnerait 67 et 72 : environ 30 %. Près d’un retraité sur deux part déjà avant l’âge légal (Cour des comptes, 2026), d’autres continuent de travailler. Jusqu’au 2 décembre 2026 : 100 %, estimation haute"
     },
     "REVERSION_PART": {
       "titre": "Part du taux de réversion du régime retenue par défaut",
