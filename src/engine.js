@@ -80,7 +80,26 @@ function econ(sc) {
 }
 
 /* ---------- règles par génération ---------- */
-function rulesFor(b, regime) {
+// Proposition de l'auteur (décembre 2026) : retour progressif à 62 ans. L'âge légal est de 64 ans au plus, puis baisse d'un
+// semestre tous les deux ans à partir de l'année `from` (63,5 ; 63 ; 62,5 ; 62 ans, base ultime), pour tous les départs ;
+// la durée requise suit, de 172 à 164 trimestres (deux de moins tous les deux ans). La pension est calculée sur toute la
+// carrière au régime général, avec un taux relevé pour que la moyenne ne baisse pas (prop.tauxPrive : voir neutralTaux) ;
+// la fonction publique y vient par le régime unique (proposition 1).
+const PROP_STEPS = [[1, 63.5], [2, 63], [3, 62.5], [4, 62]];
+function propAge(b, from) { let A = 64; for (const [k, a] of PROP_STEPS) if (b + a >= from + 2 * (k - 1)) A = a; return A; }
+const propQ = (y, from) => y < from ? 172 : 172 - 2 * Math.min(4, Math.floor((y - from) / 2) + 1);
+// âge légal proposé l'année y (pour les départs de cette année)
+const propAgeYear = (y, from) => y < from ? 64 : Math.max(62, 63.5 - 0.5 * Math.floor((y - from) / 2));
+function rulesFor(b, regime, prop) {
+  const r = rulesNow(b, regime);
+  if (!prop) return r;
+  const kind = D.REGIMES[regime].kind;
+  r.legal = Math.min(r.legal, propAge(b, prop.from));
+  r.q = Math.min(r.q, propQ(Math.floor(b + r.legal), prop.from));
+  if (kind === 'prive') { r.best = 43; r.taux = prop.tauxPrive; }
+  return r;
+}
+function rulesNow(b, regime) {
   const reg = D.REGIMES[regime], kind = reg.kind, qPriv = stepVal(D.Q_REQUIRED, b);
   const r = {legal:stepVal(D.LEGAL_AGE, b), q:qPriv, best:stepVal(D.BEST_YEARS, b), annul:stepVal(D.ANNUL_AGE, b), dec:stepVal(D.DECOTE, b), taux:reg.taux};
   if (kind === 'fp') {
@@ -454,6 +473,13 @@ function mixCore(o) {
   // sienne (o.levyHerit) dans la limite de ce qu'il rapporte, et les bénéfices des entreprises tout le reste. Ce que
   // rapporte le plafonnement : sans o.heritYield, le surplus de l'année (o.heritCap, Md€ de 2026, croissant avec
   // l'économie) ; avec o.heritYield, les revenus du fonds public qui garde ce surplus depuis o.start (heritFund, Md€)
+  // o.age62From : retour progressif à 62 ans dans le système mixte (le statu quo garde 64 ans). La part des 62 et 63 ans
+  // déjà partis l'année t touche sa pension par répartition (rho de l'année, droits fP de sa génération) et ne cotise plus ;
+  // leur épargne leur est versée plus tôt, sur plus d'années (même capital, non compté ici). Hypothèses simples : tout le
+  // monde avance son départ comme l'âge légal (la durée requise baisse au même rythme), les allocations que touchaient les
+  // 62-63 ans sans emploi ne sont pas déduites.
+  const wAll = t => { let w = 0; for (let a = A0; a < MIX_AGE; a++) w += N(t - a) * emp[a] * rel[a]; return w; };
+  const earlyAt = (t, a) => o.age62From ? clamp(a + 1 - propAgeYear(t, o.age62From), 0, 1) : 0;
   const service = o.service === 'preleve', levyRate = {}, levyRateSq = {};
   const shW = o.levyWage == null ? 1 : o.levyWage, shH = o.levyHerit || 0, fundMode = o.heritYield != null;
   const split = (L, cap) => { const wage = shW * L, herit = Math.min(shH * L, cap); return {wage, profit:Math.max(0, L - wage - herit), herit, cap}; };
@@ -470,7 +496,15 @@ function mixCore(o) {
     }
     const perW = 1 / (nRet * ratio(t));
     sSq *= perW; sMix *= perW; sEq *= perW;
-    const wb = WB0 * Math.pow(1 + g, t - Y0), gdp = GDP0 * Math.pow(1 + g, t - Y0), resSq = tau, resMix = (1 - x(t)) * tau + surc(t);
+    let early = 0, lostW = 0;
+    if (o.age62From && t >= o.start) {
+      for (const a of [62, 63]) { const f = earlyAt(t, a); if (!f) continue; const n = N(t - a);
+        early += n * f * rhoSq(t) * fP(t - a + MIX_AGE); lostW += n * emp[a] * rel[a] * f; }
+      early *= perW; lostW /= wAll(t);
+    }
+    const wb = WB0 * Math.pow(1 + g, t - Y0), gdp = GDP0 * Math.pow(1 + g, t - Y0), resSq = tau, resMix0 = (1 - x(t)) * tau + surc(t);
+    const earlyCost = (early + resMix0 * lostW) * wb;          // pensions avancées et cotisations perdues, Md€
+    sMix += early; const resMix = resMix0 * (1 - lostW);
     lamSq[t] = o.mode === 'equilibre' ? Math.min(1, resSq / sSq) : 1;
     lamMix[t] = o.mode === 'equilibre' ? Math.min(1, resMix / sMix) : 1;
     const gapSq = (sSq * lamSq[t] - resSq) * wb, gapMix = (sMix * lamMix[t] - resMix) * wb, eq = sEq * wb;
@@ -506,13 +540,16 @@ function mixCore(o) {
       trans:trans / gdp * 100, assets:A / gdp * 100, levy:levy + amortFund, levyPt:levy / wb * 100, levyWagePt:sp.wage / wb * 100, levyWage:sp.wage, levyProfit:sp.profit, levyHerit:sp.herit + amortFund, heritCap:sp.cap,
       heritFund:fundNow, levyRichRate:o.richShare ? sp.wage / (o.richShare * wb) * 100 : null,
       levyOther:sp.profit + sp.herit + amortFund, levySq, levySqPt:levySq / wb * 100, levySqWagePt:spSq.wage / wb * 100, levySqWage:spSq.wage, levySqProfit:spSq.profit, levySqHerit:spSq.herit,
-      surcotMd:surc(t) * wb, golden:repay > 0, amort, amortFund, lamSq:lamSq[t], lamMix:lamMix[t]});
+      surcotMd:surc(t) * wb, golden:repay > 0, amort, amortFund, early62:earlyCost, ageLegal:o.age62From ? propAgeYear(t, o.age62From) : MIX_AGE, lamSq:lamSq[t], lamMix:lamMix[t]});
   }
   // générations : première pension (unités de salaire) et pensions reçues pendant toute la retraite, à partir de o.start
   const cohorts = [];
   for (let R = 1990; R <= o.end - 10; R++) {
     const newSq = rhoSq(R) * (lamSq[R] ?? 1), paygNew = rhoSq(R) * fP(R) * (lamMix[R] ?? 1), fundNew = fund(R);
     let lifeSq = 0, lifeMix = 0, paid = 0, paidSq = 0;
+    // retour à 62 ans : les années passées à la retraite avant 64 ans, à la pension par répartition de la génération
+    for (const a of [62, 63]) { const t = R - MIX_AGE + a, f = earlyAt(t, a);
+      if (f && t >= o.start) lifeMix += f * rhoSq(t) * fP(R) * Math.pow(1 + g, t - Y0); }
     for (let t = Math.max(R, o.start); t < R + Lr(R); t++) {               // jusqu'au décès, même au-delà de o.end
       const dec = Math.pow(1 + g, -(t - R)), wg = Math.pow(1 + g, t - Y0);
       lifeSq += rhoSq(R) * dec * (lamSq[t] ?? 1) * wg;
@@ -615,7 +652,7 @@ const startFor = (params, b) => params.start + careerStart(b) - careerStart(para
 // décalé de même
 const deathDefault = (p, b) => Math.round(p.death + LE60(b + 60) - LE60(Y0));
 function forBirth(params, b, E) {
-  const regime = profileById(params.profile).regime, r = rulesFor(b, regime);
+  const regime = profileById(params.profile).regime, r = rulesFor(b, regime, params.prop);
   const run = (death, start) => simulate(prepare(Object.assign({}, params, {birth:b, death, start, legal:r.legal, q:r.q, best:r.best, taux:r.taux, dec:r.dec, annul:r.annul, retire:defaultRetire(start, r)}), E), E, {});
   const d = deathFor(params, b), st = startFor(params, b), dl = Math.floor(d + 1e-9), sl = Math.floor(st + 1e-9), fd = d - dl, fs = st - sl;
   const sims = [[dl, sl, (1 - fd) * (1 - fs)], [dl + 1, sl, fd * (1 - fs)], [dl, sl + 1, (1 - fd) * fs], [dl + 1, sl + 1, fd * fs]]
@@ -626,14 +663,21 @@ function forBirth(params, b, E) {
   return Object.assign({}, s0, {death:d, startAge:st, irrRep:mix('irrRep'), irrCap:mix('irrCap'), irrNom:mix('irrNom'), paid:mix('paid'), paidN:mix('paidN'),
     recv:mix('recv'), recvN:mix('recvN'), tr:mix('tr')});
 }
+// Taux qui laisse la pension de base inchangée quand elle est calculée sur toute la carrière (43 ans et plus) au lieu des
+// règles actuelles (25 meilleures années au privé, dernier traitement dans la fonction publique), pour un profil donné
+function neutralTaux(params, E) {
+  const base = over => simulate(prepare(Object.assign({}, params, over), E), E, {}).base0;
+  const now = base({}), all = base({best:43});
+  return all > 0 ? params.taux * now / all : params.taux;
+}
 // Paramètres d'un profil type, dans la situation et avec les hypothèses générales données
 function profileParams(p, params) {
-  const b = birthForSituation(params.situation, {start:p.start, regime:p.regime}, params.customBirth), r = rulesFor(b, p.regime);
+  const b = birthForSituation(params.situation, {start:p.start, regime:p.regime}, params.customBirth), r = rulesFor(b, p.regime, params.prop);
   return Object.assign({}, params, {profile:p.id, net:p.net, smic:!!p.smic, primes:p.primes || 0, slope:p.slope, start:p.start, gaps:p.gaps || 0,
     death:deathDefault(p, b), rev:D.REGIMES[p.regime].rev, birth:b, legal:r.legal, q:r.q, best:r.best, taux:r.taux, dec:r.dec, annul:r.annul, retire:defaultRetire(p.start, r)});
 }
 
-const ENGINE = {DATA:D, DEFLATORS, MIX_AGE, MIX_CAREER, mixTransition, clamp, interp, econ, rulesFor, defaultRetire, birthForSituation, privRates, totalT1, employeeT1, employerT1, salRates, otherEmployeeRate,
+const ENGINE = {DATA:D, DEFLATORS, MIX_AGE, MIX_CAREER, mixTransition, clamp, interp, econ, rulesFor, propAge, propQ, propAgeYear, neutralTaux, defaultRetire, birthForSituation, privRates, totalT1, employeeT1, employerT1, salRates, otherEmployeeRate,
   yearCalc, brutFromNet, irBareme, netPension, mixNet, simulate, monthlyRows, prepare, forBirth, profileParams, profileById, wageExcess, deathDefault, careerStart};
 if (typeof module !== 'undefined' && module.exports) module.exports = ENGINE;
 else root.RETRAITE_ENGINE = ENGINE;

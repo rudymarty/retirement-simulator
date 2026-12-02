@@ -72,6 +72,26 @@ test('indice des euros constants : « prix + logement » et « salaire » corrig
   assert.ok(Math.abs(a.irrNom - b.irrNom) < 1e-9);               // le rendement en euros courants ne dépend pas de l'indice
 });
 
+test('retour à 62 ans : âge légal et trimestres par pas de deux ans, toute la carrière au régime général, coût dans le modèle', () => {
+  const prop = {from:2029, tauxPrive:56};
+  const r = b => X.rulesFor(b, 'prive', prop), now = b => X.rulesFor(b, 'prive');
+  assert.deepEqual([r(1965).legal, r(1965).q], [now(1965).legal, now(1965).q]);         // déjà parti ou presque : rien ne change
+  assert.deepEqual([r(1968).legal, r(1968).q], [63, 168]);                              // départ en 2031 : 63 ans, 168 trimestres
+  assert.deepEqual([r(1977).legal, r(1977).q, r(1977).best, r(1977).taux], [62, 164, 43, 56]);
+  assert.equal(X.rulesFor(1977, 'fpe', prop).best, 0);                                  // la fonction publique garde son calcul
+  assert.ok(r(1977).legal <= now(1977).legal && r(1990).q <= now(1990).q);
+  const o = {g:0.007, pi:0.018, demo2070:1.2, start:2027, target:2052, split:'cohort', bands:[0.66, 0.46, 0.29, 0.17, 0.07, 0.02, 0], r:0.015, rd:0.015,
+    rDebt:0.015, gel:2, gelAge:70, gelExempt:0.2, gelCap:0.04, cut:0, surcot:0, mode:'dette', service:'preleve', golden:true, levyWage:0.33, levyHerit:0.25,
+    heritCap:12, heritYield:0.03, rParents:0.023};
+  const y = (m, t) => m.years.find(q => q.t === t), c = (m, R) => m.cohorts.find(q => q.R === R);
+  const ref = X.mixTransition(o), a = X.mixTransition({...o, age62From:2029}), sq = X.mixTransition({...o, bands:[0], age62From:2029});
+  assert.ok(ref.years.every(q => q.early62 === 0) && y(a, 2028).early62 === 0 && y(a, 2035).ageLegal === 62);
+  // le coût baisse à mesure que la part placée grandit ; dans le statu quo, il reste
+  assert.ok(y(a, 2035).early62 > 0 && y(a, 2070).early62 / y(a, 2070).gdp < 0.5 * y(a, 2035).early62 / y(a, 2035).gdp);
+  assert.ok(y(sq, 2070).early62 / y(sq, 2070).gdp > 2 * y(a, 2070).early62 / y(a, 2070).gdp);
+  assert.ok(c(a, 2045).life > c(ref, 2045).life && y(a, 2052).trans > y(ref, 2052).trans);   // deux ans de pension en plus, plus de dette
+});
+
 test('système mixte : le capital de la dette de transition, refinancé ou remboursé', () => {
   const o = {g:0.007, pi:0.018, demo2070:1.2, start:2027, target:2052, split:'cohort', bands:[0.66, 0.46, 0.29, 0.17, 0.07, 0.02, 0], r:0.015, rd:0.015,
     rDebt:0.015, gel:2, gelAge:70, gelExempt:0.2, gelCap:0.04, cut:0, surcot:0, mode:'dette', service:'preleve', golden:true, levyWage:0.33, levyHerit:0.25,

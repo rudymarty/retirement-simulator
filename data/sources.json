@@ -1,4 +1,7 @@
 {
+  "cour-comptes-retraites-2026": {"organisme": "Cour des comptes", "titre": "Note thématique sur les retraites, 23 novembre 2026 : un assuré sur deux est parti avant l’âge légal en 2025 (Les Échos, SeniorActu, JeChange)", "url": "https://www.lesechos.fr/economie-france/social/un-francais-sur-deux-part-en-retraite-avant-lage-legal-le-chiffre-choc-de-la-cour-des-comptes-2264412"},
+  "plfss-2027-revalorisation": {"organisme": "PLFSS 2027 (JeChange, 27 novembre 2026)", "titre": "Retraites : +1,8 % pour toutes les pensions ou jusqu’à 1 260 € au 1er janvier 2027", "url": "https://www.jechange.fr/credit/news/retraites-1-8-pourcent-toutes-pensions-ou-jusqu-a-1260-euros-1er-janvier-2027-assemblee"},
+  "cades-2024": {"organisme": "Caisse d’amortissement de la dette sociale", "titre": "Rapport financier annuel 2024 : 396,5 Md€ de dette sociale reprise depuis 1996, 258,6 Md€ amortis, fin prévue en 2033", "url": "https://www.cades.fr/pdf/rapportactivite/Rapport%20financier%20annuel%202024.pdf"},
   "insee-ipc": {"organisme": "Insee", "titre": "Indices annuels et mensuels des prix à la consommation (séries 000008965, 000441692, 011814639, 011814632)", "url": "https://www.insee.fr/fr/statistiques/serie/011814639"},
   "insee-smic": {"organisme": "Insee", "titre": "Montant du Smic brut horaire, série mensuelle depuis 1951 (série 000822484)", "url": "https://www.insee.fr/fr/statistiques/serie/000822484"},
   "smic-historique": {"organisme": "brut-vers-net.fr", "titre": "Évolution du SMIC depuis 1950", "url": "https://www.brut-vers-net.fr/evolution-smic"},

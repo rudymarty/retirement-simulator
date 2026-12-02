@@ -2154,9 +2154,9 @@ glowSeed: 179
 
 <div v-click class="mt-4 card !py-3 text-center">Au prorata des années dans chaque métier : <b class="text-white">20 ans ouvrier, puis 22 ans technicien → 170 trimestres</b>.</div>
 
-<div v-click class="mt-3 text-center text-white/80">Les femmes, qui vivent 4,1 ans de plus à 60 ans : la même règle, jusqu'à huit trimestres de plus, sous deux conditions : le droit européen de l'égalité, et le partage des droits dans le couple.</div>
+<div v-click class="mt-3 text-center text-white/80">Les femmes, qui vivent 4,1 ans de plus à 60 ans : la même règle, jusqu'à huit trimestres de plus, à condition de passer l'examen du droit européen de l'égalité.</div>
 
-<div class="footnote mt-2">Ordre de grandeur : espérance de vie à 35 ans par catégorie (Insee, 2009-2013), moyenne femmes-hommes ; la loi la mesurerait métier par métier. Femmes : Insee, Drees 2025 (pension inférieure de 37,5 %).</div>
+<div class="footnote mt-2">Ordre de grandeur : espérance de vie à 35 ans par catégorie (Insee, 2009-2013), moyenne femmes-hommes ; la loi la mesurerait métier par métier. Femmes : Insee (espérance de vie à 60 ans).</div>
 
 <!--
 Deuxième règle : partir selon l'espérance de vie de son métier. Le principe : pour chaque année d'espérance de vie en moins que la moyenne, quatre trimestres de moins à cotiser pour le taux plein ; pour chaque année en plus, quatre de plus ; huit trimestres au plus dans chaque sens. Le but : la même durée de retraite espérée pour tous.
@@ -2167,7 +2167,7 @@ Et dans cet ordre. D'abord le sens favorable, financé par la caisse commune : u
 
 [click] Et personne n'est enfermé dans une catégorie : la mesure serait faite par l'Insee, métier par métier, et chacun cumulerait ses trimestres au prorata des années passées dans chaque métier. Vingt ans ouvrier, puis vingt-deux ans technicien : 170 trimestres.
 
-[click] Et les femmes ? À 60 ans, elles vivent 4,1 ans de plus que les hommes. À durée de retraite égale, la même règle leur demanderait jusqu'à huit trimestres de plus. Nous l'assumons, à deux conditions : passer l'examen du droit européen de l'égalité, car la règle corrige une durée de retraite et non un sexe ; et la mettre en place avec le partage des droits dans le couple, parce que la pension de droit direct des femmes est aujourd'hui inférieure de 37,5 % à celle des hommes.
+[click] Et les femmes ? À 60 ans, elles vivent 4,1 ans de plus que les hommes. À durée de retraite égale, la même règle leur demanderait jusqu'à huit trimestres de plus. Nous l'assumons, à une condition : passer l'examen du droit européen de l'égalité, car la règle corrige une durée de retraite et non un sexe.
 -->
 
 ---

@@ -5,6 +5,30 @@
   "annee_min": 1950,
   "annee_max": 2150,
   "parametres": {
+    "DEPARTS_AVANT_AGE_LEGAL": {
+      "titre": "Nouveaux retraités de 2025 partis avant l’âge légal [ensemble, carrières longues, invalidité ou inaptitude, retraite progressive, catégories actives, militaires et pénibilité]",
+      "valeur": [47, 18, 17, 7, 5],
+      "unite": "% des nouveaux retraités",
+      "statut": "officiel",
+      "source": "cour-comptes-retraites-2026",
+      "note": "Âge moyen de départ : 63,1 ans en 2025, 60,5 ans en 2010. La Cour recommande de limiter ces départs anticipés et de porter l’âge à 65 ans pour les générations 1968 à 1972."
+    },
+    "REVALO_2027": {
+      "titre": "Revalorisation des pensions de base au 1er janvier 2027 [taux, plafond de la pension totale proposé par le gouvernement, économie]",
+      "valeur": [1.8, 1260, 4.1],
+      "unite": "%, €/mois, Md€",
+      "statut": "estimé",
+      "source": "plfss-2027-revalorisation",
+      "note": "Article 35 du PLFSS 2027 : +1,8 % jusqu’à 1 260 € de pension totale par mois, moins au-delà ; supprimé par le Sénat le 18 novembre (1,8 % pour toutes) ; échec de la commission mixte paritaire le 26 novembre 2026"
+    },
+    "CADES_DETTE": {
+      "titre": "Dette sociale reprise par la CADES depuis 1996 [reprise, amortie fin 2024, année de fin prévue]",
+      "valeur": [396.5, 258.6, 2033],
+      "unite": "Md€, Md€, année",
+      "statut": "officiel",
+      "source": "cades-2024",
+      "note": "Remboursée par la CRDS (0,5 % de presque tous les revenus, créée en 1996 pour treize ans et prolongée à chaque reprise de dette) et par une part de la CSG"
+    },
     "PASS": {
       "titre": "Plafond annuel de la Sécurité sociale",
       "valeur": 48060,
