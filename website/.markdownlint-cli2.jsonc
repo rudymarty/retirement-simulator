@@ -1,0 +1,5 @@
+// Markdown check of the repository (npx markdownlint-cli2), from the root. The rules are in .markdownlint.jsonc.
+{
+  "globs": ["**/*.md"],
+  "ignores": ["**/node_modules/**", "build/**", "site/docs/**", "template-website/**"]
+}

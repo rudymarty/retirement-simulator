@@ -1,0 +1,62 @@
+/* Fait par Rudy Marty, PhD, et Claude Opus 5.5 / Fable 5.1 (2026). Les couleurs du logo : le bleu de la répartition,
+   l'ambre de la capitalisation, celles du simulateur. */
+
+:root {
+  --bg: #f7f8fc;
+  --bg-tint: #eef1fa;
+  --surface: #ffffff;
+  --surface-2: #f1f3fa;
+  --line: rgb(20 28 58 / 10%);
+  --line-strong: rgb(20 28 58 / 18%);
+  --text: #141c3a;
+  --muted: #4a5470;
+  --faint: #6b7590;
+  --navy: #141c3a;
+  --warm: #3b5bdb;                         /* the main pair: primary button, kicker, gradient, glow */
+  --warm-2: #d08a0c;
+  --accent: #2f4bc4;                       /* labels, hovers */
+  --cool: #3b5bdb;                         /* the second pair: links, focus ring, glow */
+  --cool-2: #c47d08;
+  --green: #2f9e57;
+  --shadow: 0 1.2rem 3rem rgb(20 28 58 / 12%);
+  --shadow-strong: 0 2rem 5rem rgb(20 28 58 / 20%);
+  --code-bg: #10162a;
+  --code-text: #e6e9ef;
+  --glow: 0.28;                            /* the opacity of the glow behind the hero */
+  --nav-bg: rgb(247 248 252 / 80%);
+  --primary-to: #5f7cf0;                   /* the end of the gradient of the primary button */
+  --primary-shadow: rgb(59 91 219 / 30%);
+  --primary-shadow-hover: rgb(59 91 219 / 40%);
+  --card-shadow: 0 1px 2px rgb(20 28 58 / 4%);
+  --stage-bg: #0f1424;                     /* the dark stage of the numbers, in both themes */
+  --stage-glow-a: rgb(107 138 242 / 24%);
+  --stage-glow-b: rgb(245 158 11 / 18%);
+  --repos: 3;                              /* the columns of the repositories */
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0c1120; --bg-tint: #0f1528; --surface: #131a2e; --surface-2: #182038;
+    --line: rgb(255 255 255 / 8%); --line-strong: rgb(255 255 255 / 16%);
+    --text: #e8ecfa; --muted: #a9b2cb; --faint: #8590a8; --navy: #dce3f6;
+    --accent: #93a6ee; --cool: #6b8af2; --cool-2: #f59e0b; --green: #4ccd7a;
+    --shadow: 0 1.4rem 3.5rem rgb(0 0 0 / 45%); --shadow-strong: 0 2rem 5rem rgb(0 0 0 / 60%);
+    --code-bg: #0a0f1e; --glow: 0.4; --nav-bg: rgb(12 17 32 / 76%);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0c1120; --bg-tint: #0f1528; --surface: #131a2e; --surface-2: #182038;
+  --line: rgb(255 255 255 / 8%); --line-strong: rgb(255 255 255 / 16%);
+  --text: #e8ecfa; --muted: #a9b2cb; --faint: #8590a8; --navy: #dce3f6;
+  --accent: #93a6ee; --cool: #6b8af2; --cool-2: #f59e0b; --green: #4ccd7a;
+  --shadow: 0 1.4rem 3.5rem rgb(0 0 0 / 45%); --shadow-strong: 0 2rem 5rem rgb(0 0 0 / 60%);
+  --code-bg: #0a0f1e; --glow: 0.4; --nav-bg: rgb(12 17 32 / 76%);
+  color-scheme: dark;
+}
+
+/* ----- the components of this site -------------------------------------------------------------------------------- */
+
+/* the author's note under the closing call */
+.closing__note { max-width: 46rem; margin-inline: auto; font-size: 0.95rem; color: var(--faint); }

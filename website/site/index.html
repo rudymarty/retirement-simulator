@@ -1,0 +1,386 @@
+<!doctype html>
+<!-- Retraites ? Le choix de la raison. Fait par Rudy Marty, PhD, et Claude Opus 5.5 / Fable 5.1 (2026). -->
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Retraites ? Le choix de la raison</title>
+  <meta name="description" content="Un simulateur de retraite ouvert, fondé sur 75 ans de données officielles, et une proposition : rendre la retraite juste entre générations, avec un système mixte, la cigale et la fourmi.">
+  <meta name="author" content="Rudy Marty, PhD, et Claude Opus 5.5 / Fable 5.1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f7f8fc">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Retraites ? Le choix de la raison">
+  <meta property="og:description" content="Les injustices entre générations, chiffrées ; un système mixte qui rend la retraite à nouveau rentable ; un simulateur pour le vérifier soi-même.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/template-website/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/template-website/fonts/inter-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/template-website/base.css">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script src="assets/template-website/theme.js" data-key="retraites-theme"></script>
+  <script src="assets/template-website/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Aller au contenu</a>
+
+  <header class="nav" id="top">
+    <div class="wrap nav__bar">
+      <a class="brand" href="#top" aria-label="Retraites ? Le choix de la raison, retour en haut">
+        <img class="for-light" src="assets/img/mark.svg" alt="" width="34" height="34">
+        <img class="for-dark" src="assets/img/mark-dark.svg" alt="" width="34" height="34">
+        <span>Le choix de la raison</span>
+      </a>
+      <nav class="nav__links" id="nav-links" aria-label="Sections">
+        <a href="#constat">Le constat</a>
+        <a href="#solution">La solution</a>
+        <a href="#outil">Le simulateur</a>
+        <a href="#regles">Les règles</a>
+        <a href="#objections">Les objections</a>
+        <a href="#docs">Documents</a>
+      </nav>
+      <div class="nav__tools">
+        <button class="icon-btn" id="theme" type="button" aria-label="Thème : automatique" title="Thème : automatique">
+          <svg class="ico ico--auto" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" class="fill"/></svg>
+          <svg class="ico ico--light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg>
+          <svg class="ico ico--dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>
+        </button>
+        <button class="icon-btn nav__menu" id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="glow" aria-hidden="true"><span class="glow__a"></span><span class="glow__b"></span><span class="glow__c"></span></div>
+      <div class="wrap hero__grid">
+        <div class="hero__text">
+          <p class="kicker reveal">Simulateur · données officielles · 1950–2100</p>
+          <h1 class="display reveal">Retraites ?<br><span class="gradient">Le choix de la raison.</span></h1>
+          <p class="lead reveal">Un simulateur ouvert, fondé sur 75 ans de données officielles, et une proposition : rendre la
+            retraite juste entre générations, en réunissant la cigale et la fourmi, la répartition et l'épargne.</p>
+          <div class="hero__cta reveal">
+            <a class="btn btn--primary" href="docs/simulateur-retraite.html">Ouvrir le simulateur
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn btn--ghost" href="docs/presentation/retraites-le-choix-de-la-raison.html">Voir la présentation</a>
+          </div>
+          <ul class="hero__facts reveal" aria-label="L'essentiel">
+            <li>Un seul fichier, sans installation</li>
+            <li>62 sources citées</li>
+            <li>Chaque chiffre vérifiable</li>
+          </ul>
+        </div>
+        <div class="hero__visual reveal">
+          <div class="frame">
+            <div class="frame__bar" aria-hidden="true"><i></i><i></i><i></i><span>simulateur-retraite.html</span></div>
+            <img src="assets/img/screens/site.webp" width="1440" height="900" alt="Le simulateur, onglet Cycle de vie : les hypothèses à gauche, la pension, le rendement et ce que donnerait l'épargne à droite">
+          </div>
+          <div class="chip-float chip-float--a" aria-hidden="true"><span>Pour 1 € cotisé</span><strong>4,02 € en 1930, 1,65 € en 1977</strong></div>
+          <div class="chip-float chip-float--b" aria-hidden="true"><span><i class="dot"></i>Système mixte</span><strong>+37 % net en 2070</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="constat">
+      <div class="wrap">
+        <div class="section__head">
+          <p class="kicker reveal">Le constat</p>
+          <h2 class="reveal">Toutes les générations n'ont pas eu le même contrat.</h2>
+          <p class="reveal">Même métier, même effort : selon l'année de naissance, la répartition rapporte deux fois moins,
+            et le système actuel n'est pas financé.</p>
+        </div>
+        <div class="questions">
+          <article class="card reveal">
+            <span class="card__icon card__icon--warm"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 8h14M7 8l-3 7h6zM17 8l-3 7h6z"/></svg></span>
+            <h3>Entre générations</h3>
+            <p>Pour 1 € cotisé, un salaire médian né en 1930 a reçu 4,02 € ; né en 1950, 2,41 € ; né en 1977, 1,65 €. À profil
+              égal, chaque métier perd d'une génération à l'autre : c'est le hold-up social des générations nées avant 1960.</p>
+            <p class="card__metric"><b>2,4</b> fois moins pour chaque euro versé</p>
+          </article>
+          <article class="card reveal">
+            <span class="card__icon card__icon--cool"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0M17 11a3 3 0 1 0 0-6M21 20a6 6 0 0 0-4-5.7"/></svg></span>
+            <h3>La démographie</h3>
+            <p>4 cotisants par retraité en 1960, 1,7 aujourd'hui, 1,2 en 2070. La répartition seule n'est pas robuste aux crises
+              démographiques : ce sont les générations les moins nombreuses qui paient.</p>
+            <p class="card__metric"><b>1,2</b> cotisant par retraité en 2070</p>
+          </article>
+          <article class="card reveal">
+            <span class="card__icon card__icon--green"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M6 16V9M10 16V5M14 16v-6M18 16v-3"/></svg></span>
+            <h3>Le statu quo</h3>
+            <p>98 Md€ de déficit en 2070 selon le COR, et rien d'épargné : placées, les cotisations d'un salaire médian né en 1995
+              auraient formé 663 000 € de capital ; la répartition ne lui transmettra rien.</p>
+            <p class="card__metric"><b>0 €</b> transmis aux héritiers</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="solution">
+      <div class="wrap how">
+        <div class="how__drawing reveal">
+          <div class="frame">
+            <div class="frame__bar" aria-hidden="true"><i></i><i></i><i></i><span>Système mixte</span></div>
+            <img src="assets/img/screens/mix-new.webp" width="1440" height="647" loading="lazy" alt="La première pension d'un nouveau retraité selon son année de départ : la part par répartition en bleu, la rente de l'épargne en orange, le statu quo en trait blanc">
+          </div>
+        </div>
+        <div>
+          <div class="section__head">
+            <p class="kicker reveal">La solution</p>
+            <h2 class="reveal">La cigale et la fourmi, génération par génération.</h2>
+          </div>
+          <ol class="steps">
+            <li class="reveal"><b>Une part placée, à son nom.</b>
+              <span>Chaque génération garde toute sa carrière la part de sa tranche d'âge au début de la transition : 0 % près
+                de la retraite, 66 % pour les plus jeunes. À terme, 66 % des cotisations sur un compte à son nom.</span></li>
+            <li class="reveal"><b>Prêtée à l'État, garantie.</b>
+              <span>L'épargne est prêtée à l'État, indexée sur les prix, plus 1,5 % par an : ni krach ni inflation ne la
+                rongent.</span></li>
+            <li class="reveal"><b>Les intérêts payés chaque année.</b>
+              <span>Le manque de cotisations est emprunté aux épargnants eux-mêmes ; les intérêts sont payés surtout par les
+                bénéfices des entreprises, un tiers au plus par les gros salaires, le reste par le fonds des grands héritages.
+                Aucune cotisation en plus.</span></li>
+            <li class="reveal"><b>Les droits respectés.</b>
+              <span>Chaque pension par répartition suit la part de carrière restée en répartition. Seul effort : un gel de
+                24 mois pour les retraités de 70 ans et plus, les petites pensions épargnées.</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="stage">
+      <div class="wrap">
+        <div class="section__head">
+          <p class="kicker reveal">Les chiffres</p>
+          <h2 class="reveal">Ce que la proposition donne, net de ce que chacun paie.</h2>
+          <p class="reveal">Simulateur, scénario réaliste, réglages de la proposition ; chaque chiffre se retrouve dans l'onglet
+            Système mixte.</p>
+        </div>
+        <div class="numbers">
+          <div class="number reveal"><b>+<span class="count" data-to="37">37</span> %</b><span>de pensions nettes pour un départ en 2070</span></div>
+          <div class="number reveal"><b><span class="count" data-to="167">167</span> %</b><span>du PIB d'épargne en 2052, pour 131 % de dette de transition</span></div>
+          <div class="number reveal"><b>+<span class="count" data-to="21">21</span> %</b><span>de première pension pour un nouveau retraité de 2060</span></div>
+          <div class="number reveal"><b><span class="count" data-to="62">62</span> ans</b><span>l'âge légal, retrouvé pas à pas grâce au système mixte</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="outil">
+      <div class="wrap">
+        <div class="section__head">
+          <p class="kicker reveal">Le simulateur</p>
+          <h2 class="reveal">Un outil pour en juger soi-même.</h2>
+          <p class="reveal">Un seul fichier HTML, qui s'ouvre dans tout navigateur, sans installation ni connexion. Dix profils,
+            toute année de naissance de 1930 à 2006, trois scénarios, et chaque chiffre avec sa source.</p>
+        </div>
+        <div class="tabs reveal" role="tablist" aria-label="Les onglets du simulateur">
+          <button role="tab" id="t-cycle" aria-controls="p-cycle" aria-selected="true">Cycle de vie</button>
+          <button role="tab" id="t-gen" aria-controls="p-gen" aria-selected="false" tabindex="-1">Générations</button>
+          <button role="tab" id="t-mix" aria-controls="p-mix" aria-selected="false" tabindex="-1">Système mixte</button>
+          <button role="tab" id="t-win" aria-controls="p-win" aria-selected="false" tabindex="-1">Qui gagne</button>
+          <button role="tab" id="t-fin" aria-controls="p-fin" aria-selected="false" tabindex="-1">Financement</button>
+        </div>
+        <div class="panel" id="p-cycle" role="tabpanel" aria-labelledby="t-cycle">
+          <div class="frame"><img src="assets/img/screens/site.webp" width="1440" height="900" loading="lazy" alt="L'onglet Cycle de vie du simulateur"></div>
+          <div class="panel__text">
+            <h3>Votre carrière, mois par mois</h3>
+            <p>À gauche, vos hypothèses : profil, année de naissance, carrière, économie, règles. À droite, votre pension, le
+              rendement réel de vos cotisations et ce qu'aurait donné la même somme placée.</p>
+            <ul class="ticks"><li>Euros constants, au choix de l'indice</li><li>Données officielles avant 2026</li></ul>
+          </div>
+        </div>
+        <div class="panel" id="p-gen" role="tabpanel" aria-labelledby="t-gen" hidden>
+          <div class="frame"><img src="assets/img/screens/gen-chart.webp" width="1046" height="1638" loading="lazy" alt="Le rendement réel de la répartition et d'un placement selon l'année de naissance"></div>
+          <div class="panel__text">
+            <h3>Le rendement, génération par génération</h3>
+            <p>En bleu, la répartition : elle baisse pour chaque génération. En orange, le même effort placé : stable. Les deux
+              se croisent pour les générations nées au début des années 1960.</p>
+            <ul class="ticks"><li>Espérance de vie de l'Insee pour chaque génération</li><li>Âge d'entrée de la Drees</li></ul>
+          </div>
+        </div>
+        <div class="panel" id="p-mix" role="tabpanel" aria-labelledby="t-mix" hidden>
+          <div class="frame"><img src="assets/img/screens/site-mix.webp" width="1440" height="900" loading="lazy" alt="L'onglet Système mixte du simulateur"></div>
+          <div class="panel__text">
+            <h3>Régler la transition</h3>
+            <p>Les scénarios prêts à l'emploi, les tranches, le gel, qui paie les intérêts, la garantie, le retour à 62 ans, le
+              remboursement du capital : chaque réglage se copie en un lien.</p>
+            <ul class="ticks"><li>La proposition, et six autres scénarios</li><li>Un tableau de robustesse</li></ul>
+          </div>
+        </div>
+        <div class="panel" id="p-win" role="tabpanel" aria-labelledby="t-win" hidden>
+          <div class="frame"><img src="assets/img/screens/mix-gen.webp" width="1440" height="565" loading="lazy" alt="Gains et pertes nets selon la génération"></div>
+          <div class="panel__text">
+            <h3>Qui gagne, qui perd</h3>
+            <p>Les pensions de toute la retraite, moins ce que chaque génération paie, comparées au statu quo : les retraités de
+              70 ans et plus perdent un peu par le gel, tous les départs à partir de 2040 gagnent.</p>
+          </div>
+        </div>
+        <div class="panel" id="p-fin" role="tabpanel" aria-labelledby="t-fin" hidden>
+          <div class="frame"><img src="assets/img/screens/mix-fin.webp" width="1046" height="885" loading="lazy" alt="L'épargne retraite des Français et la dette de transition, en part du PIB"></div>
+          <div class="panel__text">
+            <h3>La France finance sa propre transition</h3>
+            <p>L'épargne des Français reste au-dessus de la dette de transition ; la règle d'or l'impose, et les intérêts sont
+              versés à des épargnants français, au lieu de prêteurs étrangers.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="compter">
+      <div class="wrap split">
+        <div class="reveal">
+          <div class="frame">
+            <div class="frame__bar" aria-hidden="true"><i></i><i></i><i></i><span>Cycle de vie</span></div>
+            <img src="assets/img/screens/cycle-80.webp" width="1440" height="565" loading="lazy" alt="Revenus, cotisations et pension par mois, année après année, pour un salaire médian à 15 ans de la retraite">
+          </div>
+        </div>
+        <div class="section__head">
+          <p class="kicker reveal">Vous pouvez déjà compter</p>
+          <h2 class="reveal">Combien vous avez payé, combien vous recevrez.</h2>
+          <p class="reveal">Un salaire médian né en 1977, décès à 80 ans, sans réversion : 353 000 € versés, 361 000 € reçus,
+            soit 1,02 € pour 1 €, +0,1 % par an. Placées, les mêmes cotisations auraient rapporté 2,1 % par an. Le but d'une
+            retraite n'est pas d'être « rentable », ni défavorable : retrouver ce que l'on a versé, avec la croissance de
+            l'économie, comme les autres générations.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="regles">
+      <div class="wrap">
+        <div class="section__head">
+          <p class="kicker reveal">Des règles justes pour tous</p>
+          <h2 class="reveal">Les mêmes règles, ajustées seulement à ce que personne ne choisit.</h2>
+          <p class="reveal">Son année de naissance, l'espérance de vie de son métier, sa santé. Le détail, chiffré, est dans
+            l'onglet Propositions du simulateur.</p>
+        </div>
+        <div class="questions">
+          <article class="card reveal">
+            <h3>Un seul régime</h3>
+            <p>Les mêmes cotisations et le même calcul pour tous ; les régimes spéciaux s'éteignent par tranches d'âge glissantes,
+              chaque trimestre acquis reste acquis.</p>
+          </article>
+          <article class="card reveal">
+            <h3>Revenir à 62 ans</h3>
+            <p>Six mois de moins tous les deux ans, de 172 à 164 trimestres. Grâce au système mixte, le coût baisse de 1,8 % du
+              PIB en 2035 à 0,7 % en 2070, contre 1,9 % pour toujours dans le statu quo.</p>
+          </article>
+          <article class="card reveal">
+            <h3>Toute la carrière</h3>
+            <p>La pension calculée sur toute la carrière, plus juste que les 25 meilleures années : le taux de base passe de 50 à
+              56 %, pour que la pension moyenne ne baisse pas.</p>
+          </article>
+          <article class="card reveal">
+            <h3>L'espérance de vie du métier</h3>
+            <p>Quatre trimestres de moins à cotiser par année d'espérance de vie en moins, huit au plus : d'abord le sens
+              favorable, au prorata de la carrière réelle.</p>
+          </article>
+          <article class="card reveal">
+            <h3>La maladie grave</h3>
+            <p>Une maladie grave qui réduit l'espérance de vie ouvre le droit au taux plein, quelle que soit son origine : un
+              droit acquis, qui n'est pas repris.</p>
+          </article>
+          <article class="card reveal">
+            <h3>Les grands héritages</h3>
+            <p>Un plafond de 2 à 3 M€ par enfant sur la vie ; le surplus revient à un fonds public, en nature, dont les revenus
+              paient une part des intérêts.</p>
+          </article>
+        </div>
+        <p class="callout reveal"><span><b>La CSG et la CRDS, à revenu égal.</b> Un salarié paie 9,53 % de son brut dès le
+          premier euro, un retraité de 0 à 9,1 % selon son revenu fiscal ; la CRDS, créée en 1996 pour treize ans, court
+          jusqu'en 2033. À revenu égal, le même prélèvement, et la fin de la CRDS comme prévu.</span></p>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="objections">
+      <div class="wrap">
+        <div class="section__head section__head--center">
+          <p class="kicker reveal">Les objections</p>
+          <h2 class="reveal">Dix objections, dix réponses.</h2>
+        </div>
+        <div class="faq">
+          <details class="reveal"><summary>« Le gain est payé par la dette. »</summary>
+            <p>Non : les intérêts sont payés chaque année, surtout par les bénéfices des entreprises, et le gain est compté net de
+              ce que chaque génération paie. +37 % pour un départ en 2070, dont +16 % sans aucune marge, par la seule
+              capitalisation.</p></details>
+          <details class="reveal"><summary>« Vous doublez la dette publique. »</summary>
+            <p>Une dette adossée à une épargne plus grande : 131 % du PIB de dette, 167 % d'épargne en 2052, détenues par les
+              Français. Pour le pays, chaque euro emprunté est un euro sur le compte d'un Français.</p></details>
+          <details class="reveal"><summary>« Et le capital de la dette, qui le rembourse ? »</summary>
+            <p>Personne n'a besoin de le rembourser : l'épargne des suivants le refinance, comme toute dette de l'État. Il est du
+              même ordre que les 9 964 Md€ de pensions déjà promises sans épargne (Insee). Le rembourser en 40 ans coûterait
+              jusqu'à 7,9 % du PIB par an : ce serait faire payer deux fois la transition.</p></details>
+          <details class="reveal"><summary>« Et si les taux montent ? »</summary>
+            <p>Le taux est fixé par la loi, prix + 1,5 %, pas par les marchés ; et le gain reste positif dans tous les scénarios
+              du tableau de robustesse, de +11 % à +95 %.</p></details>
+          <details class="reveal"><summary>« Un cadeau à la finance : voyez le Chili. »</summary>
+            <p>L'inverse du Chili : la répartition garde 34 % et la solidarité, l'épargne est prêtée à l'État, gérée par un fonds
+              public sans actionnaire. Le régime public des fonctionnaires, le RAFP, coûte 0,08 % de ses actifs par an.</p></details>
+          <details class="reveal"><summary>« Et la crise de 2008 ? »</summary>
+            <p>Prêtée à l'État, l'épargne ne dépend pas des marchés : prix + 1,5 % par an, quel que soit le cours de la Bourse,
+              et indexée sur l'inflation.</p></details>
+          <details class="reveal"><summary>« La Suisse a dit non en 2024. »</summary>
+            <p>Les Suisses ont refusé de baisser leurs rentes (67,1 % de non à la baisse du taux de conversion), pas leur deuxième
+              pilier, obligatoire depuis 1985. La leçon : une garantie modérée, fixée d'avance.</p></details>
+          <details class="reveal"><summary>« La génération de la transition paie deux fois. »</summary>
+            <p>Non : aucune cotisation en plus, le manque est emprunté aux épargnants eux-mêmes, et chaque pension suit la part de
+              carrière restée en répartition. Les départs de 2027 à 2039 sont à l'équilibre, les suivants gagnent.</p></details>
+          <details class="reveal"><summary>« Vous gelez les pensions des pauvres. »</summary>
+            <p>Seulement à partir de 70 ans, les 20 % de pensions les plus petites épargnées, la perte plafonnée à 4 % : 52 € par
+              mois sur 1 486 €. Pour 2027, le gouvernement proposait déjà d'épargner les pensions jusqu'à 1 260 €.</p></details>
+          <details class="reveal"><summary>« Des chiffres d'intelligence artificielle. »</summary>
+            <p>Code et données ouverts, 62 sources citées, des tests : chacun peut refaire le calcul. Les résultats rejoignent
+              ceux de l'Insee. Le Conseil d'orientation des retraites peut le refaire : nous le lui demandons.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="docs">
+      <div class="wrap docs">
+        <div>
+          <div class="section__head">
+            <p class="kicker reveal">Documents</p>
+            <h2 class="reveal">Le simulateur et la présentation, à un clic.</h2>
+            <p class="reveal">Deux fichiers HTML complets, qui s'ouvrent aussi depuis le disque, sans serveur ni connexion :
+              enregistrez-les, partagez-les.</p>
+          </div>
+          <div class="doc-links">
+            <a class="doc-link reveal" href="docs/simulateur-retraite.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 13h3M8 16h6"/></svg><span>Le simulateur<small>simulateur-retraite.html, onze onglets</small></span></a>
+            <a class="doc-link reveal" href="docs/presentation/retraites-le-choix-de-la-raison.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>La présentation<small>80 diapositives, avec les notes de l'orateur</small></span></a>
+            <a class="doc-link reveal" href="docs/simulateur-retraite.html#meth"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h6M8 11h6"/></svg><span>Les sources<small>l'onglet Méthode : chaque série et son origine</small></span></a>
+          </div>
+        </div>
+        <div class="frame reveal">
+          <div class="frame__bar" aria-hidden="true"><i></i><i></i><i></i><span>simulateur-retraite.html#mix</span></div>
+          <img src="assets/img/screens/site-mix.webp" width="1440" height="900" loading="lazy" alt="L'onglet Système mixte du simulateur">
+        </div>
+      </div>
+    </section>
+
+    <section class="section closing">
+      <div class="wrap">
+        <div class="section__head section__head--center">
+          <h2 class="reveal">Diffusez ce simulateur.</h2>
+          <p class="reveal">Pour que le débat s'appuie sur des chiffres vérifiables, et que les responsables politiques adoptent
+            au moins les règles de bonne gestion : épargner plutôt que promettre, payer les intérêts plutôt que les reporter,
+            sanctuariser l'épargne de chacun.</p>
+          <p class="reveal closing__note">Ce travail n'est pas un programme politique : un manifeste, fidèle aux chiffres et assumé
+            dans le ton. « Boomers », « hold-up social » : des piques voulues, pour faire réagir ; les chiffres, eux, sont
+            sourcés.</p>
+        </div>
+        <div class="hero__cta reveal">
+          <a class="btn btn--primary" href="docs/simulateur-retraite.html">Ouvrir le simulateur</a>
+          <a class="btn btn--ghost" href="docs/presentation/retraites-le-choix-de-la-raison.html">Voir la présentation</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <span>Retraites ? Le choix de la raison · fait par Rudy Marty, PhD, et Claude Opus 5.5 / Fable 5.1 (2026)</span>
+      <span><a href="docs/simulateur-retraite.html">Le simulateur</a> · <a href="#top">Haut de page</a></span>
+    </div>
+  </footer>
+</body>
+</html>

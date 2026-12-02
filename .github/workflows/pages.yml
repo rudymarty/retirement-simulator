@@ -1,0 +1,44 @@
+# Fait par Rudy Marty, PhD, et Claude Opus 5.5 / Fable 5.1 (2026).
+# Publie le site sur GitHub Pages à chaque envoi sur main (Settings → Pages → Source : GitHub Actions).
+# Le simulateur et la présentation ne sont jamais dans git : ce workflow les construit, les copie dans le site
+# (website/tools/sync.sh), puis publie website/site.
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Le simulateur (tests, puis le fichier unique)
+        run: npm test && npm run build
+      - name: La présentation (le fichier autonome)
+        working-directory: presentation
+        run: npm ci && npm run export-html
+      - name: Le site
+        run: bash website/tools/sync.sh
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: website/site
+      - id: deployment
+        uses: actions/deploy-pages@v4

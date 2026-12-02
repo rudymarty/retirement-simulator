@@ -342,6 +342,23 @@ part au-dessus du seuil, un gain ramené de +37 à +32 % ; c'est faire payer deu
 pas, année par année, le refinancement entre le fonds et l'État, ni le cas où les placements des jeunes ne couvriraient
 plus les rentes (effondrement des naissances) : c'est la règle d'or qui ferait alors rembourser l'excédent.
 
+## 24. « Revenir à 62 ans, c'est de la démagogie » (attaque ajoutée le 2 décembre)
+
+**Attaque.** Après avoir dénoncé le coût du retour à 62 ans chez les autres candidats, la proposition le reprend, avec
+164 trimestres en plus : c'est la promesse la plus chère de la campagne.
+
+**Réponse.** Le retour à 62 ans n'est pas gratuit, et le simulateur le chiffre : 1,8 % du PIB en 2035, estimation
+haute (tout le monde avance son départ de deux ans). La différence est ailleurs : dans le statu quo, ce coût reste pour
+toujours (1,9 % du PIB en 2070) ; avec le système mixte, il baisse à 0,7 % en 2070, parce que chacun finance de plus en
+plus ses années de retraite en plus avec sa propre épargne. La règle est progressive (six mois tous les deux ans), la
+pension est calculée sur toute la carrière à un taux neutre, et l'âge légal ne fait que rejoindre l'âge réel d'une partie
+des assurés : 47 % des nouveaux retraités de 2025 sont partis avant l'âge légal (Cour des comptes).
+
+**Reste.** La règle d'or rembourse l'excédent de dette pendant onze ans : le retour à 62 ans pèse surtout pendant la
+transition, et il pourrait commencer plus tard (réglage « Premier pas vers 62 ans »). Le modèle ne déduit pas les
+allocations que touchaient les 62-63 ans sans emploi, ce qui surestime le coût ; il ne compte pas non plus l'effet sur
+l'emploi des seniors.
+
 ## Ce qui reste, par ordre d'importance
 
 1. Le coût budgétaire des cotisations employeur de la fonction publique (attaques 6 et 15).

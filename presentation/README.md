@@ -4,7 +4,7 @@ Fait par Rudy Marty, PhD, et Claude Opus 5.5 / Fable 5.1 (2026).
 
 L'exposé qui accompagne le simulateur : ce que l'on attend d'une retraite, les deux systèmes, l'outil, les injustices
 chiffrées, la solution d'un système mixte par générations, les objections et nos réponses, des règles justes pour tous, et
-la comparaison avec les six principaux candidats de 2027. 76 diapositives, environ 80 minutes (70 à 90 selon le rythme),
+la comparaison avec les principaux candidats de 2027. 80 diapositives, environ 85 minutes (75 à 95 selon le rythme),
 avec le texte de l'orateur dans les notes de chaque diapositive et l'endroit de chaque clic.
 
 Faite avec [Slidev](https://sli.dev) et l'habillage commun
@@ -22,9 +22,9 @@ sans serveur ni connexion.
 | Les injustices | 16 à 30 | ambre | rendement par génération (les boomers), 1 € cotisé, parents et enfants, démographie (pas robuste aux crises), niveau de vie, le covid, à profil égal, régimes spéciaux, espérance de vie, statu quo, coût de la justice, la synthèse en une diapositive, le hold-up social des générations nées avant 1960 |
 | La solution | 31 à 49 | vert | T0, principe, tranches glissantes en courbe, droits respectés (part de la rente), épargne prêtée à l'État, financer la transition, qui paie les intérêts et pourquoi eux, la dette des choix passés comparée à la dette cachée, gagnants nets, première pension (en euros pour le salaire médian), scénarios, ce qui existe déjà, dix pays, garanties personnelles, calendrier (coût du retard), conditions |
 | Les objections | 50 à 60 | vert-jaune | une objection par diapositive : la dette, la dette publique, le capital de la dette (refinancé ou remboursé), les taux (tableau de robustesse, OAT à 4,8 %), le Chili, 2008, la Suisse, la double peine, le gel, l'intelligence artificielle |
-| Des règles justes | 61 à 66 | violet | un seul régime, tous égaux devant l'âge de départ ?, espérance de vie du métier (le sens favorable d'abord, le prorata), maladie grave, grands héritages (la réversion reste dans le simulateur, pas dans l'exposé) |
-| Les candidats de 2027 | 67 à 71 | rose | les six principaux candidats : programmes, convergences, ce qui ne tient pas, la comparaison |
-| Conclusion | 72 à 76 | bleu | ce qu'il faut retenir, vérifier soi-même, ce que nous demandons (diffuser le simulateur d'abord), pourquoi ce travail (les piques sont voulues), questions |
+| Des règles justes | 61 à 68 | violet | un seul régime, le retour à 62 ans (grâce au système mixte), la pension sur toute la carrière, tous égaux devant l'âge de départ ?, espérance de vie du métier (le sens favorable d'abord, le prorata), maladie grave, grands héritages (la réversion reste dans le simulateur, pas dans l'exposé) |
+| Les candidats de 2027 | 69 à 75 | rose | les principaux candidats : programmes, Éric Zemmour (sortir de la répartition), convergences, ce qui ne tient pas, deux failles et deux réponses (Libération), la comparaison |
+| Conclusion | 76 à 80 | bleu | ce qu'il faut retenir, vérifier soi-même, ce que nous demandons (diffuser le simulateur d'abord), pourquoi ce travail (les piques sont voulues), questions |
 
 ## Présenter
 
@@ -60,7 +60,7 @@ bash tools/captures.sh    # construit la page du simulateur, puis public/screens
 
 Le script ouvre `dist/simulateur-retraite.html` dans Chromium sans interface (thème sombre, double résolution) et
 découpe chaque carte d'après sa position ; `cycle-80.png` est le graphique du cycle de vie avec un décès à 80 ans et sans
-réversion (le script règle ces deux champs avant la capture). Les cadres orange des diapositives 9, 13 et 73 sont placés
+réversion (le script règle ces deux champs avant la capture). Les cadres orange des diapositives 9, 13 et 77 sont placés
 en % de l'image : à revoir si la page change de mise en page. Le Chromium vient de `npm run export-browser` (le « headless
 shell » de Playwright, que `../tools/chrome.sh` trouve).
 
@@ -124,17 +124,22 @@ règle d'or, gel de 24 mois pour les retraités de 70 ans et plus, avec 20 % de 
 | 47 | 0,08 % de frais par an | ERAFP, rapport annuel 2024 |
 | 48 | T0 = 2027 : gagnants dès 2040, +37 % en 2070 ; T0 = 2032 : 2045, +34 % ; T0 = 2037 : 2050, +20 % | onglet Système mixte, année de début de la transition |
 | 53 | dette de transition : 78 Md€ (T0 = 2027), 4 714 Md€ (2052), 9 835 Md€ au plus (2081), puis elle baisse ; refinancée : 4,4 % du PIB par an au plus, gros salaires 27 %, +37 % ; remboursée en 60, 40, 25 ans : 6,9, 7,9, 8,4 % du PIB, gros salaires 40, 47, 50 %, gain +34, +32, +30 % (entreprises jusqu'à 26, 30, 32 % de leur excédent brut) ; 9 964 Md€ de droits acquis | onglet Système mixte, réglage « Le capital de la dette de transition » (fonds des héritages d'abord) ; Insee, tableau 29 |
+| 59 | revalorisation 2027 : +1,8 % jusqu'à 1 260 € de pension totale, 4,1 Md€ d'économies ; supprimé par le Sénat (18 novembre), échec de la CMP (26 novembre) | PLFSS 2027, article 35 ; JeChange, 27 novembre 2026 (`REVALO_2027`) |
+| 63 | 64 ans au plus, puis 63,5 ; 63 ; 62,5 ; 62 ans tous les deux ans dès T0 + 2, de 172 à 164 trimestres ; 47 % des nouveaux retraités de 2025 partis avant l'âge légal ; coût 59 Md€ (1,8 % du PIB) en 2035, 0,7 % en 2070, statu quo 2,0 % puis 1,9 % ; dette 157 % < épargne 167 % en 2052 ; +39 % en 2070 ; règle d'or onze ans | onglet Système mixte, scénario « Avec le retour à 62 ans » ; Cour des comptes, note du 23 novembre 2026 (`DEPARTS_AVANT_AGE_LEGAL`) |
+| 64 | taux de base 50 → 56 % (neutre pour le salaire médian né en 1977 et en 1995) ; fonction publique : 105 % du traitement moyen au lieu de 75 % du dernier ; profils nés vers 1975 : smicard 1 288 € (+4 %), carrière hachée 1 428 € (+2 %), médian 1 689 € (−1 %), ingénieur 2 344 € (−3 %), cadre dirigeant 3 969 € (0 %) | onglet Propositions, proposition 5 (`neutralTaux`, règles proposées) |
 | 51, 52, 54 à 60 | 82 Md€, 54 / 33 / 13 % ; +37 %, +16 % ; 131 % < 167 % ; 71 Md€ ; robustesse : prix + 0,5 % (150 %, 9 %, +11 %), garantie = croissance (153 %, 13 %, +16 %), prix + 2,5 % (187 %, 45 %, +75 %), OAT de novembre 2026 à 4,77 %, soit prix + 2,9 % (196 %, 53 %, +95 %), pessimiste (136 % < 175 %, 34 %, +50 %), optimiste (126 % < 158 %, 21 %, +23 %) ; RAFP 0,08 % ; Suisse : 67,1 % de non, taux de conversion de 6,8 % à 6 % ; −19 % sans emprunt ; gel ; Destinie 2,5 % (1950) et 1,75 % (1970) | onglet Système mixte, « Robustesse » (`OAT_10_ANS_RECENT`) ; ERAFP 2024 ; résultats officiels de la votation du 22 septembre 2024 (Le Temps, RTS) ; Insee (Destinie, 2015) |
-| 62, 64, 65 | 164 à 180 trimestres ; 170 trimestres pour 20 ans ouvrier et 22 ans technicien ((20 × 164 + 22 × 175) / 42) ; 4,1 ans, 37,5 % ; 62 ans, 55 ans, 50 % | onglet Propositions (Insee, Drees fiche 05, Service Public, Code du travail numérique) |
-| 63 | 6,4 ans ; compte de prévention réduit à six facteurs en 2017 | Insee Première n° 1584 ; ordonnance n° 2017-1389 du 22 septembre 2017 |
-| 66 | 300 Md€, 15 Md€, 4,2 M€, 13 M€, 70 000 € ; 10 à 15 Md€ reçus par an, 25 % des intérêts au plus, 11 Md€ en 2052 | CAE note n° 69 (2021) ; estimation du simulateur |
-| 68, 70 | RN : 60 à 62 ans, 40 à 42 annuités, 2e pilier obligatoire (Caisse des dépôts, 4 à 6 % visés), décote de 5 % par trimestre, 18,6 Md€ en 2032 | Public Sénat, 17 novembre 2026 ; Institut Montaigne, chiffrage du programme législatif 2024 (34,7 Md€ par an) |
-| 68, 70 | LFI : 60 ans, 40 annuités ; 27 Md€ selon LFI ; 85,8 Md€ (médian, 2022) et 70,1 Md€ (révision NUPES) | Institut Montaigne, présidentielle 2022 et législatives 2022 |
-| 68, 70 | Horizons : 65 ans, 45 annuités, capitalisation collective, 500 € au premier emploi | edouardphilippe.fr/programme/retraites ; CNews, 15 novembre 2026 |
-| 68, 70 | PP : retour à 62 ans, pénibilité, pas de capitalisation ; retour à 62 ans : 10,4 Md€ en 2035, 14,3 Md€ avec 42 annuités | programme Place publique ; Cour des comptes, simulation présentée au Sénat (2025) |
-| 68, 70 | NE : 65 ans, 40 % des cotisations sur un compte individuel, socle de 1 000 €, gel au-dessus de 2 000 à 2 200 € | unenouvelleenergie.fr (FAQ, 29 novembre 2025) ; presse |
-| 68, 70 | LR : 63 ans au plus tôt (décote de 7 % par an), taux plein à 65 ans, capitalisation pour les jeunes (au moins 4 %), heures supplémentaires exonérées | LCP, 22 septembre 2026 |
-| 71 | grille de comparaison | lecture de l'auteur, d'après les programmes publiés au 17 novembre 2026 |
+| 62, 66, 67 | 164 à 180 trimestres ; 170 trimestres pour 20 ans ouvrier et 22 ans technicien ((20 × 164 + 22 × 175) / 42) ; 4,1 ans, 37,5 % ; 62 ans, 55 ans, 50 % | onglet Propositions (Insee, Drees fiche 05, Service Public, Code du travail numérique) |
+| 65 | 6,4 ans ; compte de prévention réduit à six facteurs en 2017 | Insee Première n° 1584 ; ordonnance n° 2017-1389 du 22 septembre 2017 |
+| 68 | 300 Md€, 15 Md€, 4,2 M€, 13 M€, 70 000 € ; 10 à 15 Md€ reçus par an, 25 % des intérêts au plus, 11 Md€ en 2052 | CAE note n° 69 (2021) ; estimation du simulateur |
+| 70, 73 | RN : 60 à 62 ans, 40 à 42 annuités, 2e pilier obligatoire (Caisse des dépôts, 4 à 6 % visés), décote de 5 % par trimestre, 18,6 Md€ en 2032 | Public Sénat, 17 novembre 2026 ; Institut Montaigne, chiffrage du programme législatif 2024 (34,7 Md€ par an) |
+| 70, 73 | LFI : 60 ans, 40 annuités ; 27 Md€ selon LFI ; 85,8 Md€ (médian, 2022) et 70,1 Md€ (révision NUPES) | Institut Montaigne, présidentielle 2022 et législatives 2022 |
+| 70, 73 | Horizons : 65 ans, 45 annuités, capitalisation collective, 500 € au premier emploi | edouardphilippe.fr/programme/retraites ; CNews, 15 novembre 2026 |
+| 70, 73 | PP : retour à 62 ans, pénibilité, pas de capitalisation ; retour à 62 ans : 10,4 Md€ en 2035, 14,3 Md€ avec 42 annuités | programme Place publique ; Cour des comptes, simulation présentée au Sénat (2025) |
+| 70, 73 | NE : 65 ans, 40 % des cotisations sur un compte individuel, socle de 1 000 €, gel au-dessus de 2 000 à 2 200 € | unenouvelleenergie.fr (FAQ, 29 novembre 2025) ; presse |
+| 70, 73 | LR : 63 ans au plus tôt (décote de 7 % par an), taux plein à 65 ans, capitalisation pour les jeunes (au moins 4 %), heures supplémentaires exonérées | LCP, 22 septembre 2026 |
+| 71 | Zemmour : sortir de la répartition en 20 à 30 ans, nés avant 1980 en répartition, 64 puis 65 ans dès 2032, CSG d'activité supprimée (90 Md€) ; hausse de la dette selon l'iFRAP | Europe 1 et CNews, « Objectif Élysée 2027 », 26 novembre 2026 ; MonVote2027 ; PolitiqueMatin |
+| 74 | six candidats pour une part de capitalisation ; deux failles : rendements pas garantis, financement de la transition | Libération, F. Durupt, 28 novembre 2026 (et sa reprise par l'Université populaire de Toulouse) |
+| 75 | grille de comparaison | lecture de l'auteur, d'après les programmes publiés au 26 novembre 2026 |
 
 ## Crédits
 

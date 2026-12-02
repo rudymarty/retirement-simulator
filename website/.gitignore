@@ -1,0 +1,5 @@
+node_modules/
+/build/
+*.log
+# le simulateur et la présentation, copiés par tools/sync.sh (construits, jamais dans git)
+/site/docs/

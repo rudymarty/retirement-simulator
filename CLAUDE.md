@@ -129,7 +129,9 @@ framing is the author's.
 | `data/` | `officiel/` (CSV with `# titre/unite/statut/source/consulte/note` headers), `estimations/`, `hypotheses/`, `parametres-2026.json`, `sources.json`. Every source must be cited by a dataset or a parameter (test). |
 | `tools/` | `build.mjs`, `load-data.cjs`, `fetch-officiel.mjs` (INSEE BDM + Eurostat, no key), check scripts (`verifier-*.sh`, `captures.sh`, `chrome.sh`), INSEE helpers (Python). See `tools/README.md`. |
 | `tests/` | `node:test`, no dependency: data consistency and engine. |
-| `presentation/` | The talk (Slidev, template-presentation 1.1.0, French numbers with `deck.locale: fr-FR`): 76 slides in seven parts (about 80 minutes), speaker notes, `components/SlidingBands.vue`, screenshots from `tools/captures.sh`. See its README (every figure with its source). |
+| `presentation/` | The talk (Slidev, template-presentation 1.1.0, French numbers with `deck.locale: fr-FR`): 80 slides in seven parts (about 85 minutes), speaker notes, `components/SlidingBands.vue`, screenshots from `tools/captures.sh`. See its README (every figure with its source). |
+| `website/` | The project's web page (template-website 1.1.1, French only): `site/index.html` summarises the ideas and links the simulator and the deck, copied into `site/docs/` (built, out of git) by `website/tools/sync.sh`; `--images` turns the deck's screenshots into WebP. See its README and CLAUDE.md. |
+| `.github/workflows/pages.yml` | GitHub Pages: tests, builds the simulator and the deck, runs `website/tools/sync.sh`, publishes `website/site`. The repository has no remote yet: the author creates the GitHub repository and turns on Pages (Source: GitHub Actions). |
 
 Tabs: `cycle rend gen ctx cost demo mix regles prof table meth`; a tab opens from the address (`index.html#mix`).
 Adding a tab: button + `<section class="view">` in `index.html`, entry in `VIEWS`, and the `TABS` lists in
@@ -138,7 +140,7 @@ Adding a tab: button + `<section class="view">` in `index.html`, entry in `VIEWS
 ## Commands
 
 ```
-npm test            # 26 tests (data + engine)
+npm test            # 27 tests (data + engine)
 npm run build       # dist/simulateur-retraite.html (share) + build/donnees.js (index.html) + build/artefact.html (claude.ai)
 npm run check       # every tab × every deflator in headless Chromium, no JavaScript error
 npm run links       # every link of data/sources.json answers
@@ -162,13 +164,14 @@ and the source table of `presentation/README.md`, and retake the screenshots (`b
 cover title on two lines (« Retraites ? » / « Le choix de la raison »), last slide « Questions ? » only, signature
 « Rudy Marty, PhD, et Claude Opus 5.5 / Fable 5.1 · 2026 » on the cover and the last slide. Box marks over screenshots use
 `v-mark="{ at, type: 'box' }"` without `v-click` (the reveal moves the element and offsets the mark); they are placed
-in percent of the screenshot, so when a note or a card is added above, re-measure them (slides 9, 13 and 73). The
+in percent of the screenshot, so when a note or a card is added above, re-measure them (slides 9, 13 and 77). The
 headless Chromium is the Playwright « headless shell » that `npm run export-browser` installs; `tools/chrome.sh` finds it
 (the full Playwright Chromium was gone from `~/.cache/ms-playwright` on 2026-12-01).
 
-The seventh part, « Et les candidats de 2027 ? » (slides 67–71, rose), summarises the pension programmes of the six
-main candidates (Le Pen, Mélenchon, Philippe, Glucksmann, Lisnard, Retailleau) **as of 17 November
-2026**, with what joins the proposal, what does not hold for the budget, and a five-criteria grid that is the author's
+The seventh part, « Et les candidats de 2027 ? » (slides 69–75, rose), summarises the pension programmes of the main
+candidates (Le Pen, Mélenchon, Philippe, Glucksmann, Lisnard, Retailleau, as of 17 November 2026; Éric Zemmour's plan of
+26 November 2026 on its own slide, 71), and Libération's two flaws of the campaign's capitalisation promises with our
+two answers (slide 74), with what joins the proposal, what does not hold for the budget, and a five-criteria grid that is the author's
 reading (said in the footnote). Sources and costings are in the README source table. Programmes move: refresh these
 slides when a candidate publishes or changes a programme, and when the independent costings come out (expected early
 2027). No poll percentages on the slides (author's request, 2026-12-01: off topic; « les principaux candidats »). Stay fair: quote each camp's own figure next to the independent one.
@@ -196,14 +199,24 @@ The author's choices for the deck (2026-12-01), to keep:
   capital de la dette, qui le rembourse ? » (refinanced by the next savers like any State debt; repaying it in 60/40/25
   years is shown with its cost, from the simulator's amortization setting); the robustness table lives in objection 4
   with the « OAT de novembre 2026 » row; the old robustness slide is gone;
-- the end: « Diffusez ce simulateur » is the first ask, and the « six règles » are un seul régime, l'espérance de vie du
-  métier, la maladie grave, le système mixte, la règle d'or, les grands héritages; « Pourquoi ce travail » (slide 75) is
+- the return to 62 (author's request, 2026-12-02, « grâce aux économies »): slides 63–64 and Propositions tab
+  proposition 5: legal age 64 at most, then six months less every two years (63.5, 63, 62.5, 62 from T0 + 8, the
+  ultimate base), quarters 172 → 164 at the same pace, for every departure; the pension computed on the whole career at
+  the neutral rate (régime général 50 → 56 %; the fonction publique would need ~105 % of its career average instead of
+  75 % of the last salary: it joins through the single regime). Kept as an option of the mixed system (scenario « Avec
+  le retour à 62 ans »), not the default, so the deck's mixed-system figures stay those of the proposal at 64; its cost
+  falls from 1.8 % of GDP (2035) to 0.7 % (2070) against 1.9 % for ever in the status quo; the Cour des comptes' 47 %
+  of 2025 retirees leaving before the legal age backs it;
+- the end: « Diffusez ce simulateur » is the first ask, and « Portez ces propositions » lists un seul régime, le retour
+  à 62 ans, l'espérance de vie du métier, la maladie grave, le système mixte, la règle d'or, les grands héritages;
+  « Pourquoi ce travail » (slide 79) is
   the author's manifesto, first person, signed « Rudy Marty, PhD », rewritten in a professional tone on 2026-12-02: it
   says that « boomers », « hold-up social », « gérontocratie » are deliberate jabs to make people react (the figures are
   sourced), « Je demande justice, pas une revanche », and keeps the cancer-cure joke (« le sens de l'humour : l'une des
   rares choses que l'on ne prélève pas encore à la source »); the offensive titles stay;
 - survivor pensions: the reform idea (limit réversion, split rights) is **not on the slides** any more (author,
-  2026-12-02); it stays in the Propositions tab and in the calculations. Facts about today's réversion stay;
+  2026-12-02); it stays in the Propositions tab and in the calculations. Facts about today's réversion stay; the
+  « partage des droits dans le couple » condition of the women's rule is off the slides too (2026-12-02);
 - no short version: the talk may run over an hour, but keep it concise and avoid repeating a figure on two slides.
 
 ## Open issues (state on 2026-11-15, evening)
@@ -216,7 +229,7 @@ expectancy data (F8), Monte-Carlo in the aggregate model, national-accounts trea
 decision, 2026-12-01).
 
 [AMELIORATIONS.md](AMELIORATIONS.md) (tool and deck, with the state of what was done) and [OPPOSANT.md](OPPOSANT.md)
-(twenty-three attacks, each with its answer and what remains) list what to fix before any wide diffusion.
+(twenty-four attacks, each with its answer and what remains) list what to fix before any wide diffusion.
 The first item changes every figure of the mixed system: the interest on the transition debt must be paid by
 someone in the model (today it compounds, so the generational gain grows with the debt rate: +44 % at an OAT of
 3.4 %, +104 % at 4.8 %). Read it before touching `mixCore`.
@@ -263,6 +276,20 @@ After work, remove what the work created: `build/`, `captures/`, `presentation/n
   (`mixState.amort` 0/60/40/25, `amortSrc` 'fonds'|'preleve', link `am`/`ams`; engine `o.amortYears`, `o.amortSrc`, years
   `amort`, `amortFund`): each yearly loan repaid in N equal instalments, paid like the interest, the inheritance fund's
   capital first. Repaying costs a lot (40 years: 7.9 % of GDP a year at most, high wages 47 %, gain 2070 +32 %).
+- Return to 62 (2026-12-02). Engine: `rulesFor(b, regime, prop)` with `prop = {from, tauxPrive}` (`propAge`, `propQ`,
+  `propAgeYear`; whole career = `best: 43` and `taux: prop.tauxPrive` for the `prive` kind only); `neutralTaux(params,
+  E)`; `params.prop` reaches `forBirth()` and `profileParams()`. Page: `state.propRules` (left panel, rules group),
+  `propCfg()` = `{from: mixState.start + mixState.age62Lag, tauxPrive: propTaux().prive}` (median 1977 and 1995,
+  rounded: 56). Mixed model: `o.age62From` (page `mixState.age62`, `age62Lag` 2, link `a62`/`a62l`, preset `p62`):
+  the share of the 62–63 year-olds already retired in year t (`earlyAt`) draws its PAYG pension (`rhoSq(t)` × `fP` of
+  its generation) and stops contributing; years carry `early62` (Md€) and `ageLegal`; cohorts get the extra pension
+  years. Simplifications (said on the page): everyone advances departure like the legal age (high estimate), the funded
+  savings simply pay out earlier, the benefits the 62–63 year-olds without a job drew are not deducted. The status quo
+  keeps 64.
+- CSG and CRDS (Propositions tab, proposition 8, author's request 2026-12-02): wages 9.53 % of gross from the first euro
+  (`SAL_RATES`), pensions 0 to 9.1 % by household income (`CSG_PENSION`); CRDS created in 1996 for thirteen years,
+  extended to 2033 (`CADES_DETTE`: 396.5 Md€ taken over, 258.6 repaid at end 2024). The stated rule (same levy at
+  equal income, protecting small incomes; CRDS ends in 2033) is my wording of the author's view: check with the author.
 - `S.allege` (page default **false** since 2026-11-17): employer pension contributions reduced for wages under 1.6 SMIC
   (general relief; 1.33 SMIC and 60 % of the old-age part for 1996–2002; complementary since 2019). Off by default
   because the State compensates the relief to the funds with VAT (fully for Agirc-Arrco): the cost of a pension is

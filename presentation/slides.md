@@ -163,8 +163,8 @@ glowSeed: 15
   <div v-click class="layer"><span class="i-ph-warning-duotone text-amber-300" /><b>Les injustices</b><span>entre générations, entre métiers, entre régimes, chiffrées</span></div>
   <div v-click class="layer"><span class="i-ph-plant-duotone text-emerald-300" /><b>La solution</b><span>un système mixte, génération par génération, financé par les Français</span></div>
   <div v-click class="layer"><span class="i-ph-chats-teardrop-duotone text-lime-300" /><b>Les objections</b><span>une par une, et nos réponses</span></div>
-  <div v-click class="layer"><span class="i-ph-gavel-duotone text-violet-300" /><b>Des règles justes</b><span>un seul régime, l'âge de départ selon le métier et la santé, les grands héritages</span></div>
-  <div v-click class="layer"><span class="i-ph-check-square-offset-duotone text-rose-300" /><b>Les candidats 2027</b><span>les six principaux candidats, leurs retraites, et la comparaison</span></div>
+  <div v-click class="layer"><span class="i-ph-gavel-duotone text-violet-300" /><b>Des règles justes</b><span>un seul régime, le retour à 62 ans, l'âge selon le métier et la santé, les grands héritages</span></div>
+  <div v-click class="layer"><span class="i-ph-check-square-offset-duotone text-rose-300" /><b>Les candidats 2027</b><span>les principaux candidats, leurs retraites, et la comparaison</span></div>
 </div>
 
 <!--
@@ -182,7 +182,7 @@ Le plan, en sept parties.
 
 [click] Puis des règles nouvelles pour que la retraite soit juste aussi entre métiers, face à la maladie, et devant l'héritage.
 
-[click] Et pour finir, ce que proposent les six principaux candidats de 2027, comparé à notre solution.
+[click] Et pour finir, ce que proposent les principaux candidats de 2027, comparé à notre solution.
 -->
 
 ---
@@ -1984,11 +1984,15 @@ glowSeed: 178
 
 <div class="mt-3 text-2xl font-semibold text-lime-300">Non : seulement à partir de 70 ans, les plus petites pensions épargnées, la perte plafonnée.</div>
 
-<div class="grid grid-cols-3 gap-6 mt-8">
-  <div v-click class="card !p-6"><b class="text-white text-xl">70 ans et plus seulement</b><div class="mt-3 text-lg text-white/70">ceux qui ont le plus profité du système ; les retraités partis récemment ne sont pas gelés.</div></div>
-  <div v-click class="card !p-6"><b class="text-white text-xl">Les petites pensions épargnées</b><div class="mt-3 text-lg text-white/70">les 20 % de pensions les plus petites ne sont pas gelées.</div></div>
-  <div v-click class="card !p-6"><b class="text-white text-xl">Une perte plafonnée</b><div class="mt-3 text-lg text-white/70">−3,5 % de pouvoir d'achat une fois pour toutes, 4 % au plus : 52 € par mois sur 1 486 €. Les retraités vivent en moyenne aussi bien que les actifs (100,2 %).</div></div>
+<div class="grid grid-cols-3 gap-6 mt-5">
+  <div v-click class="card !p-6"><b class="text-white text-xl">70 ans et plus seulement</b><div class="mt-2 text-base text-white/70">ceux qui ont le plus profité du système ; les retraités partis récemment ne sont pas gelés.</div></div>
+  <div v-click class="card !p-6"><b class="text-white text-xl">Les petites pensions épargnées</b><div class="mt-2 text-base text-white/70">les 20 % de pensions les plus petites ne sont pas gelées.</div></div>
+  <div v-click class="card !p-6"><b class="text-white text-xl">Une perte plafonnée</b><div class="mt-2 text-base text-white/70">−3,5 % de pouvoir d'achat une fois pour toutes, 4 % au plus : 52 € par mois sur 1 486 €. Les retraités vivent en moyenne aussi bien que les actifs (100,2 %).</div></div>
 </div>
+
+<div v-click class="mt-5 text-center text-lg text-white/80">Épargner les petites pensions est déjà sur la table : pour 2027, le gouvernement proposait de ne revaloriser pleinement que les pensions <b class="text-white">jusqu'à 1 260 € par mois</b> (4,1 Md€).</div>
+
+<div class="footnote mt-3">PLFSS 2027, article 35 : +1,8 % jusqu'à 1 260 € de pension totale ; supprimé par le Sénat le 18 novembre, échec de la commission mixte paritaire le 26 novembre 2026 (JeChange, 27 novembre).</div>
 
 <!--
 « Vous gelez les pensions des pauvres. » Non.
@@ -1998,6 +2002,8 @@ glowSeed: 178
 [click] Les 20 % de pensions les plus petites sont épargnées.
 
 [click] Et la perte est plafonnée : 3,5 % de pouvoir d'achat une fois pour toutes, 4 % au plus. 52 euros par mois sur une pension de 1 486 euros. Rappelons que les retraités vivent aujourd'hui, en moyenne, aussi bien que l'ensemble des Français.
+
+[click] Et l'idée d'épargner les petites pensions est déjà sur la table : pour 2027, le gouvernement proposait de ne revaloriser pleinement, de 1,8 %, que les pensions jusqu'à 1 260 euros par mois, pour 4,1 milliards d'économies. Le Sénat l'a refusé, le débat continue. Notre gel est plus juste : il ne touche que les plus âgés, ceux qui ont le plus profité du système.
 -->
 
 ---
@@ -2041,7 +2047,7 @@ glowSeed: 171
 </div>
 
 <!--
-Sixième partie. Le système mixte répare l'injustice entre générations. Mais il en reste d'autres : entre régimes, entre métiers, face à la maladie. Le principe de ces propositions : les mêmes règles pour tous, ajustées seulement à ce que personne ne choisit. Son année de naissance, l'espérance de vie de son métier, sa santé.
+Sixième partie. Le système mixte répare l'injustice entre générations, et il permet de revenir à 62 ans. Mais il en reste d'autres : entre régimes, entre métiers, face à la maladie. Le principe de ces propositions : les mêmes règles pour tous, ajustées seulement à ce que personne ne choisit. Son année de naissance, l'espérance de vie de son métier, sa santé.
 -->
 
 ---
@@ -2077,6 +2083,81 @@ Première règle : un seul régime pour tous.
 [click] Les régimes spéciaux sont trop favorisés : leurs avantages sont payés par tous les autres. Ils doivent disparaître progressivement, avec la même méthode que le système mixte : par tranches d'âge glissantes. Les plus proches de la retraite gardent leurs règles ; les plus jeunes passent aux règles communes pour le reste de leur carrière.
 
 [click] Et chaque trimestre acquis reste acquis. On ne retire rien à personne : on arrête d'ajouter des inégalités.
+-->
+
+---
+glow: right
+glowSeed: 181
+---
+
+# Revenir à 62 ans, grâce au système mixte
+
+<div class="grid grid-cols-[1.1fr_1fr] gap-7 mt-6">
+  <div class="card !p-5">
+    <div class="kicker">Six mois de moins tous les deux ans, pour tous</div>
+    <div class="mt-3 grid grid-cols-[1fr_auto_auto] gap-x-5 gap-y-1.5">
+      <b class="text-white/60 text-sm">Départs</b><b class="text-white/60 text-sm text-right">Âge légal</b><b class="text-white/60 text-sm text-right">Trimestres</b>
+      <span>T0 et T0 + 1</span><span class="text-right">64 ans au plus</span><span class="text-right">172</span>
+      <span>T0 + 2 et 3</span><span class="text-right">63,5 ans</span><span class="text-right">170</span>
+      <span>T0 + 4 et 5</span><span class="text-right">63 ans</span><span class="text-right">168</span>
+      <span>T0 + 6 et 7</span><span class="text-right">62,5 ans</span><span class="text-right">166</span>
+      <b class="text-emerald-300">Dès T0 + 8</b><b class="text-emerald-300 text-right">62 ans</b><b class="text-emerald-300 text-right">164</b>
+    </div>
+  </div>
+  <div class="flex flex-col gap-3">
+    <div v-click class="card !py-3"><b>L'âge légal ne dit pas l'âge réel</b><div class="text-sm text-white/65">En 2025, 47 % des nouveaux retraités sont partis avant l'âge légal : carrières longues, invalidité, retraite progressive, catégories actives (Cour des comptes).</div></div>
+    <div v-click class="card !py-3"><b>Le système mixte le finance</b><div class="text-sm text-white/65">Coût : 1,8 % du PIB en 2035, 0,7 % en 2070, contre 1,9 % pour toujours dans le statu quo. Chacun finance de plus en plus ses années en plus avec sa propre épargne.</div></div>
+    <div v-click class="card !py-3"><b>Et le gain demeure</b><div class="text-sm text-white/65">Dette de 157 % &lt; épargne de 167 % du PIB en 2052 ; gain net d'un départ en 2070 : +39 %.</div></div>
+  </div>
+</div>
+
+<div class="footnote mt-4">T0 = 2027 : 62 ans dès 2035. Cour des comptes, note sur les retraites (23 novembre 2026). Simulateur, scénario « Avec le retour à 62 ans » : estimation haute, tout le monde avance son départ de deux ans ; la règle d'or rembourse l'excédent de dette pendant onze ans.</div>
+
+<!--
+Deuxième règle, et c'est un choix fort : revenir à 62 ans. Progressivement : l'âge légal est d'abord plafonné à 64 ans, puis il baisse de six mois tous les deux ans, pour tout le monde, jusqu'à 62 ans, qui reste la base. La durée requise suit le même rythme, de 172 à 164 trimestres.
+
+[click] Pourquoi ? D'abord parce que l'âge légal ne dit plus l'âge réel. La Cour des comptes l'a montré en novembre 2026 : en 2025, près d'un nouveau retraité sur deux est parti avant l'âge légal, par une porte d'exception : carrières longues, invalidité, retraite progressive, catégories actives. Un âge légal à 64 ans, et des exceptions pour la moitié : mieux vaut une règle claire, 62 ans, et des ajustements justes, que nous verrons ensuite.
+
+[click] Ensuite, parce que le système mixte le rend finançable. Dans le statu quo, revenir à 62 ans coûterait près de 2 % du PIB chaque année, pour toujours. Avec le système mixte, le coût est de 1,8 % en 2035, puis il baisse à 0,7 % en 2070 : à mesure que la part placée grandit, chacun finance ses années de retraite en plus avec sa propre épargne. C'est l'économie que permet la fourmi.
+
+[click] Et le gain demeure : la dette de transition reste sous l'épargne, 157 % contre 167 % du PIB en 2052, la règle d'or remboursant l'excédent quelques années ; et le gain net d'un départ en 2070 atteint 39 %. C'est une estimation haute du coût : le modèle fait partir tout le monde deux ans plus tôt.
+-->
+
+---
+glow: bottom-left
+glowSeed: 182
+---
+
+# La pension calculée sur toute la carrière
+
+<div class="text-white/55 text-lg">Plus juste que les 25 meilleures années ou les six derniers mois : chaque année de travail compte.</div>
+
+<div class="grid grid-cols-[1fr_1.45fr] gap-7 mt-5">
+  <div class="flex flex-col gap-3">
+    <div class="card !py-4 text-center"><div class="text-white/60 text-sm">Taux du régime de base</div><div class="mt-1 text-4xl font-bold"><span class="text-white/60">50 %</span> → <span class="text-emerald-300">56 %</span></div><div class="mt-1 text-sm text-white/60">de la moyenne de toute la carrière, pour que la pension moyenne ne baisse pas</div></div>
+    <div v-click class="card !py-3 text-sm"><b>Dans la fonction publique</b>, garder la même pension demanderait <b class="text-white">105 %</b> du traitement moyen de la carrière, au lieu de 75 % du dernier : c'est dire l'avantage des six derniers mois. Elle y vient par le régime unique.</div>
+  </div>
+  <div v-click>
+    <div class="kicker mb-2">Règles proposées, à 15 ans de la retraite (nés vers 1975)</div>
+    <div class="grid grid-cols-[11rem_auto_auto_auto] gap-x-5 gap-y-1.5 items-center">
+      <b class="text-white/60 text-sm">Profil</b><b class="text-white/60 text-sm">Départ</b><b class="text-white/60 text-sm text-right">Pension nette</b><b class="text-white/60 text-sm text-right">Écart</b>
+      <span>Smicard·e</span><span>64 → 62 ans</span><span class="text-right">1 288 €</span><b class="text-right text-emerald-300">+4 %</b>
+      <span>Carrière hachée</span><span>64 → 62 ans</span><span class="text-right">1 428 €</span><b class="text-right text-emerald-300">+2 %</b>
+      <span>Salaire médian</span><span>64 → 62 ans</span><span class="text-right">1 689 €</span><span class="text-right">−1 %</span>
+      <span>Ingénieur·e</span><span>66 → 64 ans</span><span class="text-right">2 344 €</span><span class="text-right text-amber-300">−3 %</span>
+      <span>Cadre dirigeant·e</span><span>67 → 65 ans</span><span class="text-right">3 969 €</span><span class="text-right">0 %</span>
+    </div>
+  </div>
+</div>
+
+<div class="footnote mt-4">Taux neutre pour le salaire médian (nés en 1977 et en 1995). Pension nette du premier mois, euros constants 2026, avec les règles proposées (départ au taux plein deux ans plus tôt, pension sur toute la carrière à 56 %), comparée aux règles actuelles. Simulateur, onglet Propositions.</div>
+
+<!--
+Avec le retour à 62 ans, un calcul plus juste : la pension sur toute la carrière. Aujourd'hui, le privé retient les 25 meilleures années, la fonction publique les six derniers mois : ceux dont la carrière monte le plus sont avantagés. Prendre toute la carrière fait mécaniquement baisser la moyenne ; le taux du régime de base passe donc de 50 à 56 %, pour que la pension moyenne ne baisse pas.
+
+[click] Dans la fonction publique, la même règle demanderait 105 % du traitement moyen de la carrière, au lieu de 75 % du dernier traitement : c'est dire l'avantage que donnent les six derniers mois. Elle rejoindra ce calcul par le régime unique.
+
+[click] Ce que cela donne, tout compris, pour des personnes à quinze ans de la retraite. Le smicard part deux ans plus tôt, avec 4 % de plus par mois ; la carrière hachée gagne 2 % ; le salaire médian part deux ans plus tôt avec 1 % de moins, et touche donc sa pension deux ans de plus ; l'ingénieur, dont la carrière monte, perd 3 % ; le cadre dirigeant ne perd rien, son salaire dépassant le plafond du régime de base. Tous partent deux ans plus tôt.
 -->
 
 ---
@@ -2159,7 +2240,7 @@ glowSeed: 179
 <div class="footnote mt-2">Ordre de grandeur : espérance de vie à 35 ans par catégorie (Insee, 2009-2013), moyenne femmes-hommes ; la loi la mesurerait métier par métier. Femmes : Insee (espérance de vie à 60 ans).</div>
 
 <!--
-Deuxième règle : partir selon l'espérance de vie de son métier. Le principe : pour chaque année d'espérance de vie en moins que la moyenne, quatre trimestres de moins à cotiser pour le taux plein ; pour chaque année en plus, quatre de plus ; huit trimestres au plus dans chaque sens. Le but : la même durée de retraite espérée pour tous.
+Troisième règle : partir selon l'espérance de vie de son métier. Le principe : pour chaque année d'espérance de vie en moins que la moyenne, quatre trimestres de moins à cotiser pour le taux plein ; pour chaque année en plus, quatre de plus ; huit trimestres au plus dans chaque sens. Le but : la même durée de retraite espérée pour tous.
 
 Et dans cet ordre. D'abord le sens favorable, financé par la caisse commune : un ouvrier cotiserait 164 trimestres et pourrait partir jusqu'à deux ans plus tôt ; un employé, neuf mois plus tôt.
 
@@ -2197,7 +2278,7 @@ glowSeed: 183
 </div>
 
 <!--
-Troisième règle : la maladie grave.
+Quatrième règle : la maladie grave.
 
 [click] Aujourd'hui, les dispositifs sont étroits. L'inaptitude au travail donne le taux plein, mais pas avant 62 ans. Le handicap permet de partir dès 55 ans, avec au moins 50 % d'incapacité et sous conditions de durée. L'incapacité permanente, seulement après un accident du travail ou une maladie professionnelle. Une personne atteinte d'un cancer ou d'une insuffisance grave cotise souvent toute sa carrière pour une retraite qu'elle touchera peu, ou pas.
 
@@ -2250,11 +2331,11 @@ glowSeed: 193
 <div class="flex flex-col items-center text-center">
   <div class="kicker">Septième partie</div>
   <h1 class="font-cover !text-5xl !mt-3">Et les candidats de 2027 ?</h1>
-  <div class="mt-4 text-xl text-white/70">Les six principaux candidats, leurs retraites, et la nôtre</div>
+  <div class="mt-4 text-xl text-white/70">Les principaux candidats, leurs retraites, et la nôtre</div>
 </div>
 
 <!--
-Septième partie. L'élection présidentielle a lieu en avril 2027. Les six principaux candidats ont tous une réponse sur les retraites. Regardons-les honnêtement : ce qu'ils proposent, ce qui rejoint notre solution, et ce qui ne tient pas.
+Septième partie. L'élection présidentielle a lieu en avril 2027. Les principaux candidats ont tous une réponse sur les retraites ; Éric Zemmour a précisé la sienne le 26 novembre. Regardons-les honnêtement : ce qu'ils proposent, ce qui rejoint notre solution, et ce qui ne tient pas.
 -->
 
 ---
@@ -2296,21 +2377,62 @@ Marine Le Pen, pour le Rassemblement national, a présenté sa réforme aujourd'
 
 ---
 glow: left
+glowSeed: 198
+---
+
+# Et Éric Zemmour : sortir de la répartition
+
+<div class="grid grid-cols-2 gap-7 mt-6">
+  <div class="card !p-5">
+    <div class="kicker">Ce qu'il propose, le 26 novembre 2026</div>
+    <ul class="mt-3 text-white/75 space-y-2">
+      <li>Sortir de la répartition, « insauvable », en 20 à 30 ans</li>
+      <li>Les générations nées avant 1980 y restent ; les suivantes basculent peu à peu vers des comptes individuels</li>
+      <li>64 ans, puis 65 ans dès 2032, ensuite selon l'espérance de vie</li>
+      <li>La CSG supprimée sur les revenus d'activité : 90 Md€</li>
+    </ul>
+  </div>
+  <div v-click class="card !p-5">
+    <div class="kicker">Ce qui ne tient pas</div>
+    <ul class="mt-3 text-white/75 space-y-2">
+      <li>La transition payée par des économies non détaillées et plus d'emploi : la dette publique monterait fortement (iFRAP)</li>
+      <li>Aucune garantie de rendement annoncée : l'épargne suit les marchés</li>
+      <li>65 ans : les jeunes paient la transition, et travaillent plus longtemps</li>
+      <li>Sans répartition, plus de solidarité entre générations</li>
+    </ul>
+  </div>
+</div>
+
+<div v-click class="mt-6 text-center text-lg text-white/80">Le bon diagnostic, la démographie ; le mauvais remède : <b class="text-white">la fourmi sans la cigale, et sans garantie</b>.</div>
+
+<div class="footnote mt-3">Europe 1 et CNews, « Objectif Élysée 2027 », 26 novembre 2026 ; MonVote2027 ; chiffrage de l'iFRAP cité par Europe 1.</div>
+
+<!--
+Un septième candidat a précisé sa proposition le 26 novembre : Éric Zemmour. Il veut sortir de la répartition, qu'il juge insauvable, en vingt à trente ans. Les générations nées avant 1980 y resteraient ; les suivantes basculeraient peu à peu vers des comptes individuels. L'âge passerait à 64 ans, puis 65 ans dès 2032. Et il supprimerait la CSG sur les revenus d'activité, 90 milliards d'euros.
+
+[click] Ce qui ne tient pas : la transition serait payée par des économies non détaillées et par plus d'emploi ; l'iFRAP, cité par Europe 1, chiffre une forte hausse de la dette publique. Aucune garantie de rendement n'est annoncée : l'épargne suivrait les marchés. Les jeunes paieraient la transition, et travailleraient jusqu'à 65 ans. Et sans répartition, il n'y a plus de solidarité entre générations : plus de pension minimale, plus de filet pour les accidents de la vie.
+
+[click] Le bon diagnostic, la démographie ; le mauvais remède : la fourmi sans la cigale, et sans garantie.
+-->
+
+---
+glow: left
 glowSeed: 199
 ---
 
 # Ce qui rejoint notre proposition
 
-<div class="mt-6 grid grid-cols-2 gap-x-6 gap-y-3 text-base">
+<div class="mt-5 grid grid-cols-2 gap-x-6 gap-y-2.5 text-sm">
   <div v-click class="card !py-3"><b class="text-emerald-300">Lisnard</b> : le plus proche. Un compte à son nom pour 40 % des cotisations, un socle par répartition, une caisse unique.</div>
   <div v-click class="card !py-3"><b class="text-emerald-300">Le Pen</b> : un pilier de capitalisation obligatoire et universel, géré par la Caisse des dépôts.</div>
   <div v-click class="card !py-3"><b class="text-emerald-300">Philippe</b> : un système mixte, la capitalisation collective étendue à tous les salariés.</div>
   <div v-click class="card !py-3"><b class="text-emerald-300">Retailleau</b> : l'âge lié à l'espérance de vie, une part de capitalisation pour les jeunes.</div>
-  <div v-click class="card !py-3"><b class="text-emerald-300">Glucksmann</b> : des départs selon la pénibilité, une fiscalité rééquilibrée vers le capital et l'héritage.</div>
+  <div v-click class="card !py-3"><b class="text-emerald-300">Glucksmann</b> : le retour à 62 ans, des départs selon la pénibilité, une fiscalité rééquilibrée vers le capital et l'héritage.</div>
   <div v-click class="card !py-3"><b class="text-emerald-300">Mélenchon</b> : l'égalité salariale entre femmes et hommes, qui ajoute des cotisations sans rien prendre à personne.</div>
+  <div v-click class="card !py-3"><b class="text-emerald-300">Zemmour</b> : le diagnostic démographique, et des comptes individuels pour les générations nées après 1980.</div>
 </div>
 
-<div v-click class="mt-6 text-center text-lg text-white/80">Quatre candidats sur six veulent déjà une part de capitalisation : la question n'est plus <b class="text-white">si</b>, mais <b class="text-white">comment</b>.</div>
+<div v-click class="mt-6 text-center text-lg text-white/80">Cinq candidats sur sept veulent déjà une part de capitalisation : la question n'est plus <b class="text-white">si</b>, mais <b class="text-white">comment</b>.</div>
 
 <!--
 Commençons par ce qui nous rassemble, car il y en a.
@@ -2323,11 +2445,13 @@ Commençons par ce qui nous rassemble, car il y en a.
 
 [click] Bruno Retailleau lie l'âge à l'espérance de vie et ouvre une part de capitalisation pour les jeunes.
 
-[click] Raphaël Glucksmann veut des départs selon la pénibilité, comme notre règle par métier, et une fiscalité rééquilibrée vers le capital et l'héritage, comme notre plafonnement des grands héritages.
+[click] Raphaël Glucksmann veut le retour à 62 ans, que nous finançons par le système mixte, des départs selon la pénibilité, comme notre règle par métier, et une fiscalité rééquilibrée vers le capital et l'héritage, comme notre plafonnement des grands héritages.
 
 [click] Jean-Luc Mélenchon met en avant l'égalité salariale entre femmes et hommes : plus de cotisations, sans rien prendre à personne. Nous la soutenons.
 
-[click] Quatre candidats sur six veulent déjà une part de capitalisation. La question n'est plus de savoir s'il en faut, mais comment la construire sans léser personne.
+[click] Éric Zemmour pose le bon diagnostic, la démographie, et veut des comptes individuels pour les générations nées après 1980.
+
+[click] Cinq candidats sur sept veulent déjà une part de capitalisation. La question n'est plus de savoir s'il en faut, mais comment la construire sans léser personne.
 -->
 
 ---
@@ -2337,13 +2461,14 @@ glowSeed: 211
 
 # Ce qui ne tient pas
 
-<div class="mt-5 grid grid-cols-2 gap-x-6 gap-y-3 text-sm">
+<div class="mt-4 grid grid-cols-2 gap-x-6 gap-y-2 text-[0.8rem] leading-snug">
   <div v-click class="card !py-3"><b class="text-rose-300">Mélenchon</b> : 60 ans et 40 annuités, 70 à 86 Md€ par an selon l'Institut Montaigne, trois fois le chiffrage de LFI. Les jeunes paieraient plus, pour une retraite qui ne rapporte pas davantage.</div>
   <div v-click class="card !py-3"><b class="text-rose-300">Le Pen</b> : 18,6 Md€ en 2032 de son propre aveu (35 Md€ par an pour un programme proche, selon l'Institut Montaigne en 2024), payés par les carrières incomplètes ; une capitalisation à 4-6 % sans garantie, prise en partie sur les fonds du logement et de la formation.</div>
-  <div v-click class="card !py-3"><b class="text-rose-300">Glucksmann</b> : le retour à 62 ans sans chiffrage, 10 à 14 Md€ par an de plus, et rien pour rendre la retraite des jeunes à nouveau rentable.</div>
+  <div v-click class="card !py-3"><b class="text-rose-300">Glucksmann</b> : le retour à 62 ans sans chiffrage ni financement, 10 à 14 Md€ par an de plus, pour toujours, et rien pour rendre la retraite des jeunes à nouveau rentable.</div>
   <div v-click class="card !py-3"><b class="text-rose-300">Philippe</b> : l'équilibre par 65 ans et 45 annuités, payé par les plus jeunes, qui travaillent plus longtemps sans meilleur rendement ; une capitalisation d'appoint.</div>
   <div v-click class="card !py-3"><b class="text-rose-300">Retailleau</b> : 7 % de décote par an avant 65 ans ; un rendement d'au moins 4 % promis sans garantie ; des heures supplémentaires exonérées, autant de cotisations en moins.</div>
   <div v-click class="card !py-3"><b class="text-rose-300">Lisnard</b> : la bonne direction, mais 65 ans, une transition vers 40 % peu détaillée, et un gel des pensions dès 2 000 € par mois, quel que soit l'âge.</div>
+  <div v-click class="card !py-3"><b class="text-rose-300">Zemmour</b> : sortir de la répartition sans dire qui paie la transition, l'épargne livrée aux marchés, et 65 ans pour les jeunes.</div>
 </div>
 
 <!--
@@ -2353,13 +2478,51 @@ Et maintenant ce qui ne tient pas, à commencer par le budget.
 
 [click] Le Rassemblement national chiffre lui-même sa réforme à 18,6 milliards en 2032 ; en 2024, l'Institut Montaigne chiffrait un programme proche à 35 milliards par an. La note est payée surtout par les carrières incomplètes, avec une décote de 5 % par trimestre manquant. Et son pilier de capitalisation vise 4 à 6 % sans aucune garantie, financé en partie sur les fonds du logement et de la formation.
 
-[click] Le retour à 62 ans de Raphaël Glucksmann n'est pas chiffré : 10 à 14 milliards par an selon la Cour des comptes. Et rien n'est prévu pour rendre la retraite des jeunes à nouveau rentable.
+[click] Le retour à 62 ans de Raphaël Glucksmann n'est ni chiffré ni financé : 10 à 14 milliards par an selon la Cour des comptes, pour toujours, quand le nôtre coûte de moins en moins grâce à l'épargne. Et rien n'est prévu pour rendre la retraite des jeunes à nouveau rentable.
 
 [click] Édouard Philippe équilibre le système par 65 ans et 45 annuités : ce sont les plus jeunes qui paient, en travaillant plus longtemps, sans meilleur rendement. Sa capitalisation reste d'appoint.
 
 [click] Bruno Retailleau impose 7 % de décote par an avant 65 ans, promet un rendement d'au moins 4 % sans garantie, et exonère les heures supplémentaires : autant de cotisations en moins pour les caisses.
 
 [click] David Lisnard va dans la bonne direction, mais avec 65 ans, une transition vers 40 % encore peu détaillée, et un gel des pensions dès 2 000 euros par mois, quel que soit l'âge, quand notre gel ne touche que les retraités de 70 ans et plus.
+
+[click] Éric Zemmour veut sortir de la répartition sans dire qui paie la transition, livre l'épargne aux marchés, et fait travailler les jeunes jusqu'à 65 ans.
+-->
+
+---
+glow: top-right
+glowSeed: 212
+---
+
+# Deux failles, deux réponses
+
+<div class="text-white/55 text-lg">Six candidats promettent une part de capitalisation ; Libération y voit deux failles.</div>
+
+<div class="grid grid-cols-2 gap-7 mt-6">
+  <div class="card !p-5">
+    <div class="kicker">Faille 1 : des rendements pas garantis</div>
+    <div class="mt-2 text-white/70">4 à 6 % « visés » par le RN, 4 % « promis » par LR, les marchés pour Reconquête : aucun n'est garanti.</div>
+    <div v-click class="mt-4 text-white/90"><b class="text-emerald-300">Notre réponse :</b> l'épargne est prêtée à l'État, à prix + 1,5 % garantis par la loi ; ni krach ni inflation ne la rongent.</div>
+  </div>
+  <div class="card !p-5">
+    <div class="kicker">Faille 2 : le financement de la transition</div>
+    <div class="mt-2 text-white/70">Pendant la transition, il faut payer les pensions en cours et épargner pour soi : qui paie deux fois ?</div>
+    <div v-click class="mt-4 text-white/90"><b class="text-emerald-300">Notre réponse :</b> le manque est emprunté aux épargnants eux-mêmes ; les intérêts sont payés chaque année, surtout par les bénéfices ; aucune cotisation en plus ; la règle d'or.</div>
+  </div>
+</div>
+
+<div class="footnote mt-5">Libération, « Retraite par capitalisation : derrière les promesses présidentielles, des rendements pas garantis et un problème de financement », Frantz Durupt, 28 novembre 2026. Proposent une part de capitalisation : G. Attal, É. Philippe, B. Retailleau, D. Lisnard, M. Le Pen, É. Zemmour.</div>
+
+<!--
+Le 28 novembre, Libération a résumé les deux failles des promesses de capitalisation de la campagne. Six candidats en proposent une part, de Gabriel Attal à Éric Zemmour.
+
+Première faille : des rendements qui ne sont pas garantis. Le RN vise 4 à 6 %, LR promet au moins 4 %, Reconquête s'en remet aux marchés ; personne ne garantit rien.
+
+[click] Notre réponse : l'épargne est prêtée à l'État, à prix plus 1,5 %, garantis par la loi. Ni un krach ni une inflation ne la rongent.
+
+Deuxième faille : le financement de la transition. Pendant des années, il faut payer les pensions en cours et épargner pour soi : qui paie deux fois ?
+
+[click] Notre réponse : le manque est emprunté aux épargnants eux-mêmes, les intérêts sont payés chaque année, surtout par les bénéfices des entreprises, aucune cotisation n'augmente, et la règle d'or empêche la dette de dépasser l'épargne. Ce sont précisément les deux points que notre proposition règle.
 -->
 
 ---
@@ -2370,28 +2533,28 @@ glowSeed: 223
 # La cigale et la fourmi, la seule qui coche tout
 
 <div class="mt-4 text-sm">
-  <div class="grid grid-cols-[17rem_repeat(7,1fr)] gap-x-2 gap-y-2 items-center text-center">
-    <span /><b class="text-emerald-300">Notre<br>proposition</b><b class="text-white/70">Le Pen</b><b class="text-white/70">Mélenchon</b><b class="text-white/70">Philippe</b><b class="text-white/70">Glucksmann</b><b class="text-white/70">Lisnard</b><b class="text-white/70">Retailleau</b>
-    <span class="text-left">Une retraite rentable à terme, pour tous</span><b class="text-emerald-300">oui, 66 %</b><span class="text-amber-300">en partie</span><span class="text-rose-300">non</span><span class="text-amber-300">en partie</span><span class="text-rose-300">non</span><span class="text-emerald-300">oui, 40 %</span><span class="text-amber-300">les jeunes</span>
-    <span v-click class="text-left">Une épargne garantie par l'État</span><b v-click="1" class="text-emerald-300">prix + 1,5 %</b><span v-click="1" class="text-rose-300">non</span><span v-click="1" class="text-white/40">sans objet</span><span v-click="1" class="text-white/40">non précisé</span><span v-click="1" class="text-white/40">sans objet</span><span v-click="1" class="text-white/40">non précisé</span><span v-click="1" class="text-rose-300">non</span>
-    <span v-click class="text-left">Sans reculer l'âge de départ</span><b v-click="2" class="text-emerald-300">oui</b><span v-click="2" class="text-emerald-300">oui</span><span v-click="2" class="text-emerald-300">oui</span><span v-click="2" class="text-rose-300">65 ans</span><span v-click="2" class="text-emerald-300">oui</span><span v-click="2" class="text-rose-300">65 ans</span><span v-click="2" class="text-rose-300">63-65 ans</span>
-    <span v-click class="text-left">Chiffré, sans dette cachée</span><b v-click="3" class="text-emerald-300">oui, règle d'or</b><span v-click="3" class="text-amber-300">contesté</span><span v-click="3" class="text-rose-300">non</span><span v-click="3" class="text-emerald-300">oui</span><span v-click="3" class="text-rose-300">non</span><span v-click="3" class="text-amber-300">en partie</span><span v-click="3" class="text-amber-300">en partie</span>
-    <span v-click class="text-left">Répare l'écart entre générations</span><b v-click="4" class="text-emerald-300">+37 % en 2070</b><span v-click="4" class="text-amber-300">en partie</span><span v-click="4" class="text-rose-300">l'aggrave</span><span v-click="4" class="text-amber-300">en partie</span><span v-click="4" class="text-rose-300">non</span><span v-click="4" class="text-amber-300">en partie</span><span v-click="4" class="text-amber-300">en partie</span>
+  <div class="grid grid-cols-[14rem_repeat(8,1fr)] gap-x-2 gap-y-2 items-center text-center">
+    <span /><b class="text-emerald-300">Notre<br>proposition</b><b class="text-white/70">Le Pen</b><b class="text-white/70">Mélenchon</b><b class="text-white/70">Philippe</b><b class="text-white/70">Glucksmann</b><b class="text-white/70">Lisnard</b><b class="text-white/70">Retailleau</b><b class="text-white/70">Zemmour</b>
+    <span class="text-left">Une retraite rentable à terme, pour tous</span><b class="text-emerald-300">oui, 66 %</b><span class="text-amber-300">en partie</span><span class="text-rose-300">non</span><span class="text-amber-300">en partie</span><span class="text-rose-300">non</span><span class="text-emerald-300">oui, 40 %</span><span class="text-amber-300">les jeunes</span><span class="text-amber-300">sans solidarité</span>
+    <span v-click class="text-left">Une épargne garantie par l'État</span><b v-click="1" class="text-emerald-300">prix + 1,5 %</b><span v-click="1" class="text-rose-300">non</span><span v-click="1" class="text-white/40">sans objet</span><span v-click="1" class="text-white/40">non précisé</span><span v-click="1" class="text-white/40">sans objet</span><span v-click="1" class="text-white/40">non précisé</span><span v-click="1" class="text-rose-300">non</span><span v-click="1" class="text-rose-300">non</span>
+    <span v-click class="text-left">L'âge de départ, et son financement</span><b v-click="2" class="text-emerald-300">62 ans, financé</b><span v-click="2" class="text-amber-300">60-62, contesté</span><span v-click="2" class="text-amber-300">60, non financé</span><span v-click="2" class="text-rose-300">65 ans</span><span v-click="2" class="text-amber-300">62, non financé</span><span v-click="2" class="text-rose-300">65 ans</span><span v-click="2" class="text-rose-300">63-65 ans</span><span v-click="2" class="text-rose-300">65 ans</span>
+    <span v-click class="text-left">Chiffré, sans dette cachée</span><b v-click="3" class="text-emerald-300">oui, règle d'or</b><span v-click="3" class="text-amber-300">contesté</span><span v-click="3" class="text-rose-300">non</span><span v-click="3" class="text-emerald-300">oui</span><span v-click="3" class="text-rose-300">non</span><span v-click="3" class="text-amber-300">en partie</span><span v-click="3" class="text-amber-300">en partie</span><span v-click="3" class="text-rose-300">non</span>
+    <span v-click class="text-left">Répare l'écart entre générations</span><b v-click="4" class="text-emerald-300">+37 % en 2070</b><span v-click="4" class="text-amber-300">en partie</span><span v-click="4" class="text-rose-300">l'aggrave</span><span v-click="4" class="text-amber-300">en partie</span><span v-click="4" class="text-rose-300">non</span><span v-click="4" class="text-amber-300">en partie</span><span v-click="4" class="text-amber-300">en partie</span><span v-click="4" class="text-amber-300">en partie</span>
   </div>
 </div>
 
 <div v-click class="mt-6 text-center text-lg text-white/80">Garder la solidarité de la cigale, ajouter l'épargne de la fourmi, garantie par l'État : <b class="text-white">la seule alternative pour une retraite rentable, pour tous</b>.</div>
 
-<div class="footnote mt-3">Lecture de l'auteur, d'après les programmes publiés au 17 novembre 2026. « Sans objet » : pas de capitalisation proposée ; « non précisé » : la garantie n'est pas décrite.</div>
+<div class="footnote mt-3">Lecture de l'auteur, d'après les programmes publiés au 26 novembre 2026. « Sans objet » : pas de capitalisation proposée ; « non précisé » : la garantie n'est pas décrite.</div>
 
 <!--
 Mettons tout côte à côte, sur cinq critères.
 
-Une retraite rentable à terme, pour tous : notre proposition y arrive avec 66 % placés ; David Lisnard avec 40 % ; le RN, Édouard Philippe et Bruno Retailleau en partie ; LFI et Raphaël Glucksmann non.
+Une retraite rentable à terme, pour tous : notre proposition y arrive avec 66 % placés ; David Lisnard avec 40 % ; le RN, Édouard Philippe et Bruno Retailleau en partie ; LFI et Raphaël Glucksmann non ; Éric Zemmour y arrive, mais sans la solidarité de la répartition.
 
-[click] Une épargne garantie par l'État : c'est notre proposition, prix plus 1,5 %, par un prêt indexé. Le RN vise 4 à 6 % sans garantie, Bruno Retailleau promet 4 % sans dire comment ; les autres ne la décrivent pas.
+[click] Une épargne garantie par l'État : c'est notre proposition, prix plus 1,5 %, par un prêt indexé. Le RN vise 4 à 6 % sans garantie, Bruno Retailleau promet 4 % sans dire comment, Éric Zemmour s'en remet aux marchés ; les autres ne la décrivent pas.
 
-[click] Sans reculer l'âge de départ : nous gardons l'âge actuel, ajusté seulement par l'espérance de vie du métier ; Édouard Philippe, David Lisnard et Bruno Retailleau vont à 65 ans.
+[click] L'âge de départ, et son financement : nous revenons à 62 ans, financé par le système mixte, ajusté par l'espérance de vie du métier ; le RN, LFI et Raphaël Glucksmann promettent 60 ou 62 ans sans financement crédible ; Édouard Philippe, David Lisnard, Bruno Retailleau et Éric Zemmour vont à 65 ans.
 
 [click] Chiffré, sans dette cachée : nous payons les intérêts chaque année, avec une règle d'or. Le chiffrage du RN est contesté, celui de LFI trois fois trop bas, celui de Raphaël Glucksmann absent.
 
@@ -2408,11 +2571,12 @@ glowSeed: 187
 
 # Ce qu'il faut retenir
 
-<div class="mt-8 flex flex-col gap-3 text-lg">
+<div class="mt-4 flex flex-col gap-2 text-base">
   <div v-click class="layer !grid-cols-[2rem_16rem_1fr]"><span class="i-ph-warning-duotone text-amber-300" /><b>Un hold-up social, avant 1960</b><span>4,02 € reçus pour 1 € cotisé par la génération de 1930, 2,41 € par les boomers, 1,65 € par leurs enfants ; 1983, la retraite à 60 ans</span></div>
   <div v-click class="layer !grid-cols-[2rem_16rem_1fr]"><span class="i-ph-coins-duotone text-amber-300" /><b>Et il n'est pas financé</b><span>98 Md€ de déficit en 2070 ; la justice coûterait 15 % du PIB par an</span></div>
   <div v-click class="layer !grid-cols-[2rem_16rem_1fr]"><span class="i-ph-plant-duotone text-emerald-300" /><b>La cigale et la fourmi</b><span>le système mixte, seule alternative pour une retraite rentable à terme, pour tous : 7 tranches glissantes en courbe, 66 % placés, droits respectés</span></div>
-  <div v-click class="layer !grid-cols-[2rem_16rem_1fr]"><span class="i-ph-bank-duotone text-emerald-300" /><b>Financé par les Français</b><span>épargne prêtée à l'État, garantie prix + 1,5 % ; 131 % de dette &lt; 167 % d'épargne en 2052 ; intérêts payés surtout par les bénéfices, un tiers au plus par les gros salaires, un quart au plus par les héritages</span></div>
+  <div v-click class="layer !grid-cols-[2rem_16rem_1fr]"><span class="i-ph-bank-duotone text-emerald-300" /><b>Financé par les Français</b><span>épargne prêtée à l'État, garantie prix + 1,5 % ; 131 % de dette &lt; 167 % d'épargne en 2052 ; intérêts payés surtout par les bénéfices</span></div>
+  <div v-click class="layer !grid-cols-[2rem_16rem_1fr]"><span class="i-ph-calendar-check-duotone text-emerald-300" /><b>Revenir à 62 ans</b><span>progressivement, grâce au système mixte : 0,7 % du PIB en 2070, contre 1,9 % dans le statu quo</span></div>
   <div v-click class="layer !grid-cols-[2rem_16rem_1fr]"><span class="i-ph-users-three-duotone text-violet-300" /><b>Un effort partagé</b><span>24 mois de gel à partir de 70 ans (petites pensions épargnées), aucune cotisation en plus ; +37 % net pour les générations futures</span></div>
 </div>
 
@@ -2426,6 +2590,8 @@ Je conclus.
 [click] La solution, c'est la cigale et la fourmi ensemble : un système mixte, la seule alternative pour retrouver, à terme, une retraite rentable pour tous, avec sept tranches glissantes en courbe, 66 % placés à terme, et les droits de chacun respectés.
 
 [click] Financé par les Français eux-mêmes : l'épargne est prêtée à l'État, qui en garantit la valeur, prix plus 1,5 % ; les intérêts sont payés chaque année, surtout par les bénéfices des entreprises, un tiers au plus par les gros salaires, un quart au plus par les revenus du fonds des héritages ; et la règle d'or garantit qu'en 2052 comme après, la dette de transition reste sous l'épargne : 131 % contre 167 % du PIB.
+
+[click] Et parce que la fourmi finance une part croissante des retraites, nous pouvons revenir à 62 ans, progressivement : le coût baisse à 0,7 % du PIB en 2070, contre 1,9 % dans le statu quo. Avec une pension calculée sur toute la carrière, plus juste.
 
 [click] Et un effort partagé : 24 mois de gel pour les retraités de 70 ans et plus, petites pensions épargnées ; pour les actifs, aucune cotisation en plus, et seuls les gros salaires paient une part des intérêts. En échange, 37 % de pensions nettes en plus pour les générations futures.
 -->
@@ -2442,7 +2608,7 @@ glowSeed: 191
     <div v-mark="{ at: 1, type: 'box', color: '#fb923c' }" class="absolute" style="left: 26%; top: 79.3%; width: 71.8%; height: 14.8%" />
   </BrowserFrame>
   <div class="flex flex-col gap-4 mt-2">
-    <div v-click="1" class="card"><b>Les scénarios</b><div class="text-sm text-white/60">La proposition, la ligne droite, 3 tranches, plus prudent, le statu quo, financé ou non.</div></div>
+    <div v-click="1" class="card"><b>Les scénarios</b><div class="text-sm text-white/60">La proposition, avec ou sans retour à 62 ans, la ligne droite, 3 tranches, plus prudent, le statu quo, financé ou non.</div></div>
     <div v-click="2" class="card"><b>Un seul fichier</b><div class="text-sm text-white/60"><code>simulateur-retraite.html</code> : il s'ouvre dans tout navigateur, sans installation.</div></div>
     <div v-click="3" class="card"><b>Toutes les sources, un lien par scénario</b><div class="text-sm text-white/60">L'onglet Méthode donne chaque série et sa source ; chaque réglage se copie en un lien.</div></div>
   </div>
@@ -2451,7 +2617,7 @@ glowSeed: 191
 <!--
 Ne me croyez pas sur parole : vérifiez.
 
-[click] L'onglet Système mixte permet de choisir un scénario, de régler les tranches, le gel, qui paie les intérêts, le taux de la dette, et de voir les effets sur chaque génération.
+[click] L'onglet Système mixte permet de choisir un scénario, avec ou sans le retour à 62 ans, de régler les tranches, le gel, qui paie les intérêts, le taux de la dette, et de voir les effets sur chaque génération.
 
 [click] Le simulateur tient dans un seul fichier, simulateur-retraite.html, qui s'ouvre dans n'importe quel navigateur, sans installation ni connexion.
 
@@ -2480,8 +2646,8 @@ glowSeed: 195
     <div class="mt-1 text-sm text-white/60">Le Conseil d'orientation des retraites a les moyens de refaire ces projections : exigez qu'il le fasse, publiquement.</div>
   </div>
   <div v-click class="card !p-4">
-    <div class="flex items-center gap-2"><span class="i-ph-hand-fist-duotone text-2xl text-amber-300" /><b class="text-lg">Portez les six règles</b></div>
-    <div class="mt-1 text-sm text-white/60">Un seul régime, l'espérance de vie du métier, la maladie grave, le système mixte, la règle d'or, les grands héritages : auprès de vos élus.</div>
+    <div class="flex items-center gap-2"><span class="i-ph-hand-fist-duotone text-2xl text-amber-300" /><b class="text-lg">Portez ces propositions</b></div>
+    <div class="mt-1 text-sm text-white/60">Un seul régime, le retour à 62 ans, l'espérance de vie du métier, la maladie grave, le système mixte, la règle d'or, les grands héritages : auprès de vos élus.</div>
   </div>
 </div>
 
@@ -2494,7 +2660,7 @@ Pour finir, quatre demandes.
 
 [click] Demandez le calcul au Conseil d'orientation des retraites. Il a les données et les modèles pour refaire ces projections avec plus de finesse : exigez qu'il le fasse, publiquement.
 
-[click] Et portez les six règles auprès de vos élus : un seul régime pour tous, l'espérance de vie du métier, la maladie grave, le système mixte, la règle d'or qui protège l'épargne, et le plafonnement des grands héritages. C'est le choix de la raison.
+[click] Et portez ces propositions auprès de vos élus : un seul régime pour tous, le retour à 62 ans, l'espérance de vie du métier, la maladie grave, le système mixte, la règle d'or qui protège l'épargne, et le plafonnement des grands héritages. C'est le choix de la raison.
 -->
 
 ---

@@ -43,12 +43,21 @@ coûterait bien plus que toutes les autres solutions.
 ## Les analyses
 
 [VERIFICATION.md](VERIFICATION.md) (la vérification complète du graphique par génération), [AMELIORATIONS.md](AMELIORATIONS.md) (ce qu'il faudrait améliorer, et l'état des suites) et [OPPOSANT.md](OPPOSANT.md)
-(vingt-trois attaques d'un opposant, chacune avec sa réponse). Le journal du travail est dans [HISTORY.md](HISTORY.md).
+(vingt-quatre attaques d'un opposant, chacune avec sa réponse). Le journal du travail est dans [HISTORY.md](HISTORY.md).
 
 ## La présentation
 
-Le dossier [`presentation/`](presentation/README.md) contient l'exposé d'environ une heure qui accompagne le simulateur
-(Slidev, 76 diapositives, dont neuf objections avec leur réponse et les programmes retraite des six principaux candidats de 2027, au 17 novembre 2026) : `npm ci && npm run export-html` y produit un fichier HTML unique à partager.
+Le dossier [`presentation/`](presentation/README.md) contient l'exposé d'environ une heure et demie qui accompagne le
+simulateur (Slidev, 80 diapositives, dont dix objections avec leur réponse, le retour à 62 ans et les programmes
+retraite des principaux candidats de 2027) : `npm ci && npm run export-html` y produit un fichier HTML unique à
+partager.
+
+## Le site
+
+Le dossier [`website/`](website/README.md) contient la page de présentation du projet (template-website, en français) :
+les idées en résumé, et les liens vers le simulateur et la présentation, copiés dans le site par
+`bash website/tools/sync.sh`. Sur GitHub, le workflow [`.github/workflows/pages.yml`](.github/workflows/pages.yml)
+construit le simulateur et la présentation, puis publie le site sur GitHub Pages à chaque envoi sur `main`.
 
 ## Les propositions
 

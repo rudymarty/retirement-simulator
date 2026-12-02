@@ -46,7 +46,9 @@ diapositive 20 devenue « à profil égal » (24) ; 34 avec la condition sur le 
 robustesse agrandi avec la ligne « OAT de novembre 2026 » (53) ; l'espérance de vie du métier montre d'abord le sens
 favorable et le prorata (63). Le titre « Les boomers, grands gagnants » est gardé (décision de l'auteur), et la
 diapositive 75 dit, dans ses mots, que l'outil n'est pas un argument politique. Le 2 décembre : une dixième objection sur le capital de la dette (refinancé ; le
-simulateur chiffre son remboursement en 60, 40 ou 25 ans), la réversion retirée des diapositives (gardée dans l'outil).
+simulateur chiffre son remboursement en 60, 40 ou 25 ans), la réversion retirée des diapositives (gardée dans l'outil). Puis le retour progressif à 62 ans (option du système
+mixte, coût chiffré), la pension sur toute la carrière au taux neutre, la CSG et la CRDS, Éric Zemmour et deux failles
+de la capitalisation des candidats, et un site statique pour GitHub Pages.
 
 **Décisions de l'auteur.** Le ton offensif est gardé (§ 2.2). Le décès suit l'espérance de vie de l'Insee pour chaque génération (82 ans jusqu'au 17 novembre ; l'écart avec l'Insee faussait le graphique par génération, voir VERIFICATION.md). Les
 allègements, d'abord comptés par défaut, ne le sont plus depuis le 17 novembre : compensés aux caisses par la TVA, ils

@@ -391,6 +391,32 @@ voulues.
   simulateur » ; « Pourquoi ce travail » reformulée ; les encadrés de la diapositive 64 refaits (le nombre de trimestres
   en grand, le métier et l'écart dessous). OPPOSANT : attaque 23. Le PDF du 16 novembre est supprimé.
 
+**Demande (2 décembre, suite).** Retirer la condition du partage des droits dans le couple (diapositive 64) ;
+« grâce aux économies, proposer revenir à un âge de départ à 62 ans, progressivement : d'abord 64 max, puis 63,5, 63,
+62,5, 62 », tous les deux ans, pour tout le monde, de 172 à 164 trimestres ; la pension sur toute la carrière, avec un
+taux un peu plus haut ; parler de la CSG et de la CRDS ; citer la Cour des comptes (un Français sur deux part avant
+l'âge légal) ; tenir compte de trois actualités (Éric Zemmour, Libération sur la capitalisation, la revalorisation de
+2027) ; préparer un site statique sur le modèle de template-website, avec le simulateur et la présentation, compatible
+avec GitHub Pages.
+
+- Simulateur : règles proposées (case de la colonne de gauche, proposition 5 de l'onglet Propositions, avec le
+  calendrier et l'effet sur cinq profils) ; taux neutre du régime de base 56 % (fonction publique : environ 105 % du
+  traitement moyen, cité, non appliqué) ; option « Retour à 62 ans » du système mixte et scénario « Avec le retour à
+  62 ans » : coût 1,8 % du PIB en 2035, 0,7 % en 2070, contre 1,9 % dans le statu quo ; gain net d'un départ en 2070
+  +39 % ; dette 157 % < épargne 167 % en 2052 ; règle d'or onze ans. Proposition 8 : la CSG et la CRDS à revenu égal.
+  La revalorisation 2027 dans la proposition 4. Sources : Cour des comptes (23 novembre 2026), PLFSS 2027, CADES 2024.
+  Le retour à 62 ans reste une option : les chiffres de la proposition à 64 ans ne changent pas.
+- Présentation (80 diapositives) : 63 « Revenir à 62 ans, grâce au système mixte », 64 « La pension calculée sur
+  toute la carrière », 71 « Et Éric Zemmour : sortir de la répartition », 74 « Deux failles, deux réponses »
+  (Libération) ; Zemmour dans les comparaisons ; la ligne « âge de départ, et son financement » de la grille ; la
+  revalorisation 2027 dans l'objection sur le gel ; plan, « Ce qu'il faut retenir », « Portez ces propositions ».
+- Site : `website/` (template-website 1.1.1), une page en français (constat, solution, chiffres, simulateur en
+  onglets, compter soi-même, règles, dix objections, documents) ; `website/tools/sync.sh` copie le simulateur et la
+  présentation (hors de git) et convertit les captures en WebP ; workflow GitHub Pages
+  (`.github/workflows/pages.yml`) qui construit tout et publie. Vérifié : `check.mjs` sans problème, et un clone propre
+  du dépôt refait le site (le simulateur et la présentation se construisent sans fichier hors de git).
+- OPPOSANT : attaque 24 (le retour à 62 ans). La capture de l'onglet Système mixte est refaite (scénario en plus).
+
 ## Vérifications à chaque étape
 
 `npm test` (cohérence des données, moteur), `npm run check` (chaque onglet avec chaque indice dans Chromium sans

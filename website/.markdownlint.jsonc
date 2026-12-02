@@ -1,0 +1,15 @@
+{
+  // Markdown rules of the repository, read by markdownlint-cli2, markdownlint-cli and the VS Code markdownlint
+  // extension (.markdownlintrc is a link to this file: markdownlint-cli finds it from any subfolder). Files and
+  // exclusions: .markdownlint-cli2.jsonc and .markdownlintignore. The file starts with "{": markdownlint-cli reads
+  // .markdownlintrc as JSON only then.
+  "default": true,
+  // Lines of 120 characters, as in the code; a table row or a command cannot be wrapped
+  "MD013": { "line_length": 120, "tables": false, "code_blocks": false },
+  // Keyboard keys in the manuals
+  "MD033": { "allowed_elements": ["kbd"] },
+  // The same heading in two sections (each version of HISTORY.md has "What was built")
+  "MD024": { "siblings_only": true },
+  // Tables aligned: the pipes of every row under those of the header (tools/align-tables.py does it)
+  "MD060": { "style": "aligned" }
+}
