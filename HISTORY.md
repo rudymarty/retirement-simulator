@@ -16,10 +16,10 @@ mensuel des revenus et des charges ; des situations dans le temps (retraité·e 
 10 ans de cotisation, année libre) ; entrées et sorties bien séparées, sur une seule page ; vraies données avant 2026
 (inflation, SMIC converti des francs, taux de cotisation complets avec la part patronale) et trois projections après.
 
-- `1309b65` Premier simulateur, dépôt git local.
-- `328bab7` Code séparé en données / calcul / page ; nouveau design sobre ; graphique principal en colonnes empilées
+- `733f395` Premier simulateur, dépôt git local.
+- `ab133d6` Code séparé en données / calcul / page ; nouveau design sobre ; graphique principal en colonnes empilées
   par mois, année après année.
-- `8a701e9` Données officielles déplacées dans `data/` (CSV et JSON avec titre, unité, statut, source, date), lues par
+- `12eb907` Données officielles déplacées dans `data/` (CSV et JSON avec titre, unité, statut, source, date), lues par
   un script de construction (option retenue : fichiers séparés + étape de construction).
 
 ## 14 novembre 2026 : données vérifiées, coût de la vie, système mixte
@@ -30,9 +30,9 @@ réel du crédit expliqué simplement ; inflation officielle et inflation ressen
 export CSV. Textes simples mais complets. Puis : un indice d'euros constants plus réaliste que l'inflation officielle,
 choisi en haut à droite et appliqué partout ; les prix depuis 1950 ; les scripts dans un dossier d'outils.
 
-- `9996c5b` Séries Insee et Eurostat récupérées par API (sans clé), démographie, coût de la vie, export CSV, mise en
+- `ff5d429` Séries Insee et Eurostat récupérées par API (sans clé), démographie, coût de la vie, export CSV, mise en
   page adaptative.
-- `3a25515` Choix de l'indice des euros constants (prix Insee, prix + logement, salaire moyen), prix par poste depuis
+- `4923b16` Choix de l'indice des euros constants (prix Insee, prix + logement, salaire moyen), prix par poste depuis
   1950, outils rangés dans `tools/`.
 
 **Demande.** Un onglet de simulation d'avenir : passer à un système mixte (25 % de capitalisation puis le modèle
@@ -44,29 +44,29 @@ d'équité » (le rendement des parents), épargne vue comme un crédit des Fran
 payer pour les plus riches des retraités actuels »), pas une simple dette implicite ; insister sur l'épargne prêtée à
 l'État, signe de confiance des Français dans leur économie.
 
-- `e12117a` Onglet Système mixte : modèle d'ensemble par génération, statu quo calé sur le COR (déficit de 2,4 % du
+- `10aa290` Onglet Système mixte : modèle d'ensemble par génération, statu quo calé sur le COR (déficit de 2,4 % du
   PIB en 2070), financement par la dette ou par baisse des pensions, tableau comparatif.
-- `5bab2c0` Tranches glissantes par génération, pondération par effectifs, emploi et salaire par âge (Eurostat),
+- `a195a2f` Tranches glissantes par génération, pondération par effectifs, emploi et salaire par âge (Eurostat),
   compensation d'équité, épargne prêtée à l'État.
-- `b450de2` Proposition en 7 tranches de 6 ans (66 à 0 %), épargne prêtée à l'État mise en avant, paragraphe sur
+- `80dedc2` Proposition en 7 tranches de 6 ans (66 à 0 %), épargne prêtée à l'État mise en avant, paragraphe sur
   l'injustice.
 
 **Demandes.** Onglets trop chargés ; scénarios en haut, description en liste ; modèles toujours glissants ; pourquoi
 le rendement des parents et le taux de la dette étaient des réglages.
 
-- `ac8025e` Scénarios d'abord, description en liste, réglages repliés ; découpage par année retiré ; rendement des
+- `9d12316` Scénarios d'abord, description en liste, réglages repliés ; découpage par année retiré ; rendement des
   parents calculé par le simulateur (profil né 30 ans plus tôt) ; taux de la dette = OAT à 10 ans (3,37 % en 2025),
   ramené en réel avec l'inflation du scénario ; introductions longues coupées à trois lignes avec « Lire la suite ».
 
 **Demande.** La part répartition chutait de 1 825 € à 1 303 € dès 2027 : la pension doit suivre le mix glissant subi.
 
-- `2b36cbc` Le mode « les pensions baissent » coupait toutes les pensions de 29 % pour ne pas emprunter : retiré. La
+- `c3111cc` Le mode « les pensions baissent » coupait toutes les pensions de 29 % pour ne pas emprunter : retiré. La
   pension par répartition suit toujours la part de carrière restée en répartition ; le manque est emprunté.
 
 **Demandes.** Gel des pensions de 2 ans, réglé en mois (0 à 60) ; la dette dépassait l'épargne sur le graphique du
 financement, et il semblait ne pas s'actualiser.
 
-- `fe30cdd` Gel en mois (24 par défaut), compté depuis le début de la transition. Le graphique comparait l'épargne à
+- `1a0ab50` Gel en mois (24 par défaut), compté depuis le début de la transition. Le graphique comparait l'épargne à
   la dette totale, statu quo compris : il compare maintenant l'épargne à la seule dette de transition. Moteur
   corrigé : épargne et dette mesurées toutes deux en fin d'année ; rente de l'épargne prêtée à l'État au taux de la
   dette. Introduction chiffrée qui suit les réglages.
@@ -79,7 +79,7 @@ dette et épargne ; montrer que la compensation d'équité ne sera jamais versé
 rappeler que le coût de la transition est celui des choix passés, à absorber tous ensemble ; un seul fichier HTML à
 partager ; signer le code et la page.
 
-- `efa4c78` Proposition 66, 46, 29, 17, 7, 2, 0 % (courbe au carré), l'ancienne gardée « en ligne droite » ;
+- `d0ebc4e` Proposition 66, 46, 29, 17, 7, 2, 0 % (courbe au carré), l'ancienne gardée « en ligne droite » ;
   cotisation de transition de 1,5 point pendant 25 ans ; statu quo chiffré pour le profil choisi ; indicateur
   « Dette et épargne » avec le signe ; barres du coût moyen de chaque solution (la justice : 24 % du PIB par an,
   jamais versée) ; « Ce qu'il faut retenir » réécrit ; sections Profil et Époque ; espace insécable réelle ;
@@ -89,7 +89,7 @@ partager ; signer le code et la page.
 de corps de métier (espérance de vie plus courte ou plus longue, départ avant 172 trimestres au taux plein) ; les
 maladies graves ; un onglet sur les nouvelles règles à apporter pour l'équité sociale et humaine.
 
-- `6dda28c` Onglet « Propositions » : un seul régime pour tous ; durée de cotisation selon l'espérance de vie du
+- `c72b08f` Onglet « Propositions » : un seul régime pour tous ; durée de cotisation selon l'espérance de vie du
   métier (4 trimestres par année, tableau par catégorie sociale : 162 trimestres pour les ouvriers, 181 pour les
   cadres) ; départ anticipé au taux plein pour maladie grave ; le système mixte. Faits sourcés (Insee Première
   n° 1584 et n° 1687, Drees 2025, loi de 2023, compte de pénibilité, inaptitude, handicap).
@@ -99,7 +99,7 @@ euros constants) ; signature sous le titre, en italique ; onglet « Solution : b
 une note complète du travail dans le dépôt ; signature « Fait par Rudy Marty, PhD, et Claude Opus 5.5 / Fable 5.1 (2026) » avec
 l'icône de Claude ; puis une présentation de 45 à 60 minutes.
 
-- `513ec90` Nouveau titre, en-tête en trois colonnes (deux rangées puis une colonne sur les écrans étroits),
+- `3cbfd7a` Nouveau titre, en-tête en trois colonnes (deux rangées puis une colonne sur les écrans étroits),
   signature avec icône, titre de l'onglet, `CLAUDE.md` et ce fichier.
 
 **Demande.** Une présentation de 45 à 60 minutes, sur le modèle `template-presentation` : les grandes lignes, les
@@ -579,6 +579,12 @@ réorganisé (choix fait sur proposition : « Un fichier, deux espaces »).
 - « Comment raisonner » (demande de l'auteur) : une diapositive avant la conclusion (82 ; 87 diapositives) et une carte en
   tête de l'onglet Propositions reprennent la grille de la diapositive 2, les quatre attentes et les quatre épreuves, pour
   le système actuel et pour la proposition, avec son prix dans la même case.
+
+## 6 décembre 2026 : avant le premier envoi sur GitHub
+
+À la demande de l'auteur, tout l'historique est signé (clé SSH de signature, mention « Verified »), dates conservées ;
+les identifiants de commits cités dans ce journal sont ceux d'après la signature. Les commits suivants sont signés
+d'office.
 
 ## Vérifications à chaque étape
 
