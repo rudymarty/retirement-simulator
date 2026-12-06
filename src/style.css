@@ -431,3 +431,10 @@ table.cmp th.grp { text-align: center; border-bottom: 1px solid var(--border); }
 .mix-h { font-size: 16px; margin: 10px 2px 0; scroll-margin-top: 8px; }
 #mix-p1 { scroll-margin-top: 8px; }
 @media (max-width: 640px) { .spaces { grid-template-columns: 1fr; } }
+
+/* onglets regroupés : « Contexte » et « Données et méthode » ouvrent une seconde rangée */
+.tabs button.grp[aria-pressed="true"] { background: var(--surface); color: var(--text); font-weight: 600; box-shadow: var(--shadow-sm); }
+.tabs button.grp[hidden], .subtabs[hidden] { display: none; }
+.subtabs { background: transparent; padding: 0 3px; gap: 4px; }
+.subtabs button { border: 1px solid var(--border); background: var(--surface); padding: 4px 11px; }
+.subtabs button[aria-selected="true"] { border-color: var(--text); box-shadow: none; }

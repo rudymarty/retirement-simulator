@@ -60,14 +60,18 @@
       <button role="tab" id="tab-cycle" aria-controls="view-cycle" aria-selected="true">Cycle de vie</button>
       <button role="tab" id="tab-rend" aria-controls="view-rend" aria-selected="false" tabindex="-1">Rendement</button>
       <button role="tab" id="tab-gen" aria-controls="view-gen" aria-selected="false" tabindex="-1">Générations</button>
-      <button role="tab" id="tab-ctx" aria-controls="view-ctx" aria-selected="false" tabindex="-1">Contexte économique</button>
-      <button role="tab" id="tab-cost" aria-controls="view-cost" aria-selected="false" tabindex="-1">Coût de la vie</button>
-      <button role="tab" id="tab-demo" aria-controls="view-demo" aria-selected="false" tabindex="-1">Démographie</button>
+      <button role="tab" id="tab-prof" aria-controls="view-prof" aria-selected="false" tabindex="-1">Profils</button>
+      <button type="button" class="grp" id="grp-ctx" data-group="ctx" aria-pressed="false">Contexte</button>
+      <button type="button" class="grp" id="grp-data" data-group="data" aria-pressed="false">Données et méthode</button>
       <button role="tab" id="tab-mix" data-space="solution" hidden aria-controls="view-mix" aria-selected="false" tabindex="-1">Système mixte</button>
       <button role="tab" id="tab-regles" data-space="solution" hidden aria-controls="view-regles" aria-selected="false" tabindex="-1">Propositions</button>
-      <button role="tab" id="tab-prof" aria-controls="view-prof" aria-selected="false" tabindex="-1">Profils</button>
-      <button role="tab" id="tab-table" aria-controls="view-table" aria-selected="false" tabindex="-1">Tableau</button>
-      <button role="tab" id="tab-meth" aria-controls="view-meth" aria-selected="false" tabindex="-1">Méthode</button>
+    </nav>
+    <nav class="tabs subtabs" id="subtabs" role="tablist" aria-label="Dans cet onglet" hidden>
+      <button role="tab" data-group="ctx" id="tab-ctx" aria-controls="view-ctx" aria-selected="false" tabindex="-1">Économie</button>
+      <button role="tab" data-group="ctx" id="tab-cost" aria-controls="view-cost" aria-selected="false" tabindex="-1">Coût de la vie</button>
+      <button role="tab" data-group="ctx" id="tab-demo" aria-controls="view-demo" aria-selected="false" tabindex="-1">Démographie</button>
+      <button role="tab" data-group="data" id="tab-table" aria-controls="view-table" aria-selected="false" tabindex="-1">Tableau</button>
+      <button role="tab" data-group="data" id="tab-meth" aria-controls="view-meth" aria-selected="false" tabindex="-1">Méthode</button>
     </nav>
 
     <section class="view" id="view-cycle" role="tabpanel" aria-labelledby="tab-cycle">

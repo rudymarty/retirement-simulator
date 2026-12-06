@@ -573,6 +573,9 @@ réorganisé (choix fait sur proposition : « Un fichier, deux espaces »).
 - Présentation, site, table des sources, OPPOSANT et VERIFICATION refaits avec ces chiffres ; cadres des captures
   replacés (diapositives 9 et 83).
 
+- Suite, à la demande de l'auteur (« continue ») : dans « Le constat », six entrées au lieu de neuf ; « Contexte » regroupe
+  Économie, Coût de la vie et Démographie, « Données et méthode » regroupe Tableau et Méthode, dans une seconde rangée.
+
 ## Vérifications à chaque étape
 
 `npm test` (cohérence des données, moteur), `npm run check` (chaque onglet avec chaque indice dans Chromium sans

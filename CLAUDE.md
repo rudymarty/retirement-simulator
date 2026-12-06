@@ -319,7 +319,7 @@ add the public agent.
 
 **One file, two spaces** (author's choice, 2026-12-06): above the results, « Le constat » (cycle, rend, gen, ctx, cost,
 demo, prof, table, meth) and « La solution » (mix, regles; `data-space="solution"` on the tab buttons); `select()` shows
-only the open space's tabs; tab ids and addresses are unchanged. The Système mixte tab has a contents bar (`#mix-toc`)
+only the open space's tabs; tab ids and addresses are unchanged. In « Le constat » the main row shows six entries: cycle, rend, gen, prof, and two group buttons (`.grp`, `data-group`): « Contexte » (ctx « Économie », cost, demo) and « Données et méthode » (table, meth), whose tabs sit in a second row (`#subtabs`). The Système mixte tab has a contents bar (`#mix-toc`)
 and section headings (`.mix-h`, `#mix-p1`…`#mix-p4`): nothing is hidden, so charts keep their size.
 
 ## Clean repository

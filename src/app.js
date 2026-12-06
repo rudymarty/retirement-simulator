@@ -1645,11 +1645,17 @@ function bindStatic() {
   // deux espaces : « le constat » (les faits) et « la solution » (système mixte, propositions) ; chaque onglet appartient
   // à un espace (data-space, « constat » par défaut), et seuls ceux de l'espace ouvert sont montrés
   const spaceOf = t => t.dataset.space || 'constat', lastTab = {constat:'cycle', solution:'mix'};
+  const grps = [...document.querySelectorAll('.tabs .grp')], lastSub = {ctx:'ctx', data:'table'};
   const select = t => { state.tab = t.id.slice(4); const sp = spaceOf(t); lastTab[sp] = state.tab;
-    tabs.forEach(o => { o.setAttribute('aria-selected', String(o === t)); o.tabIndex = o === t ? 0 : -1; o.hidden = spaceOf(o) !== sp; });
+    // onglets regroupés (data-group) : montrés dans la seconde rangée quand leur groupe est ouvert
+    const g = t.dataset.group || ''; if (g) lastSub[g] = state.tab;
+    tabs.forEach(o => { o.setAttribute('aria-selected', String(o === t)); o.tabIndex = o === t ? 0 : -1; o.hidden = spaceOf(o) !== sp || (!!o.dataset.group && o.dataset.group !== g); });
+    grps.forEach(b => { b.hidden = sp !== 'constat'; b.setAttribute('aria-pressed', String(b.dataset.group === g)); });
+    $('subtabs').hidden = !g;
     ['constat', 'solution'].forEach(k => $('space-' + k).setAttribute('aria-pressed', String(k === sp)));
     document.querySelectorAll('.view').forEach(v => { v.hidden = v.id !== 'view-' + state.tab; }); renderView(); };
   ['constat', 'solution'].forEach(k => $('space-' + k).addEventListener('click', () => select($('tab-' + lastTab[k]))));
+  grps.forEach(b => b.addEventListener('click', () => select($('tab-' + lastSub[b.dataset.group]))));
   document.querySelectorAll('#mix-toc a').forEach(a => a.addEventListener('click', e => { e.preventDefault(); $(a.dataset.go).scrollIntoView({behavior:'smooth', block:'start'}); }));
   tabs.forEach(t => t.addEventListener('click', () => select(t)));
   // liens vers un autre onglet
@@ -1657,10 +1663,10 @@ function bindStatic() {
   $('prop4-go').addEventListener('click', () => select($('tab-mix')));
   $('prop62-go').addEventListener('click', () => { mixState.age62 = true; syncMix(); select($('tab-mix')); });
   $('prop62-apply').addEventListener('click', () => { state.propRules = !state.propRules; changed('propRules', true); });
-  document.querySelector('.tabs').addEventListener('keydown', e => {
+  document.querySelectorAll('.tabs').forEach(nv => nv.addEventListener('keydown', e => {
     if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
     const vis = tabs.filter(t => !t.hidden), i = vis.findIndex(t => t.getAttribute('aria-selected') === 'true'), nx = vis[(i + (e.key === 'ArrowRight' ? 1 : vis.length - 1)) % vis.length]; nx.focus(); select(nx);
-  });
+  }));
   const setOwner = o => { state.owner = o; $('own-yes').setAttribute('aria-pressed', String(o)); $('own-no').setAttribute('aria-pressed', String(!o)); renderView(); };
   $('own-yes').addEventListener('click', () => setOwner(true));
   $('own-no').addEventListener('click', () => setOwner(false));
