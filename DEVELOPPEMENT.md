@@ -14,7 +14,8 @@ npm run build    # une fois, puis après chaque modification de data/
 
 Puis ouvrir `index.html` (version de travail) ou `dist/simulateur-retraite.html` (fichier unique autonome, à partager) dans un navigateur. Aucun serveur, aucune dépendance. Seule la police (Google Fonts) demande une connexion ; sans elle, la page prend la police du système.
 
-Un onglet s'ouvre directement par l'adresse : `index.html#gen`, `#ctx`, `#prof`… (`cycle`, `rend`, `gen`, `ctx`, `cost`, `demo`, `mix`, `regles`, `prof`, `table`, `meth`).
+La page a deux espaces : « Le constat » (cycle de vie, rendement, générations, profils, et deux groupes : contexte ;
+données et méthode) et « La solution » (système mixte, propositions). Un onglet s'ouvre directement par l'adresse : `index.html#gen`, `#ctx`, `#prof`… (`cycle`, `rend`, `gen`, `ctx`, `cost`, `demo`, `mix`, `regles`, `prof`, `table`, `meth`).
 
 ## Les euros constants
 
@@ -38,7 +39,9 @@ carré (66, 46, 29, 17, 7, 2 et 0 %), avec l'épargne prêtée à l'État, qui e
 24 mois pour les retraités de 70 ans et plus, et aucune cotisation en plus : le reste est emprunté, et les intérêts sont
 payés chaque année, 15 % au plus par les gros salaires (la part au-dessus de 3,3 SMIC brut), 25 % au plus par les
 revenus du fonds public des héritages plafonnés, le reste par les bénéfices des entreprises. La pension par répartition
-de chacun suit la part de sa carrière restée en répartition. Une « compensation d'équité » chiffre ce qu'il faudrait
+de chacun suit la part de sa carrière restée en répartition. Seules les vraies cotisations sont placées (66 % des
+ressources du système) ; le gain est donné pour un salarié du privé et pour un agent public, dont les cotisations au
+taux commun ne financent qu'une part de la pension. Les intérêts versés au fonds sont placés par lui : un fonds souverain. Une « compensation d'équité » chiffre ce qu'il faudrait
 verser aux générations futures pour qu'elles aient le rendement de leurs parents : elle ne sera jamais versée, et
 coûterait bien plus que toutes les autres solutions.
 

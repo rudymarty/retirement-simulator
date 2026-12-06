@@ -165,7 +165,7 @@ pendant que l'espérance de vie à 60 ans gagnait 2,4 et 2,6 ans sur les deux se
 1983). Ces mots sont présentés comme la thèse de l'auteur ; les faits sourcés restent à côté. L'effort demandé aux
 retraités actuels est faible et partagé (52 € par mois, petites pensions épargnées).
 
-**Reste.** Le manifeste final (diapositive 83) garde, dans les mots de l'auteur, des mots « choisis pour faire
+**Reste.** Le manifeste final (diapositive 86) garde, dans les mots de l'auteur, des mots « choisis pour faire
 réagir » : c'est assumé.
 
 ## 13. « Les cadres jusqu'à 67 ans, les ouvriers à 60 : une retraite par caste »

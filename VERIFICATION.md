@@ -1,6 +1,7 @@
 # Vérification du graphique « Rendement réel selon l'année de naissance »
 
-Fait par Rudy Marty, PhD, et Claude Opus 5.5 / Fable 5.1 (2026). État au 2 décembre 2026.
+Fait par Rudy Marty, PhD, et Claude Opus 5.5 / Fable 5.1 (2026). État au 6 décembre 2026. Le graphique par génération
+d'abord ; puis, en fin de document, les contrôles du modèle du système mixte.
 
 Ce graphique porte la thèse du « hold-up social » : il sera le plus regardé et le plus attaqué. Ce document dit ce qu'il
 calcule, avec quelles données, ce qui a été contrôlé, ce qui a été corrigé, et ce qui reste discutable. Les chiffres
@@ -96,57 +97,7 @@ qu'un changement de signe dans ses flux (des cotisations, puis des pensions) : l
 | Espérance de vie à 60 ans | Insee, 1946-2025 ; 27,3 ans en 2070, hypothèse basse des projections de 2026 | Insee ; Insee Première n° 2108 (juin 2026) |
 | Début de carrière | 19,2 ans (génération 1946), 19,1 (1950), 22,7 (1976), stable ensuite | Drees, Les retraités et les retraites 2022, fiche 12 |
 
-### Le contrôle du 6 décembre 2026 : l'épargne, la dette et les intérêts
-
-Question posée au modèle : pourquoi l'épargne (168 % du PIB en 2052) dépasse-t-elle la dette de transition (141 %) ?
-La dette de transition est le principal prêté par les épargnants ; le prélèvement en paie les intérêts chaque année. Ces
-intérêts sont versés au fonds et crédités sur les comptes : l'épargne dépasse la dette exactement de ces intérêts
-accumulés (`fundOther` : 969 Md€ en 2052, 27 % du PIB ; 4 459 Md€ en 2070, 110 % ; 187 % en 2100). Le modèle suppose
-que ce portefeuille rapporte le taux garanti sans que le prélèvement le paie : c'est vrai si le fonds le place (choix
-de l'auteur, dit depuis ce jour dans l'outil et la présentation), faux s'il le reprête à l'État.
-
-| | Prélèvement 2052 | Prélèvement 2070 | Gros salaires, au plus | Bénéfices 2070 | Gain net 2070 |
-| --- | --- | --- | --- | --- | --- |
-| Le fonds place les intérêts (la proposition) | 87 Md€ | 173 Md€, 4,3 % du PIB | 12,6 % (2079) | 18,7 % de l'EBE | +48,1 % |
-| Tout reprêté à l'État (`levyOnAssets`) | 95 Md€ | 234 Md€, 5,8 % du PIB | 19,3 % (2100) | 26,3 % de l'EBE | +47,6 % |
-
-Décomposition du gain 2070 (+48,1 %) : +18,3 % avec une garantie égale à la croissance et des intérêts payés par tous
-les salaires au prorata (la capitalisation seule) ; +35,1 % avec la marge de prix + 1,5 % (soit +17 points) ; +48,1 %
-quand les intérêts sont payés par les bénéfices, les gros salaires et les grands héritages (+13 points).
-
-Part des gros salaires : avec le barème du simulateur, une personne seule a un taux marginal (cotisations, CSG, impôt)
-de 42 % au seuil de 3,3 SMIC brut (6 261 € par mois), 50 % à 10 000 €, 54 % à 15 600 €. À 33 % des intérêts, le taux sur
-la tranche au-dessus du seuil atteignait 15 % en 2052 et 28 % en 2079 : 70 à 82 % de taux marginal total (64 à 72 % s'il
-est déductible). À 15 % : 6,8 % en 2052, 12,6 % en 2079. Garantie plus haute : prix + 2 % donne +67 %, 5,7 % du PIB de
-prélèvement en 2070 et 26 % de l'EBE ; prix + 2,5 % donne +88 %, 7,1 % du PIB et 33 % de l'EBE.
-
-## Le contrôle du 6 décembre 2026, suite : public et privé
-
-Le modèle d'ensemble comptait toutes les ressources du système comme des cotisations au taux de 28 %. Or les cotisations
-n'en font que 66 % (277 Md€ sur 417 en 2025, COR, `RESSOURCES_RETRAITE_2025`) ; le reste vient d'impôts affectés, de l'État
-employeur au-delà du taux commun et de subventions. Depuis ce jour, seules les vraies cotisations sont placées
-(`contribShare`), et les chiffres du contrôle précédent sont remplacés par ceux-ci :
-
-| | Avant | Maintenant |
-| --- | --- | --- |
-| Dette de transition et épargne en 2052 | 141 % < 168 % du PIB | 97 % < 111 % |
-| Portefeuille du fonds (intérêts placés) | 969 Md€ en 2052, 4 459 en 2070 | 531 Md€, 2 722 Md€ |
-| Intérêts à payer en 2052 / 2070 | 87 / 173 Md€ | 63 / 129 Md€ (3,2 % du PIB en 2070) |
-| Bénéfices des entreprises | 10,6 % de l'EBE en 2052, 18,7 % en 2070 | 7,2 %, 13,2 % |
-| Gros salaires, au plus | 12,6 % (2079) | 9,7 % (2082) |
-| Surcoût de la transition 2030 / 2052 | 103 / 287 Md€ | 68 / 197 Md€ |
-| Capital de la dette, au plus | 10 121 Md€ (2081) | 7 064 Md€ (2083) |
-| Coût moyen 2027-2100 | 4,7 % du PIB | 3,8 % |
-| Gain net 2070, salarié du privé | +48,1 % | +48,8 % (+20,6 capitalisation seule, +19,7 marge, +8,5 qui paie) |
-| Gain net 2070, agent public | non distingué | +20,1 % |
-| Tout reprêté à l'État, prélèvement 2070 | 234 Md€ | 166 Md€ |
-
-Agent public : ses cotisations au taux commun de 28 % ne financent qu'une part de sa pension (`PART_COTISATIONS_PUBLIC` =
-0,4 : 0,31 au taux versé par l'État pour ses civils, 0,51 à leur taux d'équilibre, 0,57 à la CNRACL) ; seule cette part
-est placée et seule la part correspondante de la pension suit la part restée en répartition : première pension de 2070 à
-120 % du statu quo (74 % + 46 %) au lieu de 149 % (34 % + 115 %). C'est une estimation, à affiner régime par régime.
-
-## 3. L'âge au décès : moyenne, médiane, hypothèse basse
+### 3. L'âge au décès : moyenne, médiane, hypothèse basse
 
 L'auteur a demandé le 2 décembre 2026 un âge au décès prudent, pour tenir compte d'une vie plus difficile, économiquement
 et psychologiquement, dont l'effet n'est pas encore mesuré : l'espérance de vie de l'Insee moins quatre ans (82 ans pour
@@ -211,6 +162,61 @@ les jeunes :
 
 Avec l'espérance de vie de 2010 et la réversion entière, le simulateur se rapprocherait de Destinie (+1,6 % pour la
 génération 1977 avec trois ans de vie en plus, ligne « Décès 3 ans plus tard »).
+
+## Le système mixte : les contrôles du 6 décembre 2026
+
+Trois questions ont été posées au modèle d'ensemble ce jour-là ; les chiffres ci-dessous sont ceux d'aujourd'hui.
+
+**1. Pourquoi l'épargne dépasse-t-elle la dette de transition ?** La dette de transition est le principal prêté à l'État
+par les épargnants ; le prélèvement en paie les intérêts chaque année. Ces intérêts sont versés au fonds et crédités sur
+les comptes : l'épargne dépasse la dette exactement de ces intérêts accumulés (`fundOther` : 531 Md€ en 2052, 15 % du
+PIB ; 2 722 Md€ en 2070, 67 %). Le modèle suppose que ce portefeuille rapporte le taux garanti sans que le prélèvement
+le paie : c'est vrai si le fonds le place (choix de l'auteur, dit dans l'outil et la présentation), faux s'il le
+reprête à l'État.
+
+| | Prélèvement 2052 | Prélèvement 2070 | Gros salaires, au plus | Bénéfices 2070 | Gain net 2070 (privé) |
+| --- | --- | --- | --- | --- | --- |
+| Le fonds place les intérêts (la proposition) | 63 Md€ | 129 Md€, 3,2 % du PIB | 9,7 % (2082) | 13,2 % de l'EBE | +48,8 % |
+| Tout reprêté à l'État (`levyOnAssets`) | 67 Md€ | 166 Md€, 4,1 % du PIB | 14,0 % (2100) | 17,8 % de l'EBE | +48,6 % |
+
+**2. Le prélèvement sur les gros salaires est-il tenable ?** Avec le barème du simulateur, une personne seule a un taux
+marginal (cotisations, CSG, impôt) de 42 % au seuil de 3,3 SMIC brut (6 261 € par mois), 50 % à 10 000 €, 54 % à
+15 600 €. Quand les gros salaires payaient 33 % des intérêts, le taux sur la tranche au-dessus du seuil atteignait 15 %
+en 2052 et 28 % en 2079 : 70 à 82 % de taux marginal total (64 à 72 % s'il est déductible), au-delà des deux tiers que
+le Conseil constitutionnel tient pour confiscatoires. Leur part est donc de 15 % : 5 % de la tranche en 2052, 9,7 % au
+plus en 2082. Une garantie plus haute a été écartée par l'auteur : prix + 2,5 % donne +90 % de gain, mais 5,3 % du PIB
+de prélèvement en 2070 et 24 % de l'excédent brut des entreprises.
+
+**3. Toutes les ressources sont-elles des cotisations ?** Non : les cotisations font 66 % des ressources du système
+(277 Md€ sur 417 en 2025, COR, `RESSOURCES_RETRAITE_2025`) ; le reste vient d'impôts affectés, de l'État employeur
+au-delà du taux commun et de subventions. Seules les vraies cotisations sont placées (`contribShare`), et public et
+privé sont séparés :
+
+| | Toutes les ressources placées (avant) | Seules les cotisations (maintenant) |
+| --- | --- | --- |
+| Dette de transition et épargne en 2052 | 141 % < 168 % du PIB | 97 % < 111 % |
+| Portefeuille du fonds (intérêts placés) | 969 Md€ en 2052, 4 459 en 2070 | 531 Md€, 2 722 Md€ |
+| Intérêts à payer en 2052 / 2070 | 87 / 173 Md€ | 63 / 129 Md€ |
+| Bénéfices des entreprises | 10,6 % de l'EBE en 2052, 18,7 % en 2070 | 7,2 %, 13,2 % |
+| Surcoût de la transition 2030 / 2052 | 103 / 287 Md€ | 68 / 197 Md€ |
+| Capital de la dette, au plus | 10 121 Md€ (2081) | 7 064 Md€ (2083) |
+| Coût moyen 2027-2100 | 4,7 % du PIB | 3,8 % |
+| Gain net 2070, salarié du privé | +48,1 % | +48,8 % |
+| Gain net 2070, agent public | non distingué | +20,1 % |
+
+Décomposition du gain du salarié du privé (+48,8 %) : +20,6 % avec une garantie égale à la croissance et des intérêts
+payés par tous les salaires au prorata (la capitalisation seule) ; +19,7 points par la marge de prix + 1,5 % ;
++8,5 points parce que les intérêts sont payés par les bénéfices, les gros salaires et les grands héritages.
+
+Agent public : ses cotisations au taux commun de 28 % ne financent qu'une part de sa pension (`PART_COTISATIONS_PUBLIC` =
+0,4 : 0,31 au taux versé par l'État pour ses civils, 0,51 à leur taux d'équilibre, 0,57 à la CNRACL) ; seule cette part
+est placée, et seule la part correspondante de la pension suit la part restée en répartition : première pension de 2070
+à 120 % du statu quo (74 % + 46 %) au lieu de 149 % (34 % + 115 %). C'est une estimation, à affiner régime par régime.
+L'État employeur verse 54,9 Md€ par an (78,28 % du traitement des civils en 2025, Cour des comptes) ; au taux commun,
+les cotisations des civils feraient environ 20 Md€, dont 13 Md€ placés à terme, versés et réempruntés aussitôt.
+
+Ce que ces contrôles ne couvrent pas : le rendement et le risque du portefeuille du fonds (supposé rapporter au moins
+la garantie), et l'effet du prélèvement sur les bénéfices sur les prix, les salaires et l'investissement.
 
 ## Ce qui a été corrigé
 

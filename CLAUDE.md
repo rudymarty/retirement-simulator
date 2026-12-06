@@ -161,7 +161,7 @@ Adding a tab: button + `<section class="view">` in `index.html`, entry in `VIEWS
 
 ```
 npm test            # 29 tests (data + engine)
-npm run build       # dist/simulateur-retraite.html (share) + build/donnees.js (index.html) + build/artefact.html (claude.ai)
+npm run build       # dist/simulateur-retraite.html (share) + build/donnees.js (index.html) + build/artefact.html (a fragment once published on claude.ai)
 npm run check       # every tab × every deflator in headless Chromium, no JavaScript error
 npm run links       # every link of data/sources.json answers
 npm run charts      # every chart stays inside its card, every tab, nine screen sizes (real-time Chrome via CDP)
@@ -170,9 +170,9 @@ bash tools/verifier-debordement.sh 500 mix   # horizontal overflow at a width, f
 bash tools/verifier-export.sh                # CSV export
 ```
 
-Published page: https://claude.ai/code/artifact/6be6fb68-a59e-48e4-9bc2-48fd8cd96450 — republish with the Artifact
-tool from `build/artefact.html` (a fragment without doctype/html/head/body: the host adds its own), passing that `url`;
-the stored capability `{downloads: true}` (CSV export) carries over when `capabilities` is omitted.
+Published: GitHub Pages, https://rudymarty.github.io/retirement-simulator/ (the site, with the simulator and the deck
+under `docs/`), rebuilt at each push on `main`. The old claude.ai artifact was deleted by the author: ask before
+publishing one again (`build/artefact.html` is still produced: a fragment without doctype/html/head/body).
 
 ## Presentation
 
@@ -230,9 +230,9 @@ The author's choices for the deck (2026-12-01), to keep:
   proposition à 64 ans » (`p64`) is the comparison; the left-panel « Règles proposées » box stays unchecked (the
   injustice analysis is about today's rules). Its cost is calibrated on the Cour des comptes (2026-12-02: 10.4 Md€ in
   2035 for the legal age, 3.9 Md€ per year of required duration less; `RETOUR_62_PART` = 0.3 of the 62–63 year-olds
-  really leave earlier, the model's « everyone leaves two years earlier » gave 2.1 % of GDP, four times the Cour): 18 Md€
-  in 2035, 9 Md€ in 2070, against 20 then 25 Md€ a year (0.6 % of GDP) for ever in the status quo; gain 2070 +48 %, against
-  +47 % at 64; the golden rule never triggers with the defaults; slides 65–66 say that 62 is the
+  really leave earlier, the model's « everyone leaves two years earlier » gave 2.1 % of GDP, four times the Cour): 19 Md€
+  in 2035, 14 Md€ in 2070 (0.3 % of GDP), against 20 then 25 Md€ a year (0.6 % of GDP) for ever in the status quo; gain 2070 +49 %, against
+  +48 % at 64 (private employee); the golden rule never triggers with the defaults; slides 65–66 say that 62 is the
   base, each person's age then follows the adjustment by occupation (real life expectancy, arduousness); the Cour des
   comptes' 47 % of 2025 retirees leaving before the legal age backs it;
 - the end: « Diffusez ce simulateur » is the first ask, and « Portez ces propositions » lists un seul régime, le retour
@@ -258,17 +258,17 @@ The author's choices for the deck (2026-12-01), to keep:
   less than the median, its life expectancy being shorter: the « redistribue vers le bas » sentence no longer held);
 - no short version: the talk may run over an hour, but keep it concise and avoid repeating a figure on two slides.
 
-## Open issues (state on 2026-11-15, evening)
+## Open issues (state on 2026-12-06)
 
-Done (see AMELIORATIONS.md « État des suites »): interest paid each year and net gains (F1), golden rule (F2), robustness table, protected
-freeze (F6), relief at low wages (F4), between-generations wording (F5), capped life-expectancy rule, ALD, rights-
-constant conversion, shareable link, reset, « En bref », the deck's objections / existing schemes / calendar /
-guarantees / call-to-action slides. Not done: tab regrouping, civil-service cash cost (F3), newer INSEE life-
-expectancy data (F8), Monte-Carlo in the aggregate model, national-accounts treatment of the fund. No short deck (author's
-decision, 2026-12-01).
+What remains is listed, by order of importance, in [AMELIORATIONS.md](AMELIORATIONS.md) (rewritten on 2026-12-06: the
+current state, no longer the analysis of 15 November). The main ones: an independent review of the mixed-system model
+(the author wants it after the launch); the share of a public agent's pension financed by contributions, regime by
+regime; the return and risk of the fund's portfolio; the incidence of the levy on profits; the legal questions
+(inheritance cap, women's rule, organic law); newer life-expectancy data by occupation; phone layout and accessibility;
+a contact link on the site; the push to the author's Forgejo (SSH not reachable yet). No short deck (author's decision).
 
-[AMELIORATIONS.md](AMELIORATIONS.md) (tool and deck, with the state of what was done) and [OPPOSANT.md](OPPOSANT.md)
-(twenty-six attacks, each with its answer and what remains) list what to fix before any wide diffusion.
+[OPPOSANT.md](OPPOSANT.md) gives twenty-six attacks, each with its answer and what remains; update both files when the
+model or the proposal changes.
 
 ## The review of 2026-12-06 (author: « un outil national de raisonnement, de critique et de réflexion »)
 
@@ -365,11 +365,11 @@ After work, remove what the work created: `build/`, `captures/`, `presentation/n
 - Note severities use classes `n-info` / `n-warn`: `.info` alone is the help-button class (16 px) and once squeezed the
   note under the tabs.
 - Transition debt principal (author's question, 2026-12-02): by default it is **refinanced**, never repaid (the next
-  savers' placements pay the first savers' annuities, like maturing OATs; it peaks at 10 121 Md€ in 2081, the order of the
-  9 964 Md€ of accrued rights, then falls by itself from 2082). Setting « Le capital de la dette de transition »
+  savers' placements pay the first savers' annuities, like maturing OATs; it peaks at 7 064 Md€ in 2083, to compare with the
+  9 964 Md€ of accrued rights, then falls by itself). Setting « Le capital de la dette de transition »
   (`mixState.amort` 0/60/40/25, `amortSrc` 'fonds'|'preleve', link `am`/`ams`; engine `o.amortYears`, `o.amortSrc`, years
   `amort`, `amortFund`): each yearly loan repaid in N equal instalments, paid like the interest, the inheritance fund's
-  capital first. Repaying costs a lot (40 years: 8.2 % of GDP a year at most, high wages 22 %, gain 2070 +45 % instead of +48 %).
+  capital first. Repaying costs a lot (40 years: 5.9 % of GDP a year at most instead of 3.4 %, high wages 16 %, gain 2070 +47 % instead of +49 %).
 - Return to 62 (2026-12-02). Engine: `rulesFor(b, regime, prop)` with `prop = {from, tauxPrive}` (`propAge`, `propQ`,
   `propAgeYear`; whole career = `best: 43` and `taux: prop.tauxPrive` for the `prive` kind only); `neutralTaux(params,
   E)`; `params.prop` reaches `forBirth()` and `profileParams()`. Page: `state.propRules` (left panel, rules group),

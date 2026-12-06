@@ -587,8 +587,16 @@ le dépôt est passé au format SHA-256, celui du dépôt créé sur GitHub ; le
 journal sont ceux d'après la conversion et la signature. Les commits suivants sont signés
 d'office.
 
+## 7 décembre 2026 : les documents de suivi remis à jour
+
+À la demande de l'auteur : AMELIORATIONS.md réécrit (ce qui reste à faire, par ordre d'importance, puis ce qui a été
+fait ; l'analyse du 15 novembre reste dans l'historique du dépôt) ; VERIFICATION.md : les contrôles du système mixte
+réunis en une section, avec les chiffres actuels ; CLAUDE.md, DEVELOPPEMENT.md et OPPOSANT.md alignés (publication sur
+GitHub Pages, deux espaces, public et privé, numéros de diapositives).
+
 ## Vérifications à chaque étape
 
 `npm test` (cohérence des données, moteur), `npm run check` (chaque onglet avec chaque indice dans Chromium sans
 interface), `npm run charts` (chaque graphique dans sa carte, neuf tailles d'écran), `tools/verifier-debordement.sh` à 500, 900 et 1440 px, `tools/verifier-export.sh`, captures d'écran
-relues. La page publiée est mise à jour à la même adresse après chaque étape.
+relues. Depuis le 6 décembre 2026, le site, le simulateur et la présentation sont publiés par GitHub Pages à chaque
+envoi sur `main` (https://rudymarty.github.io/retirement-simulator/).
