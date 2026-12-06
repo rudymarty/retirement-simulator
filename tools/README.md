@@ -39,6 +39,6 @@ La palette des graphiques a été validée pour les daltonismes avec le validate
 
 ## Historique
 
-`data/` a été créé une fois, par conversion de l'ancien `src/data.js` (voir `git show ab133d6:src/data.js`) ;
+`data/` a été créé une fois, par conversion de l'ancien `src/data.js` (voir `git show 50f1bfe:src/data.js`) ;
 les séries officielles ont ensuite été remplacées par les téléchargements de `fetch-officiel.mjs`. Les retouches
 ponctuelles du code faites pendant le développement sont dans l'historique git, pas dans des scripts.
