@@ -428,6 +428,8 @@ function mixCore(o) {
   const rhoSq = memo(R => rho0 * relF(R));
   let relSum = 0; for (let a = A0; a < MIX_AGE; a++) relSum += rel[a];
   const fP = memo(R => { let s = 0; for (let y = R - Lc; y < R; y++) s += share(y, ageAt(R, y)) * rel[ageAt(R, y)]; return 1 - s / relSum; });
+  const K = o.contribShare == null ? 1 : o.contribShare, kPub = o.kappaPub == null ? 1 : o.kappaPub;
+  const fPk = (R, k) => 1 - k * (1 - fP(R));          // part de la pension par répartition gardée, quand les cotisations en financent k
   const annuity = (R, rate) => { let s = 0; for (let k = 0; k < Lr(R); k++) s += Math.pow(1 + rate, -k); return s; };
   const grow = []; for (let k = 0; k <= Lc + 60; k++) grow.push(Math.pow((1 + o.r) / (1 + g), k));
   const decay = []; for (let k = 0; k <= 60; k++) decay.push(Math.pow(1 + g, -k));
@@ -471,6 +473,12 @@ function mixCore(o) {
   // à l'État, qui paie alors les intérêts sur toute l'épargne (Aprev, l'épargne au début de l'année).
   // o.golden : règle d'or, le principal ne dépasse jamais l'épargne retraite (l'excédent est remboursé par le prélèvement) :
   // le fonds ne peut pas être en déficit.
+  // o.contribShare (K) : part des ressources du système qui sont de vraies cotisations au taux commun (le reste : impôts
+  // affectés, État employeur au-delà du taux commun, subventions) ; seules ces cotisations sont placées, et seule la part
+  // de pension qu'elles financent suit la part restée en répartition. Les grandeurs d'ensemble (cotisations placées,
+  // épargne, pensions par répartition en moins) sont donc multipliées par K. Par génération : les champs sans suffixe
+  // sont ceux d'un salarié du privé, dont les cotisations financent la pension (K = 1) ; les champs « Pub » ceux d'un
+  // agent public, dont les cotisations au taux commun ne financent que la part o.kappaPub de la pension.
   // o.amortYears : chaque emprunt annuel de la transition est remboursé en o.amortYears parts égales, les années suivantes
   // (0 : jamais, le principal est refinancé par l'épargne des suivants, comme toute dette de l'État) ; o.amortSrc 'fonds' :
   // le capital du fonds des héritages paie d'abord, le prélèvement le reste ; sinon tout passe par le prélèvement.
@@ -498,7 +506,7 @@ function mixCore(o) {
     const L = Lr(t); let sSq = 0, sMix = 0, sEq = 0, nRet = 0;
     for (let R = t - L + 1; R <= t; R++) {
       const n = N(R - MIX_AGE), dec = decay[t - R];
-      nRet += n; sSq += n * rhoSq(R) * dec; sMix += n * rhoSq(R) * fP(R) * dec * eff(R, t);
+      nRet += n; sSq += n * rhoSq(R) * dec; sMix += n * rhoSq(R) * fPk(R, K) * dec * eff(R, t);
       if (R >= o.start) sEq += n * Math.max(0, eqPension(R) - rhoSq(R) * (lamSq[R] ?? 1)) * dec;
     }
     const perW = 1 / (nRet * ratio(t));
@@ -506,10 +514,10 @@ function mixCore(o) {
     let early = 0, lostW = 0;
     if (o.age62From && t >= o.start) {
       for (const a of [62, 63]) { const f = earlyAt(t, a); if (!f) continue; const n = N(t - a);
-        early += n * f * rhoSq(t) * fP(t - a + MIX_AGE); lostW += n * emp[a] * rel[a] * f; }
+        early += n * f * rhoSq(t) * fPk(t - a + MIX_AGE, K); lostW += n * emp[a] * rel[a] * f; }
       early *= perW; lostW /= wAll(t);
     }
-    const wb = WB0 * Math.pow(1 + g, t - Y0), gdp = GDP0 * Math.pow(1 + g, t - Y0), resSq = tau, resMix0 = (1 - x(t)) * tau + surc(t);
+    const wb = WB0 * Math.pow(1 + g, t - Y0), gdp = GDP0 * Math.pow(1 + g, t - Y0), resSq = tau, resMix0 = (1 - K * x(t)) * tau + surc(t);
     const earlyCost = (early + resMix0 * lostW) * wb;          // pensions avancées et cotisations perdues, Md€
     sMix += early; const resMix = resMix0 * (1 - lostW);
     lamSq[t] = o.mode === 'equilibre' ? Math.min(1, resSq / sSq) : 1;
@@ -517,7 +525,7 @@ function mixCore(o) {
     const gapSq = (sSq * lamSq[t] - resSq) * wb, gapMix = (sMix * lamMix[t] - resMix) * wb, eq = sEq * wb;
     // fin d'année t : le manque de l'année est emprunté comme les cotisations sont placées, avec un an d'intérêts ;
     // l'épargne de fin d'année est celle du début de t+1
-    const A = assetsAt(t + 1) * wb * (1 + g);                   // épargne retraite en fin d'année, Md€
+    const A = K * assetsAt(t + 1) * wb * (1 + g);                   // épargne retraite en fin d'année, Md€
     let levy = 0, levySq = 0, repay = 0, amort = 0, amortFund = 0;
     if (t > Y0) {
       dEq = (dEq + eq) * (1 + o.rDebt);
@@ -553,25 +561,29 @@ function mixCore(o) {
   // générations : première pension (unités de salaire) et pensions reçues pendant toute la retraite, à partir de o.start
   const cohorts = [];
   for (let R = 1990; R <= o.end - 10; R++) {
-    const newSq = rhoSq(R) * (lamSq[R] ?? 1), paygNew = rhoSq(R) * fP(R) * (lamMix[R] ?? 1), fundNew = fund(R);
-    let lifeSq = 0, lifeMix = 0, paid = 0, paidSq = 0;
-    // retour à 62 ans : les années passées à la retraite avant 64 ans, à la pension par répartition de la génération
-    for (const a of [62, 63]) { const t = R - MIX_AGE + a, f = earlyAt(t, a);
-      if (f && t >= o.start) lifeMix += f * rhoSq(t) * fP(R) * Math.pow(1 + g, t - Y0); }
-    for (let t = Math.max(R, o.start); t < R + Lr(R); t++) {               // jusqu'au décès, même au-delà de o.end
-      const dec = Math.pow(1 + g, -(t - R)), wg = Math.pow(1 + g, t - Y0);
-      lifeSq += rhoSq(R) * dec * (lamSq[t] ?? 1) * wg;
-      lifeMix += (rhoSq(R) * fP(R) * dec * eff(R, t) * (lamMix[t] ?? 1) + fundNew * dec) * wg;
-    }
+    const newSq = rhoSq(R) * (lamSq[R] ?? 1), fundNew = fund(R);
+    let paid = 0, paidSq = 0, lifeSq = 0;
+    for (let t = Math.max(R, o.start); t < R + Lr(R); t++) lifeSq += rhoSq(R) * Math.pow(1 + g, -(t - R)) * (lamSq[t] ?? 1) * Math.pow(1 + g, t - Y0);   // jusqu'au décès, même au-delà de o.end
+    // pensions reçues dans le système mixte par une personne dont les cotisations financent la part k de la pension
+    const lifeOf = k => { let v = 0;
+      // retour à 62 ans : les années passées à la retraite avant 64 ans, à la pension par répartition de la génération
+      for (const a of [62, 63]) { const t = R - MIX_AGE + a, f = earlyAt(t, a);
+        if (f && t >= o.start) v += f * rhoSq(t) * fPk(R, k) * Math.pow(1 + g, t - Y0); }
+      for (let t = Math.max(R, o.start); t < R + Lr(R); t++) {
+        const dec = Math.pow(1 + g, -(t - R)), wg = Math.pow(1 + g, t - Y0);
+        v += (rhoSq(R) * fPk(R, k) * dec * eff(R, t) * (lamMix[t] ?? 1) + k * fundNew * dec) * wg;
+      }
+      return v; };
     // ce que la génération paie pendant sa carrière : cotisation de transition et prélèvement (système mixte), prélèvement
     // du statu quo (intérêts de son propre déficit) ; le gain net compare les deux mondes nets de ces paiements
     for (let y = Math.max(Y0 + 1, R - Lc); y < R && y <= o.end; y++) {
       const w = rel[ageAt(R, y)] * Math.pow(1 + g, y - Y0);
       paid += (surc(y) + (levyRate[y] || 0)) * w; paidSq += (levyRateSq[y] || 0) * w;
     }
-    const netSq = lifeSq - paidSq;
-    cohorts.push({R, birth:R - MIX_AGE, newSq, paygNew, fundNew, eqNew:eqPension(R), life:lifeSq ? lifeMix / lifeSq - 1 : null,
-      paid, paidSq, lifeNet:netSq > 0 ? (lifeMix - paid) / netSq - 1 : null});
+    const netSq = lifeSq - paidSq, lifeMix = lifeOf(1), lifePubV = lifeOf(kPub), lifeAllV = lifeOf(K), rel0 = (v, net) => !lifeSq ? null : net ? (netSq > 0 ? (v - paid) / netSq - 1 : null) : v / lifeSq - 1;
+    cohorts.push({R, birth:R - MIX_AGE, newSq, paygNew:rhoSq(R) * fP(R) * (lamMix[R] ?? 1), fundNew, eqNew:eqPension(R),
+      paygNewPub:rhoSq(R) * fPk(R, kPub) * (lamMix[R] ?? 1), fundNewPub:kPub * fundNew, paygNewAll:rhoSq(R) * fPk(R, K) * (lamMix[R] ?? 1), fundNewAll:K * fundNew,
+      life:rel0(lifeMix), paid, paidSq, lifeNet:rel0(lifeMix, true), lifePub:rel0(lifePubV), lifeNetPub:rel0(lifePubV, true), lifeAll:rel0(lifeAllV), lifeNetAll:rel0(lifeAllV, true)});
   }
   return {years, cohorts, rho0, tau, fund, rhoSq, fP, lamSq, lamMix, Lr, x};
 }

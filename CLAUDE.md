@@ -112,7 +112,7 @@ framing is the author's.
      the young) is shown as **never paid** and far costlier than every solution;
    - the status quo is described as unjust to new retirees: it will never give back the capital their contributions
      would have formed, which their elders did enjoy;
-   - « Dette et épargne » KPI shows the sign (`141 % < 168 %`);
+   - « Dette et épargne » KPI shows the sign (`97 % < 111 %`);
    - wording the author insists on (2026-11-15): « hold-up social », « la cigale et la fourmi », « boomers », « smicard ».
      Keep them; the facts next to them must stay sourced. **Tone since 2026-12-02 (night)**, the author's request:
      « un ton moins agressif en général… tout en étant factuel sur les injustices ». No vote imputed to a generation,
@@ -159,7 +159,7 @@ Adding a tab: button + `<section class="view">` in `index.html`, entry in `VIEWS
 ## Commands
 
 ```
-npm test            # 28 tests (data + engine)
+npm test            # 29 tests (data + engine)
 npm run build       # dist/simulateur-retraite.html (share) + build/donnees.js (index.html) + build/artefact.html (claude.ai)
 npm run check       # every tab × every deflator in headless Chromium, no JavaScript error
 npm run links       # every link of data/sources.json answers
@@ -279,23 +279,23 @@ taken that day, all binding:
 1. **The fund invests the interest it receives (reading « b »).** The contributions placed are lent to the State
    (`trans`, the principal); the interest paid each year by the levy goes to the fund, is credited to the accounts and
    is **invested by the fund**, publicly managed: the savings exceed the claim on the State by exactly this accumulated
-   interest (`fundOther`, Md€: 969 in 2052 = 27 % of GDP, 4 459 in 2070 = 110 %). The model assumes this portfolio earns at
+   interest (`fundOther`, Md€: 531 in 2052 = 15 % of GDP, 2 722 in 2070 = 67 %). The model assumes this portfolio earns at
    least the guaranteed rate; the saver bears no market risk, the State does. The fund becomes a sovereign fund, and this
    is the part of the savings that becomes real capital. The other reading, « everything lent back to the State », is the
-   robustness row `levyOnAssets` (engine `o.levyOnAssets`: interest paid on all the savings; 234 Md€ in 2070 instead of
-   173, high wages 19 % at most, gain unchanged). The golden rule is worded « le fonds ne peut jamais être en déficit »:
+   robustness row `levyOnAssets` (engine `o.levyOnAssets`: interest paid on all the savings; 166 Md€ in 2070 instead of
+   129, high wages 14 % at most, gain unchanged). The golden rule is worded « le fonds ne peut jamais être en déficit »:
    « la dette ne dépasse jamais l'épargne » was a tautology. Never write again that the savings « cover » the debt as a
    safety margin: the gap is the fund's own portfolio.
 2. **High wages pay 15 % of the interest, not 33 %.** At 33 % the rate on the slice above 3.3 SMIC peaked at 28 % (2079);
    added to contributions, CSG and income tax (marginal rate already 42 % at the threshold, 50 % at 10 000 € gross a month,
    54 % at 15 600 €), it passed the two thirds the Conseil constitutionnel treats as confiscatory (decisions of December
-   2012 and 2013). At 15 %: 6.8 % in 2052 (68 € a month per 1 000 € above the threshold), 12.6 % at most in 2079.
-   Companies then pay 73 % (63 Md€ in 2052, 10.6 % of EBE; 18.7 % in 2070: say both). Gain 2070 +48 %.
+   2012 and 2013). At 15 %: 5 % in 2052 (50 € a month per 1 000 € above the threshold), 9.7 % at most in 2082.
+   Companies then pay 68 % (43 Md€ in 2052, 7.2 % of EBE; 13 % in 2070: say both). Gain 2070 +49 % (private).
 3. **Say what it is** (slide 40, « Ce que c'est, ce que ce n'est pas »): an account guaranteed by the State, economically
    close to Sweden's notional accounts (1999), with three differences (real-value guarantee, transmissible account, extra
    cost paid by profits, high wages and big inheritances), plus the fund's invested interest. The gain is always shown
-   decomposed: **+18 % from capitalisation alone** (guarantee = growth, interest paid by all wages), **+17 % from the
-   guaranteed margin**, **+13 % from who pays** (computed on the page: `gCap`, `gMarge`).
+   decomposed: **+21 % from capitalisation alone** (guarantee = growth, interest paid by all wages), **+20 % from the
+   guaranteed margin**, **+8 % from who pays** (private employee) (computed on the page: `gCap`, `gMarge`).
 4. **« Ce qui marche, ce qui ne marche plus »** (slide 17, and a paragraph on the website): poverty of the 65+ from 35 % in
    1970 to 10.0 % of retirees in 2022 (14.4 % for all), living standard 100.2 %, Aspa 1 043.59 € (723 020 recipients), 4.4
    million survivor pensions, every pension always paid; against demography, return by generation, financing, unequal
@@ -308,11 +308,19 @@ the author kept **prix + 1.5 %** (2026-12-06).
 Also decided on 2026-12-06: the CSG/CRDS rule wording is validated; « quand vous, vous ne serez plus là » in the manifesto
 is deliberate (the author wants retirees to react); no short version of the talk (« le sujet est complexe, le résumer
 serait une erreur »); legal obstacles are presented as « des lois à changer » (conditions slide); licence MIT; the
-independent review will come after the launch; the author handles the GitHub publication. Known limit, said on the page
-and in OPPOSANT.md: the aggregate model turns ALL the system's resources into contributions at 28 %, while contributions
-are 66 % of them (`RESSOURCES_RETRAITE_2025`): amounts in Md€ are overstated by about a third and a civil servant's gain
-is lower than a private employee's; a model that separates the civil service is the next big step (warn the author
-first).
+independent review will come after the launch; the author handles the GitHub publication. **Public and private are separated since 2026-12-06 (evening)**: only the true contributions are
+placed (`o.contribShare` = `RESSOURCES_RETRAITE_2025`, 277 / 417 = 66 % of the system's resources), which scales every
+aggregate (transition debt 97 % < savings 111 % of GDP in 2052, interest 63 Md€, extra cost 68 Md€ in 2030, capital at most
+7 064 Md€ in 2083, average cost 3.8 % of GDP); per generation, the fields without suffix are a private employee's
+(contributions finance the pension: +49 % in 2070, decomposed +21 / +20 / +8) and the `Pub` fields a public agent's
+(`o.kappaPub` = `PART_COTISATIONS_PUBLIC` 0.4, an estimate: +20 %). The page (`mixRun`) shows the sector of the chosen
+profile (`mixPublic()`, regime kind `fp`) and always quotes both; the deck and the site quote the private employee and
+add the public agent.
+
+**One file, two spaces** (author's choice, 2026-12-06): above the results, « Le constat » (cycle, rend, gen, ctx, cost,
+demo, prof, table, meth) and « La solution » (mix, regles; `data-space="solution"` on the tab buttons); `select()` shows
+only the open space's tabs; tab ids and addresses are unchanged. The Système mixte tab has a contents bar (`#mix-toc`)
+and section headings (`.mix-h`, `#mix-p1`…`#mix-p4`): nothing is hidden, so charts keep their size.
 
 ## Clean repository
 

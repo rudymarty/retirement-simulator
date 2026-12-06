@@ -120,6 +120,32 @@ la tranche au-dessus du seuil atteignait 15 % en 2052 et 28 % en 2079 : 70 à 82
 est déductible). À 15 % : 6,8 % en 2052, 12,6 % en 2079. Garantie plus haute : prix + 2 % donne +67 %, 5,7 % du PIB de
 prélèvement en 2070 et 26 % de l'EBE ; prix + 2,5 % donne +88 %, 7,1 % du PIB et 33 % de l'EBE.
 
+## Le contrôle du 6 décembre 2026, suite : public et privé
+
+Le modèle d'ensemble comptait toutes les ressources du système comme des cotisations au taux de 28 %. Or les cotisations
+n'en font que 66 % (277 Md€ sur 417 en 2025, COR, `RESSOURCES_RETRAITE_2025`) ; le reste vient d'impôts affectés, de l'État
+employeur au-delà du taux commun et de subventions. Depuis ce jour, seules les vraies cotisations sont placées
+(`contribShare`), et les chiffres du contrôle précédent sont remplacés par ceux-ci :
+
+| | Avant | Maintenant |
+| --- | --- | --- |
+| Dette de transition et épargne en 2052 | 141 % < 168 % du PIB | 97 % < 111 % |
+| Portefeuille du fonds (intérêts placés) | 969 Md€ en 2052, 4 459 en 2070 | 531 Md€, 2 722 Md€ |
+| Intérêts à payer en 2052 / 2070 | 87 / 173 Md€ | 63 / 129 Md€ (3,2 % du PIB en 2070) |
+| Bénéfices des entreprises | 10,6 % de l'EBE en 2052, 18,7 % en 2070 | 7,2 %, 13,2 % |
+| Gros salaires, au plus | 12,6 % (2079) | 9,7 % (2082) |
+| Surcoût de la transition 2030 / 2052 | 103 / 287 Md€ | 68 / 197 Md€ |
+| Capital de la dette, au plus | 10 121 Md€ (2081) | 7 064 Md€ (2083) |
+| Coût moyen 2027-2100 | 4,7 % du PIB | 3,8 % |
+| Gain net 2070, salarié du privé | +48,1 % | +48,8 % (+20,6 capitalisation seule, +19,7 marge, +8,5 qui paie) |
+| Gain net 2070, agent public | non distingué | +20,1 % |
+| Tout reprêté à l'État, prélèvement 2070 | 234 Md€ | 166 Md€ |
+
+Agent public : ses cotisations au taux commun de 28 % ne financent qu'une part de sa pension (`PART_COTISATIONS_PUBLIC` =
+0,4 : 0,31 au taux versé par l'État pour ses civils, 0,51 à leur taux d'équilibre, 0,57 à la CNRACL) ; seule cette part
+est placée et seule la part correspondante de la pension suit la part restée en répartition : première pension de 2070 à
+120 % du statu quo (74 % + 46 %) au lieu de 149 % (34 % + 115 %). C'est une estimation, à affiner régime par régime.
+
 ## 3. L'âge au décès : moyenne, médiane, hypothèse basse
 
 L'auteur a demandé le 2 décembre 2026 un âge au décès prudent, pour tenir compte d'une vie plus difficile, économiquement

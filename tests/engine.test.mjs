@@ -221,3 +221,18 @@ test('le fonds place les intérêts reçus ; tout reprêté à l’État, le pr�
   // à 15 % des intérêts, le taux sur la part des salaires au-dessus du seuil reste sous 15 %
   assert.ok(Math.max(...m.years.map(v => v.levyRichRate || 0)) < 15);
 });
+
+test('public et privé : seules les vraies cotisations sont placées, le gain d’un agent public est plus faible', () => {
+  const sc = D.SCENARIOS.real, K = D.P.RESSOURCES_RETRAITE_2025[0] / D.P.RESSOURCES_RETRAITE_2025[1];
+  const o = {g:sc.g / 100, pi:sc.pi / 100, demo2070:sc.demo2070, start:2027, target:2052, split:'cohort', bands:[0.66, 0.46, 0.29, 0.17, 0.07, 0.02, 0],
+    rd:0.015, r:0.015, rDebt:0.015, gel:2, gelAge:70, gelExempt:0.2, gelCap:0.04, cut:0, surcot:0, mode:'dette', service:'preleve', golden:true,
+    levyWage:0.15, levyHerit:0.25, heritCap:12, heritYield:0.03, richShare:X.wageExcess(3.3).share};
+  o.gel = 0;   // sans gel ni retour à 62 ans, tout ce qui vient de la part placée est proportionnel
+  const all = X.mixTransition(o), m = X.mixTransition({...o, contribShare:K, kappaPub:D.P.PART_COTISATIONS_PUBLIC}), y = (r, t) => r.years.find(v => v.t === t), c = r => r.cohorts.find(v => v.R === 2070);
+  assert.ok(K > 0.6 && K < 0.72, String(K));
+  // sans retour à 62 ans, l'épargne et la dette de transition sont exactement proportionnelles à la part placée
+  assert.ok(Math.abs(y(m, 2052).assets / y(all, 2052).assets - K) < 1e-9 && Math.abs(y(m, 2052).trans / y(all, 2052).trans - K) < 1e-6);
+  // le salarié du privé garde son gain brut ; l'agent public gagne moins, mais gagne ; la moyenne est entre les deux
+  assert.ok(Math.abs(c(m).life - c(all).life) < 1e-9 && c(m).lifePub > 0.1 && c(m).lifePub < 0.6 * c(m).life && c(m).lifeAll > c(m).lifePub && c(m).lifeAll < c(m).life);
+  assert.ok(Math.abs((c(m).paygNewPub + c(m).fundNewPub) / c(m).newSq - 1 - D.P.PART_COTISATIONS_PUBLIC * ((c(m).paygNew + c(m).fundNew) / c(m).newSq - 1)) < 1e-9);
+});

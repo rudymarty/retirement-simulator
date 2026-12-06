@@ -553,6 +553,26 @@ ne serez plus là » est assumée ; pas de version courte de l'exposé.
 - OPPOSANT.md : tous les chiffres à jour, bandeau retiré ; AMELIORATIONS.md : état des suites à jour, l'analyse d'origine
   gardée comme telle.
 
+## 6 décembre 2026, soir : public et privé séparés ; un fichier, deux espaces
+
+**Demandes de l'auteur.** Séparer public et privé pour la lisibilité ; et, plutôt que deux outils, garder un seul fichier
+réorganisé (choix fait sur proposition : « Un fichier, deux espaces »).
+
+- Modèle d'ensemble : seules les vraies cotisations sont placées, 66 % des ressources du système (`contribShare`,
+  277 Md€ sur 417, COR). Les grandeurs pour la France baissent d'un tiers : dette de transition 97 % du PIB en 2052 pour
+  111 % d'épargne (141 % et 168 % avant), intérêts 63 Md€ (87), surcoût 68 Md€ en 2030 et 197 Md€ en 2052 (103 et 287),
+  capital au plus 7 064 Md€ en 2083 ; coût moyen 3,8 % du PIB (4,7 %). Par génération : salarié du privé +49 % en 2070
+  (cotisations = pension) ; agent public +20 % (`kappaPub` = 0,4, estimation : ses cotisations au taux commun ne
+  financent qu'une part de sa pension). Décomposition du gain du privé : +21 % capitalisation seule, +20 % marge, +8 % qui
+  paie. Gros salaires : 5 % en 2052, 9,7 % au plus (2082) ; entreprises 68 %, 7,2 % de l'excédent brut en 2052, 13 % en
+  2070. La page montre le secteur du profil choisi et cite toujours les deux.
+- Page : deux espaces en tête des résultats, « Le constat » (cycle de vie, rendement, générations, contexte, coût de la
+  vie, démographie, profils, tableau, méthode) et « La solution » (système mixte, propositions) ; chaque espace ne montre
+  que ses onglets ; l'onglet Système mixte a un sommaire (le système ; pour vous et chaque génération ; où va l'épargne,
+  qui paie ; pour la France) et des intertitres. Les adresses (`#mix`, `#gen`…) ne changent pas.
+- Présentation, site, table des sources, OPPOSANT et VERIFICATION refaits avec ces chiffres ; cadres des captures
+  replacés (diapositives 9 et 83).
+
 ## Vérifications à chaque étape
 
 `npm test` (cohérence des données, moteur), `npm run check` (chaque onglet avec chaque indice dans Chromium sans

@@ -465,6 +465,14 @@
       "source": "cor-ra-2026",
       "note": "66 % de cotisations ; le reste : impôts et taxes affectés, contribution de l’État employeur au-delà du taux commun, subventions et transferts. Le modèle d’ensemble convertit toutes les ressources en cotisations au taux de 28 %."
     },
+    "PART_COTISATIONS_PUBLIC": {
+      "titre": "Part de la pension d’un agent public financée par ses cotisations au taux commun de 28 %",
+      "valeur": 0.4,
+      "unite": "part",
+      "statut": "estimé",
+      "source": "auteur; cour-comptes-fpe-2026",
+      "note": "28 % rapportés au taux réellement versé : 89,4 % du traitement pour les civils de l’État en 2025 (78,28 % employeur et 11,1 % salarié), soit 0,31 ; 55 % au taux d’équilibre du régime (44,1 % et 11,1 %), soit 0,51 ; environ 49 % à la CNRACL, soit 0,57. Valeur retenue : 0,4, à affiner régime par régime."
+    },
     "REVERSION_MD": {
       "titre": "Pensions de réversion versées chaque année",
       "valeur": 39,

@@ -30,11 +30,11 @@ finances publiques.
 
 ## 2. « Vous doublez la dette publique »
 
-**Attaque.** La France est déjà autour de 115 % du PIB. Vous ajoutez 141 % en 2052. Les agences et les règles
+**Attaque.** La France est déjà autour de 115 % du PIB. Vous ajoutez 97 % en 2052. Les agences et les règles
 européennes ne distinguent pas une dette détenue par des Français d'une dette tout court.
 
 **Réponse (fait).** Règle d'or inscrite dans la proposition et simulée : la dette de transition ne dépasse jamais
-l'épargne retraite ; en 2052, 141 % du PIB de dette face à 168 % d'épargne (l'écart : les intérêts placés par le fonds), et 100 % de cette dette
+l'épargne retraite ; en 2052, 97 % du PIB de dette face à 111 % d'épargne (l'écart : les intérêts placés par le fonds), et 100 % de cette dette
 détenue par les épargnants français. Les intérêts sont payés, donc la dette ne grossit que de l'emprunt de l'année et se rembourse
 d'elle-même quand les rentes prennent le relais.
 
@@ -204,8 +204,10 @@ comptes). Au taux commun de 28 %, les cotisations des civils de l'État feraient
 terme, environ 13 Md€ par an : l'État les verse sur les comptes et les réemprunte aussitôt, sans décaissement net ; ce
 qu'il paie au-delà du taux commun continue de payer les pensions en cours.
 
-**Reste.** Montrer un fonctionnaire type avant et après ; son gain est plus faible que celui d'un salarié du privé,
-car sa pension est payée bien au-delà de ses cotisations au taux commun.
+Depuis le 6 décembre, le modèle sépare les deux : +49 % pour un salarié du privé, +20 % pour un agent public (départ en
+2070), dont seules les cotisations au taux commun sont placées (environ 40 % de ce qui finance sa pension).
+
+**Reste.** Mesurer cette part régime par régime ; montrer un fonctionnaire type avant et après.
 
 ## 16. « L'État dépensera l'épargne »
 
@@ -219,15 +221,15 @@ organique.
 
 ## 17. « Qui paie vraiment les intérêts ? » (attaque ajoutée le 16 novembre)
 
-**Attaque.** Vos 87 Md€ d'intérêts en 2052, c'est 4 points de cotisation en plus pour les salariés.
+**Attaque.** Vos 63 Md€ d'intérêts en 2052, c'est 4 points de cotisation en plus pour les salariés.
 
 **Réponse (fait).** Aucune cotisation en plus, et le salaire médian ne paie rien. Les bénéfices des entreprises paient
-la plus grosse part : 63 Md€ en 2052, 73 % des intérêts, 10,6 % d'un excédent brut d'exploitation de 596 Md€ cette
-année-là (18,7 % en 2070). Les gros salaires paient 15 % au plus, sur la seule part de chaque salaire au-dessus de 3,3 SMIC brut (un
-salarié sur dix ; 10,6 % de la masse salariale, d'après la distribution Insee de 2023) : 13 Md€ en 2052, 6,8 % de cette
+la plus grosse part : 43 Md€ en 2052, 68 % des intérêts, 7,2 % d'un excédent brut d'exploitation de 596 Md€ cette
+année-là (13 % en 2070). Les gros salaires paient 15 % au plus, sur la seule part de chaque salaire au-dessus de 3,3 SMIC brut (un
+salarié sur dix ; 10,6 % de la masse salariale, d'après la distribution Insee de 2023) : 9 Md€ en 2052, 5 % de cette
 part. Le surplus des héritages plafonnés (2 à 3 M€ par enfant) va à un fonds public qui le garde, sans vente forcée ; ses
 revenus (bénéfices des entreprises détenues, dividendes, loyers, 3 % de sa valeur par an, hypothèse) paient 25 % au
-plus : 11 Md€ en 2052 (12 %), 21 % en 2100. Quand le fonds ne suffit pas, le manque va aux bénéfices, jamais aux
+plus : 11 Md€ en 2052 (17 %), 25 % en 2100. Quand le fonds ne suffit pas, le manque va aux bénéfices, jamais aux
 salaires. Le bloc « Qui paie les intérêts » montre, année par année jusqu'en 2100, les trois sources
 et la capacité du plafonnement. L'argument : l'inflation naît de l'économie de marché, il est logique que ses
 bénéfices paient les intérêts des capitaux de retraite.
@@ -258,18 +260,18 @@ et les écarts par catégorie sociale de chaque époque.
 **Attaque.** Un prélèvement sur la part des salaires au-dessus de 6 260 € par mois, en plus de l'impôt sur le
 revenu : les cadres partiront, ou seront payés autrement.
 
-**Réponse (fait).** Le chiffre est affiché, pas caché : 6,8 % de la part au-dessus du seuil en 2052, 12,6 % au plus en 2079
+**Réponse (fait).** Le chiffre est affiché, pas caché : 5 % de la part au-dessus du seuil en 2052, 9,7 % au plus en 2082
 (dont 3 points pour les intérêts du déficit du statu quo, dus de toute façon), puis il baisse quand la dette se
-rembourse ; 68 € par mois pour chaque tranche de 1 000 € au-dessus du seuil en 2052. En dessous de 3,3 SMIC brut, rien.
+rembourse ; 50 € par mois pour chaque tranche de 1 000 € au-dessus du seuil en 2052. En dessous de 3,3 SMIC brut, rien.
 Le seuil et la part des salaires sont réglables. Pourquoi 10 % des salariés paient pour les comptes de tous : chaque compte reçoit les intérêts de sa propre
 épargne, mais l'épargne prêtée à l'État paie les pensions en cours, elle ne produit rien ; ses intérêts sont donc un
 impôt, et qui le paie est un choix politique. Si tous les salariés payaient la totalité des intérêts, en proportion de
-leur salaire, le gain net d'un départ en 2070 serait de +35 % au lieu de +48 % ; à garantie égale à la croissance, +18 % :
+leur salaire, le gain net d'un départ en 2070 serait de +40 % au lieu de +49 % ; à garantie égale à la croissance, +21 % :
 c'est le gain propre de la capitalisation, qui ne dépend pas du nombre de cotisants. Le reste est un transfert.
 
 **Depuis le 6 décembre**, la part des gros salaires est de 15 % : le taux marginal au seuil est déjà de 42 à 54 %
 (cotisations, CSG, impôt), et les 28 % de 2079 l'auraient porté au-delà des deux tiers que le Conseil constitutionnel
-tient pour confiscatoires. À 15 % : 6,8 % de la part au-dessus du seuil en 2052, 12,6 % au plus en 2079.
+tient pour confiscatoires. À 15 %, et en ne plaçant que les vraies cotisations : 5 % de la part au-dessus du seuil en 2052, 9,7 % au plus en 2082.
 
 **Reste.** Chiffrer l'effet sur la fuite des hauts revenus et l'optimisation
 (dividendes au lieu de salaires), à rapprocher de la part « bénéfices ».
@@ -277,7 +279,7 @@ tient pour confiscatoires. À 15 % : 6,8 % de la part au-dessus du seuil en 2052
 ## 20. « Pourquoi ne pas simplement financer le statu quo ? » (attaque ajoutée le 17 novembre)
 
 **Attaque.** Gardez la répartition et trouvez l'argent qui manque, par exemple sur les héritages : pas de transition,
-pas de dette de 141 % du PIB, pas de pari sur quarante ans.
+pas de dette de 97 % du PIB, pas de pari sur quarante ans.
 
 **Réponse (fait, chiffres du simulateur).**
 
@@ -285,14 +287,14 @@ pas de dette de 141 % du PIB, pas de pari sur quarante ans.
   couvre le déficit du statu quo jusque vers 2033, un quart en 2052 (53 Md€), un sixième en 2070 (98 Md€). Pour couvrir
   98 Md€ avec les seuls héritages, il faudrait prélever environ un quart de tout ce qui se transmet, classes moyennes
   comprises.
-- Les héritages et les entreprises ensemble le peuvent : ce que le système mixte leur demande (74 Md€ en 2052, 147 Md€
+- Les héritages et les entreprises ensemble le peuvent : ce que le système mixte leur demande (54 Md€ en 2052, 110 Md€
   en 2070) paierait tout le déficit du statu quo, sans dette.
 - Mais financer le statu quo ne répare pas l'injustice : les règles restent, et les jeunes restent à +1,2 % par an
   (1,48 € reçu pour 1 € cotisé), contre +2,8 % pour les boomers. Leur rendre le rendement de leurs parents coûterait
   15 % du PIB par an (la « compensation d'équité » du simulateur) : impossible.
 - Ce que le système mixte apporte en propre : l'indépendance vis-à-vis du nombre de cotisants (+18 % de pensions pour
   un départ en 2070, à garantie égale à la croissance et intérêts payés par tous les salaires), et un capital au nom de
-  chacun, transmissible. Le reste de son gain (+48 % au total) vient de la marge garantie au-dessus de la croissance et
+  chacun, transmissible. Le reste de son gain (+49 % au total pour un salarié du privé) vient de la marge garantie au-dessus de la croissance et
   des transferts des entreprises, des héritages et des gros salaires, que l'on pourrait aussi verser à la répartition.
 
 Le scénario « Statu quo financé » du simulateur le montre : rien n'est placé, le déficit est payé chaque année (53 Md€
@@ -342,12 +344,12 @@ jour ces diapositives à chaque nouveau programme et quand les chiffrages indép
 10 000 Md€ (2081) et personne ne le rembourse : c'est une dette laissée aux générations suivantes.
 
 **Réponse.** Le capital est refinancé, comme toute dette de l'État : les rentes des premiers épargnants sont payées par
-les placements des suivants, comme une OAT arrivée à échéance l'est par une nouvelle. Ce capital (10 121 Md€ au plus,
-en 2081) est du même ordre que les 9 964 Md€ de pensions déjà promises sans épargne (Insee, tableau 29, fin 2021) : la
+les placements des suivants, comme une OAT arrivée à échéance l'est par une nouvelle. Ce capital (7 064 Md€ au plus,
+en 2083) est à comparer aux 9 964 Md€ de pensions déjà promises sans épargne (Insee, tableau 29, fin 2021) : la
 répartition ne rembourse jamais cette dette-là non plus, elle la fait payer à chaque génération suivante. La transition
 la rend visible, la confie aux épargnants, et en paie les intérêts. Il baisse de lui-même à partir de 2082. Le
-rembourser est possible, et le simulateur le chiffre : en 40 ans, jusqu'à 8,2 % du PIB par an au lieu de 4,5 %, les gros
-salaires jusqu'à 22 % de leur part au-dessus du seuil, un gain ramené de +48 à +45 % ; c'est faire payer deux fois les
+rembourser est possible, et le simulateur le chiffre : en 40 ans, jusqu'à 5,9 % du PIB par an au lieu de 3,4 %, les gros
+salaires jusqu'à 16 % de leur part au-dessus du seuil, un gain ramené de +49 à +47 % ; c'est faire payer deux fois les
 générations de la transition.
 
 **Reste.** Le modèle suit la dette et l'épargne séparément et vérifie que la dette reste sous l'épargne ; il ne détaille
@@ -361,9 +363,9 @@ plus les rentes (effondrement des naissances) : c'est la règle d'or qui ferait 
 
 **Réponse.** Le retour à 62 ans n'est pas gratuit, et le simulateur le chiffre comme la Cour des comptes : 10,4 Md€ en
 2035 pour l'âge légal, 3,9 Md€ par année de durée requise en moins ; dans le statu quo, 20 Md€ en 2035 et 25 Md€ en
-2070, 0,6 % du PIB, pour toujours. La différence est là : avec le système mixte, le coût baisse de 18 Md€ en 2035 à
-9 Md€ en 2070 (0,2 % du PIB), parce que chacun finance de plus en plus ses années de retraite en plus avec sa propre
-épargne ; et le gain net d'un départ en 2070 est de +48 %, contre +47 % à 64 ans. La règle est progressive (six mois
+2070, 0,6 % du PIB, pour toujours. La différence est là : avec le système mixte, le coût baisse de 19 Md€ en 2035 à
+14 Md€ en 2070 (0,3 % du PIB), parce que chacun finance de plus en plus ses années de retraite en plus avec sa propre
+épargne ; et le gain net d'un départ en 2070 est de +49 %, contre +48 % à 64 ans. La règle est progressive (six mois
 tous les deux ans), la pension est calculée sur toute la carrière à un taux neutre, et l'âge légal ne fait que rejoindre
 l'âge réel d'une partie des assurés : 47 % des nouveaux retraités de 2025 sont partis avant l'âge légal (Cour des
 comptes).
@@ -398,22 +400,21 @@ dépasse votre dette de 27 % du PIB en 2052 : d'où sort cet argent ?
 **Réponse (fait, 6 décembre).** Nous le disons nous-mêmes (diapositive 40, « Ce que c'est, ce que ce n'est pas ») : un
 compte garanti par l'État, proche des comptes notionnels suédois, avec trois différences qui sont des choix (garantie en
 valeur réelle, compte transmissible, surcoût payé par les bénéfices, les gros salaires et les grands héritages). L'écart
-entre l'épargne et la dette, ce sont les intérêts versés au fonds, qu'il place : 969 Md€ en 2052, 4 459 Md€ en 2070, un
+entre l'épargne et la dette, ce sont les intérêts versés au fonds, qu'il place : 531 Md€ en 2052, 2 722 Md€ en 2070, un
 fonds souverain géré publiquement, la part de l'épargne qui devient du capital réel. Le gain est décomposé partout où
-il est cité : +18 % par la capitalisation seule (garantie égale à la croissance, intérêts payés par tous les salaires),
-+17 % par la marge garantie, +13 % par qui paie les intérêts. Et la ligne « tout reprêté à l'État » du tableau de
-robustesse montre l'autre lecture : la dette égale à l'épargne, 234 Md€ de prélèvement en 2070 au lieu de 173.
+il est cité : +21 % par la capitalisation seule (garantie égale à la croissance, intérêts payés par tous les salaires),
++20 % par la marge garantie, +8 % par qui paie les intérêts, pour un salarié du privé ; un agent public gagne +20 %. Et la ligne « tout reprêté à l'État » du tableau de
+robustesse montre l'autre lecture : la dette égale à l'épargne, 166 Md€ de prélèvement en 2070 au lieu de 129.
 
 **Reste.** Le portefeuille du fonds est supposé rapporter au moins la garantie (prix + 1,5 %) : son rendement, son
-risque et ce que l'État complète en cas de krach ne sont pas simulés. Les bénéfices paient 10,6 % de l'excédent brut en
-2052 et 18,7 % en 2070 : l'incidence de ce prélèvement (prix, salaires, investissement) reste à chiffrer (attaque 17).
+risque et ce que l'État complète en cas de krach ne sont pas simulés. Les bénéfices paient 7,2 % de l'excédent brut en
+2052 et 13 % en 2070 : l'incidence de ce prélèvement (prix, salaires, investissement) reste à chiffrer (attaque 17).
 
 ## Ce qui reste, par ordre d'importance
 
-1. Le poids de la fonction publique et des ressources hors cotisations dans le modèle d'ensemble (attaques 6 et 15) : chiffré
-   en ordre de grandeur le 6 décembre (environ 13 Md€ par an placés pour les civils de l'État, sans décaissement net), mais
-   le modèle convertit toutes les ressources en cotisations : les montants en milliards sont majorés d'environ un tiers,
-   et le gain d'un fonctionnaire est plus faible que celui d'un salarié du privé.
+1. La part de la pension d'un agent public financée par ses cotisations au taux commun (0,4, estimation), à mesurer régime
+   par régime (attaques 6 et 15) : depuis le 6 décembre, seules les vraies cotisations sont placées (66 % des ressources),
+   et le gain est donné pour un salarié du privé (+49 %) et pour un agent public (+20 %).
 2. L'avis d'expert sur le traitement comptable de la dette et du fonds (attaque 2).
 3. La base fiscale du plafonnement des héritages et l'incidence d'une taxe sur les bénéfices (attaque 17).
 4. La consultation juridique sur la règle par métier et par sexe (attaque 13).
