@@ -449,6 +449,22 @@
       "source": "service-public-aspa",
       "note": "723 020 allocataires du minimum vieillesse fin 2023 (Drees, Les retraités et les retraites, édition 2025)."
     },
+    "FPE_CONTRIBUTION_EMPLOYEUR": {
+      "titre": "Retraites des fonctionnaires de l’État en 2025 [contributions des employeurs, Md€ ; taux pour les civils, % du traitement ; taux d’équilibre du régime des civils, % ; charge correspondante, Md€]",
+      "valeur": [54.9, 78.28, 44.1, 31.4],
+      "unite": "Md€ et % du traitement indiciaire",
+      "statut": "officiel",
+      "source": "cour-comptes-fpe-2026",
+      "note": "85,9 % des ressources du régime ; taux porté à 82,28 % en 2026 (126,07 % pour les militaires). Assiette des civils déduite : 31,4 / 0,441, environ 71 Md€. Au taux commun de 28 %, leurs cotisations feraient environ 20 Md€ par an, dont 66 % placés à terme : environ 13 Md€, que l’État verse sur les comptes et réemprunte aussitôt (aucun décaissement net)."
+    },
+    "RESSOURCES_RETRAITE_2025": {
+      "titre": "Ressources du système de retraite en 2025 [cotisations sur les revenus d’activité, total hors produits financiers]",
+      "valeur": [277, 417],
+      "unite": "Md€",
+      "statut": "officiel",
+      "source": "cor-ra-2026",
+      "note": "66 % de cotisations ; le reste : impôts et taxes affectés, contribution de l’État employeur au-delà du taux commun, subventions et transferts. Le modèle d’ensemble convertit toutes les ressources en cotisations au taux de 28 %."
+    },
     "REVERSION_MD": {
       "titre": "Pensions de réversion versées chaque année",
       "valeur": 39,

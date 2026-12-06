@@ -1,23 +1,14 @@
 # L'opposant et les réponses
 
-> **Chiffres antérieurs au 2 décembre 2026.** Depuis, le décès par défaut suit l'hypothèse basse de l'espérance de vie de
-> l'Insee après 2025, la réversion vaut la moitié du taux du régime, et la proposition comprend le retour à 62 ans, calé
-> sur les chiffrages de la Cour des comptes : les chiffres ont changé (salaire médian né en 1977 : +1,3 % par an au lieu
-> de +1,5 % ; gain net d'un départ en 2070 : +48 % au lieu de +37 % ; dette 141 % < épargne 168 % en 2052). Depuis le
-> 6 décembre, les gros salaires paient 15 % des intérêts au lieu de 33 %, et le fonds place les intérêts qu'il reçoit. Les chiffres
-> à jour sont dans la table des sources de [presentation/README.md](presentation/README.md) et dans
-> [VERIFICATION.md](VERIFICATION.md).
-
-
-Fait par Rudy Marty, PhD, et Claude Opus 5.5 / Fable 5.1 (2026). Analyse rédigée avec Claude Fable 5.1 ; état au 16
-novembre 2026.
+Fait par Rudy Marty, PhD, et Claude Opus 5.5 / Fable 5.1 (2026). Analyse rédigée avec Claude Fable 5.1 ; chiffres mis à
+jour le 6 décembre 2026.
 
 Ce que dirait quelqu'un qui veut démonter la proposition et l'outil, dans l'ordre où il le dirait, et, pour chaque
 attaque, la réponse : ce que la proposition contient déjà (**fait**), et ce qui reste à faire (**reste**). Les
 faiblesses de l'outil qu'elles exploitent sont dans [AMELIORATIONS.md](AMELIORATIONS.md). Les chiffres sont ceux du
 simulateur avec ses réglages par défaut (scénario réaliste, décès selon l'espérance de vie à 60 ans de l'Insee de
 chaque génération, premier emploi selon l'âge moyen de la Drees, épargne garantie prix + 1,5 %, aucune cotisation de transition, gel
-de 24 mois pour les retraités de 70 ans et plus, intérêts payés 33 % au plus par les gros salaires sur leur part
+de 24 mois pour les retraités de 70 ans et plus, intérêts payés 15 % au plus par les gros salaires sur leur part
 au-dessus de 3,3 SMIC brut, 25 % au plus par les revenus du fonds public des héritages plafonnés, le reste par les
 bénéfices des entreprises).
 
@@ -31,7 +22,7 @@ pyramide.
 un prélèvement affiché, jamais empruntés à leur tour. Le gain de chaque génération est **net** de ce qu'elle paie
 pendant sa carrière (la part salariale des intérêts ; il n'y a plus de cotisation de transition), face au statu quo net de son propre
 prélèvement. Le gain est décomposé : la part qui vient de la capitalisation seule (garantie égale à la croissance,
-+16 % pour un départ en 2070) et la part qui dépend de la marge garantie. Le tableau de robustesse montre que quand la
++18 % pour un départ en 2070, quand tous les salaires paient les intérêts), la part qui dépend de la marge garantie (+17 %) et la part qui dépend de qui paie les intérêts (+13 %). Le tableau de robustesse montre que quand la
 garantie monte, le gain et les intérêts montent ensemble.
 
 **Reste.** Le modèle d'ensemble reste déterministe ; faire valider la mécanique du prélèvement par un économiste des
@@ -39,12 +30,12 @@ finances publiques.
 
 ## 2. « Vous doublez la dette publique »
 
-**Attaque.** La France est déjà autour de 115 % du PIB. Vous ajoutez 131 % en 2052. Les agences et les règles
+**Attaque.** La France est déjà autour de 115 % du PIB. Vous ajoutez 141 % en 2052. Les agences et les règles
 européennes ne distinguent pas une dette détenue par des Français d'une dette tout court.
 
 **Réponse (fait).** Règle d'or inscrite dans la proposition et simulée : la dette de transition ne dépasse jamais
-l'épargne retraite ; en 2052, 131 % du PIB de dette face à 167 % d'épargne, et 100 % de cette dette détenue par les
-épargnants français. Les intérêts sont payés, donc la dette ne grossit que de l'emprunt de l'année et se rembourse
+l'épargne retraite ; en 2052, 141 % du PIB de dette face à 168 % d'épargne (l'écart : les intérêts placés par le fonds), et 100 % de cette dette
+détenue par les épargnants français. Les intérêts sont payés, donc la dette ne grossit que de l'emprunt de l'année et se rembourse
 d'elle-même quand les rentes prennent le relais.
 
 **Reste.** Un avis d'expert sur le traitement en comptabilité nationale (SEC 2010) : un fonds public qui détient des
@@ -70,8 +61,8 @@ intérêts.
 
 **Réponse (fait).** Plus maintenant. La cotisation de transition (+1,5 point pendant 25 ans) a été supprimée le 16
 novembre : elle faisait payer les actifs une seconde fois, en plus de leur part des intérêts. Sans elle, les départs de
-2027 à 2039 sont à l'équilibre (±0,1 % de pensions nettes), les premiers gagnants nets partent en 2040, et seuls les
-retraités actuels perdent, au pire 3 %, par le gel. Les intérêts ne pèsent sur les salaires que pour 33 % au plus. Sans
+2027 à 2029 sont à l'équilibre, les premiers gagnants nets partent en 2030 (de peu : +0,7 %), et seuls les
+retraités de 70 ans et plus perdent, au pire 3 %, par le gel. Les intérêts ne pèsent sur les salaires que pour 15 % au plus. Sans
 emprunt, il faudrait baisser toutes les pensions par répartition de 19 % dès 2027 : le double paiement serait bien plus
 lourd.
 
@@ -83,9 +74,9 @@ lourd.
 l'inflation revient à 5 %.
 
 **Réponse (fait).** Le gel ne touche que les retraités de 70 ans et plus au début de la transition : les plus jeunes,
-partis récemment, ont moins profité du système. Les 20 % de pensions les plus petites sont épargnées, et la perte est
+partis récemment, ont été moins bien servis par le système. Les 20 % de pensions les plus petites sont épargnées, et la perte est
 plafonnée à 4 % quelle que soit l'inflation. Pour une pension de 1 486 €, le gel vaut 52 € par mois. Il rapporte
-48 Md€ sur quinze ans, 2 % du besoin : son poids est symbolique autant que financier.
+65 Md€ sur quinze ans, 3 % du besoin : son poids est symbolique autant que financier.
 
 **Reste.** Fixer le seuil d'exemption en euros (minimum vieillesse majoré, autour de 1 200 €) plutôt qu'en part de la
 masse des pensions, avec les données de la Drees.
@@ -110,8 +101,8 @@ la fonction publique.
 répartition redistribue, et vous voulez la réduire de deux tiers.
 
 **Réponse (fait).** L'outil le dit lui-même : à l'intérieur d'une génération, la répartition redistribue vers le bas ;
-l'injustice démontrée est **entre générations** (+5,3 % par an pour la génération de 1930, +2,9 % pour 1950, +1,6 %
-pour 2000 ; 4,02 €, 2,41 € et 1,68 € reçus pour 1 € cotisé). La répartition conservée (34 %) garde la solidarité : minimum, réversion, accidents de la vie.
+l'injustice démontrée est **entre générations** (+5,2 % par an pour la génération de 1930, +2,8 % pour 1950, +1,2 %
+pour 2000 ; 3,72 €, 2,25 € et 1,48 € reçus pour 1 € cotisé). La répartition conservée (34 %) garde la solidarité : minimum, réversion, accidents de la vie.
 
 **Reste.** Rien.
 
@@ -208,8 +199,13 @@ par l'Assurance maladie, sur critères publics, par décision motivée, avec rec
 **Réponse (fait).** La bascule se fait à droits constants : un coefficient de conversion laisse la pension inchangée le
 jour du changement de règle ; les écarts se résorbent ensuite, pour les nouveaux droits.
 
-**Reste.** Chiffrer le coût budgétaire des cotisations employeur de la fonction publique, aujourd'hui notionnelles
-(décaissements réels si 66 % sont placés), et montrer un fonctionnaire type avant et après.
+**Chiffré le 6 décembre.** L'État employeur verse 54,9 Md€ par an (78,28 % du traitement des civils en 2025, Cour des
+comptes). Au taux commun de 28 %, les cotisations des civils de l'État feraient environ 20 Md€, dont 66 % placés à
+terme, environ 13 Md€ par an : l'État les verse sur les comptes et les réemprunte aussitôt, sans décaissement net ; ce
+qu'il paie au-delà du taux commun continue de payer les pensions en cours.
+
+**Reste.** Montrer un fonctionnaire type avant et après ; son gain est plus faible que celui d'un salarié du privé,
+car sa pension est payée bien au-delà de ses cotisations au taux commun.
 
 ## 16. « L'État dépensera l'épargne »
 
@@ -223,15 +219,15 @@ organique.
 
 ## 17. « Qui paie vraiment les intérêts ? » (attaque ajoutée le 16 novembre)
 
-**Attaque.** Vos 82 Md€ d'intérêts en 2052, c'est 4 points de cotisation en plus pour les salariés.
+**Attaque.** Vos 87 Md€ d'intérêts en 2052, c'est 4 points de cotisation en plus pour les salariés.
 
 **Réponse (fait).** Aucune cotisation en plus, et le salaire médian ne paie rien. Les bénéfices des entreprises paient
-la plus grosse part : 44 Md€ en 2052, 54 % des intérêts, 7,4 % d'un excédent brut d'exploitation de 596 Md€ cette
-année-là. Les gros salaires paient 33 % au plus, sur la seule part de chaque salaire au-dessus de 3,3 SMIC brut (un
-salarié sur dix ; 10,6 % de la masse salariale, d'après la distribution Insee de 2023) : 27 Md€ en 2052, 14 % de cette
+la plus grosse part : 63 Md€ en 2052, 73 % des intérêts, 10,6 % d'un excédent brut d'exploitation de 596 Md€ cette
+année-là (18,7 % en 2070). Les gros salaires paient 15 % au plus, sur la seule part de chaque salaire au-dessus de 3,3 SMIC brut (un
+salarié sur dix ; 10,6 % de la masse salariale, d'après la distribution Insee de 2023) : 13 Md€ en 2052, 6,8 % de cette
 part. Le surplus des héritages plafonnés (2 à 3 M€ par enfant) va à un fonds public qui le garde, sans vente forcée ; ses
 revenus (bénéfices des entreprises détenues, dividendes, loyers, 3 % de sa valeur par an, hypothèse) paient 25 % au
-plus : 11 Md€ en 2052 (13 %), 23 % en 2100. Quand le fonds ne suffit pas, le manque va aux bénéfices, jamais aux
+plus : 11 Md€ en 2052 (12 %), 21 % en 2100. Quand le fonds ne suffit pas, le manque va aux bénéfices, jamais aux
 salaires. Le bloc « Qui paie les intérêts » montre, année par année jusqu'en 2100, les trois sources
 et la capacité du plafonnement. L'argument : l'inflation naît de l'économie de marché, il est logique que ses
 bénéfices paient les intérêts des capitaux de retraite.
@@ -245,13 +241,13 @@ bénéfices paient les intérêts des capitaux de retraite.
 écrasez celui des jeunes, qui vivront plus longtemps.
 
 **Réponse (fait).** Depuis le 17 novembre, chaque génération vit selon l'espérance de vie à 60 ans de l'Insee de son
-époque (jusqu'en 2025, puis l'hypothèse de 2070), mesurée l'année de ses 60 ans : décès à 85 ans pour une personne née
-en 1950, 87 ans en 1977, 89 ans en 2000, au salaire médian ; et elle entre dans la vie active à l'âge moyen de sa
+époque (jusqu'en 2025, puis l'hypothèse de 2070), mesurée l'année de ses 60 ans : décès à 84 ans pour une personne née
+en 1950, 86 ans en 1977, 87 ans en 2000, au salaire médian (hypothèse basse de l'Insee après 2025) ; et elle entre dans la vie active à l'âge moyen de sa
 génération selon la Drees (17 ans pour 1950, 21 ans pour 1977, à salaire médian). Le calcul gardait déjà l'histoire de
 chaque génération : croissance des salaires et inflation de chaque année (les Trente Glorieuses pour les aînés), taux de
-cotisation légaux, règles de départ. Résultat : +5,3 % par an pour 1930, +2,9 % pour 1950, +1,5 % pour 1980, +1,6 %
-pour 2000 ; 4,02 €, 2,41 €, 1,65 € et 1,68 € reçus pour 1 € cotisé ; la courbe descend jusque vers 1975 puis reste
-plate ; le même effort placé l'emporte dès les générations nées en 1962. C'est l'ordre de grandeur de l'Insee (Dubois et
+cotisation légaux, règles de départ. Résultat : +5,2 % par an pour 1930, +2,8 % pour 1950, +1,3 % pour 1980, +1,2 %
+pour 2000 ; 3,72 €, 2,25 €, 1,49 € et 1,48 € reçus pour 1 € cotisé ; la courbe descend jusque vers 1975 puis reste
+plate ; le même effort placé l'emporte dès les générations nées en 1960. C'est l'ordre de grandeur de l'Insee (Dubois et
 Marino, 2015 : 2,5 % pour la génération 1950, 1,75 % à partir de 1970). Le détail est dans [VERIFICATION.md](VERIFICATION.md).
 
 **Reste.** Utiliser les tables de mortalité par génération de l'Insee (espérance de vie de génération, et non du moment)
@@ -259,17 +255,16 @@ et les écarts par catégorie sociale de chaque époque.
 
 ## 19. « Vous matraquez les cadres » (attaque ajoutée le 16 novembre)
 
-**Attaque.** Un prélèvement de 26 % sur la part des salaires au-dessus de 6 100 € par mois, en plus de l'impôt sur le
+**Attaque.** Un prélèvement sur la part des salaires au-dessus de 6 260 € par mois, en plus de l'impôt sur le
 revenu : les cadres partiront, ou seront payés autrement.
 
-**Réponse (fait).** Le chiffre est affiché, pas caché : 14 % de la part au-dessus du seuil en 2052, 27 % au plus en 2080
-(dont 6 points pour les intérêts du déficit du statu quo, dus de toute façon), puis il baisse quand la dette se
-rembourse ; 141 € par mois pour chaque tranche de 1 000 € au-dessus du seuil en 2052. En dessous de 3,3 SMIC brut, rien.
-Le seuil et la part des salaires sont réglables : à 15 % des intérêts au lieu de 33 %, le taux maximal tombe autour de
-12 %. Pourquoi 10 % des salariés paient pour les comptes de tous : chaque compte reçoit les intérêts de sa propre
+**Réponse (fait).** Le chiffre est affiché, pas caché : 6,8 % de la part au-dessus du seuil en 2052, 12,6 % au plus en 2079
+(dont 3 points pour les intérêts du déficit du statu quo, dus de toute façon), puis il baisse quand la dette se
+rembourse ; 68 € par mois pour chaque tranche de 1 000 € au-dessus du seuil en 2052. En dessous de 3,3 SMIC brut, rien.
+Le seuil et la part des salaires sont réglables. Pourquoi 10 % des salariés paient pour les comptes de tous : chaque compte reçoit les intérêts de sa propre
 épargne, mais l'épargne prêtée à l'État paie les pensions en cours, elle ne produit rien ; ses intérêts sont donc un
 impôt, et qui le paie est un choix politique. Si tous les salariés payaient la totalité des intérêts, en proportion de
-leur salaire, le gain net d'un départ en 2070 serait de +28 % au lieu de +37 % ; à garantie égale à la croissance, +11 % :
+leur salaire, le gain net d'un départ en 2070 serait de +35 % au lieu de +48 % ; à garantie égale à la croissance, +18 % :
 c'est le gain propre de la capitalisation, qui ne dépend pas du nombre de cotisants. Le reste est un transfert.
 
 **Depuis le 6 décembre**, la part des gros salaires est de 15 % : le taux marginal au seuil est déjà de 42 à 54 %
@@ -282,7 +277,7 @@ tient pour confiscatoires. À 15 % : 6,8 % de la part au-dessus du seuil en 2052
 ## 20. « Pourquoi ne pas simplement financer le statu quo ? » (attaque ajoutée le 17 novembre)
 
 **Attaque.** Gardez la répartition et trouvez l'argent qui manque, par exemple sur les héritages : pas de transition,
-pas de dette de 131 % du PIB, pas de pari sur quarante ans.
+pas de dette de 141 % du PIB, pas de pari sur quarante ans.
 
 **Réponse (fait, chiffres du simulateur).**
 
@@ -290,19 +285,18 @@ pas de dette de 131 % du PIB, pas de pari sur quarante ans.
   couvre le déficit du statu quo jusque vers 2033, un quart en 2052 (53 Md€), un sixième en 2070 (98 Md€). Pour couvrir
   98 Md€ avec les seuls héritages, il faudrait prélever environ un quart de tout ce qui se transmet, classes moyennes
   comprises.
-- Les héritages et les entreprises ensemble le peuvent : ce que le système mixte leur demande (55 Md€ en 2052, 112 Md€
+- Les héritages et les entreprises ensemble le peuvent : ce que le système mixte leur demande (74 Md€ en 2052, 147 Md€
   en 2070) paierait tout le déficit du statu quo, sans dette.
-- Mais financer le statu quo ne répare pas l'injustice : les règles restent, et les jeunes restent à +1,6 % par an
-  (1,65 € reçu pour 1 € cotisé), contre +2,9 % pour les boomers. Rendre la répartition aussi rentable qu'un placement
-  pour la génération 2000 demanderait 11 % de pensions en plus pour elle, 60 à 75 Md€ par an de plus que le déficit ; lui
-  rendre le rendement des boomers, 57 % de plus : impossible.
-- Ce que le système mixte apporte en propre : l'indépendance vis-à-vis du nombre de cotisants (+11 % de pensions pour
-  un départ en 2070, à garantie égale à la croissance et intérêts payés par les actifs), et un capital au nom de
-  chacun, transmissible. Le reste de son gain (+37 % au total) vient de la marge garantie au-dessus de la croissance et
+- Mais financer le statu quo ne répare pas l'injustice : les règles restent, et les jeunes restent à +1,2 % par an
+  (1,48 € reçu pour 1 € cotisé), contre +2,8 % pour les boomers. Leur rendre le rendement de leurs parents coûterait
+  15 % du PIB par an (la « compensation d'équité » du simulateur) : impossible.
+- Ce que le système mixte apporte en propre : l'indépendance vis-à-vis du nombre de cotisants (+18 % de pensions pour
+  un départ en 2070, à garantie égale à la croissance et intérêts payés par tous les salaires), et un capital au nom de
+  chacun, transmissible. Le reste de son gain (+48 % au total) vient de la marge garantie au-dessus de la croissance et
   des transferts des entreprises, des héritages et des gros salaires, que l'on pourrait aussi verser à la répartition.
 
 Le scénario « Statu quo financé » du simulateur le montre : rien n'est placé, le déficit est payé chaque année (53 Md€
-en 2052, 98 Md€ en 2070, dont 77 par les entreprises, 11 % de leur excédent brut), pas de dette ; gain de 0,8 % pour un
+en 2052, 98 Md€ en 2070, dont 77 par les entreprises, 11 % de leur excédent brut), pas de dette ; gain de 0,4 % pour un
 départ en 2070, parce que les actifs ne paient plus les intérêts du déficit. Les règles, elles, ne changent pas.
 
 **Reste.** Le dire ainsi : financer le statu quo est la première marche, possible tout de suite ; le système mixte est la
@@ -314,11 +308,11 @@ réforme de structure, pour un gain propre modeste mais durable et un capital à
 s'épuise : la moitié des gens vivent plus longtemps que l'espérance de vie, et ceux-là finissent sans rien.
 
 **Réponse (fait, chiffres du simulateur).** C'est le revers de l'auto-héritage, et le simulateur le dit sous les
-résultats. Pour un salaire médian né en 1977 dont tout serait capitalisé, l'épargne versée chaque mois jusqu'à 87 ans
-(l'espérance de vie de sa génération) donne 1 909 € ; s'il décède à 82 ans, 191 000 € reviennent à sa famille, alors
-qu'en répartition la pension s'arrête et seule une réversion limitée (55 % pendant 5 ans) revient au conjoint. S'il vit
-jusqu'à 92 ans, trois réponses : un plan de lissage proposé par l'État, avec une mensualité plus basse de 14 % dès le
-départ (environ 1 640 €, moins que les 1 706 € de la répartition, mais un capital reste à transmettre) ; une rente
+résultats. Pour un salaire médian né en 1977 dont tout serait capitalisé, l'épargne versée chaque mois jusqu'à 86 ans
+(l'espérance de vie de sa génération) donne 2 057 € ; s'il décède à 81 ans, 173 000 € reviennent à sa famille, alors
+qu'en répartition la pension s'arrête et seule une réversion limitée (28 % pendant 5 ans) revient au conjoint. S'il vit
+jusqu'à 91 ans, trois réponses : un plan de lissage proposé par l'État, avec une mensualité plus basse de 16 % dès le
+départ (environ 1 730 €, à peu près les 1 706 € de la répartition, et un capital reste à transmettre) ; une rente
 viagère, qui mutualise ce risque et verse à peu près la mensualité calculée sur l'espérance de vie, sans rien
 transmettre ; ou ajuster en route, l'État recalculant la mensualité chaque année. Dans le système mixte, la part par
 répartition reste versée à vie : elle est le socle contre ce risque.
@@ -328,11 +322,11 @@ coût d'une rente garantie par l'État (tables de mortalité par génération, a
 
 ## 22. « Votre comparaison des candidats est partisane » (attaque ajoutée le 17 novembre)
 
-**Attaque.** La grille des diapositives 67 à 71 est faite par l'auteur de la proposition, sur ses propres critères :
+**Attaque.** La grille des diapositives 71 à 81 est faite par l'auteur de la proposition, sur ses propres critères :
 elle gagne forcément.
 
 **Réponse (en partie).** C'est vrai pour la grille, et elle le dit (« lecture de l'auteur »). Le reste est vérifiable :
-chaque programme est résumé d'après ses sources au 17 novembre 2026 (Public Sénat, LCP, sites des candidats, presse),
+chaque programme est résumé d'après ses sources au 5 décembre 2026 (Public Sénat, LCP, sites des candidats, presse),
 le chiffre de chaque camp, quand il en donne un, est cité à côté du chiffrage indépendant quand il existe (Institut
 Montaigne, Cour des comptes), et ce qui
 rejoint la proposition est dit pour chacun : le compte individuel de David Lisnard, le pilier de capitalisation de
@@ -353,7 +347,7 @@ en 2081) est du même ordre que les 9 964 Md€ de pensions déjà promises sans
 répartition ne rembourse jamais cette dette-là non plus, elle la fait payer à chaque génération suivante. La transition
 la rend visible, la confie aux épargnants, et en paie les intérêts. Il baisse de lui-même à partir de 2082. Le
 rembourser est possible, et le simulateur le chiffre : en 40 ans, jusqu'à 8,2 % du PIB par an au lieu de 4,5 %, les gros
-salaires jusqu'à 49 % de leur part au-dessus du seuil, un gain ramené de +45 à +40 % ; c'est faire payer deux fois les
+salaires jusqu'à 22 % de leur part au-dessus du seuil, un gain ramené de +48 à +45 % ; c'est faire payer deux fois les
 générations de la transition.
 
 **Reste.** Le modèle suit la dette et l'épargne séparément et vérifie que la dette reste sous l'épargne ; il ne détaille
@@ -363,13 +357,13 @@ plus les rentes (effondrement des naissances) : c'est la règle d'or qui ferait 
 ## 24. « Revenir à 62 ans, c'est de la démagogie » (attaque ajoutée le 2 décembre)
 
 **Attaque.** Après avoir dénoncé le coût du retour à 62 ans chez les autres candidats, la proposition le reprend, avec
-164 trimestres en plus : c'est la promesse la plus chère de la campagne.
+164 trimestres au lieu de 172 : c'est la promesse la plus chère de la campagne.
 
 **Réponse.** Le retour à 62 ans n'est pas gratuit, et le simulateur le chiffre comme la Cour des comptes : 10,4 Md€ en
 2035 pour l'âge légal, 3,9 Md€ par année de durée requise en moins ; dans le statu quo, 20 Md€ en 2035 et 25 Md€ en
 2070, 0,6 % du PIB, pour toujours. La différence est là : avec le système mixte, le coût baisse de 18 Md€ en 2035 à
 9 Md€ en 2070 (0,2 % du PIB), parce que chacun finance de plus en plus ses années de retraite en plus avec sa propre
-épargne ; et le gain net d'un départ en 2070 reste de +45 %, le même qu'à 64 ans. La règle est progressive (six mois
+épargne ; et le gain net d'un départ en 2070 est de +48 %, contre +47 % à 64 ans. La règle est progressive (six mois
 tous les deux ans), la pension est calculée sur toute la carrière à un taux neutre, et l'âge légal ne fait que rejoindre
 l'âge réel d'une partie des assurés : 47 % des nouveaux retraités de 2025 sont partis avant l'âge légal (Cour des
 comptes).
@@ -416,7 +410,10 @@ risque et ce que l'État complète en cas de krach ne sont pas simulés. Les bé
 
 ## Ce qui reste, par ordre d'importance
 
-1. Le coût budgétaire des cotisations employeur de la fonction publique (attaques 6 et 15).
+1. Le poids de la fonction publique et des ressources hors cotisations dans le modèle d'ensemble (attaques 6 et 15) : chiffré
+   en ordre de grandeur le 6 décembre (environ 13 Md€ par an placés pour les civils de l'État, sans décaissement net), mais
+   le modèle convertit toutes les ressources en cotisations : les montants en milliards sont majorés d'environ un tiers,
+   et le gain d'un fonctionnaire est plus faible que celui d'un salarié du privé.
 2. L'avis d'expert sur le traitement comptable de la dette et du fonds (attaque 2).
 3. La base fiscale du plafonnement des héritages et l'incidence d'une taxe sur les bénéfices (attaque 17).
 4. La consultation juridique sur la règle par métier et par sexe (attaque 13).

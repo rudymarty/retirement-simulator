@@ -531,6 +531,28 @@ l'auteur.
   6 décembre ; un test de plus (28).
 - Question de l'auteur en cours de route : une garantie à prix + 2,5 % ? Chiffrée (VERIFICATION), décision à prendre.
 
+## 6 décembre 2026, suite : avant la publication
+
+**Demandes de l'auteur.** Garantie maintenue à prix + 1,5 % ; chiffrer la fonction publique ; dire que les obstacles
+juridiques sont des points de la loi à modifier ; mettre à jour les programmes des candidats ; une licence simple ;
+mettre à jour OPPOSANT.md et AMELIORATIONS.md. La règle sur la CSG et la CRDS est validée ; la phrase « quand vous, vous
+ne serez plus là » est assumée ; pas de version courte de l'exposé.
+
+- Fonction publique : l'État employeur verse 54,9 Md€ par an (78,28 % du traitement des civils en 2025, Cour des comptes,
+  septembre 2026) ; au taux commun, environ 20 Md€ de cotisations pour les civils, dont 13 Md€ placés à terme, versés et
+  réempruntés aussitôt, sans décaissement net (`FPE_CONTRIBUTION_EMPLOYEUR`). Limite trouvée et dite dans l'onglet
+  Système mixte : le modèle convertit en cotisations toutes les ressources du système, alors que les cotisations n'en font
+  que 66 % (277 Md€ sur 417, COR, `RESSOURCES_RETRAITE_2025`) : montants en milliards majorés d'environ un tiers, gain
+  plus faible pour un fonctionnaire.
+- Présentation : « Des lois à changer » dans les conditions de la réussite (révision constitutionnelle, droit européen,
+  contribution sur les bénéfices) ; candidats revus au 5 décembre : note de l'entourage du ministre du Travail sur le
+  projet du RN (23 Md€ en 2032, contestée), accord LFI–Écologistes du 30 novembre (retour à 60 ans, vote du 10 au 13
+  décembre), D. Lisnard à 65 ans et 43,5 annuités avec une part placée qui varie (40 % au programme, 3 points sur 27 à
+  28 d'abord, 25 à 30 % à terme).
+- Licence MIT (`LICENSE`, `package.json`, README, pied de page du site) ; 74 paramètres, 73 sources.
+- OPPOSANT.md : tous les chiffres à jour, bandeau retiré ; AMELIORATIONS.md : état des suites à jour, l'analyse d'origine
+  gardée comme telle.
+
 ## Vérifications à chaque étape
 
 `npm test` (cohérence des données, moteur), `npm run check` (chaque onglet avec chaque indice dans Chromium sans

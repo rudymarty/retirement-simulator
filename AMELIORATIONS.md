@@ -1,12 +1,9 @@
 # Suggestions, critiques et améliorations
 
-> **Chiffres antérieurs au 2 décembre 2026.** Depuis, le décès par défaut suit l'hypothèse basse de l'espérance de vie de
-> l'Insee après 2025, la réversion vaut la moitié du taux du régime, et la proposition comprend le retour à 62 ans, calé
-> sur les chiffrages de la Cour des comptes : les chiffres ont changé (salaire médian né en 1977 : +1,3 % par an au lieu
-> de +1,5 % ; gain net d'un départ en 2070 : +48 % au lieu de +37 % ; dette 141 % < épargne 168 % en 2052). Depuis le
-> 6 décembre, les gros salaires paient 15 % des intérêts au lieu de 33 %, et le fonds place les intérêts qu'il reçoit. Les chiffres
-> à jour sont dans la table des sources de [presentation/README.md](presentation/README.md) et dans
-> [VERIFICATION.md](VERIFICATION.md).
+> **Lecture.** « État des suites » est à jour au 6 décembre 2026. Les sections 1 à 3 sont l'analyse d'origine du
+> 15 novembre, gardée telle quelle avec les chiffres de ce jour-là : elles expliquent pourquoi le modèle a changé. Les
+> chiffres actuels sont dans [VERIFICATION.md](VERIFICATION.md) et dans la table des sources de
+> [presentation/README.md](presentation/README.md).
 
 
 Fait par Rudy Marty, PhD, et Claude Opus 5.5 / Fable 5.1 (2026). Cette analyse critique a été rédigée avec Claude Fable 5.1,
@@ -18,7 +15,7 @@ avec la réponse apportée à chaque attaque et ce qui reste à faire, est dans 
 2026 (proposition par défaut : 7 tranches en courbe, épargne prêtée à l'État à 3,4 %, gel de 24 mois, +1,5 point
 pendant 25 ans, scénario réaliste).
 
-## État des suites (16 novembre 2026)
+## État des suites (16 novembre 2026, chiffres revus le 6 décembre)
 
 Ce qui a été fait depuis l'analyse du 15 novembre, et ce qui reste. Les sections suivantes sont l'analyse d'origine,
 gardée telle quelle.
@@ -28,15 +25,15 @@ gain est net par génération. F2 : règle d'or. F4 : revu le 17 novembre, les c
 générations » partout, le SMIC retiré de la tête d'affiche. F6 : 20 % de pensions épargnées par le gel, perte
 plafonnée à 4 %. F10 et F11 : la compensation d'équité présentée comme une mesure de l'écart, personne ne propose de
 la verser. F12 : compte transmissible, rente réversible par choix. En plus : l'épargne prêtée à l'État est garantie en
-valeur réelle (prix + 1,5 %, prêt indexé) ; les intérêts sont payés 33 % au plus par les salaires, par le plafonnement des grands héritages dans la limite
-de ce qu'il rapporte (14 Md€ en 2052), et par les bénéfices des entreprises pour tout le reste ; la cotisation de
+valeur réelle (prix + 1,5 %, prêt indexé) ; les intérêts sont payés 15 % au plus par les salaires (33 % jusqu'au 6 décembre), par le plafonnement des grands héritages dans la limite
+de ce qu'il rapporte (11 Md€ en 2052), et par les bénéfices des entreprises pour tout le reste ; la cotisation de
 transition est supprimée (elle faisait payer les actifs deux fois, avec leur part des intérêts) ; le gel ne touche que
 les retraités de 70 ans et plus ; la part des salaires n'est payée que par les gros salaires, sur leur part au-dessus de
 3,3 SMIC brut (distribution Insee 2023) ; la part des héritages vient des revenus du fonds public qui garde le surplus
-(25 % au plus) ; les bénéfices des entreprises paient la plus grosse part : gain net de +37 %
-pour un départ en 2070, gagnants dès 2040, plus aucun perdant parmi les départs après 2027 ; décès selon l'espérance
+(25 % au plus) ; les bénéfices des entreprises paient la plus grosse part : gain net de +48 %
+pour un départ en 2070, gagnants dès 2030, plus aucun perdant parmi les départs après 2027 ; décès selon l'espérance
 de vie de l'Insee (depuis le 17 novembre, au lieu de 82 ans) et réversion de cinq ans ; chaque génération vit selon l'espérance de vie à 60 ans de son
-époque, et entre dans la vie active à l'âge moyen de sa génération (Drees) : le croisement est à la génération de 1962,
+époque, et entre dans la vie active à l'âge moyen de sa génération (Drees) : le croisement est à la génération de 1960,
 les euros reçus pour 1 € cotisé sont cités dans l'encadré des boomers (onglet Générations ; vérification complète dans
 [VERIFICATION.md](VERIFICATION.md)) ; tableau
 de robustesse (garanties, scénarios).
@@ -64,12 +61,16 @@ allègements, d'abord comptés par défaut, ne le sont plus depuis le 17 novembr
 ne réduisent pas le coût de la retraite, et les compter faisait remonter la courbe des jeunes (salaire médian né en
 1977 : +1,5 % par an, 1,65 € reçu pour 1 € cotisé ; né en 1995 : +1,5 %). Pas de cotisation de transition : les actifs paient leur part par les intérêts.
 
-**Reste.** F3 (coût budgétaire de la fonction publique), F7 (citer le ratio du COR mot pour mot), F8 (espérance de vie
+**Fait le 6 décembre.** Le fonds place les intérêts qu'il reçoit (l'écart entre l'épargne et la dette, dit partout) ;
+F3 chiffré en ordre de grandeur (environ 13 Md€ par an placés pour les civils de l'État, sans décaissement net) ; le
+modèle dit qu'il convertit toutes les ressources en cotisations.
+
+**Reste.** Un modèle d'ensemble qui sépare la fonction publique et les ressources hors cotisations, F7 (citer le ratio du COR mot pour mot), F8 (espérance de vie
 par catégorie récente), F9 (aléa de marché dans le modèle d'ensemble) ; le regroupement des onglets, le téléphone et
 l'accessibilité (§ 2.3) ; la base fiscale du plafonnement des héritages et
 l'incidence d'une taxe sur les bénéfices (OPPOSANT.md, attaque 17) ; les tables de mortalité par génération de l'Insee
 au lieu de l'espérance de vie du moment (OPPOSANT.md, attaque 18) ; le couple seuil et part des gros salaires, dont le
-taux atteint 26 % de leur part au-dessus du seuil en 2077 (attaque 19).
+taux atteint 12,6 % de leur part au-dessus du seuil en 2079 (attaque 19).
 
 ## 1. Tests de résistance : ce que le modèle montre quand on le pousse (15 novembre, avant les corrections)
 

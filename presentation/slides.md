@@ -372,11 +372,11 @@ glowSeed: 35
     <div class="mt-2 text-white/60">séries de données</div>
   </div>
   <div class="card !py-7">
-    <div class="text-6xl font-bold text-teal-300"><CountUp :value="72" /></div>
+    <div class="text-6xl font-bold text-teal-300"><CountUp :value="74" /></div>
     <div class="mt-2 text-white/60">paramètres de la loi et de l'économie</div>
   </div>
   <div class="card !py-7">
-    <div class="text-6xl font-bold text-amber-300"><CountUp :value="72" /></div>
+    <div class="text-6xl font-bold text-amber-300"><CountUp :value="73" /></div>
     <div class="mt-2 text-white/60">sources citées, une par chiffre</div>
   </div>
 </div>
@@ -388,7 +388,7 @@ glowSeed: 35
 <!--
 Tout repose sur des données officielles. Avant 2026, ce sont les vrais chiffres : l'inflation, le SMIC depuis 1951 converti des francs en euros, les taux de cotisation complets, part patronale comprise, la population, l'espérance de vie.
 
-47 séries de données, 72 paramètres, et 72 sources : chaque chiffre a la sienne, et l'onglet Méthode les donne toutes.
+47 séries de données, 74 paramètres, et 73 sources : chaque chiffre a la sienne, et l'onglet Méthode les donne toutes.
 
 [click] Les séries viennent directement de l'Insee et d'Eurostat, par leurs services en ligne ; les projections, du Conseil d'orientation des retraites ; les règles, des textes de loi.
 
@@ -1781,6 +1781,7 @@ glowSeed: 167
   <div v-click class="layer !grid-cols-[2rem_15rem_1fr]"><span class="i-ph-percent-duotone text-emerald-300" /><b>Le taux de la dette</b><span>plus il dépasse la croissance, plus les intérêts pèsent : d'où une garantie modérée, fixée par la loi</span></div>
   <div v-click class="layer !grid-cols-[2rem_15rem_1fr]"><span class="i-ph-lock-key-duotone text-emerald-300" /><b>L'épargne sanctuarisée</b><span>un compte au nom de chacun, que l'État ne peut pas reprendre</span></div>
   <div v-click class="layer !grid-cols-[2rem_15rem_1fr]"><span class="i-ph-shield-check-duotone text-emerald-300" /><b>Les droits garantis</b><span>la pension par répartition suit la part restée en répartition, rien de moins ; la règle d'or encadre la dette</span></div>
+  <div v-click class="layer !grid-cols-[2rem_15rem_1fr]"><span class="i-ph-gavel-duotone text-emerald-300" /><b>Des lois à changer</b><span>une révision constitutionnelle pour plafonner les héritages, le droit européen de l'égalité pour la règle des femmes, une contribution nouvelle sur les bénéfices</span></div>
   <div v-click class="layer !grid-cols-[2rem_15rem_1fr]"><span class="i-ph-chart-bar-duotone text-emerald-300" /><b>Des ordres de grandeur</b><span>un modèle d'ensemble, pas une prévision : à affiner par le COR</span></div>
 </div>
 
@@ -1793,7 +1794,9 @@ Pour réussir, quatre conditions.
 
 [click] Les droits doivent être garantis par la loi : la pension par répartition de chacun suit la part de sa carrière restée en répartition, rien de moins.
 
-[click] Et l'honnêteté : ce sont des ordres de grandeur, issus d'un modèle d'ensemble. Le Conseil d'orientation des retraites a les moyens de les affiner. L'outil est ouvert, chacun peut vérifier.
+[click] Des lois à changer, et nous le disons : plafonner les grands héritages demandera sans doute une révision de la Constitution ; la règle des femmes devra passer l'examen du droit européen de l'égalité ; et la contribution sur les bénéfices est un prélèvement nouveau, à voter. Ce sont des points de la loi à modifier, pas des obstacles cachés.
+
+[click] Et l'honnêteté : ce sont des ordres de grandeur, issus d'un modèle d'ensemble. Une limite, dite dans le simulateur : le modèle compte toutes les ressources du système comme des cotisations, alors qu'elles n'en font que les deux tiers ; les montants en milliards sont donc majorés, et le gain d'un fonctionnaire, dont la pension est payée bien au-delà de ses cotisations, est plus faible que celui d'un salarié du privé. Le Conseil d'orientation des retraites a les moyens de les affiner. L'outil est ouvert, chacun peut vérifier.
 -->
 
 ---
@@ -2116,7 +2119,7 @@ glowSeed: 179
 <div class="mt-3 text-2xl font-semibold text-lime-300">Code et données ouverts : chacun peut refaire le calcul.</div>
 
 <div class="grid grid-cols-3 gap-6 mt-8">
-  <div v-click class="card !p-6"><b class="text-white text-xl">Une source par chiffre</b><div class="mt-3 text-lg text-white/70">47 séries officielles, 72 paramètres, 72 sources : l'onglet Méthode les donne toutes, avec leur lien.</div></div>
+  <div v-click class="card !p-6"><b class="text-white text-xl">Une source par chiffre</b><div class="mt-3 text-lg text-white/70">47 séries officielles, 74 paramètres, 73 sources : l'onglet Méthode les donne toutes, avec leur lien.</div></div>
   <div v-click class="card !p-6"><b class="text-white text-xl">Les résultats de l'Insee</b><div class="mt-3 text-lg text-white/70">son modèle Destinie donnait 2,5 % pour la génération 1950 et 1,75 % à partir de 1970 ; le simulateur, 2,8 % et 1,3 % : la même pente, plus basse pour les jeunes.</div></div>
   <div v-click class="card !p-6"><b class="text-white text-xl">Des choix humains</b><div class="mt-3 text-lg text-white/70">les idées et les choix sont ceux de l'auteur ; l'intelligence artificielle a écrit le code et vérifié les données. Le COR peut refaire le calcul : nous le lui demandons.</div></div>
 </div>
@@ -2124,7 +2127,7 @@ glowSeed: 179
 <!--
 « Des chiffres d'intelligence artificielle. » Le code et les données sont ouverts : chacun peut refaire le calcul.
 
-[click] Chaque chiffre a sa source : 47 séries officielles, 72 paramètres, 72 sources, toutes dans l'onglet Méthode, avec leur lien.
+[click] Chaque chiffre a sa source : 47 séries officielles, 74 paramètres, 73 sources, toutes dans l'onglet Méthode, avec leur lien.
 
 [click] Et les résultats rejoignent ceux de l'Insee : avec son modèle Destinie, l'Insee trouvait 2,5 % pour la génération 1950 et 1,75 % à partir de 1970 ; le simulateur trouve 2,8 % et 1,3 % : la même pente, plus basse pour les jeunes. Et ce n'est pas un hasard : nous retenons l'espérance de vie des projections de l'Insee de 2026, dans leur hypothèse basse, bien plus basse que celle de 2010 qu'utilisait Destinie, la réforme de 2023 et une réversion réduite de moitié. Même dans sa variante de croissance la plus faible, Destinie restait à 1,75 %.
 
@@ -2447,21 +2450,21 @@ glowSeed: 197
 <div class="mt-4 text-sm">
   <div class="grid grid-cols-[11rem_1fr_1fr_1fr] gap-x-4 gap-y-1.5 items-start">
     <span /><b class="text-white/60">Âge de départ</b><b class="text-white/60">Capitalisation</b><b class="text-white/60">Financement et coût</b>
-    <b class="text-rose-300">Le Pen · RN</b><span>60 à 62 ans selon l'âge d'entrée, 40 à 42 annuités</span><span>un 2e pilier obligatoire, Caisse des dépôts, 4 à 6 % visés, sans garantie</span><span>18,6 Md€ en 2032 selon le RN ; une décote de 5 % par trimestre, des trimestres plus durs à valider</span>
+    <b class="text-rose-300">Le Pen · RN</b><span>60 à 62 ans selon l'âge d'entrée, 40 à 42 annuités</span><span>un 2e pilier obligatoire, Caisse des dépôts, 4 à 6 % visés, sans garantie</span><span>18,6 Md€ en 2032 selon le RN, 23 Md€ selon le ministère du Travail ; décote de 5 % par trimestre</span>
     <b v-click class="text-rose-300">Mélenchon · LFI</b><span v-click="1">60 ans, 40 annuités</span><span v-click="1">refusée</span><span v-click="1">27 Md€ selon LFI ; 70 à 86 Md€ par an selon l'Institut Montaigne (même mesure, 2022)</span>
     <b v-click class="text-rose-300">Philippe · Horizons</b><span v-click="2">65 ans et 45 annuités en moins de dix ans</span><span v-click="2">collective, pour tous les salariés ; 500 € de l'État au premier emploi</span><span v-click="2">par le travail plus long, sans hausse de cotisation</span>
     <b v-click class="text-rose-300">Glucksmann · PP</b><span v-click="3">retour à 62 ans, départs selon la pénibilité</span><span v-click="3">refusée</span><span v-click="3">non chiffré ; le retour à 62 ans coûte 10 à 14 Md€ par an (Cour des comptes)</span>
-    <b v-click class="text-rose-300">Lisnard · NE</b><span v-click="4">65 ans</span><span v-click="4">40 % des cotisations sur un compte individuel, socle de 1 000 € par répartition</span><span v-click="4">gel des pensions au-dessus de 2 000 à 2 200 € par mois</span>
+    <b v-click class="text-rose-300">Lisnard · NE</b><span v-click="4">65 ans, 43,5 annuités</span><span v-click="4">40 % au programme ; 3 points de cotisation sur 27 à 28 d'abord</span><span v-click="4">gel des pensions au-dessus de 2 000 à 2 200 € par mois</span>
     <b v-click class="text-rose-300">Retailleau · LR</b><span v-click="5">63 ans au plus tôt (décote de 7 % par an), taux plein à 65 ans, lié à l'espérance de vie</span><span v-click="5">pour les jeunes, au moins 4 % promis</span><span v-click="5">heures supplémentaires exonérées de cotisations</span>
   </div>
 </div>
 
-<div class="footnote mt-2">Programmes et déclarations au 17 novembre 2026 : Public Sénat (17/11), LCP (22/09), sites d'É. Philippe et de D. Lisnard, presse. Chiffrages : Institut Montaigne (2022, 2024), Cour des comptes (2025) ; ceux des programmes 2027 sont attendus début 2027.</div>
+<div class="footnote mt-2">Programmes et déclarations au 5 décembre 2026 : Public Sénat, LCP, franceinfo (30/11), sites des candidats. Chiffrages : Institut Montaigne (2022, 2024), Cour des comptes (2025) ; ceux de 2027 sont attendus début 2027.</div>
 
 <!--
 Voici les six principaux candidats.
 
-Marine Le Pen, pour le Rassemblement national, a présenté sa réforme aujourd'hui même : départ de 60 à 62 ans selon l'âge d'entrée dans la vie active, 40 à 42 annuités, et, c'est nouveau, un deuxième pilier de capitalisation obligatoire, géré par la Caisse des dépôts. Coût annoncé : 18,6 milliards en 2032, financé notamment par une décote portée à 5 % par trimestre manquant.
+Marine Le Pen, pour le Rassemblement national, a présenté sa réforme le 17 novembre : départ de 60 à 62 ans selon l'âge d'entrée dans la vie active, 40 à 42 annuités, et, c'est nouveau, un deuxième pilier de capitalisation obligatoire, géré par la Caisse des dépôts. Coût annoncé : 18,6 milliards en 2032, financé notamment par une décote portée à 5 % par trimestre manquant.
 
 [click] Jean-Luc Mélenchon : la retraite à 60 ans avec 40 annuités, sans capitalisation. LFI chiffre la mesure à 27 milliards ; l'Institut Montaigne chiffrait la même mesure, en 2022, entre 70 et 86 milliards par an.
 
@@ -2469,7 +2472,7 @@ Marine Le Pen, pour le Rassemblement national, a présenté sa réforme aujourd'
 
 [click] Raphaël Glucksmann : le retour à 62 ans, des départs anticipés selon la pénibilité, pas de capitalisation, et pas de chiffrage. Selon la Cour des comptes, revenir à 62 ans coûte 10 à 14 milliards par an.
 
-[click] David Lisnard : 65 ans, et un vrai système mixte, 40 % des cotisations sur un compte individuel au-dessus d'un socle de 1 000 euros par répartition ; et le gel des pensions au-dessus de 2 000 à 2 200 euros.
+[click] David Lisnard : 65 ans et 43,5 annuités, et un système mixte : 40 % des cotisations sur un compte individuel dans son programme, mais, depuis le 22 novembre, trois points de cotisation sur 27 à 28 pour commencer, 25 à 30 % à terme ; et le gel des pensions au-dessus de 2 000 à 2 200 euros.
 
 [click] Bruno Retailleau : 63 ans au plus tôt avec une décote de 7 % par an, le taux plein à 65 ans, lié à l'espérance de vie, une capitalisation pour les jeunes, et des heures supplémentaires exonérées de cotisations.
 -->
@@ -2493,20 +2496,20 @@ glowSeed: 200
   </div>
   <div class="flex flex-col gap-3">
     <div v-click class="card !p-4" style="border-color: rgb(52 211 153 / 45%)"><div class="kicker">Ce qui rejoint notre proposition</div><div class="mt-2 text-[0.95rem] text-white/80">Un pilier de capitalisation obligatoire et universel, géré par un organisme public : le principe de la fourmi.</div></div>
-    <div v-click class="card !p-4" style="border-color: rgb(244 63 94 / 45%)"><div class="kicker">Ce qui ne tient pas</div><div class="mt-2 text-[0.95rem] text-white/80">Un rendement visé, pas garanti ; un coût contesté (35 Md€ par an pour un programme proche, Institut Montaigne, 2024), payé par les carrières incomplètes ; l'épargne prise sur le logement et la formation.</div></div>
+    <div v-click class="card !p-4" style="border-color: rgb(244 63 94 / 45%)"><div class="kicker">Ce qui ne tient pas</div><div class="mt-2 text-[0.95rem] text-white/80">Un rendement visé, pas garanti ; un coût contesté (18,6 Md€ en 2032 selon le RN, 23 Md€ selon une note du ministère du Travail, que le RN conteste), payé par les carrières incomplètes ; l'épargne prise sur le logement et la formation.</div></div>
   </div>
 </div>
 
 <div v-click class="mt-4 text-center text-lg text-white/80">La fourmi entre enfin dans le débat ; il lui manque <b class="text-white">la garantie de l'État et un financement crédible</b>.</div>
 
-<div class="footnote mt-2">Public Sénat, 17 novembre 2026 ; presse ; Institut Montaigne, chiffrage du programme législatif de 2024.</div>
+<div class="footnote mt-2">Public Sénat, 17 novembre 2026 ; franceinfo et France Inter, 30 novembre 2026 (note de l'entourage du ministre du Travail, non publiée) ; Institut Montaigne (35 Md€ par an pour le programme législatif de 2024).</div>
 
 <!--
 Marine Le Pen, pour le Rassemblement national, a présenté sa réforme le 17 novembre : un départ de 60 à 62 ans selon l'âge d'entrée dans la vie active, 40 à 42 annuités, et un deuxième pilier de capitalisation obligatoire, géré par la Caisse des dépôts, qui vise 4 à 6 % de rendement, financé par des cotisations aujourd'hui affectées au logement et à la formation. Coût annoncé : 18,6 milliards en 2032, avec une décote portée à 5 % par trimestre manquant.
 
 [click] Ce qui nous rejoint : un pilier de capitalisation obligatoire et universel, géré par un organisme public. C'est le principe de la fourmi.
 
-[click] Ce qui ne tient pas : un rendement visé n'est pas un rendement garanti. Le coût est contesté : l'Institut Montaigne chiffrait un programme proche à 35 milliards par an en 2024, et la note est payée surtout par les carrières incomplètes. Et l'épargne est prise sur le logement et la formation.
+[click] Ce qui ne tient pas : un rendement visé n'est pas un rendement garanti. Le coût est contesté : 18,6 milliards en 2032 selon le RN ; 23 milliards selon une note de l'entourage du ministre du Travail, révélée le 30 novembre, que le RN conteste et dont il demande la publication ; l'Institut Montaigne chiffrait un programme proche à 35 milliards par an en 2024. Et la facture est payée surtout par les carrières incomplètes. Et l'épargne est prise sur le logement et la formation.
 
 [click] La fourmi entre enfin dans le débat ; il lui manque la garantie de l'État et un financement crédible.
 -->
@@ -2526,6 +2529,7 @@ glowSeed: 201
       <li>Pas de capitalisation</li>
       <li>L'égalité salariale entre femmes et hommes</li>
       <li>Un coût de 27 Md€ selon LFI</li>
+      <li>Accord avec les Écologistes (30 novembre) : abrogation de la réforme de 2023 et retour à 60 ans ; vote des adhérents du 10 au 13 décembre</li>
     </ul>
   </div>
   <div class="flex flex-col gap-3">
@@ -2536,10 +2540,10 @@ glowSeed: 201
 
 <div v-click class="mt-4 text-center text-lg text-white/80">Plus tôt pour les aînés, plus cher pour les jeunes : <b class="text-white">l'écart entre générations s'aggrave</b>.</div>
 
-<div class="footnote mt-2">Programme de LFI ; Institut Montaigne, chiffrages de la présidentielle et des législatives de 2022.</div>
+<div class="footnote mt-2">Programme de LFI ; franceinfo avec AFP, 1er décembre 2026 ; Institut Montaigne, chiffrages de la présidentielle et des législatives de 2022.</div>
 
 <!--
-Jean-Luc Mélenchon propose la retraite à 60 ans avec 40 annuités, sans capitalisation, et l'égalité salariale entre femmes et hommes. LFI chiffre la mesure à 27 milliards.
+Jean-Luc Mélenchon propose la retraite à 60 ans avec 40 annuités, sans capitalisation, et l'égalité salariale entre femmes et hommes. LFI chiffre la mesure à 27 milliards. Le 30 novembre, un accord avec les Écologistes a repris l'abrogation de la réforme de 2023 et le retour à 60 ans ; leurs adhérents votent du 10 au 13 décembre.
 
 [click] Ce qui nous rejoint : l'égalité salariale entre femmes et hommes. Ce sont des cotisations en plus, sans rien prendre à personne ; nous la soutenons.
 
@@ -2633,28 +2637,28 @@ glowSeed: 204
   <div class="card !p-5">
     <div class="kicker">Ce qu'il propose · Nouvelle Énergie</div>
     <ul class="mt-3 text-[0.95rem] text-white/75 space-y-1.5">
-      <li>65 ans</li>
-      <li>40 % des cotisations sur un compte individuel, au-dessus d'un socle de 1 000 € par répartition</li>
+      <li>65 ans et 43,5 annuités</li>
+      <li>Au programme, 40 % des cotisations sur un compte individuel, au-dessus d'un socle de 1 000 € par répartition ; depuis le 22 novembre : 3 points de cotisation sur 27 à 28 d'abord, 25 à 30 % à terme</li>
       <li>Une caisse unique</li>
       <li>Le gel des pensions au-dessus de 2 000 à 2 200 € par mois</li>
     </ul>
   </div>
   <div class="flex flex-col gap-3">
-    <div v-click class="card !p-4" style="border-color: rgb(52 211 153 / 45%)"><div class="kicker">Ce qui rejoint notre proposition</div><div class="mt-2 text-[0.95rem] text-white/80">Le plus proche : un compte à son nom pour 40 % des cotisations, un socle par répartition, une caisse unique.</div></div>
-    <div v-click class="card !p-4" style="border-color: rgb(244 63 94 / 45%)"><div class="kicker">Ce qui ne tient pas</div><div class="mt-2 text-[0.95rem] text-white/80">65 ans ; une transition vers 40 % peu détaillée : qui paie les pensions pendant ce temps ? Un gel dès 2 000 € quel que soit l'âge ; aucune garantie décrite.</div></div>
+    <div v-click class="card !p-4" style="border-color: rgb(52 211 153 / 45%)"><div class="kicker">Ce qui rejoint notre proposition</div><div class="mt-2 text-[0.95rem] text-white/80">Le plus proche : un compte à son nom, jusqu'à 40 % des cotisations, un socle par répartition, une caisse unique.</div></div>
+    <div v-click class="card !p-4" style="border-color: rgb(244 63 94 / 45%)"><div class="kicker">Ce qui ne tient pas</div><div class="mt-2 text-[0.95rem] text-white/80">65 ans ; une part placée qui varie d'une annonce à l'autre, une transition chiffrée à 30 Md€ sans dire qui la paie ; un gel dès 2 000 € quel que soit l'âge ; aucune garantie décrite.</div></div>
   </div>
 </div>
 
 <div v-click class="mt-4 text-center text-lg text-white/80">La bonne architecture ; il manque <b class="text-white">la transition, la garantie, et l'âge</b>.</div>
 
-<div class="footnote mt-2">unenouvelleenergie.fr (FAQ, 29 novembre 2025) ; presse.</div>
+<div class="footnote mt-2">unenouvelleenergie.fr (FAQ, 29 novembre 2025 ; compte rendu du Grand Oral BFMTV-Le Figaro, 23 novembre 2026) ; Économie Matin. Le détail est annoncé pour décembre ou janvier.</div>
 
 <!--
-David Lisnard propose 65 ans, 40 % des cotisations sur un compte individuel au-dessus d'un socle de 1 000 euros par répartition, une caisse unique, et le gel des pensions au-dessus de 2 000 à 2 200 euros par mois.
+David Lisnard propose 65 ans et 43,5 annuités, une caisse unique, et le gel des pensions au-dessus de 2 000 à 2 200 euros par mois. Son programme place 40 % des cotisations sur un compte individuel, au-dessus d'un socle de 1 000 euros par répartition ; le 22 novembre, il a parlé de trois points de cotisation sur 27 à 28 pour commencer, puis de 25 à 30 % à terme. Le détail est annoncé pour décembre ou janvier.
 
-[click] Ce qui nous rejoint : c'est le plus proche de notre proposition. Un compte à son nom pour 40 % des cotisations, un socle par répartition, une caisse unique.
+[click] Ce qui nous rejoint : c'est le plus proche de notre proposition. Un compte à son nom, jusqu'à 40 % des cotisations, un socle par répartition, une caisse unique.
 
-[click] Ce qui ne tient pas : 65 ans ; une transition vers 40 % encore peu détaillée, sans dire qui paie les pensions pendant ce temps ; un gel des pensions dès 2 000 euros, quel que soit l'âge, quand notre gel ne touche que les retraités de 70 ans et plus ; et aucune garantie de l'épargne.
+[click] Ce qui ne tient pas : 65 ans ; une part placée qui varie d'une annonce à l'autre, et une transition chiffrée à 30 milliards sans dire qui la paie ; un gel des pensions dès 2 000 euros, quel que soit l'âge, quand notre gel ne touche que les retraités de 70 ans et plus ; et aucune garantie de l'épargne.
 
 [click] La bonne architecture ; il manque la transition, la garantie, et l'âge.
 -->
@@ -2787,7 +2791,7 @@ glowSeed: 223
 <div class="mt-4 text-sm">
   <div class="grid grid-cols-[14rem_repeat(8,1fr)] gap-x-2 gap-y-2 items-center text-center">
     <span /><b class="text-emerald-300">Notre<br>proposition</b><b class="text-white/70">Le Pen</b><b class="text-white/70">Mélenchon</b><b class="text-white/70">Philippe</b><b class="text-white/70">Glucksmann</b><b class="text-white/70">Lisnard</b><b class="text-white/70">Retailleau</b><b class="text-white/70">Zemmour</b>
-    <span class="text-left">Une retraite rentable à terme, pour tous</span><b class="text-emerald-300">oui, 66 %</b><span class="text-amber-300">en partie</span><span class="text-rose-300">non</span><span class="text-amber-300">en partie</span><span class="text-rose-300">non</span><span class="text-emerald-300">oui, 40 %</span><span class="text-amber-300">les jeunes</span><span class="text-amber-300">sans solidarité</span>
+    <span class="text-left">Une retraite rentable à terme, pour tous</span><b class="text-emerald-300">oui, 66 %</b><span class="text-amber-300">en partie</span><span class="text-rose-300">non</span><span class="text-amber-300">en partie</span><span class="text-rose-300">non</span><span class="text-emerald-300">oui, jusqu'à 40 %</span><span class="text-amber-300">les jeunes</span><span class="text-amber-300">sans solidarité</span>
     <span v-click class="text-left">Une épargne garantie par l'État</span><b v-click="1" class="text-emerald-300">prix + 1,5 %</b><span v-click="1" class="text-rose-300">non</span><span v-click="1" class="text-white/40">sans objet</span><span v-click="1" class="text-white/40">non précisé</span><span v-click="1" class="text-white/40">sans objet</span><span v-click="1" class="text-white/40">non précisé</span><span v-click="1" class="text-rose-300">non</span><span v-click="1" class="text-rose-300">non</span>
     <span v-click class="text-left">L'âge de départ, et son financement</span><b v-click="2" class="text-emerald-300">62 ans, financé</b><span v-click="2" class="text-amber-300">60-62, contesté</span><span v-click="2" class="text-amber-300">60, non financé</span><span v-click="2" class="text-rose-300">65 ans</span><span v-click="2" class="text-amber-300">62, non financé</span><span v-click="2" class="text-rose-300">65 ans</span><span v-click="2" class="text-rose-300">63-65 ans</span><span v-click="2" class="text-rose-300">65 ans</span>
     <span v-click class="text-left">Chiffré, sans dette cachée</span><b v-click="3" class="text-emerald-300">oui, règle d'or</b><span v-click="3" class="text-amber-300">contesté</span><span v-click="3" class="text-rose-300">non</span><span v-click="3" class="text-emerald-300">oui</span><span v-click="3" class="text-rose-300">non</span><span v-click="3" class="text-amber-300">en partie</span><span v-click="3" class="text-amber-300">en partie</span><span v-click="3" class="text-rose-300">non</span>
@@ -2797,12 +2801,12 @@ glowSeed: 223
 
 <div v-click class="mt-6 text-center text-lg text-white/80">Garder la solidarité de la cigale, ajouter l'épargne de la fourmi, garantie par l'État : <b class="text-white">la seule alternative pour une retraite rentable, pour tous</b>.</div>
 
-<div class="footnote mt-3">Lecture de l'auteur, d'après les programmes publiés au 26 novembre 2026. « Sans objet » : pas de capitalisation proposée ; « non précisé » : la garantie n'est pas décrite.</div>
+<div class="footnote mt-3">Lecture de l'auteur, d'après les programmes publiés au 5 décembre 2026. « Sans objet » : pas de capitalisation proposée ; « non précisé » : la garantie n'est pas décrite.</div>
 
 <!--
 Mettons tout côte à côte, sur cinq critères.
 
-Une retraite rentable à terme, pour tous : notre proposition y arrive avec 66 % placés ; David Lisnard avec 40 % ; le RN, Édouard Philippe et Bruno Retailleau en partie ; LFI et Raphaël Glucksmann non ; Éric Zemmour y arrive, mais sans la solidarité de la répartition.
+Une retraite rentable à terme, pour tous : notre proposition y arrive avec 66 % placés ; David Lisnard avec une part qui irait jusqu'à 40 % ; le RN, Édouard Philippe et Bruno Retailleau en partie ; LFI et Raphaël Glucksmann non ; Éric Zemmour y arrive, mais sans la solidarité de la répartition.
 
 [click] Une épargne garantie par l'État : c'est notre proposition, prix plus 1,5 %, par un prêt indexé. Le RN vise 4 à 6 % sans garantie, Bruno Retailleau promet 4 % sans dire comment, Éric Zemmour s'en remet aux marchés ; les autres ne la décrivent pas.
 

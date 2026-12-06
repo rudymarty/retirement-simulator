@@ -111,3 +111,9 @@ npm run links        # les liens des sources répondent
 ## Limites
 
 Les sources sont listées dans l'onglet Méthode. Sont des approximations : la part vieillesse des cotisations avant 1967, les taux complémentaires d'avant 1993, les rendements des points d'avant 2019, les taux immobiliers d'avant 2000, les régimes SNCF, avocats et agricoles. Ne sont pas modélisés : majorations pour enfants, carrières longues, catégories actives, allègements de charges, conditions de ressources de la réversion ; le barème d'impôt 2026 s'applique à toutes les époques.
+
+## Licence
+
+Le code du simulateur, de la présentation et du site est sous licence MIT ([LICENSE](LICENSE)). Les séries de `data/officiel/`
+sont des données publiques de leurs producteurs (Insee, Eurostat, Drees, COR…), réutilisables selon leurs propres
+conditions, source citée.

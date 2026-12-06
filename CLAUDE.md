@@ -189,7 +189,7 @@ headless Chromium is the Playwright « headless shell » that `npm run export-br
 
 The seventh part, « Et les candidats de 2027 ? » (slides 71–81, rose): the table of the programmes (72), then **one
 slide per candidate** (author's request, 2026-12-02: each gets the same detail): Le Pen, Mélenchon, Philippe,
-Glucksmann, Lisnard, Retailleau (as of 17 November 2026), Zemmour (26 November 2026), each with « Ce qu'il propose »,
+Glucksmann, Lisnard, Retailleau, Zemmour (all re-checked on 6 December 2026: Labour Ministry note on the RN plan, 23 Md€; LFI–Écologistes deal of 30 November; Lisnard's 65 years, 43.5 annuities and varying funded share), each with « Ce qu'il propose »,
 « Ce qui rejoint notre proposition », « Ce qui ne tient pas » and a one-line verdict (slides 73–79); Libération's two
 flaws of the campaign's capitalisation promises with our two answers (80), with what joins the proposal, what does not hold for the budget, and a five-criteria grid that is the author's
 reading (said in the footnote). Sources and costings are in the README source table. Programmes move: refresh these
@@ -303,7 +303,16 @@ taken that day, all binding:
 
 The author asked the same day whether the guarantee could be prix + 2.5 % (the State borrows above 4 %): answered with
 the figures (2 %: +67 %, 5.7 % of GDP in 2070, 26 % of EBE; 2.5 %: +88 %, 7.1 % of GDP, 33 % of EBE, high wages 21 %),
-decision pending; the default stays 1.5 % until the author decides.
+the author kept **prix + 1.5 %** (2026-12-06).
+
+Also decided on 2026-12-06: the CSG/CRDS rule wording is validated; « quand vous, vous ne serez plus là » in the manifesto
+is deliberate (the author wants retirees to react); no short version of the talk (« le sujet est complexe, le résumer
+serait une erreur »); legal obstacles are presented as « des lois à changer » (conditions slide); licence MIT; the
+independent review will come after the launch; the author handles the GitHub publication. Known limit, said on the page
+and in OPPOSANT.md: the aggregate model turns ALL the system's resources into contributions at 28 %, while contributions
+are 66 % of them (`RESSOURCES_RETRAITE_2025`): amounts in Md€ are overstated by about a third and a civil servant's gain
+is lower than a private employee's; a model that separates the civil service is the next big step (warn the author
+first).
 
 ## Clean repository
 
