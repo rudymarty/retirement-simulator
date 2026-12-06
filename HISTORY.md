@@ -503,6 +503,34 @@ le texte de l'auteur.
 - Captures refaites (l'encadré des boomers figure dans celle du graphique des générations) ; images du site
   resynchronisées.
 
+## 6 décembre 2026 : un outil national de raisonnement ; le fonds, les gros salaires, ce qui marche
+
+**Demande.** « En faire un outil national de raisonnement, critique et réflexion pour montrer du doigt ce qui marche ou
+pas… un système résilient, qui profite à tous, et qui tente de lisser les injustices. Reprendre les arguments, les
+calculs… Si tu trouves de gros problèmes, préviens-moi d'abord. » Trois gros points signalés, quatre décisions de
+l'auteur.
+
+- **Le fonds place les intérêts.** Le modèle laissait l'épargne dépasser la dette (168 % contre 141 % du PIB en 2052)
+  sans dire d'où venait l'écart : ce sont les intérêts versés au fonds, crédités sur les comptes. L'auteur confirme sa
+  lecture : le fonds les place (969 Md€ en 2052, 4 459 Md€ en 2070), il devient un fonds souverain ; `fundOther` dans le
+  moteur, dit dans l'onglet Système mixte, la Méthode, les diapositives 38, 39 et les objections 2, 5 et 6. L'autre
+  lecture (« tout reprêté à l'État », `levyOnAssets`) est une ligne du tableau de robustesse : 234 Md€ de prélèvement en
+  2070 au lieu de 173. La règle d'or devient « le fonds ne peut jamais être en déficit ».
+- **Les gros salaires à 15 % des intérêts au lieu de 33 %** : le taux sur la tranche au-dessus de 3,3 SMIC culminait à
+  28 % (2079), au-delà des deux tiers de taux marginal total. Désormais 6,8 % en 2052, 12,6 % au plus ; les entreprises
+  paient 73 % (63 Md€ en 2052, 10,6 % de l'excédent brut, 18,7 % en 2070) ; gain net 2070 : +48 %.
+- **« Ce que c'est, ce que ce n'est pas »** (diapositive 40) : un compte garanti par l'État, proche des comptes
+  notionnels suédois, avec ses trois différences ; le gain décomposé partout : +18 % (capitalisation seule), +17 %
+  (marge garantie), +13 % (qui paie les intérêts).
+- **« Ce qui marche, ce qui ne marche plus »** (diapositive 17, et un paragraphe du site) : pauvreté des 65 ans et plus
+  de 35 % en 1970 à 10 % des retraités en 2022, niveau de vie à 100 %, minimum vieillesse, réversion, pensions toujours
+  payées ; en face, démographie, rendement par génération, financement, règles inégales. Trois paramètres et trois
+  sources ajoutés (72 paramètres, 72 sources).
+- Présentation : 86 diapositives, tous les chiffres du système mixte refaits (tableaux des scénarios, du remboursement,
+  de la robustesse, calendrier) ; table des sources renumérotée ; OPPOSANT : attaque 26 ; VERIFICATION : le contrôle du
+  6 décembre ; un test de plus (28).
+- Question de l'auteur en cours de route : une garantie à prix + 2,5 % ? Chiffrée (VERIFICATION), décision à prendre.
+
 ## Vérifications à chaque étape
 
 `npm test` (cohérence des données, moteur), `npm run check` (chaque onglet avec chaque indice dans Chromium sans

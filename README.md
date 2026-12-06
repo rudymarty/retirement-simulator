@@ -43,12 +43,12 @@ coûterait bien plus que toutes les autres solutions.
 ## Les analyses
 
 [VERIFICATION.md](VERIFICATION.md) (la vérification complète du graphique par génération), [AMELIORATIONS.md](AMELIORATIONS.md) (ce qu'il faudrait améliorer, et l'état des suites) et [OPPOSANT.md](OPPOSANT.md)
-(vingt-cinq attaques d'un opposant, chacune avec sa réponse). Le journal du travail est dans [HISTORY.md](HISTORY.md).
+(vingt-six attaques d'un opposant, chacune avec sa réponse). Le journal du travail est dans [HISTORY.md](HISTORY.md).
 
 ## La présentation
 
 Le dossier [`presentation/`](presentation/README.md) contient l'exposé d'environ une heure et demie qui accompagne le
-simulateur (Slidev, 84 diapositives, dont dix objections avec leur réponse, le retour à 62 ans et une diapositive par
+simulateur (Slidev, 86 diapositives, dont dix objections avec leur réponse, le retour à 62 ans et une diapositive par
 candidat de 2027) : `npm ci && npm run export-html` y produit un fichier HTML unique à
 partager.
 

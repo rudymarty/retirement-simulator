@@ -372,11 +372,11 @@ glowSeed: 35
     <div class="mt-2 text-white/60">séries de données</div>
   </div>
   <div class="card !py-7">
-    <div class="text-6xl font-bold text-teal-300"><CountUp :value="69" /></div>
+    <div class="text-6xl font-bold text-teal-300"><CountUp :value="72" /></div>
     <div class="mt-2 text-white/60">paramètres de la loi et de l'économie</div>
   </div>
   <div class="card !py-7">
-    <div class="text-6xl font-bold text-amber-300"><CountUp :value="69" /></div>
+    <div class="text-6xl font-bold text-amber-300"><CountUp :value="72" /></div>
     <div class="mt-2 text-white/60">sources citées, une par chiffre</div>
   </div>
 </div>
@@ -388,7 +388,7 @@ glowSeed: 35
 <!--
 Tout repose sur des données officielles. Avant 2026, ce sont les vrais chiffres : l'inflation, le SMIC depuis 1951 converti des francs en euros, les taux de cotisation complets, part patronale comprise, la population, l'espérance de vie.
 
-47 séries de données, 69 paramètres, et 69 sources : chaque chiffre a la sienne, et l'onglet Méthode les donne toutes.
+47 séries de données, 72 paramètres, et 72 sources : chaque chiffre a la sienne, et l'onglet Méthode les donne toutes.
 
 [click] Les séries viennent directement de l'Insee et d'Eurostat, par leurs services en ligne ; les projections, du Conseil d'orientation des retraites ; les règles, des textes de loi.
 
@@ -591,6 +591,54 @@ glowSeed: 55
 
 <!--
 Troisième partie : les injustices. Je vais vous montrer des chiffres, génération par génération, métier par métier. Ils ne sont pas là pour accuser qui que ce soit : personne n'a choisi l'année de sa naissance. Mais ils montrent que le contrat n'a pas été le même pour tous.
+-->
+
+---
+glow: top-left
+glowSeed: 57
+---
+
+# Ce qui marche, ce qui ne marche plus
+
+<div class="grid grid-cols-2 gap-6 mt-3">
+  <div class="card !p-5" style="border-color: rgb(52 211 153 / 50%)">
+    <div class="kicker">Ce qui marche</div>
+    <div class="mt-3 flex flex-col gap-2 text-[0.95rem] text-white/80">
+      <div v-click="1"><b class="text-white">La pauvreté des retraités divisée par trois</b> : 35 % des 65 ans et plus en 1970, 10 % des retraités en 2022, moins que l'ensemble de la population (14,4 %).</div>
+      <div v-click="2"><b class="text-white">Un niveau de vie égal à celui de tous</b> : 100,2 % en 2023.</div>
+      <div v-click="3"><b class="text-white">La solidarité</b> : un minimum vieillesse de 1 044 € par mois (723 000 allocataires), 4,4 millions de pensions de réversion, des trimestres pour les enfants, le chômage, la maladie.</div>
+      <div v-click="4"><b class="text-white">Une promesse tenue</b> : toutes les pensions ont été payées, chaque mois, à travers 1974, 2008 et 2020.</div>
+    </div>
+  </div>
+  <div class="card !p-5" style="border-color: rgb(245 158 11 / 50%)">
+    <div class="kicker">Ce qui ne marche plus</div>
+    <div class="mt-3 flex flex-col gap-2 text-[0.95rem] text-white/80">
+      <div v-click="5"><b class="text-white">La démographie</b> : 4 cotisants par retraité en 1960, 1,7 aujourd'hui, 1,2 en 2070.</div>
+      <div v-click="5"><b class="text-white">Le rendement par génération</b> : 3,72 € reçus pour 1 € cotisé par la génération de 1930, 1,50 € par celle de 1977.</div>
+      <div v-click="5"><b class="text-white">Le financement</b> : 2,4 % du PIB de déficit en 2070, et une réserve consommée.</div>
+      <div v-click="5"><b class="text-white">Des règles inégales</b> : 42 régimes, des départs à 56 ans comme à 67, la même durée de cotisation pour l'ouvrier qui vit 6 ans de moins que le cadre.</div>
+    </div>
+  </div>
+</div>
+
+<div v-click="6" class="mt-3 text-center text-lg text-white/80">Reconnaître ce qui marche, pour pouvoir dire ce qui ne marche plus : <b class="text-white">la suite le chiffre, point par point</b>.</div>
+
+<div class="footnote mt-1">Drees, Les retraités et les retraites, édition 2025 (pauvreté 2022, réversion, minimum vieillesse) ; CCSS, juin 2010, d'après l'Insee (1970) ; COR, rapport annuel 2026 ; Service-public.fr (Aspa 2026) ; étude d'impact du projet de loi de 2020 (42 régimes de base et complémentaires).</div>
+
+<!--
+Avant de pointer ce qui ne marche plus, disons ce qui marche. Un outil de raisonnement doit être juste avec le système qu'il critique.
+
+[click] La pauvreté des retraités a été divisée par trois : 35 % des 65 ans et plus vivaient sous le seuil de pauvreté en 1970 ; 10 % des retraités en 2022, moins que l'ensemble de la population, 14,4 %. C'est l'œuvre de la répartition, des carrières complètes et du minimum vieillesse.
+
+[click] Les retraités ont aujourd'hui, en moyenne, le même niveau de vie que l'ensemble des Français : 100,2 % en 2023.
+
+[click] La solidarité tient : un minimum vieillesse de 1 044 euros par mois pour 723 000 personnes, 4,4 millions de pensions de réversion, des trimestres validés pour les enfants, le chômage, la maladie.
+
+[click] Et une promesse tenue : toutes les pensions ont été payées, chaque mois, à travers le choc pétrolier de 1974, la crise de 2008 et le covid. Cela, personne ne doit l'oublier.
+
+[click] Mais quatre choses ne marchent plus. La démographie : de quatre cotisants par retraité à 1,2. Le rendement par génération : 3,72 euros reçus pour un euro cotisé en 1930, 1,50 euro en 1977. Le financement : 2,4 % du PIB de déficit en 2070, et la réserve consommée. Et des règles inégales : 42 régimes, des départs à 56 ans comme à 67 ans, la même durée de cotisation pour un ouvrier qui vit six ans de moins qu'un cadre.
+
+[click] Reconnaître ce qui marche, c'est pouvoir dire ce qui ne marche plus. La suite le chiffre, point par point.
 -->
 
 ---
@@ -1271,7 +1319,7 @@ glowSeed: 135
   <div class="flex flex-col gap-3">
     <div v-click class="card">L'épargne des comptes de retraite est <b>prêtée à l'État</b>, qui s'en sert pour payer les pensions pendant la transition.</div>
     <div v-click class="card">Ni risque de marché, ni risque d'inflation : <b>l'État est le garant du mécanisme</b>. Sans cette garantie, aucune capitalisation ne tient face à une inflation comme celle de 1974-1984.</div>
-    <div v-click class="card">Comme le Livret A finance le logement social : les Français financent leur propre transition.</div>
+    <div v-click class="card">Comme le Livret A finance le logement social : les Français financent leur propre transition. <b>Les intérêts reçus par le fonds sont placés</b> : près de 1 000 Md€ en 2052, un fonds souverain géré publiquement.</div>
   </div>
 </div>
 
@@ -1284,7 +1332,7 @@ L'épargne placée sur les comptes de retraite est prêtée à l'État, par un p
 
 [click] Ni risque de marché, ni risque d'inflation : l'État est le garant du mécanisme. C'est la condition de tout le système : sans garantie de la valeur de l'épargne, il n'y a que « chacun pour soi, et advienne que pourra ».
 
-[click] C'est le même mécanisme que le Livret A, qui finance le logement social par la Caisse des dépôts. C'est un pari de confiance : les Français ont confiance en leur propre économie.
+[click] C'est le même mécanisme que le Livret A, qui finance le logement social par la Caisse des dépôts. C'est un pari de confiance : les Français ont confiance en leur propre économie. Et les intérêts que le fonds reçoit chaque année, il les place, dans une gestion publique à bas coût : près de 1 000 milliards d'euros en 2052, 4 500 en 2070. C'est la part de l'épargne qui devient du capital réel, et le fonds devient un fonds souverain ; l'épargnant n'en porte pas le risque, l'État garantit.
 -->
 
 ---
@@ -1301,7 +1349,7 @@ glowSeed: 139
       <div class="text-5xl font-bold"><span class="text-rose-300">141 %</span> <span class="text-white/70">&lt;</span> <span class="text-amber-300">168 %</span></div>
       <div class="mt-2 text-white/60">du PIB en 2052 : dette de transition &lt; épargne des Français</div>
     </div>
-    <div v-click class="card"><b>Règle d'or</b> : la dette ne dépasse jamais l'épargne, qui la couvre <b>tant que son taux reste proche de la croissance</b> ; intérêts payés chaque année.</div>
+    <div v-click class="card"><b>L'écart, 27 % du PIB</b> : les intérêts reçus par le fonds, qu'il place. <b>Règle d'or</b> : le fonds ne peut jamais être en déficit ; sinon, le prélèvement comble l'écart.</div>
     <div v-click class="card"><b>76 Md€</b> d'intérêts versés aux épargnants français en 2052, au lieu de prêteurs étrangers.</div>
   </div>
 </div>
@@ -1311,9 +1359,47 @@ Voici le graphique qui le montre. En orange, l'épargne retraite des Français ;
 
 En 2052, la dette de transition atteint 141 % du PIB. Mais l'épargne des Français atteint 168 % : elle est plus grande que la dette qu'elle finance.
 
-[click] Deux règles rendent cela solide. Les intérêts de cette dette sont payés chaque année, par un prélèvement affiché : ils ne s'empilent pas dans la dette. Et une règle d'or, inscrite dans la loi : la dette de transition ne dépasse jamais l'épargne retraite ; si elle s'en approche, le prélèvement rembourse l'excédent. L'épargne couvre ainsi la dette tant que le taux de la dette reste proche de la croissance ; s'il s'en écartait durablement, la règle d'or s'appliquerait. Pendant les premières décennies, dette et épargne avancent presque ensemble : chaque euro placé est prêté à l'État. L'épargne ne prend de l'avance qu'ensuite, par ses intérêts : 141 % contre 168 % du PIB en 2052, 233 % contre 342 % en 2070. Tant qu'elles restent proches, la règle d'or protège le système ; avec les réglages par défaut, elle n'a jamais à se déclencher.
+[click] Pourquoi l'épargne dépasse-t-elle la dette ? Pendant les premières décennies, les deux avancent presque ensemble : chaque euro placé est prêté à l'État. L'écart, c'est l'intérêt : payé chaque année par un prélèvement affiché, jamais empilé dans la dette, il est versé au fonds, crédité sur les comptes, et le fonds le place. Ces intérêts accumulés font 27 % du PIB en 2052, 110 % en 2070 : c'est le portefeuille du fonds, en plus de sa créance sur l'État, un fonds souverain géré publiquement, qui doit rapporter au moins la garantie ; s'il rapportait moins, l'État compléterait. Et une règle d'or, inscrite dans la loi : le fonds ne peut jamais être en déficit, sa créance sur l'État et son portefeuille couvrent toujours les comptes ; sinon, le prélèvement comble l'écart. Avec les réglages par défaut, elle n'a jamais à se déclencher. Si le fonds reprêtait tout à l'État au lieu de placer, la dette serait égale à l'épargne et le prélèvement devrait en payer tous les intérêts : nous le chiffrerons dans les objections.
 
 [click] En 2052, ce sont 76 milliards d'euros d'intérêts qui sont versés à des épargnants français, au lieu de prêteurs étrangers. La dette existe, elle est due, elle est payée, et elle est détenue par ceux qui la financent : les futurs retraités.
+-->
+
+---
+glow: left
+glowSeed: 142
+---
+
+# Ce que c'est, ce que ce n'est pas
+
+<div class="grid grid-cols-3 gap-5 mt-4 text-[0.95rem]">
+  <div v-click class="card !p-4" style="border-color: rgb(52 211 153 / 50%)">
+    <div class="kicker">Ce que c'est</div>
+    <div class="mt-2 text-white/85">Un compte à votre nom, garanti par l'État en valeur réelle (prix + 1,5 %), transmissible. Les cotisations placées sont prêtées à l'État, qui paie les pensions en cours. Les intérêts, payés chaque année par les bénéfices, les gros salaires et les grands héritages, sont placés par le fonds : <b>un fonds souverain</b>, près de 1 000 Md€ en 2052.</div>
+  </div>
+  <div v-click class="card !p-4" style="border-color: rgb(244 63 94 / 45%)">
+    <div class="kicker">Ce que ce n'est pas</div>
+    <div class="mt-2 text-white/85">Pas des comptes en Bourse : aucun frais, aucun fonds à choisir, aucun risque pour l'épargnant ; rien du Chili. Pas de l'argent nouveau pendant la transition : les cotisations placées paient les pensions en cours, comme aujourd'hui. <b>Ce qui change, ce sont les règles</b> : le rendement garanti, le compte à soi, et qui paie.</div>
+  </div>
+  <div v-click class="card !p-4" style="border-color: rgb(56 189 248 / 50%)">
+    <div class="kicker">Ce à quoi cela ressemble</div>
+    <div class="mt-2 text-white/85">Aux <b>comptes notionnels de la Suède</b> (1999) : des droits inscrits sur un compte, financés au jour le jour, avec un frein automatique. Trois différences : une garantie en valeur réelle plutôt qu'une indexation sur les salaires ; un compte transmissible ; un surcoût payé par les bénéfices, les gros salaires et les grands héritages plutôt que par les cotisants.</div>
+  </div>
+</div>
+
+<div v-click class="mt-5 text-center text-lg text-white/80">Pas de magie : un gain chiffré et décomposé, <b class="text-white">+18 % de la capitalisation seule, +17 % de la marge garantie, +13 % de qui paie les intérêts</b>.</div>
+
+<div class="footnote mt-2">Suède : comptes notionnels (inkomstpension, 16 points de cotisation) et mécanisme d'équilibrage automatique depuis 1999 ; 2,5 points placés (premiepension). Décomposition : simulateur, onglet Système mixte (garantie égale à la croissance et intérêts payés par tous les salaires ; puis la marge ; puis qui paie).</div>
+
+<!--
+Disons nous-mêmes ce que c'est, avant qu'un économiste ne le dise à notre place.
+
+[click] Ce que c'est : un compte à votre nom, garanti par l'État en valeur réelle, prix plus 1,5 %, et transmissible. Les cotisations placées sont prêtées à l'État, qui s'en sert pour payer les pensions en cours. Les intérêts, payés chaque année par les bénéfices, les gros salaires et les grands héritages, sont placés par le fonds : un fonds souverain, près de 1 000 milliards d'euros en 2052.
+
+[click] Ce que ce n'est pas : des comptes en Bourse. Aucun frais, aucun fonds à choisir, aucun risque pour l'épargnant ; rien du Chili. Et ce n'est pas de l'argent nouveau pendant la transition : les cotisations placées paient les pensions en cours, exactement comme aujourd'hui. Ce qui change, ce sont les règles : le rendement garanti, le compte à soi, et qui paie les intérêts.
+
+[click] Ce à quoi cela ressemble : aux comptes notionnels de la Suède, depuis 1999. Des droits inscrits sur un compte, financés au jour le jour, avec un frein automatique quand les comptes ne sont plus couverts. Trois différences : une garantie en valeur réelle plutôt qu'une indexation sur les salaires ; un compte transmissible ; et un surcoût payé par les bénéfices, les gros salaires et les grands héritages plutôt que par les cotisants. Et, en plus, le fonds place les intérêts : c'est là que se construit du capital réel.
+
+[click] Pas de magie. Le gain est chiffré et décomposé : dix-huit points viennent de la capitalisation seule, ce qu'elle rend quand la garantie égale la croissance et que tous les salariés paient les intérêts ; dix-sept de la marge garantie ; treize de qui paie les intérêts. Le dire, c'est le rendre discutable, donc crédible.
 -->
 
 ---
@@ -1339,7 +1425,7 @@ glowSeed: 143
   <div v-click class="card !py-4">
     <span class="i-ph-bank-duotone text-3xl text-emerald-300" />
     <div class="mt-1 text-lg font-semibold leading-tight">Les entreprises et les grands héritages</div>
-    <div class="mt-2 text-sm text-white/60">au moins <b class="text-white">deux tiers</b> des intérêts, par les bénéfices et par les revenus du fonds des héritages</div>
+    <div class="mt-2 text-sm text-white/60">au moins <b class="text-white">85 %</b> des intérêts, par les bénéfices et par les revenus du fonds des héritages</div>
   </div>
 </div>
 
@@ -1350,9 +1436,9 @@ Comment financer la transition ? En une phrase : une partie des cotisations part
 
 [click] Les retraités de 70 ans et plus : leurs pensions sont gelées pendant 24 mois. Avec l'inflation, c'est 3,5 % de pouvoir d'achat en moins, une fois pour toutes : 52 euros par mois sur une pension de 1 486 euros. Les 20 % de pensions les plus petites sont épargnées, et la perte est plafonnée à 4 %. Les retraités plus jeunes, partis récemment, ont été moins bien servis par le système : ils ne sont pas gelés. Au total, 65 milliards d'euros sur quinze ans : un effort symbolique autant que financier.
 
-[click] Les actifs : pas un point de cotisation en plus. Leur part des intérêts, un tiers au plus, n'est payée que par la part des salaires au-dessus de 3,3 SMIC brut : un salarié sur dix. Pour un salaire médian : zéro euro.
+[click] Les actifs : pas un point de cotisation en plus. Leur part des intérêts, 15 % au plus, n'est payée que par la part des salaires au-dessus de 3,3 SMIC brut : un salarié sur dix. Pour un salaire médian : zéro euro.
 
-[click] Les deux autres tiers, au moins, sont payés par les bénéfices des entreprises et par les revenus du fonds des héritages. Voyons pourquoi eux.
+[click] Les 85 % restants, au moins, sont payés par les bénéfices des entreprises et par les revenus du fonds des héritages. Voyons pourquoi eux.
 
 [click] Et pas de cotisation de transition : elle ferait payer les actifs deux fois, une fois par la cotisation, une fois par les intérêts.
 -->
@@ -1368,13 +1454,13 @@ glowSeed: 141
 
 <div class="grid grid-cols-3 gap-5 mt-3 text-sm">
   <div v-click class="card !p-4">
-    <div class="flex items-baseline gap-2"><span class="text-3xl font-bold text-emerald-300">55 %</span><b class="text-base">Les entreprises</b></div>
-    <div class="text-white/60 mt-1">48 Md€ en 2052, 8,0 % de leur excédent brut : la plus grosse part.</div>
+    <div class="flex items-baseline gap-2"><span class="text-3xl font-bold text-emerald-300">73 %</span><b class="text-base">Les entreprises</b></div>
+    <div class="text-white/60 mt-1">63 Md€ en 2052, 10,6 % de leur excédent brut, 19 % en 2070 : la plus grosse part.</div>
     <div class="mt-3 text-white/85"><b>Pourquoi elles.</b> Leurs bénéfices viennent de la consommation de tous, retraités compris. Payer ces intérêts, c'est investir dans le pouvoir d'achat de leurs clients de demain, et lisser les à-coups de l'économie. Et l'inflation, elles l'ont peu subie : elles l'ont répercutée sur le consommateur final, qui l'a prise de plein fouet.</div>
   </div>
   <div v-click class="card !p-4">
-    <div class="flex items-baseline gap-2"><span class="text-3xl font-bold text-teal-300">33 %</span><b class="text-base">Les gros salaires</b></div>
-    <div class="text-white/60 mt-1">au plus, sur la seule part au-dessus de 3,3 SMIC brut (un salarié sur dix) : 150 € par mois pour 1 000 € au-dessus du seuil en 2052.</div>
+    <div class="flex items-baseline gap-2"><span class="text-3xl font-bold text-teal-300">15 %</span><b class="text-base">Les gros salaires</b></div>
+    <div class="text-white/60 mt-1">au plus, sur la seule part au-dessus de 3,3 SMIC brut (un salarié sur dix) : 68 € par mois pour 1 000 € au-dessus du seuil en 2052, 13 % au plus en 2079.</div>
     <div class="mt-3 text-white/85"><b>Pourquoi eux.</b> Une plus grande capacité à contribuer ; et un salaire de cadre ou de dirigeant repose aussi sur le travail d'équipes plus modestes. Leur part est un juste retour vers les retraites de tous.</div>
   </div>
   <div v-click class="card !p-4">
@@ -1384,20 +1470,20 @@ glowSeed: 141
   </div>
 </div>
 
-<div v-click class="mt-4 text-center text-lg text-white/80">Gain net d'un départ en 2070 : <b class="text-emerald-300">+45 %</b>, dont +23 % de la capitalisation seule.</div>
+<div v-click class="mt-4 text-center text-lg text-white/80">Gain net d'un départ en 2070 : <b class="text-emerald-300">+48 %</b> : +18 % de la capitalisation seule, +17 % de la marge garantie, +13 % de qui paie les intérêts.</div>
 
 <div class="footnote mt-1">Simulateur, onglet Système mixte. Insee Première n° 2020 (salaires) et n° 2105 (excédent brut) ; CAE, note n° 69 (2021).</div>
 
 <!--
 Le point que tout opposant attaquera, alors disons-le nous-mêmes : qui paie les intérêts, et pourquoi eux ? En 2052, 87 milliards d'euros, payés chaque année ; le simulateur montre la répartition année par année jusqu'en 2100.
 
-[click] La plus grosse part revient aux entreprises : 55 %, 48 milliards en 2052, 8,0 % de leur excédent brut d'exploitation. Pourquoi elles ? Parce que leurs bénéfices viennent de la consommation de tous, retraités compris : un retraité qui a les moyens de vivre est un client. Payer ces intérêts, c'est investir dans le pouvoir d'achat de leurs clients de demain, et lisser les à-coups de l'économie. Et l'inflation, les entreprises l'ont peu subie : elles l'ont répercutée dans leurs prix, et c'est le consommateur final qui l'a prise de plein fouet, épargne comprise. Il est logique que leurs bénéfices paient les intérêts des capitaux de retraite.
+[click] La plus grosse part revient aux entreprises : 73 %, 63 milliards en 2052, 10,6 % de leur excédent brut d'exploitation, 19 % en 2070. Pourquoi elles ? Parce que leurs bénéfices viennent de la consommation de tous, retraités compris : un retraité qui a les moyens de vivre est un client. Payer ces intérêts, c'est investir dans le pouvoir d'achat de leurs clients de demain, et lisser les à-coups de l'économie. Et l'inflation, les entreprises l'ont peu subie : elles l'ont répercutée dans leurs prix, et c'est le consommateur final qui l'a prise de plein fouet, épargne comprise. Il est logique que leurs bénéfices paient les intérêts des capitaux de retraite.
 
-[click] Les gros salaires paient un tiers au plus, et seulement sur la part de chaque salaire au-dessus de 3,3 SMIC brut, environ 6 260 euros brut par mois : un salarié sur dix. En 2052, 150 euros par mois pour chaque tranche de 1 000 euros au-dessus du seuil ; 28 % au plus en 2079, dont 6 points pour les intérêts du déficit du statu quo, que le système actuel exige de toute façon. Pourquoi eux ? Ils ont une plus grande capacité à contribuer ; et un salaire de cadre ou de dirigeant repose aussi sur le travail d'équipes plus modestes. Leur part est un juste retour vers les retraites de tous.
+[click] Les gros salaires paient 15 % au plus, et seulement sur la part de chaque salaire au-dessus de 3,3 SMIC brut, environ 6 260 euros brut par mois : un salarié sur dix. En 2052, 68 euros par mois pour chaque tranche de 1 000 euros au-dessus du seuil ; 13 % au plus en 2079, dont 3 points pour les intérêts du déficit du statu quo, que le système actuel exige de toute façon. Pourquoi pas davantage ? Parce qu'au seuil, le taux marginal est déjà de 42 à 54 %, cotisations, CSG et impôt compris : avec un tiers des intérêts, il aurait dépassé les deux tiers que le Conseil constitutionnel tient pour confiscatoires. Pourquoi eux ? Ils ont une plus grande capacité à contribuer ; et un salaire de cadre ou de dirigeant repose aussi sur le travail d'équipes plus modestes. Leur part est un juste retour vers les retraites de tous.
 
 [click] Les grands héritages, enfin : le fonds public qui garde le surplus des héritages plafonnés paie avec ses revenus, 11 milliards en 2052, 12 % des intérêts, 21 % en 2100, un quart au plus. Pourquoi eux ? Parce que le mérite d'un patrimoine revient à ceux qui l'ont bâti, pas à leurs enfants, qui n'y sont pour rien ; et ce patrimoine s'est formé au moment propice, celui des générations les mieux servies par la retraite, les boomers aujourd'hui. À terme, ce fonds, qui reçoit des parts d'entreprises, des titres, des immeubles, devient un fonds souverain : ses revenus paient une part croissante.
 
-[click] Le gain des générations futures est calculé net de ce qu'elles paient : plus 45 % pour un départ en 2070, dont vingt-trois points viennent de la capitalisation elle-même, de ce qu'elle ne dépend plus du nombre de cotisants. Le reste dépend de la marge garantie ; nous ne le promettons pas, nous le montrons.
+[click] Le gain des générations futures est calculé net de ce qu'elles paient : plus 48 % pour un départ en 2070. Dix-huit points viennent de la capitalisation elle-même, de ce qu'elle ne dépend plus du nombre de cotisants ; dix-sept de la marge garantie au-dessus de la croissance ; treize de qui paie les intérêts, les bénéfices, les gros salaires et les grands héritages plutôt que tous les salariés. Nous ne le promettons pas : nous le montrons, et nous le décomposons.
 -->
 
 ---
@@ -1452,7 +1538,7 @@ glowSeed: 151
 
 <div class="grid grid-cols-2 gap-6 mt-6">
   <div v-click class="card"><b class="text-rose-300">Perdent un peu</b> : les retraités de 70 ans et plus, par le gel : jusqu'à −3 %. Les autres, jusqu'aux départs de 2029, sont à l'équilibre.</div>
-  <div v-click class="card"><b class="text-emerald-300">Gagnent</b> : tous les départs à partir de 2030, un peu d'abord, puis jusqu'à <b>+45 %</b> de pensions nettes sur toute la retraite.</div>
+  <div v-click class="card"><b class="text-emerald-300">Gagnent</b> : tous les départs à partir de 2030, un peu d'abord, puis jusqu'à <b>+48 %</b> de pensions nettes sur toute la retraite.</div>
 </div>
 
 <!--
@@ -1460,7 +1546,7 @@ Le bilan, génération par génération : ce graphique compare les pensions reç
 
 [click] En rouge : les retraités de 70 ans et plus perdent un peu, c'est le gel, 3 % au pire, et nous l'assumons. Les retraités plus jeunes ne sont pas gelés. Les départs de 2027 à 2029 sont à l'équilibre : ce qu'ils paient en intérêts, leur petite épargne le leur rend. Sans cotisation de transition, personne ne paie deux fois.
 
-[click] En vert : toutes les générations qui partent à partir de 2030 gagnent. Les premières, de peu, moins de 1 % pour les départs de 2030 : une partie part plus tôt avec le retour à 62 ans, et leur petite épargne rapporte. Puis le gain monte, 22 % pour les départs de 2060, jusqu'à 45 % de pensions nettes en plus sur toute la retraite pour celles qui ont fait toute leur carrière dans le nouveau système.
+[click] En vert : toutes les générations qui partent à partir de 2030 gagnent. Les premières, de peu, moins de 1 % pour les départs de 2030 : une partie part plus tôt avec le retour à 62 ans, et leur petite épargne rapporte. Puis le gain monte, 24 % pour les départs de 2060, jusqu'à 48 % de pensions nettes en plus sur toute la retraite pour celles qui ont fait toute leur carrière dans le nouveau système.
 -->
 
 ---
@@ -1501,12 +1587,12 @@ glowSeed: 159
   <div class="grid grid-cols-[12rem_repeat(5,1fr)] gap-x-4 gap-y-3 items-center whitespace-nowrap">
     <span />
     <b class="text-white/60 text-sm whitespace-normal">Financement en plus, 2027–2052</b><b class="text-white/60 text-sm whitespace-normal">Dette / épargne en 2052</b><b class="text-white/60 text-sm whitespace-normal">Gros salaires : taux au plus</b><b class="text-white/60 text-sm whitespace-normal">Gain net, départ 2070</b><b class="text-white/60 text-sm whitespace-normal">Gagnants dès</b>
-    <b class="text-emerald-300">La proposition (62 ans)</b><span>194 Md€/an</span><span><b>141 % &lt; 168 %</b></span><span>28 % en 2079</span><span><b>+45 %</b></span><span>2030</span>
-    <span v-click>La même, à 64 ans</span><span v-click="1">181 Md€/an</span><span v-click="1">131 % &lt; 168 %</span><span v-click="1">26 % en 2079</span><span v-click="1">+45 %</span><span v-click="1">2040</span>
-    <span v-click>En ligne droite</span><span v-click="2">222 Md€/an</span><span v-click="2">161 % &lt; 195 %</span><span v-click="2">27 % en 2078</span><span v-click="2">+45 %</span><span v-click="2">2030</span>
-    <span v-click>En 3 tranches</span><span v-click="3">231 Md€/an</span><span v-click="3">167 % &lt; 201 %</span><span v-click="3">27 % en 2076</span><span v-click="3">+45 %</span><span v-click="3">2030</span>
-    <span v-click>Plus prudent (33 %)</span><span v-click="4">118 Md€/an</span><span v-click="4">85 % &lt; 98 %</span><span v-click="4">18 % en 2086</span><span v-click="4">+24 %</span><span v-click="4">2030</span>
-    <span v-click class="text-white/80">Statu quo financé</span><span v-click="5">—</span><span v-click="5">pas de dette</span><span v-click="5">aucun</span><span v-click="5">+0,9 %*</span><span v-click="5">—</span>
+    <b class="text-emerald-300">La proposition (62 ans)</b><span>194 Md€/an</span><span><b>141 % &lt; 168 %</b></span><span>13 % en 2079</span><span><b>+48 %</b></span><span>2030</span>
+    <span v-click>La même, à 64 ans</span><span v-click="1">181 Md€/an</span><span v-click="1">131 % &lt; 168 %</span><span v-click="1">12 % en 2079</span><span v-click="1">+47 %</span><span v-click="1">2040</span>
+    <span v-click>En ligne droite</span><span v-click="2">222 Md€/an</span><span v-click="2">161 % &lt; 195 %</span><span v-click="2">12 % en 2078</span><span v-click="2">+48 %</span><span v-click="2">2030</span>
+    <span v-click>En 3 tranches</span><span v-click="3">231 Md€/an</span><span v-click="3">167 % &lt; 201 %</span><span v-click="3">12 % en 2076</span><span v-click="3">+48 %</span><span v-click="3">2030</span>
+    <span v-click>Plus prudent (33 %)</span><span v-click="4">118 Md€/an</span><span v-click="4">85 % &lt; 98 %</span><span v-click="4">8 % en 2086</span><span v-click="4">+25 %</span><span v-click="4">2030</span>
+    <span v-click class="text-white/80">Statu quo financé</span><span v-click="5">—</span><span v-click="5">pas de dette</span><span v-click="5">aucun</span><span v-click="5">+0,4 %*</span><span v-click="5">—</span>
   </div>
 </div>
 
@@ -1517,17 +1603,17 @@ glowSeed: 159
 <!--
 Le simulateur compare plusieurs façons de faire, avec les mêmes hypothèses.
 
-La proposition, en courbe, avec le retour à 62 ans : 194 milliards par an de financement supplémentaire en moyenne jusqu'en 2052, une dette de transition qui reste sous l'épargne, un taux sur les gros salaires qui culmine à 28 % de leur part au-dessus du seuil en 2079 (c'est le sens de « au plus » : le point haut de la courbe, et l'année), 45 % de gain net pour un départ en 2070, des gagnants nets dès 2030.
+La proposition, en courbe, avec le retour à 62 ans : 194 milliards par an de financement supplémentaire en moyenne jusqu'en 2052, une dette de transition qui reste sous l'épargne, un taux sur les gros salaires qui culmine à 13 % de leur part au-dessus du seuil en 2079 (c'est le sens de « au plus » : le point haut de la courbe, et l'année), 48 % de gain net pour un départ en 2070, des gagnants nets dès 2030.
 
-[click] La même, à 64 ans : un peu moins chère pendant la transition, 181 milliards par an, et le même gain final, 45 % ; mais des gagnants nets seulement à partir de 2040. Le retour à 62 ans coûte surtout pendant la transition.
+[click] La même, à 64 ans : un peu moins chère pendant la transition, 181 milliards par an, et presque le même gain final, 47 % ; mais des gagnants nets seulement à partir de 2040. Le retour à 62 ans coûte surtout pendant la transition.
 
 [click] En ligne droite : plus cher au début, le même gain.
 
 [click] En trois grandes tranches de quatorze ans : encore plus cher au début, et pas mieux à l'arrivée.
 
-[click] Une version prudente, qui ne vise que 33 % de capitalisation : moins chère, et un gain bien moindre, 24 %.
+[click] Une version prudente, qui ne vise que 33 % de capitalisation : moins chère, et un gain bien moindre, 25 %.
 
-[click] Le statu quo financé : on ne place rien, et le déficit est payé chaque année par les entreprises et le fonds des héritages, 53 milliards en 2052, 98 milliards en 2070, dont 77 par les entreprises, 11 % de leur excédent brut. Pas de dette, et les actifs ne paient plus rien : un gain d'environ 1 %. Ce gain ne vient pas des pensions, qui ne changent pas : il vient seulement de ce que les salariés ne paient plus les intérêts du déficit. Et il ne vaut que s'il n'y a ni crise démographique, ni crise économique, ni guerre : au premier choc, la répartition perd aussitôt ; la capitalisation aussi, mais moins, parce que son épargne ne dépend pas du nombre de cotisants. Les règles restent, et les jeunes gardent leur rendement : on évite la dette, on ne répare rien.
+[click] Le statu quo financé : on ne place rien, et le déficit est payé chaque année par les entreprises et le fonds des héritages, 53 milliards en 2052, 98 milliards en 2070, dont 77 par les entreprises, 11 % de leur excédent brut. Pas de dette, et les actifs ne paient plus rien : un gain de 0,4 %. Ce gain ne vient pas des pensions, qui ne changent pas : il vient seulement de ce que les salariés ne paient plus les intérêts du déficit. Et il ne vaut que s'il n'y a ni crise démographique, ni crise économique, ni guerre : au premier choc, la répartition perd aussitôt ; la capitalisation aussi, mais moins, parce que son épargne ne dépend pas du nombre de cotisants. Les règles restent, et les jeunes gardent leur rendement : on évite la dette, on ne répare rien.
 
 Dans tous les cas, la dette de transition reste inférieure à l'épargne des Français. La proposition est le meilleur compromis entre le coût de départ et le gain final.
 -->
@@ -1662,12 +1748,12 @@ glowSeed: 166
   <div v-click class="layer !grid-cols-[2rem_11rem_1fr]"><span class="i-ph-gavel-duotone text-emerald-300" /><b>Année T0 − 1</b><span>la loi, la loi organique, le fonds public ; les comptes sont ouverts</span></div>
   <div v-click class="layer !grid-cols-[2rem_11rem_1fr]"><span class="i-ph-play-duotone text-emerald-300" /><b>Année T0</b><span>premiers versements sur les comptes ; le gel de 24 mois commence, à partir de 70 ans ; les intérêts sont payés dès la première année</span></div>
   <div v-click class="layer !grid-cols-[2rem_11rem_1fr]"><span class="i-ph-hourglass-medium-duotone text-emerald-300" /><b>T0 + 2 à T0 + 8</b><span>l'âge légal baisse de six mois tous les deux ans, jusqu'à 62 ans ; premiers gagnants nets dès les départs de T0 + 3 (2030)</span></div>
-  <div v-click class="layer !grid-cols-[2rem_11rem_1fr]"><span class="i-ph-trophy-duotone text-emerald-300" /><b>T0 + 36 et après</b><span>tous les actifs placent 66 % ; générations à carrière complète : +45 %</span></div>
+  <div v-click class="layer !grid-cols-[2rem_11rem_1fr]"><span class="i-ph-trophy-duotone text-emerald-300" /><b>T0 + 36 et après</b><span>tous les actifs placent 66 % ; générations à carrière complète : +48 %</span></div>
 </div>
 
 <div v-click class="mt-7 text-center text-lg text-white/80">Chaque année de retard : <b class="text-white">une génération de plus part sans avoir rien placé</b>.</div>
 <div v-after class="mt-3 flex flex-wrap justify-center gap-3 text-sm">
-  <span class="chip">T0 = 2027 : gagnants dès 2030, +45 % en 2070</span><span class="chip">T0 = 2032 : dès 2035, +42 %</span><span class="chip">T0 = 2037 : dès 2040, +26 %</span>
+  <span class="chip">T0 = 2027 : gagnants dès 2030, +48 % en 2070</span><span class="chip">T0 = 2032 : dès 2035, +44 %</span><span class="chip">T0 = 2037 : dès 2040, +28 %</span>
 </div>
 
 <!--
@@ -1679,9 +1765,9 @@ Le calendrier, en quatre temps ; T0 est la première année après la loi.
 
 [click] De T0 plus 2 à T0 plus 8, l'âge légal baisse de six mois tous les deux ans, jusqu'à 62 ans. Les premiers gagnants nets arrivent dès les départs de T0 plus 3, 2030 si la loi s'applique en 2027 : ils partent plus tôt. Les intérêts restent payés chaque année.
 
-[click] À partir de T0 plus 36, tous les actifs placent 66 % ; puis viennent les générations qui ont fait toute leur carrière dans le nouveau système : 45 % de plus.
+[click] À partir de T0 plus 36, tous les actifs placent 66 % ; puis viennent les générations qui ont fait toute leur carrière dans le nouveau système : 48 % de plus.
 
-[click] Le simulateur dit 2027 parce qu'il lui faut une date. Ce qui compte : chaque année de retard ajoute une génération qui part sans avoir rien placé. Commencer en 2032 au lieu de 2027 : les premiers gagnants arrivent en 2035 au lieu de 2030, et le gain d'un départ en 2070 tombe de 45 à 42 %. Commencer en 2037 : 2040, et 26 % seulement.
+[click] Le simulateur dit 2027 parce qu'il lui faut une date. Ce qui compte : chaque année de retard ajoute une génération qui part sans avoir rien placé. Commencer en 2032 au lieu de 2027 : les premiers gagnants arrivent en 2035 au lieu de 2030, et le gain d'un départ en 2070 tombe de 48 à 44 %. Commencer en 2037 : 2040, et 28 % seulement.
 -->
 
 ---
@@ -1739,19 +1825,19 @@ glowSeed: 170
 <div class="mt-3 text-2xl font-semibold text-lime-300">Non : les intérêts sont payés chaque année, et le gain est compté net.</div>
 
 <div class="grid grid-cols-3 gap-6 mt-8">
-  <div v-click class="card !p-6"><b class="text-white text-xl">Payés, jamais empruntés</b><div class="mt-3 text-lg text-white/70">87 Md€ en 2052 : 55 % par les bénéfices des entreprises, 33 % au plus par les gros salaires, 12 % par le fonds des héritages.</div></div>
-  <div v-click class="card !p-6"><b class="text-white text-xl">Un gain net</b><div class="mt-3 text-lg text-white/70">+45 % de pensions pour un départ en 2070, une fois déduit ce que la génération a payé en intérêts pendant sa carrière.</div></div>
-  <div v-click class="card !p-6"><b class="text-white text-xl">Dont +23 % sans aucune marge</b><div class="mt-3 text-lg text-white/70">avec une garantie égale à la croissance : le gain propre de la capitalisation, qui ne dépend plus du nombre de cotisants.</div></div>
+  <div v-click class="card !p-6"><b class="text-white text-xl">Payés, jamais empruntés</b><div class="mt-3 text-lg text-white/70">87 Md€ en 2052 : 73 % par les bénéfices des entreprises, 15 % au plus par les gros salaires, 12 % par le fonds des héritages.</div></div>
+  <div v-click class="card !p-6"><b class="text-white text-xl">Un gain net</b><div class="mt-3 text-lg text-white/70">+48 % de pensions pour un départ en 2070, une fois déduit ce que la génération a payé en intérêts pendant sa carrière.</div></div>
+  <div v-click class="card !p-6"><b class="text-white text-xl">Dont +24 % sans aucune marge</b><div class="mt-3 text-lg text-white/70">avec une garantie égale à la croissance : le gain propre de la capitalisation, qui ne dépend plus du nombre de cotisants.</div></div>
 </div>
 
 <!--
 « Votre gain est payé par la dette. » C'est l'objection la plus sérieuse, et la réponse est non.
 
-[click] Les intérêts sont payés chaque année, jamais empruntés : 87 milliards en 2052, par les bénéfices des entreprises pour plus de la moitié, par les gros salaires pour un tiers au plus, et par le fonds des héritages.
+[click] Les intérêts sont payés chaque année, jamais empruntés : 87 milliards en 2052, par les bénéfices des entreprises pour près des trois quarts, par les gros salaires pour 15 % au plus, et par le fonds des héritages.
 
-[click] Et le gain est compté net : plus 45 % de pensions pour un départ en 2070, une fois déduit ce que cette génération a payé en intérêts pendant toute sa carrière.
+[click] Et le gain est compté net : plus 48 % de pensions pour un départ en 2070, une fois déduit ce que cette génération a payé en intérêts pendant toute sa carrière.
 
-[click] Mieux : si la garantie était simplement égale à la croissance, sans aucune marge, il resterait 23 % de gain. C'est le gain propre de la capitalisation : elle ne dépend plus du nombre de cotisants par retraité.
+[click] Mieux : si la garantie était simplement égale à la croissance, sans aucune marge, il resterait 24 % de gain. C'est le gain propre de la capitalisation : elle ne dépend plus du nombre de cotisants par retraité.
 -->
 
 ---
@@ -1766,7 +1852,7 @@ glowSeed: 171
 <div class="mt-3 text-2xl font-semibold text-lime-300">Une dette adossée à une épargne plus grande, et détenue par les Français.</div>
 
 <div class="grid grid-cols-3 gap-6 mt-8">
-  <div v-click class="card !p-6"><b class="text-white text-xl">141 % &lt; 168 %</b><div class="mt-3 text-lg text-white/70">en 2052, la dette de transition reste sous l'épargne des comptes de retraite ; la règle d'or l'impose, chaque année.</div></div>
+  <div v-click class="card !p-6"><b class="text-white text-xl">141 % &lt; 168 %</b><div class="mt-3 text-lg text-white/70">en 2052, la dette de transition reste sous l'épargne des comptes ; l'écart, 27 % du PIB, ce sont les intérêts placés par le fonds : un fonds souverain.</div></div>
   <div v-click class="card !p-6"><b class="text-white text-xl">Pour le pays, rien ne change</b><div class="mt-3 text-lg text-white/70">chaque euro emprunté est un euro d'épargne sur le compte d'un Français, et autant de pensions promises sans épargne en moins.</div></div>
   <div v-click class="card !p-6"><b class="text-white text-xl">Les intérêts restent en France</b><div class="mt-3 text-lg text-white/70">76 Md€ versés en 2052 à des épargnants français, au lieu de prêteurs étrangers.</div></div>
 </div>
@@ -1774,7 +1860,7 @@ glowSeed: 171
 <!--
 « Vous doublez la dette publique. » La dette de transition existe, elle est due, et nous la montrons. Mais elle ne ressemble à aucune autre.
 
-[click] Elle est adossée à une épargne plus grande qu'elle : en 2052, 141 % du PIB de dette, face à 168 % d'épargne sur les comptes. Et la règle d'or interdit, chaque année, que la dette dépasse l'épargne.
+[click] Elle est adossée à une épargne plus grande qu'elle : en 2052, 141 % du PIB de dette, face à 168 % d'épargne sur les comptes. L'écart, 27 % du PIB, ce sont les intérêts que le fonds a reçus et placés : un fonds souverain, qui appartient aux épargnants. Et la règle d'or interdit au fonds d'être en déficit.
 
 [click] Pour le pays, rien ne change : chaque euro emprunté est un euro d'épargne sur le compte d'un Français. Et c'est autant de pensions promises sans épargne en moins : la dette cachée de près de 10 000 milliards diminue d'autant.
 
@@ -1806,10 +1892,10 @@ glowSeed: 180
   <div class="self-center">
     <div class="grid grid-cols-[13rem_repeat(3,1fr)] gap-x-3 gap-y-2.5 items-center">
       <span /><b class="text-white/60 text-sm">Payé par an, au plus (% du PIB)</b><b class="text-white/60 text-sm">Gros salaires, au plus</b><b class="text-white/60 text-sm">Gain net, départ 2070</b>
-      <b class="text-emerald-300">Refinancé : la proposition</b><span>4,5 %</span><span>28 %</span><b>+45 %</b>
-      <span v-click>Remboursé en 60 ans</span><span v-click="1">7,1 %</span><span v-click="1">41 %</span><span v-click="1">+42 %</span>
-      <span v-click>Remboursé en 40 ans</span><span v-click="2">8,2 %</span><span v-click="2">49 %</span><span v-click="2">+40 %</span>
-      <span v-click>Remboursé en 25 ans</span><span v-click="3">8,8 %</span><span v-click="3" class="text-amber-300">52 %</span><span v-click="3">+37 %</span>
+      <b class="text-emerald-300">Refinancé : la proposition</b><span>4,5 %</span><span>13 %</span><b>+48 %</b>
+      <span v-click>Remboursé en 60 ans</span><span v-click="1">7,1 %</span><span v-click="1">19 %</span><span v-click="1">+46 %</span>
+      <span v-click>Remboursé en 40 ans</span><span v-click="2">8,2 %</span><span v-click="2">22 %</span><span v-click="2">+45 %</span>
+      <span v-click>Remboursé en 25 ans</span><span v-click="3">8,8 %</span><span v-click="3" class="text-amber-300">24 %</span><span v-click="3">+44 %</span>
     </div>
   </div>
 </div>
@@ -1823,11 +1909,11 @@ glowSeed: 180
 
 L'épargne placée à T0, 78 milliards d'euros, est prêtée à l'État, qui s'en sert pour payer les pensions de l'année. Quand ces épargnants partent à la retraite, leur rente est payée par le fonds, avec les placements des plus jeunes : l'État rembourse les anciens épargnants en empruntant aux nouveaux, comme il rembourse aujourd'hui une OAT arrivée à échéance par une nouvelle OAT. La dette grandit pendant la transition, 5 050 milliards en 2052, 10 100 au plus vers 2081, puis elle baisse d'elle-même, quand la répartition ne porte plus que sa part du déficit démographique. C'est du même ordre que les près de 10 000 milliards de pensions déjà promises sans épargne : la répartition ne rembourse jamais cette dette-là non plus, elle la fait payer à chaque génération suivante. La transition la rend visible, et la confie aux épargnants. C'est ce que fait Singapour depuis des décennies.
 
-[click] Et si l'on voulait quand même la rembourser ? Le simulateur le permet. Chaque emprunt remboursé en 60 ans : on paie jusqu'à 7,1 % du PIB par an au lieu de 4,5 %, les gros salaires jusqu'à 41 % de leur part au-dessus du seuil, et le gain d'un départ en 2070 tombe à 42 %.
+[click] Et si l'on voulait quand même la rembourser ? Le simulateur le permet. Chaque emprunt remboursé en 60 ans : on paie jusqu'à 7,1 % du PIB par an au lieu de 4,5 %, les gros salaires jusqu'à 19 % de leur part au-dessus du seuil, et le gain d'un départ en 2070 tombe à 46 %.
 
-[click] En 40 ans : 8,2 % du PIB, 49 % pour les gros salaires ; le gain tombe à 40 %.
+[click] En 40 ans : 8,2 % du PIB, 22 % pour les gros salaires ; le gain tombe à 45 %.
 
-[click] En 25 ans : 8,8 % du PIB, 52 % de la part des gros salaires au-dessus du seuil, et 37 % de gain.
+[click] En 25 ans : 8,8 % du PIB, 24 % de la part des gros salaires au-dessus du seuil, et 44 % de gain.
 
 [click] Rembourser, c'est faire payer deux fois les générations de la transition : les pensions de leurs aînés, puis la dette. Le vrai risque est ailleurs : que les placements des jeunes ne suffisent plus un jour à payer les rentes, après un effondrement des naissances par exemple. C'est ce que surveille la règle d'or, qui ferait alors rembourser l'excédent.
 -->
@@ -1846,32 +1932,35 @@ glowSeed: 172
 <div class="mt-5 text-lg">
   <div class="grid grid-cols-[23rem_repeat(3,1fr)] gap-x-4 gap-y-2 items-center">
     <span /><b class="text-white/60 text-sm">Dette / épargne en 2052</b><b class="text-white/60 text-sm">Gros salaires : taux au plus</b><b class="text-white/60 text-sm">Gain net, départ 2070</b>
-    <b class="text-emerald-300">La proposition : garantie prix + 1,5 %</b><span>141 % &lt; 168 %</span><span>28 %</span><span><b>+45 %</b></span>
-    <span v-click>Garantie prix + 0,5 %</span><span v-click="1">141 % &lt; 150 %</span><span v-click="1">9 %</span><span v-click="1">+19 %</span>
-    <span v-click>Garantie égale à la croissance (+0,7 %)</span><span v-click="2">141 % &lt; 154 %</span><span v-click="2">13 %</span><span v-click="2">+23 %</span>
-    <span v-click>Garantie prix + 2,5 %</span><span v-click="3">141 % &lt; 188 %</span><span v-click="3">46 %</span><span v-click="3">+84 %</span>
-    <span v-click class="text-amber-300">Au taux de l'OAT de novembre 2026 (4,8 %)</span><span v-click="4">141 % &lt; 197 %</span><span v-click="4" class="text-amber-300">54 %</span><span v-click="4">+105 %</span>
-    <span v-click>Scénario pessimiste</span><span v-click="5">146 % &lt; 176 %</span><span v-click="5">35 %</span><span v-click="5">+60 %</span>
-    <span v-click>Scénario optimiste</span><span v-click="6">135 % &lt; 158 %</span><span v-click="6">21 %</span><span v-click="6">+30 %</span>
+    <b class="text-emerald-300">La proposition : garantie prix + 1,5 %</b><span>141 % &lt; 168 %</span><span>13 %</span><span><b>+48 %</b></span>
+    <span v-click>Garantie prix + 0,5 %</span><span v-click="1">141 % &lt; 150 %</span><span v-click="1">4 %</span><span v-click="1">+20 %</span>
+    <span v-click>Garantie égale à la croissance (+0,7 %)</span><span v-click="2">141 % &lt; 154 %</span><span v-click="2">6 %</span><span v-click="2">+24 %</span>
+    <span v-click>Garantie prix + 2,5 %</span><span v-click="3">141 % &lt; 188 %</span><span v-click="3">21 %</span><span v-click="3">+88 %</span>
+    <span v-click class="text-amber-300">Au taux de l'OAT de novembre 2026 (4,8 %)</span><span v-click="4">141 % &lt; 197 %</span><span v-click="4" class="text-amber-300">25 %</span><span v-click="4">+110 %</span>
+    <span v-click>Scénario pessimiste</span><span v-click="5">146 % &lt; 176 %</span><span v-click="5">16 %</span><span v-click="5">+62 %</span>
+    <span v-click>Scénario optimiste</span><span v-click="6">135 % &lt; 158 %</span><span v-click="6">10 %</span><span v-click="6">+33 %</span>
+    <span v-click class="text-amber-300">Tout reprêté à l'État : le fonds ne place rien</span><span v-click="7">168 % = 168 %</span><span v-click="7" class="text-amber-300">19 %</span><span v-click="7">+48 %</span>
   </div>
 </div>
 
-<div class="footnote mt-3">Simulateur, onglet Système mixte, « Robustesse ». OAT à 10 ans : 4,77 % en novembre 2026, prix + 2,9 % avec 1,8 % d'inflation. Taux au plus : sur la part des salaires au-dessus de 3,3 SMIC brut. Les intérêts étant payés chaque année, la dette ne dépend pas du taux ; la règle d'or ne se déclenche dans aucun cas. Gain mesuré face au statu quo du même scénario.</div>
+<div class="footnote mt-3">Simulateur, onglet Système mixte, « Robustesse ». OAT à 10 ans : 4,77 % en novembre 2026, prix + 2,9 % avec 1,8 % d'inflation. Taux au plus : sur la part des salaires au-dessus de 3,3 SMIC brut. Les intérêts étant payés chaque année, la dette ne dépend pas du taux ; la règle d'or ne se déclenche dans aucun cas. Dernière ligne : le prélèvement paie les intérêts de toute l'épargne, 234 Md€ en 2070 au lieu de 173. Gain mesuré face au statu quo du même scénario.</div>
 
 <!--
 « Et si les taux montent ? Vos hypothèses sont optimistes. » Première réponse : le taux n'est pas celui des marchés. L'épargne est prêtée à l'État à un taux fixé par la loi, prix plus 1,5 %. Seconde réponse : le gain reste positif dans tous les cas. Voici la proposition sous d'autres hypothèses.
 
-[click] Si l'État ne garantit que prix plus 0,5 % : le gain tombe à 19 %, et le taux payé par les gros salaires à 9 % au plus.
+[click] Si l'État ne garantit que prix plus 0,5 % : le gain tombe à 20 %, et le taux payé par les gros salaires à 4 % au plus.
 
-[click] Si la garantie égale exactement la croissance : 23 % de gain, 13 % au plus pour les gros salaires. C'est le gain propre de la capitalisation, celui qui ne dépend d'aucun taux.
+[click] Si la garantie égale exactement la croissance : 24 % de gain, 6 % au plus pour les gros salaires. C'est le gain propre de la capitalisation, celui qui ne dépend d'aucun taux.
 
-[click] Si la garantie monte à prix plus 2,5 % : 84 % de gain, mais 46 % pour les gros salaires.
+[click] Si la garantie monte à prix plus 2,5 % : 88 % de gain, mais 21 % pour les gros salaires et un tiers de l'excédent brut des entreprises en 2070.
 
-[click] Et si l'on alignait la garantie sur le taux de l'OAT de novembre 2026, 4,8 %, soit prix plus 2,9 % : le gain monterait à 105 %, mais les gros salaires paieraient jusqu'à 54 % de leur part au-dessus du seuil : intenable. C'est le même argent : ce que la dette rapporte aux épargnants, les gros salaires, les entreprises et les héritages le paient. D'où une garantie modérée, fixée par la loi, qui ne suit pas les marchés.
+[click] Et si l'on alignait la garantie sur le taux de l'OAT de novembre 2026, 4,8 %, soit prix plus 2,9 % : le gain monterait à 110 %, mais le prélèvement atteindrait 8,7 % du PIB, 39 % de l'excédent brut des entreprises : intenable. C'est le même argent : ce que la dette rapporte aux épargnants, les gros salaires, les entreprises et les héritages le paient. D'où une garantie modérée, fixée par la loi, qui ne suit pas les marchés.
 
-[click] Dans le scénario pessimiste, croissance de 0,3 % et démographie dégradée : 60 % de gain net. Pourquoi plus que dans le scénario réaliste ? Parce que la répartition s'y effondre : l'avantage relatif de la capitalisation, dont le rendement est garanti, est plus grand.
+[click] Dans le scénario pessimiste, croissance de 0,3 % et démographie dégradée : 62 % de gain net. Pourquoi plus que dans le scénario réaliste ? Parce que la répartition s'y effondre : l'avantage relatif de la capitalisation, dont le rendement est garanti, est plus grand.
 
-[click] Dans le scénario optimiste, à l'inverse : 30 % seulement. L'économie va mieux, la répartition aussi, donc l'avantage relatif du mixte est plus petit, alors que les pensions sont plus hautes dans les deux systèmes. Dans tous les cas, le gain reste positif, et la dette reste sous l'épargne.
+[click] Dans le scénario optimiste, à l'inverse : 33 % seulement. L'économie va mieux, la répartition aussi, donc l'avantage relatif du mixte est plus petit, alors que les pensions sont plus hautes dans les deux systèmes. Dans tous les cas, le gain reste positif, et la dette reste sous l'épargne.
+
+[click] Dernière ligne : si le fonds reprêtait à l'État les intérêts qu'il reçoit au lieu de les placer, la dette serait égale à l'épargne, 168 % du PIB en 2052, et le prélèvement devrait en payer tous les intérêts : 234 milliards en 2070 au lieu de 173, les gros salaires à 19 % au plus. Le gain ne change pas ; c'est le coût qui change, et c'est pourquoi le fonds place.
 -->
 
 ---
@@ -1898,7 +1987,7 @@ glowSeed: 173
 
 [click] Notre proposition garde 34 % en répartition, et toute la solidarité qui va avec. L'épargne est prêtée à l'État, à un taux garanti, par un fonds public sans actionnaire.
 
-[click] Et les frais sont quasi nuls : le RAFP, le régime public par capitalisation des fonctionnaires, coûte 0,08 % de ses actifs par an. Pas de commission, pas de démarchage : pas un euro pour la finance privée.
+[click] Et les frais sont quasi nuls : le RAFP, le régime public par capitalisation des fonctionnaires, coûte 0,08 % de ses actifs par an. Pas de commission, pas de démarchage : pas un euro pour la finance privée. Les intérêts que le fonds place le sont dans une gestion publique, indicielle, sans commission.
 -->
 
 ---
@@ -1921,7 +2010,7 @@ glowSeed: 174
 <!--
 « Et la crise de 2008 ? Un krach, et tout est perdu. » Pas ici.
 
-[click] Prêtée à l'État, l'épargne rapporte un rendement garanti, prix plus 1,5 % par an, quel que soit le cours de la Bourse. Un krach ne retire rien aux comptes.
+[click] Prêtée à l'État, l'épargne rapporte un rendement garanti, prix plus 1,5 % par an, quel que soit le cours de la Bourse. Un krach ne retire rien aux comptes : c'est le portefeuille du fonds, constitué des intérêts reçus, qui subit les marchés, et l'État le garantit.
 
 [click] Et elle est à l'abri de l'inflation : le prêt est indexé sur les prix, comme les OATi. Ce qu'a connu l'épargne de 1974 à 1984, rongée par une inflation à deux chiffres, ne se reproduirait pas.
 
@@ -2027,7 +2116,7 @@ glowSeed: 179
 <div class="mt-3 text-2xl font-semibold text-lime-300">Code et données ouverts : chacun peut refaire le calcul.</div>
 
 <div class="grid grid-cols-3 gap-6 mt-8">
-  <div v-click class="card !p-6"><b class="text-white text-xl">Une source par chiffre</b><div class="mt-3 text-lg text-white/70">47 séries officielles, 69 paramètres, 69 sources : l'onglet Méthode les donne toutes, avec leur lien.</div></div>
+  <div v-click class="card !p-6"><b class="text-white text-xl">Une source par chiffre</b><div class="mt-3 text-lg text-white/70">47 séries officielles, 72 paramètres, 72 sources : l'onglet Méthode les donne toutes, avec leur lien.</div></div>
   <div v-click class="card !p-6"><b class="text-white text-xl">Les résultats de l'Insee</b><div class="mt-3 text-lg text-white/70">son modèle Destinie donnait 2,5 % pour la génération 1950 et 1,75 % à partir de 1970 ; le simulateur, 2,8 % et 1,3 % : la même pente, plus basse pour les jeunes.</div></div>
   <div v-click class="card !p-6"><b class="text-white text-xl">Des choix humains</b><div class="mt-3 text-lg text-white/70">les idées et les choix sont ceux de l'auteur ; l'intelligence artificielle a écrit le code et vérifié les données. Le COR peut refaire le calcul : nous le lui demandons.</div></div>
 </div>
@@ -2035,7 +2124,7 @@ glowSeed: 179
 <!--
 « Des chiffres d'intelligence artificielle. » Le code et les données sont ouverts : chacun peut refaire le calcul.
 
-[click] Chaque chiffre a sa source : 47 séries officielles, 69 paramètres, 69 sources, toutes dans l'onglet Méthode, avec leur lien.
+[click] Chaque chiffre a sa source : 47 séries officielles, 72 paramètres, 72 sources, toutes dans l'onglet Méthode, avec leur lien.
 
 [click] Et les résultats rejoignent ceux de l'Insee : avec son modèle Destinie, l'Insee trouvait 2,5 % pour la génération 1950 et 1,75 % à partir de 1970 ; le simulateur trouve 2,8 % et 1,3 % : la même pente, plus basse pour les jeunes. Et ce n'est pas un hasard : nous retenons l'espérance de vie des projections de l'Insee de 2026, dans leur hypothèse basse, bien plus basse que celle de 2010 qu'utilisait Destinie, la réforme de 2023 et une réversion réduite de moitié. Même dans sa variante de croissance la plus faible, Destinie restait à 1,75 %.
 
@@ -2117,7 +2206,7 @@ glowSeed: 181
   <div class="flex flex-col gap-3">
     <div v-click class="card !py-3"><b>L'âge légal ne dit pas l'âge réel</b><div class="text-sm text-white/65">En 2025, 47 % des nouveaux retraités sont partis avant l'âge légal : carrières longues, invalidité, retraite progressive, catégories actives (Cour des comptes).</div></div>
     <div v-click class="card !py-3"><b>Le système mixte le finance</b><div class="text-sm text-white/65">Coût : 18 Md€ en 2035, 9 Md€ en 2070, contre 20 à 25 Md€ par an pour toujours dans le statu quo, comme le chiffre la Cour des comptes. Chacun finance de plus en plus ses années en plus avec sa propre épargne.</div></div>
-    <div v-click class="card !py-3"><b>Et le gain demeure</b><div class="text-sm text-white/65">Dette de 141 % &lt; épargne de 168 % du PIB en 2052 ; gain net d'un départ en 2070 : +45 %, autant qu'à 64 ans, et des gagnants dès 2030.</div></div>
+    <div v-click class="card !py-3"><b>Et le gain demeure</b><div class="text-sm text-white/65">Dette de 141 % &lt; épargne de 168 % du PIB en 2052 ; gain net d'un départ en 2070 : +48 %, contre +47 % à 64 ans, et des gagnants dès 2030.</div></div>
   </div>
 </div>
 
@@ -2130,7 +2219,7 @@ Deuxième règle, et c'est un choix fort : revenir à 62 ans. Progressivement : 
 
 [click] Ensuite, parce que le système mixte le rend finançable. Dans le statu quo, revenir à 62 ans coûterait 20 à 25 milliards d'euros chaque année, 0,6 % du PIB, pour toujours : c'est le chiffrage de la Cour des comptes, et le simulateur le retrouve. Avec le système mixte, le coût est de 18 milliards en 2035, puis il baisse à 9 milliards en 2070, 0,2 % du PIB : à mesure que la part placée grandit, chacun finance ses années de retraite en plus avec sa propre épargne. C'est l'économie que permet la fourmi.
 
-[click] Et le gain demeure : la dette de transition reste sous l'épargne, 141 % contre 168 % du PIB en 2052, et le gain net d'un départ en 2070 atteint 45 %, autant qu'à 64 ans.
+[click] Et le gain demeure : la dette de transition reste sous l'épargne, 141 % contre 168 % du PIB en 2052, et le gain net d'un départ en 2070 atteint 48 %, contre 47 % à 64 ans.
 -->
 
 ---
@@ -2702,7 +2791,7 @@ glowSeed: 223
     <span v-click class="text-left">Une épargne garantie par l'État</span><b v-click="1" class="text-emerald-300">prix + 1,5 %</b><span v-click="1" class="text-rose-300">non</span><span v-click="1" class="text-white/40">sans objet</span><span v-click="1" class="text-white/40">non précisé</span><span v-click="1" class="text-white/40">sans objet</span><span v-click="1" class="text-white/40">non précisé</span><span v-click="1" class="text-rose-300">non</span><span v-click="1" class="text-rose-300">non</span>
     <span v-click class="text-left">L'âge de départ, et son financement</span><b v-click="2" class="text-emerald-300">62 ans, financé</b><span v-click="2" class="text-amber-300">60-62, contesté</span><span v-click="2" class="text-amber-300">60, non financé</span><span v-click="2" class="text-rose-300">65 ans</span><span v-click="2" class="text-amber-300">62, non financé</span><span v-click="2" class="text-rose-300">65 ans</span><span v-click="2" class="text-rose-300">63-65 ans</span><span v-click="2" class="text-rose-300">65 ans</span>
     <span v-click class="text-left">Chiffré, sans dette cachée</span><b v-click="3" class="text-emerald-300">oui, règle d'or</b><span v-click="3" class="text-amber-300">contesté</span><span v-click="3" class="text-rose-300">non</span><span v-click="3" class="text-emerald-300">oui</span><span v-click="3" class="text-rose-300">non</span><span v-click="3" class="text-amber-300">en partie</span><span v-click="3" class="text-amber-300">en partie</span><span v-click="3" class="text-rose-300">non</span>
-    <span v-click class="text-left">Répare l'écart entre générations</span><b v-click="4" class="text-emerald-300">+45 % en 2070</b><span v-click="4" class="text-amber-300">en partie</span><span v-click="4" class="text-rose-300">l'aggrave</span><span v-click="4" class="text-amber-300">en partie</span><span v-click="4" class="text-rose-300">non</span><span v-click="4" class="text-amber-300">en partie</span><span v-click="4" class="text-amber-300">en partie</span><span v-click="4" class="text-amber-300">en partie</span>
+    <span v-click class="text-left">Répare l'écart entre générations</span><b v-click="4" class="text-emerald-300">+48 % en 2070</b><span v-click="4" class="text-amber-300">en partie</span><span v-click="4" class="text-rose-300">l'aggrave</span><span v-click="4" class="text-amber-300">en partie</span><span v-click="4" class="text-rose-300">non</span><span v-click="4" class="text-amber-300">en partie</span><span v-click="4" class="text-amber-300">en partie</span><span v-click="4" class="text-amber-300">en partie</span>
   </div>
 </div>
 
@@ -2721,7 +2810,7 @@ Une retraite rentable à terme, pour tous : notre proposition y arrive avec 66 %
 
 [click] Chiffré, sans dette cachée : nous payons les intérêts chaque année, avec une règle d'or. Le chiffrage du RN est contesté, celui de LFI trois fois inférieur à celui de l'Institut Montaigne, celui de Raphaël Glucksmann absent.
 
-[click] Et l'essentiel : réparer l'écart entre générations. Notre proposition donne 45 % de pensions nettes en plus aux départs de 2070. Revenir à 60 ou 62 ans sans épargne l'aggrave ou le laisse tel quel : les jeunes paieraient encore plus, pour une retraite qui ne leur rapporte pas davantage. Les candidats qui ajoutent un peu de capitalisation le réduisent en partie.
+[click] Et l'essentiel : réparer l'écart entre générations. Notre proposition donne 48 % de pensions nettes en plus aux départs de 2070. Revenir à 60 ou 62 ans sans épargne l'aggrave ou le laisse tel quel : les jeunes paieraient encore plus, pour une retraite qui ne leur rapporte pas davantage. Les candidats qui ajoutent un peu de capitalisation le réduisent en partie.
 
 [click] Garder la solidarité de la cigale, ajouter l'épargne de la fourmi, garantie par l'État : c'est la seule alternative pour retrouver, à terme, une retraite rentable pour tous.
 -->
@@ -2740,7 +2829,7 @@ glowSeed: 187
   <div v-click class="layer !grid-cols-[2rem_16rem_1fr]"><span class="i-ph-plant-duotone text-emerald-300" /><b>La cigale et la fourmi</b><span>le système mixte, seule alternative pour une retraite rentable à terme, pour tous : 7 tranches glissantes en courbe, 66 % placés, droits respectés</span></div>
   <div v-click class="layer !grid-cols-[2rem_16rem_1fr]"><span class="i-ph-bank-duotone text-emerald-300" /><b>Financé par les Français</b><span>épargne prêtée à l'État, garantie prix + 1,5 % ; 141 % de dette &lt; 168 % d'épargne en 2052 ; intérêts payés surtout par les bénéfices</span></div>
   <div v-click class="layer !grid-cols-[2rem_16rem_1fr]"><span class="i-ph-calendar-check-duotone text-emerald-300" /><b>Revenir à 62 ans</b><span>progressivement, grâce au système mixte : 0,2 % du PIB en 2070, contre 0,6 % pour toujours dans le statu quo</span></div>
-  <div v-click class="layer !grid-cols-[2rem_16rem_1fr]"><span class="i-ph-users-three-duotone text-violet-300" /><b>Un effort partagé</b><span>24 mois de gel à partir de 70 ans (petites pensions épargnées), aucune cotisation en plus ; +45 % net pour les générations futures</span></div>
+  <div v-click class="layer !grid-cols-[2rem_16rem_1fr]"><span class="i-ph-users-three-duotone text-violet-300" /><b>Un effort partagé</b><span>24 mois de gel à partir de 70 ans (petites pensions épargnées), aucune cotisation en plus ; +48 % net pour les générations futures</span></div>
 </div>
 
 <!--
@@ -2752,11 +2841,11 @@ Je conclus.
 
 [click] La solution, c'est la cigale et la fourmi ensemble : un système mixte, la seule alternative pour retrouver, à terme, une retraite rentable pour tous, avec sept tranches glissantes en courbe, 66 % placés à terme, et les droits de chacun respectés.
 
-[click] Financé par les Français eux-mêmes : l'épargne est prêtée à l'État, qui en garantit la valeur, prix plus 1,5 % ; les intérêts sont payés chaque année, surtout par les bénéfices des entreprises, un tiers au plus par les gros salaires, un quart au plus par les revenus du fonds des héritages ; et la règle d'or garantit qu'en 2052 comme après, la dette de transition reste sous l'épargne : 141 % contre 168 % du PIB.
+[click] Financé par les Français eux-mêmes : l'épargne est prêtée à l'État, qui en garantit la valeur, prix plus 1,5 % ; les intérêts sont payés chaque année, surtout par les bénéfices des entreprises, 15 % au plus par les gros salaires, un quart au plus par les revenus du fonds des héritages ; et la règle d'or garantit qu'en 2052 comme après, la dette de transition reste sous l'épargne : 141 % contre 168 % du PIB.
 
 [click] Et parce que la fourmi finance une part croissante des retraites, nous pouvons revenir à 62 ans, progressivement : le coût baisse à 0,2 % du PIB en 2070, contre 0,6 % pour toujours dans le statu quo. Avec une pension calculée sur toute la carrière, plus juste.
 
-[click] Et un effort partagé : 24 mois de gel pour les retraités de 70 ans et plus, petites pensions épargnées ; pour les actifs, aucune cotisation en plus, et seuls les gros salaires paient une part des intérêts. En échange, 45 % de pensions nettes en plus pour les générations futures.
+[click] Et un effort partagé : 24 mois de gel pour les retraités de 70 ans et plus, petites pensions épargnées ; pour les actifs, aucune cotisation en plus, et seuls les gros salaires paient une part des intérêts. En échange, 48 % de pensions nettes en plus pour les générations futures.
 -->
 
 ---

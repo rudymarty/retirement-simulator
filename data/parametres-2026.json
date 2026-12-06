@@ -425,6 +425,30 @@
       "source": "insee-ip2105",
       "note": "Taux de marge 32,2 %"
     },
+    "TAUX_PAUVRETE_RETRAITES": {
+      "titre": "Taux de pauvreté monétaire en 2022 [retraités, ensemble de la population]",
+      "valeur": [10.0, 14.4],
+      "unite": "% (seuil à 60 % du niveau de vie médian)",
+      "statut": "officiel",
+      "source": "drees-niveau-vie-2025",
+      "note": "Avant redistribution, 13,3 % pour les retraités ; l’Insee donne 10,8 % avec une définition un peu différente des retraités. Niveau de vie médian des retraités égal à celui de l’ensemble de la population en 2022."
+    },
+    "TAUX_PAUVRETE_AGES_1970": {
+      "titre": "Taux de pauvreté des personnes de 65 ans et plus en 1970",
+      "valeur": 35,
+      "unite": "%",
+      "statut": "officiel",
+      "source": "ccss-2010-niveau-vie",
+      "note": "Divisé par 3,5 entre 1970 et 2007 (10 % en 2007), par l’amélioration des carrières, les revalorisations et le minimum vieillesse, l’essentiel acquis dans les années 1970 (CCSS, juin 2010, d’après l’Insee)."
+    },
+    "ASPA_2026": {
+      "titre": "Minimum vieillesse (Aspa) en 2026 [personne seule, couple]",
+      "valeur": [1043.59, 1620.18],
+      "unite": "€/mois",
+      "statut": "officiel",
+      "source": "service-public-aspa",
+      "note": "723 020 allocataires du minimum vieillesse fin 2023 (Drees, Les retraités et les retraites, édition 2025)."
+    },
     "REVERSION_MD": {
       "titre": "Pensions de réversion versées chaque année",
       "valeur": 39,

@@ -3,7 +3,8 @@
 > **Chiffres antérieurs au 2 décembre 2026.** Depuis, le décès par défaut suit l'hypothèse basse de l'espérance de vie de
 > l'Insee après 2025, la réversion vaut la moitié du taux du régime, et la proposition comprend le retour à 62 ans, calé
 > sur les chiffrages de la Cour des comptes : les chiffres ont changé (salaire médian né en 1977 : +1,3 % par an au lieu
-> de +1,5 % ; gain net d'un départ en 2070 : +45 % au lieu de +37 % ; dette 141 % < épargne 168 % en 2052). Les chiffres
+> de +1,5 % ; gain net d'un départ en 2070 : +48 % au lieu de +37 % ; dette 141 % < épargne 168 % en 2052). Depuis le
+> 6 décembre, les gros salaires paient 15 % des intérêts au lieu de 33 %, et le fonds place les intérêts qu'il reçoit. Les chiffres
 > à jour sont dans la table des sources de [presentation/README.md](presentation/README.md) et dans
 > [VERIFICATION.md](VERIFICATION.md).
 
@@ -271,7 +272,11 @@ impôt, et qui le paie est un choix politique. Si tous les salariés payaient la
 leur salaire, le gain net d'un départ en 2070 serait de +28 % au lieu de +37 % ; à garantie égale à la croissance, +11 % :
 c'est le gain propre de la capitalisation, qui ne dépend pas du nombre de cotisants. Le reste est un transfert.
 
-**Reste.** Choisir le couple seuil et part ; chiffrer l'effet sur la fuite des hauts revenus et l'optimisation
+**Depuis le 6 décembre**, la part des gros salaires est de 15 % : le taux marginal au seuil est déjà de 42 à 54 %
+(cotisations, CSG, impôt), et les 28 % de 2079 l'auraient porté au-delà des deux tiers que le Conseil constitutionnel
+tient pour confiscatoires. À 15 % : 6,8 % de la part au-dessus du seuil en 2052, 12,6 % au plus en 2079.
+
+**Reste.** Chiffrer l'effet sur la fuite des hauts revenus et l'optimisation
 (dividendes au lieu de salaires), à rapprocher de la part « bénéfices ».
 
 ## 20. « Pourquoi ne pas simplement financer le statu quo ? » (attaque ajoutée le 17 novembre)
@@ -389,6 +394,25 @@ cas pessimiste est montré à part : décès à 80 ans, sans réversion, +0,1 % 
 
 **Reste.** L'hypothèse basse donne aux jeunes un rendement plus bas que Destinie (1,3 % contre 1,75 %) : l'écart vient
 aussi de la loi de 2023 et de la réversion réduite de moitié, et il est dit dans la présentation (objection 10).
+
+## 26. « Votre capitalisation n'en est pas une : c'est une taxe sur les entreprises » (attaque ajoutée le 6 décembre)
+
+**Attaque.** L'épargne est prêtée à l'État, qui la dépense pour payer les pensions : aucun capital n'est créé. Le
+rendement « garanti » est une promesse de l'État, payée par un prélèvement de plus de 4 points de PIB. Et votre épargne
+dépasse votre dette de 27 % du PIB en 2052 : d'où sort cet argent ?
+
+**Réponse (fait, 6 décembre).** Nous le disons nous-mêmes (diapositive 40, « Ce que c'est, ce que ce n'est pas ») : un
+compte garanti par l'État, proche des comptes notionnels suédois, avec trois différences qui sont des choix (garantie en
+valeur réelle, compte transmissible, surcoût payé par les bénéfices, les gros salaires et les grands héritages). L'écart
+entre l'épargne et la dette, ce sont les intérêts versés au fonds, qu'il place : 969 Md€ en 2052, 4 459 Md€ en 2070, un
+fonds souverain géré publiquement, la part de l'épargne qui devient du capital réel. Le gain est décomposé partout où
+il est cité : +18 % par la capitalisation seule (garantie égale à la croissance, intérêts payés par tous les salaires),
++17 % par la marge garantie, +13 % par qui paie les intérêts. Et la ligne « tout reprêté à l'État » du tableau de
+robustesse montre l'autre lecture : la dette égale à l'épargne, 234 Md€ de prélèvement en 2070 au lieu de 173.
+
+**Reste.** Le portefeuille du fonds est supposé rapporter au moins la garantie (prix + 1,5 %) : son rendement, son
+risque et ce que l'État complète en cas de krach ne sont pas simulés. Les bénéfices paient 10,6 % de l'excédent brut en
+2052 et 18,7 % en 2070 : l'incidence de ce prélèvement (prix, salaires, investissement) reste à chiffrer (attaque 17).
 
 ## Ce qui reste, par ordre d'importance
 

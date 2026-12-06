@@ -204,3 +204,20 @@ test('statu quo financé : le déficit payé chaque année par les héritages et
   const c = funded.cohorts.find(k => k.R === 2070);
   assert.ok(Math.abs(c.life) < 1e-9 && c.lifeNet > 0 && c.lifeNet < 0.03, String(c.lifeNet));
 });
+
+test('le fonds place les intérêts reçus ; tout reprêté à l’État, le prélèvement paie les intérêts de toute l’épargne', () => {
+  const sc = D.SCENARIOS.real;
+  const o = {g:sc.g / 100, pi:sc.pi / 100, demo2070:sc.demo2070, start:2027, target:2052, split:'cohort', bands:[0.66, 0.46, 0.29, 0.17, 0.07, 0.02, 0],
+    rd:0.015, r:0.015, rDebt:0.015, gel:2, gelAge:70, gelExempt:0.2, gelCap:0.04, cut:0, surcot:0, mode:'dette', service:'preleve', golden:true,
+    levyWage:0.15, levyHerit:0.25, heritCap:12, heritYield:0.03, richShare:X.wageExcess(3.3).share, age62From:2029};
+  const m = X.mixTransition(o), all = X.mixTransition({...o, levyOnAssets:true}), y = (r, t) => r.years.find(v => v.t === t);
+  // le portefeuille du fonds est l'écart entre l'épargne et la créance sur l'État : environ un quart du PIB en 2052
+  const y52 = y(m, 2052), k = y52.fundOther / y52.gdp * 100;
+  assert.ok(Math.abs(k - (y52.assets - y52.trans)) < 1e-6 && k > 20 && k < 35, String(k));
+  // tout reprêté à l'État : le prélèvement monte, surtout après 2060 ; le gain du salaire médian change peu
+  assert.ok(y(all, 2052).levy > y52.levy && y(all, 2070).levy > 1.25 * y(m, 2070).levy);
+  const g = r => r.cohorts.find(c => c.R === 2070).lifeNet;
+  assert.ok(Math.abs(g(all) - g(m)) < 0.02 && g(m) > 0.4 && g(m) < 0.55, String(g(m)));
+  // à 15 % des intérêts, le taux sur la part des salaires au-dessus du seuil reste sous 15 %
+  assert.ok(Math.max(...m.years.map(v => v.levyRichRate || 0)) < 15);
+});

@@ -465,7 +465,12 @@ function mixCore(o) {
   };
   // o.service 'preleve' : les intérêts de la dette de transition sont payés chaque année par un prélèvement sur les
   // salaires (levy, Md€ ; levyPt en points de salaire) ; le principal (trans) ne porte pas d'intérêts composés.
-  // o.golden : règle d'or, le principal ne dépasse jamais l'épargne retraite (l'excédent est remboursé par le prélèvement).
+  // Les intérêts versés au fonds sont crédités sur les comptes et placés par le fonds : l'épargne (assets) dépasse la
+  // créance sur l'État (trans) de ces intérêts accumulés, fundOther (Md€), le portefeuille du fonds hors État, supposé
+  // rapporter le taux garanti (le fonds devient un fonds souverain). o.levyOnAssets : variante où le fonds reprête tout
+  // à l'État, qui paie alors les intérêts sur toute l'épargne (Aprev, l'épargne au début de l'année).
+  // o.golden : règle d'or, le principal ne dépasse jamais l'épargne retraite (l'excédent est remboursé par le prélèvement) :
+  // le fonds ne peut pas être en déficit.
   // o.amortYears : chaque emprunt annuel de la transition est remboursé en o.amortYears parts égales, les années suivantes
   // (0 : jamais, le principal est refinancé par l'épargne des suivants, comme toute dette de l'État) ; o.amortSrc 'fonds' :
   // le capital du fonds des héritages paie d'abord, le prélèvement le reste ; sinon tout passe par le prélèvement.
@@ -488,7 +493,7 @@ function mixCore(o) {
   let heritFund = 0;
   const amN = service && o.amortYears > 0 ? Math.round(o.amortYears) : 0, loans = [];
   const years = [], lamSq = {}, lamMix = {};
-  let dSq = 0, dMix = 0, dEq = 0, trans = 0;
+  let dSq = 0, dMix = 0, dEq = 0, trans = 0, Aprev = 0;
   for (let t = Y0; t <= o.end; t++) {
     const L = Lr(t); let sSq = 0, sMix = 0, sEq = 0, nRet = 0;
     for (let R = t - L + 1; R <= t; R++) {
@@ -520,7 +525,7 @@ function mixCore(o) {
         // même règle dans les deux mondes : le déficit s'emprunte, ses intérêts sont payés chaque année par les actifs
         dSq += gapSq; trans += gapMix - gapSq;
         levySq = Math.max(0, dSq) * o.rDebt;
-        const intTr = Math.max(0, trans) * o.rDebt;
+        const intTr = Math.max(0, o.levyOnAssets ? Math.max(trans, Aprev) : trans) * o.rDebt;
         if (o.golden && trans > A) { repay = trans - A; trans = A; }
         if (amN && !o.fundSq) {
           // échéances des emprunts des amN années précédentes, puis l'emprunt de l'année
@@ -538,8 +543,9 @@ function mixCore(o) {
     levyRate[t] = sp.wage / wb; levyRateSq[t] = spSq.wage / wb;
     const fundNow = heritFund;
     if (fundMode) heritFund = heritFund * (1 + g) + (t >= o.start ? surplus : 0);
+    const fundOther = Math.max(0, A - Math.max(0, trans)); Aprev = A;
     years.push({t, x:x(t), gapSq, gapMix, eq, gdp, debtSq:dSq / gdp * 100, debtMix:dMix / gdp * 100, debtEq:dEq / gdp * 100,
-      trans:trans / gdp * 100, assets:A / gdp * 100, levy:levy + amortFund, levyPt:levy / wb * 100, levyWagePt:sp.wage / wb * 100, levyWage:sp.wage, levyProfit:sp.profit, levyHerit:sp.herit + amortFund, heritCap:sp.cap,
+      trans:trans / gdp * 100, assets:A / gdp * 100, fundOther, levy:levy + amortFund, levyPt:levy / wb * 100, levyWagePt:sp.wage / wb * 100, levyWage:sp.wage, levyProfit:sp.profit, levyHerit:sp.herit + amortFund, heritCap:sp.cap,
       heritFund:fundNow, levyRichRate:o.richShare ? sp.wage / (o.richShare * wb) * 100 : null,
       levyOther:sp.profit + sp.herit + amortFund, levySq, levySqPt:levySq / wb * 100, levySqWagePt:spSq.wage / wb * 100, levySqWage:spSq.wage, levySqProfit:spSq.profit, levySqHerit:spSq.herit,
       surcotMd:surc(t) * wb, golden:repay > 0, amort, amortFund, early62:earlyCost, ageLegal:o.age62From ? propAgeYear(t, o.age62From) : MIX_AGE, lamSq:lamSq[t], lamMix:lamMix[t]});

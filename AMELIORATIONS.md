@@ -3,7 +3,8 @@
 > **Chiffres antérieurs au 2 décembre 2026.** Depuis, le décès par défaut suit l'hypothèse basse de l'espérance de vie de
 > l'Insee après 2025, la réversion vaut la moitié du taux du régime, et la proposition comprend le retour à 62 ans, calé
 > sur les chiffrages de la Cour des comptes : les chiffres ont changé (salaire médian né en 1977 : +1,3 % par an au lieu
-> de +1,5 % ; gain net d'un départ en 2070 : +45 % au lieu de +37 % ; dette 141 % < épargne 168 % en 2052). Les chiffres
+> de +1,5 % ; gain net d'un départ en 2070 : +48 % au lieu de +37 % ; dette 141 % < épargne 168 % en 2052). Depuis le
+> 6 décembre, les gros salaires paient 15 % des intérêts au lieu de 33 %, et le fonds place les intérêts qu'il reçoit. Les chiffres
 > à jour sont dans la table des sources de [presentation/README.md](presentation/README.md) et dans
 > [VERIFICATION.md](VERIFICATION.md).
 
