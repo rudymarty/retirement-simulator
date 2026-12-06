@@ -1361,6 +1361,22 @@ function viewRegles() {
   const yrs = v => nf1.format(v) + NB + 'ans', qRef = D.Q_REQUIRED[D.Q_REQUIRED.length - 1][1];
   const csp = D.LIFE_EXP_CSP.filter(r => r[0] !== 'Ensemble'), by = name => csp.find(r => r[0] === name), cad = by('Cadres'), ouv = by('Ouvriers');
 
+  // comment raisonner : la grille des quatre attentes et des quatre épreuves, pour le système actuel et pour la proposition
+  { const g = genSweep(), per = b => { const v = g.per[g.xs.indexOf(b)]; return v == null ? '—' : nf2.format(v) + NB + '€'; }, yb = Math.min(2006, Math.max(1930, SIM.b));
+    const mr = mixRun({bands:MIX_PRESETS[0].bands, nBands:MIX_PRESETS[0].bands.length, age62:true, fundSq:false}), c70 = mr.cohorts.find(c => c.R === 2070), y70 = mr.years.find(r => r.t === 2070);
+    const ebe70 = D.P.EBE_SNF * Math.pow(1 + state.g / 100, 2070 - Y0), sc = SC[state.scen];
+    const rows = [
+      ['Une vie de travail', `Des droits acquis par les cotisations ; mais des régimes nombreux, et des calculs différents : les 25 meilleures années au privé, les six derniers mois dans la fonction publique.`, `Chaque année compte : la pension calculée sur toute la carrière, dans un seul régime.`],
+      ['Un repos mérité', `64 ans, et la même durée de cotisation pour tous : à 35 ans, un ouvrier peut espérer vivre ${nf1.format(cad[1] - ouv[1])} ans de moins qu'un cadre.`, `62 ans, puis un âge selon l'espérance de vie du métier et la santé.`],
+      ['Un montant à la hauteur du mérite', `Pour ce profil, ${per(yb)} reçu pour 1 € cotisé pour une personne née en ${yb}, contre ${per(1930)} pour la génération de 1930 ; au décès, rien n'est transmis.`, `${sgnPct(c70.lifeNetPriv * 100, 0)} de pensions pour un départ en 2070 pour un salarié du privé, ${sgnPct(c70.lifeNetPub * 100, 0)} pour un agent public ; un compte à son nom, transmissible.`],
+      ['L’égalité, en droits et en devoirs', `Des départs entre ${nf1.format(P.AGE_DEPART_SPECIAUX_MIN)} et ${yrs(P.AGE_DEPART_SPECIAUX_MAX)} en moyenne dans les régimes spéciaux, ${ageTxt(P.AGE_DEPART_REGIME_GENERAL)} au régime général.`, `Les mêmes règles pour tous, ajustées seulement à ce que personne ne choisit : l'année de naissance, l'espérance de vie du métier, la santé.`],
+      ['Résister au temps', `Cinq réformes depuis 1993 : les règles changent en cours de carrière.`, `Une part gardée toute la carrière, un compte à son nom, une règle d'or inscrite dans une loi organique.`],
+      ['Résister à la démographie', `${nf1.format(X.interp(D.RATIO_DEMO, Y0))} cotisant par retraité aujourd'hui, ${nf1.format(sc.demo2070)} en 2070 dans ce scénario ; ${pct(P.COR_DEFICIT_2070, 1)} du PIB de déficit en 2070 (COR).`, `À terme, ${pct(MIX_PRESETS[0].bands[0], 0)} des cotisations ne dépendent plus du nombre de cotisants.`],
+      ['Résister à l’économie', `Les pensions suivent l'emploi et les salaires ; la réserve prévue a été consommée.`, `Une garantie prix + ${pct(MIX_PROP.guar)} ; un gain qui reste positif sous toutes les hypothèses du tableau de robustesse. En face : ${nf0.format(y70.levy)} Md€ d'intérêts à payer en 2070, ${pct(y70.levy / y70.gdp * 100, 1)} du PIB.`],
+      ['Résister aux crises sociales', `Chaque réforme est un conflit, et l'effort va aux générations suivantes.`, `Les droits acquis sont respectés et l'effort est partagé. En face : des lois à changer, et ${pct(y70.levyProfit / ebe70 * 100, 0)} de l'excédent brut des entreprises en 2070.`]];
+    const tb = $('raison-table'); tb.replaceChildren(); const hr = el('tr', {}, el('thead', {}, tb)); ['', 'Le système actuel', 'La proposition, et son prix'].forEach(t => el('th', {text:t}, hr));
+    const body = el('tbody', {}, tb); rows.forEach(r => { const tr = el('tr', {}, body); r.forEach(t => el('td', {text:t}, tr)); }); }
+
   // 1. un seul régime
   list('prop1-facts', [
     `<b>On part plus tôt dans les régimes spéciaux.</b> Fin 2023, l'âge moyen de départ va de ${yrs(P.AGE_DEPART_SPECIAUX_MIN)} à ${yrs(P.AGE_DEPART_SPECIAUX_MAX)} dans les régimes de la RATP, de la SNCF et des industries électriques et gazières, contre ${ageTxt(P.AGE_DEPART_REGIME_GENERAL)} au régime général (Drees).`,

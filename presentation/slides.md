@@ -2821,6 +2821,41 @@ Une retraite rentable à terme, pour tous : notre proposition y arrive avec 66 %
 
 ---
 part: fin
+glow: left
+glowSeed: 186
+---
+
+# Comment raisonner : la grille du départ
+
+<div class="mt-2" style="font-size: 0.78rem; line-height: 1.3">
+  <div class="grid grid-cols-[13rem_1fr_1fr] gap-x-5 gap-y-1.5 items-start">
+    <span /><b class="text-white/60 text-sm">Le système actuel</b><b class="text-emerald-300 text-sm">La proposition</b>
+    <span v-click="1" class="text-left"><b class="text-white">Une vie de travail</b></span><span v-click="1" class="text-left text-white/70">des droits acquis par les cotisations ; 42 régimes, les 25 meilleures années ici, les six derniers mois là</span><span v-click="1" class="text-left text-white/90">chaque année compte : la pension sur toute la carrière, un seul régime</span>
+    <span v-click="1" class="text-left"><b class="text-white">Un repos mérité</b></span><span v-click="1" class="text-left text-white/70">64 ans ; la même durée pour l'ouvrier, qui vit 6,4 ans de moins que le cadre</span><span v-click="1" class="text-left text-white/90">62 ans, puis l'âge selon l'espérance de vie du métier et la santé</span>
+    <span v-click="1" class="text-left"><b class="text-white">Un montant à la hauteur du mérite</b></span><span v-click="1" class="text-left text-white/70">1,50 € reçu pour 1 € cotisé, contre 3,72 € pour la génération de 1930 ; rien de transmis</span><span v-click="1" class="text-left text-white/90">+49 % de pensions pour un départ en 2070 (privé), +20 % (public) ; un compte transmissible</span>
+    <span v-click="1" class="text-left"><b class="text-white">L'égalité, en droits et en devoirs</b></span><span v-click="1" class="text-left text-white/70">des départs entre 56 et 60 ans dans les régimes spéciaux, 63,5 ans au régime général</span><span v-click="1" class="text-left text-white/90">les mêmes règles, ajustées à ce que personne ne choisit</span>
+    <span v-click="2" class="text-left"><b class="text-white">Résister au temps</b></span><span v-click="2" class="text-left text-white/70">cinq réformes depuis 1993 ; les règles changent en cours de carrière</span><span v-click="2" class="text-left text-white/90">une part gardée toute la carrière, un compte à son nom, une loi organique</span>
+    <span v-click="2" class="text-left"><b class="text-white">Résister à la démographie</b></span><span v-click="2" class="text-left text-white/70">1,7 cotisant par retraité, 1,2 en 2070 ; 2,4 % du PIB de déficit</span><span v-click="2" class="text-left text-white/90">66 % des cotisations ne dépendent plus du nombre de cotisants</span>
+    <span v-click="2" class="text-left"><b class="text-white">Résister à l'économie</b></span><span v-click="2" class="text-left text-white/70">suit l'emploi et les salaires ; une réserve consommée</span><span v-click="2" class="text-left text-white/90">garantie prix + 1,5 % ; un gain de +20 à +111 % selon les hypothèses ; en face, 3 % du PIB d'intérêts à payer en 2070</span>
+    <span v-click="2" class="text-left"><b class="text-white">Résister aux crises sociales</b></span><span v-click="2" class="text-left text-white/70">chaque réforme est un conflit, et l'effort va aux plus jeunes</span><span v-click="2" class="text-left text-white/90">droits acquis respectés, effort partagé ; en face, des lois à changer et 13 % de l'excédent brut des entreprises en 2070</span>
+  </div>
+</div>
+
+<div v-click="3" class="mt-3 text-center text-lg text-white/80">Huit questions, à poser à toute réforme : <b class="text-white">que répond-elle à chacune, et à quel prix ?</b></div>
+
+<div class="footnote mt-2">Les chiffres sont ceux des diapositives précédentes : Générations, Système mixte, Propositions ; COR, Drees, Insee.</div>
+
+<!--
+Avant de conclure, revenons à la grille du départ : ce que l'on attend d'une retraite, et ce à quoi elle doit résister. C'est une façon de raisonner, et elle vaut pour toute réforme, la nôtre comprise.
+
+[click] Les quatre attentes. Une vie de travail : le système actuel donne bien des droits par les cotisations, mais avec 42 régimes et des calculs différents ; la proposition compte chaque année de la carrière, dans un seul régime. Un repos mérité : 64 ans aujourd'hui, et la même durée pour l'ouvrier qui vit 6,4 ans de moins que le cadre ; 62 ans demain, puis un âge selon l'espérance de vie du métier et la santé. Un montant à la hauteur du mérite : 1,50 euro reçu pour un euro cotisé, contre 3,72 pour la génération de 1930, et rien de transmis ; avec la proposition, 49 % de pensions en plus pour un départ en 2070 dans le privé, 20 % dans le public, et un compte transmissible. L'égalité : des départs entre 56 et 60 ans dans les régimes spéciaux, 63 ans et demi au régime général ; demain, les mêmes règles, ajustées seulement à ce que personne ne choisit.
+
+[click] Les quatre épreuves. Le temps : cinq réformes depuis 1993, des règles qui changent en cours de carrière ; demain, une part gardée toute la carrière, un compte à son nom, une loi organique. La démographie : 1,7 cotisant par retraité, 1,2 en 2070, et 2,4 % du PIB de déficit ; demain, 66 % des cotisations ne dépendent plus du nombre de cotisants. L'économie : la répartition suit l'emploi et les salaires, et sa réserve a été consommée ; la proposition garantit prix plus 1,5 %, avec un gain de 20 à 111 % selon les hypothèses, et, en face, 3 % du PIB d'intérêts à payer en 2070. Les crises sociales : chaque réforme est un conflit, et l'effort va aux plus jeunes ; la proposition respecte les droits acquis et partage l'effort, mais elle demande des lois nouvelles et 13 % de l'excédent brut des entreprises en 2070. Nous donnons aussi le prix : une grille honnête a deux colonnes pleines.
+
+[click] Huit questions, à poser à toute réforme, y compris à celles des candidats : que répond-elle à chacune, et à quel prix ? C'est cela, raisonner.
+-->
+
+---
 glow: top-left
 glowSeed: 187
 ---

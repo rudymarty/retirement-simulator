@@ -4,7 +4,7 @@ Fait par Rudy Marty, PhD, et Claude Opus 5.5 / Fable 5.1 (2026).
 
 L'exposé qui accompagne le simulateur : ce que l'on attend d'une retraite, les deux systèmes, l'outil, les injustices
 chiffrées, la solution d'un système mixte par générations, les objections et nos réponses, des règles justes pour tous, et
-la comparaison avec les principaux candidats de 2027. 86 diapositives, environ 90 minutes (80 à 100 selon le rythme),
+la comparaison avec les principaux candidats de 2027. 87 diapositives, environ 90 minutes (80 à 100 selon le rythme),
 avec le texte de l'orateur dans les notes de chaque diapositive et l'endroit de chaque clic.
 
 Faite avec [Slidev](https://sli.dev) et l'habillage commun
@@ -24,7 +24,7 @@ sans serveur ni connexion.
 | Les objections | 52 à 62 | vert-jaune | une objection par diapositive : la dette, la dette publique, le capital de la dette (refinancé ou remboursé), les taux (tableau de robustesse, OAT à 4,8 %), le Chili, 2008, la Suisse, la double peine, le gel, l'intelligence artificielle |
 | Des règles justes | 63 à 70 | violet | un seul régime, le retour à 62 ans (grâce au système mixte), la pension sur toute la carrière, tous égaux devant l'âge de départ ?, espérance de vie du métier (le sens favorable d'abord, le prorata), maladie grave, grands héritages (la réversion reste dans le simulateur, pas dans l'exposé) |
 | Les candidats de 2027 | 71 à 81 | rose | le tableau des programmes, puis une diapositive par candidat (ce qu'il propose, ce qui rejoint notre proposition, ce qui ne tient pas) : Le Pen, Mélenchon, Philippe, Glucksmann, Lisnard, Retailleau, Zemmour ; deux failles et deux réponses (Libération) ; la comparaison |
-| Conclusion | 82 à 86 | bleu | ce qu'il faut retenir, vérifier soi-même, ce que nous demandons (diffuser le simulateur d'abord), pourquoi ce travail (le manifeste de l'auteur, dans ses mots), questions |
+| Conclusion | 82 à 87 | bleu | comment raisonner (la grille de la diapositive 2), ce qu'il faut retenir, vérifier soi-même, ce que nous demandons (diffuser le simulateur d'abord), pourquoi ce travail (le manifeste de l'auteur, dans ses mots), questions |
 
 ## Présenter
 
@@ -143,7 +143,8 @@ règle d'or, gel de 24 mois pour les retraités de 70 ans et plus, avec 20 % de 
 | 79 | Zemmour : sortir de la répartition en 20 à 30 ans, nés avant 1980 en répartition, 64 puis 65 ans dès 2032, CSG d'activité supprimée (90 Md€) ; hausse de la dette selon l'iFRAP | Europe 1 et CNews, « Objectif Élysée 2027 », 26 novembre 2026 ; MonVote2027 ; PolitiqueMatin |
 | 80 | six candidats pour une part de capitalisation ; deux failles : rendements pas garantis, financement de la transition | Libération, F. Durupt, 28 novembre 2026 |
 | 81 | grille de comparaison ; +49 % en 2070 | lecture de l'auteur, d'après les programmes publiés au 5 décembre 2026 |
-| 82 | 3,72 €, 2,25 €, 1,50 € ; 5,2 %, 2,8 %, 1,3 % ; 98 Md€ ; 15 % du PIB ; 97 % < 111 % ; 0,3 % / 0,6 % du PIB ; +49 % | voir les lignes 20, 29, 39, 65 |
+| 82 | grille « Comment raisonner » : les quatre attentes et les quatre épreuves de la diapositive 2, pour le système actuel et pour la proposition ; cinq réformes depuis 1993 (1993, 2003, 2010, 2014, 2023) ; 3 % du PIB d'intérêts et 13 % de l'EBE en 2070 | diapositives 6, 20, 25, 26, 42, 44, 56 ; onglet Propositions, « Comment raisonner » |
+| 83 | 3,72 €, 2,25 €, 1,50 € ; 5,2 %, 2,8 %, 1,3 % ; 98 Md€ ; 15 % du PIB ; 97 % < 111 % ; 0,3 % / 0,6 % du PIB ; +49 % | voir les lignes 20, 29, 39, 65 |
 
 ## Crédits
 

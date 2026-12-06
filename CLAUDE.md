@@ -119,7 +119,7 @@ framing is the author's.
      no « gérontocratie qui garde ses privilèges et fait payer ses enfants », no « grands gagnants » (« les mieux
      servis »), « profité » (« ceux que le système a le mieux servis »), « offertes » (« accordées »), « exigez »,
      « une fois de plus », « au profit des plus âgés ». « Gérontocratie » stays once, attributed (« certains parlent de
-     gérontocratie »: slide 31 and the Système mixte list), because the manifesto (slide 85) names it among the
+     gérontocratie »: slide 31 and the Système mixte list), because the manifesto (slide 86) names it among the
      deliberate words. The hold-up is « un transfert inscrit dans les règles », not a theft by people; the boomers also
      paid their parents' pensions and nobody chose their birth year (slide 19 notes). The facts carry the injustice:
      euros per euro paid, the same profile across generations, reforms that weighed on later generations (60 for the
@@ -148,7 +148,7 @@ framing is the author's.
 | `data/` | `officiel/` (CSV with `# titre/unite/statut/source/consulte/note` headers), `estimations/`, `hypotheses/`, `parametres-2026.json`, `sources.json`. Every source must be cited by a dataset or a parameter (test). |
 | `tools/` | `build.mjs`, `load-data.cjs`, `fetch-officiel.mjs` (INSEE BDM + Eurostat, no key), check scripts (`verifier-*.sh`, `captures.sh`, `chrome.sh`), INSEE helpers (Python). See `tools/README.md`. |
 | `tests/` | `node:test`, no dependency: data consistency and engine. |
-| `presentation/` | The talk (Slidev, template-presentation 1.1.0, French numbers with `deck.locale: fr-FR`): 86 slides in seven parts (about 90 minutes), speaker notes, `components/SlidingBands.vue`, screenshots from `tools/captures.sh`. See its README (every figure with its source). |
+| `presentation/` | The talk (Slidev, template-presentation 1.1.0, French numbers with `deck.locale: fr-FR`): 87 slides in seven parts (about 90 minutes), speaker notes, `components/SlidingBands.vue`, screenshots from `tools/captures.sh`. See its README (every figure with its source). |
 | `website/` | The project's web page (template-website 1.1.1, French only): `site/index.html` summarises the ideas and links the simulator and the deck, copied into `site/docs/` (built, out of git) by `website/tools/sync.sh`; `--images` turns the deck's screenshots into WebP. See its README and CLAUDE.md. |
 | `.github/workflows/pages.yml` | GitHub Pages: tests, builds the simulator and the deck, runs `website/tools/sync.sh`, publishes `website/site`. The repository has no remote yet: the author creates the GitHub repository and turns on Pages (Source: GitHub Actions). |
 
@@ -183,7 +183,7 @@ and the source table of `presentation/README.md`, and retake the screenshots (`b
 cover title on two lines (« Retraites ? » / « Le choix de la raison »), last slide « Questions ? » only, signature
 « Rudy Marty, PhD, et Claude Opus 5.5 / Fable 5.1 · 2026 » on the cover and the last slide. Box marks over screenshots use
 `v-mark="{ at, type: 'box' }"` without `v-click` (the reveal moves the element and offsets the mark); they are placed
-in percent of the screenshot, so when a note or a card is added above, re-measure them (slides 9, 13 and 83). The
+in percent of the screenshot, so when a note or a card is added above, re-measure them (slides 9, 13 and 84). The
 headless Chromium is the Playwright « headless shell » that `npm run export-browser` installs; `tools/chrome.sh` finds it
 (the full Playwright Chromium was gone from `~/.cache/ms-playwright` on 2026-12-01).
 
@@ -236,7 +236,7 @@ The author's choices for the deck (2026-12-01), to keep:
   comptes' 47 % of 2025 retirees leaving before the legal age backs it;
 - the end: « Diffusez ce simulateur » is the first ask, and « Portez ces propositions » lists un seul régime, le retour
   à 62 ans, l'espérance de vie du métier, la maladie grave, le système mixte, la règle d'or, les grands héritages;
-  « Pourquoi ce travail » (slide 85) is
+  « Pourquoi ce travail » (slide 86) is
   the author's manifesto, first person, signed « Rudy Marty, PhD », **in the author's own words** (given on 2026-12-02,
   night; only spelling, agreement and punctuation fixed, « covid » in lower case like slide 24): « Père de deux
   enfants, 41 ans… ayant la chance d'avoir une bonne éducation », the words « boomers », « hold-up social »,
@@ -296,6 +296,10 @@ taken that day, all binding:
    cost paid by profits, high wages and big inheritances), plus the fund's invested interest. The gain is always shown
    decomposed: **+21 % from capitalisation alone** (guarantee = growth, interest paid by all wages), **+20 % from the
    guaranteed margin**, **+8 % from who pays** (private employee) (computed on the page: `gCap`, `gMarge`).
+5. **« Comment raisonner »** (slide 82 and a card at the top of the Propositions tab, `#raison-table`, author's request of
+   2026-12-06): the four expectations and the four tests of slide 2, answered for the current system and for the
+   proposal, **with the proposal's price in the same cell** (interest in % of GDP, share of EBE, laws to change). Any new
+   proposal or candidate should be read through these eight questions.
 4. **« Ce qui marche, ce qui ne marche plus »** (slide 17, and a paragraph on the website): poverty of the 65+ from 35 % in
    1970 to 10.0 % of retirees in 2022 (14.4 % for all), living standard 100.2 %, Aspa 1 043.59 € (723 020 recipients), 4.4
    million survivor pensions, every pension always paid; against demography, return by generation, financing, unequal

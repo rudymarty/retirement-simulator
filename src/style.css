@@ -438,3 +438,8 @@ table.cmp th.grp { text-align: center; border-bottom: 1px solid var(--border); }
 .subtabs { background: transparent; padding: 0 3px; gap: 4px; }
 .subtabs button { border: 1px solid var(--border); background: var(--surface); padding: 4px 11px; }
 .subtabs button[aria-selected="true"] { border-color: var(--text); box-shadow: none; }
+
+/* grille « comment raisonner » : textes sur plusieurs lignes, alignés à gauche */
+table.raison td, table.raison th { white-space: normal; text-align: left; vertical-align: top; }
+table.raison td:first-child { font-weight: 600; min-width: 150px; }
+table.raison td { min-width: 220px; }

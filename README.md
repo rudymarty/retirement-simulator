@@ -48,7 +48,7 @@ coûterait bien plus que toutes les autres solutions.
 ## La présentation
 
 Le dossier [`presentation/`](presentation/README.md) contient l'exposé d'environ une heure et demie qui accompagne le
-simulateur (Slidev, 86 diapositives, dont dix objections avec leur réponse, le retour à 62 ans et une diapositive par
+simulateur (Slidev, 87 diapositives, dont dix objections avec leur réponse, le retour à 62 ans et une diapositive par
 candidat de 2027) : `npm ci && npm run export-html` y produit un fichier HTML unique à
 partager.
 

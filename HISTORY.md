@@ -576,6 +576,10 @@ réorganisé (choix fait sur proposition : « Un fichier, deux espaces »).
 - Suite, à la demande de l'auteur (« continue ») : dans « Le constat », six entrées au lieu de neuf ; « Contexte » regroupe
   Économie, Coût de la vie et Démographie, « Données et méthode » regroupe Tableau et Méthode, dans une seconde rangée.
 
+- « Comment raisonner » (demande de l'auteur) : une diapositive avant la conclusion (82 ; 87 diapositives) et une carte en
+  tête de l'onglet Propositions reprennent la grille de la diapositive 2, les quatre attentes et les quatre épreuves, pour
+  le système actuel et pour la proposition, avec son prix dans la même case.
+
 ## Vérifications à chaque étape
 
 `npm test` (cohérence des données, moteur), `npm run check` (chaque onglet avec chaque indice dans Chromium sans
